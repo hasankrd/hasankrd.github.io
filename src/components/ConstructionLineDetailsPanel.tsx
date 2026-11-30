@@ -149,6 +149,22 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                   İhale: {[line.tenderDate, line.tenderAmount].filter(Boolean).join(' · ')}
                 </p>
               )}
+              {line.contractorLinks && line.contractorLinks.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {line.contractorLinks.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
+                    >
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                      <span>{l.label}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

@@ -18,6 +18,7 @@ export interface FutureProjectLine {
   progressAsOf?: string; // İlerleme verisinin tarihi (ör. "Ekim 2026 sonu")
   progressSource?: string; // İlerleme verisinin kaynağı
   contractor?: string; // Yüklenici firma / iş ortaklığı
+  contractorLinks?: { label: string; url: string }[]; // Yüklenicinin kendi sitesindeki proje sayfası
   tenderDate?: string; // İhale sonucunun tarihi (ör. "Ocak 2025")
   tenderAmount?: string; // İhale (sözleşme) bedeli, okunabilir metin
   vehicles?: {
@@ -73,6 +74,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     // İşler ile M1 Hattı Elektromekanik İşi" — en düşük teklif 21.982.861.000 TL (haberler.com,
     // haber.sol.org.tr); ihale Kalyon-Özgün ortaklığına verildi (Evrensel, 05.01.2025).
     contractor: 'Kalyon İnşaat – Özgün Yapı İş Ortaklığı',
+    contractorLinks: [{ label: 'Kalyon İnşaat proje sayfası', url: 'https://kalyoninsaat.com/projelerimiz/rayli-sistem-projeleri/kirazli-halkali-universite-metrosu/' }],
     tenderDate: 'Ocak 2025',
     tenderAmount: '21,98 milyar TL',
     vehicles: [
@@ -159,10 +161,12 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
         ],
       },
       {
-        date: 'Şubat 2021',
-        text: 'Kirazlı–Fatih arasını kapsayan 1. etapta yapım işleri yeniden başladı.',
+        date: 'Şubat – Mart 2021',
+        text: 'Kirazlı–Fatih arasını kapsayan 1. etapta yapım işleri yeniden başlatıldı.',
         sources: [
           { label: 'Yeni Birlik (İBB açıklaması)', url: 'https://www.gazetebirlik.com/istanbul-haberleri/2-metro-hatti-icin-yeniden-ihale-yapilacak-81745/81745' },
+          { label: 'İBB TV', url: 'https://www.youtube.com/watch?v=w9IZ8htpVlM' },
+          { label: 'İBB TV', url: 'https://www.youtube.com/watch?v=nJuvKKI6aAE' },
         ],
       },
       {
@@ -181,8 +185,15 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
         ],
       },
       {
+        date: 'Aralık 2024',
+        text: 'Sözleşme imzalandı; işin süresi 1440 gün, hattın Aralık 2028 itibarıyla teslimi planlanıyor.',
+        sources: [
+          { label: 'Kalyon İnşaat', url: 'https://kalyoninsaat.com/projelerimiz/rayli-sistem-projeleri/kirazli-halkali-universite-metrosu/' },
+        ],
+      },
+      {
         date: 'Ocak 2025',
-        text: 'İhale 21,98 milyar TL ile Kalyon İnşaat – Özgün Yapı İş Ortaklığı\'na verildi.',
+        text: 'İhalenin 21,98 milyar TL ile Kalyon İnşaat – Özgün Yapı İş Ortaklığı\'na verildiği kamuoyuna duyuruldu.',
         sources: [
           { label: 'Evrensel', url: 'https://www.evrensel.net/haber/538998/ibbnin-metro-ihalesi-kalyon-ozgun-ortakligina-gitti' },
         ],
@@ -245,6 +256,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     // Yüklenici ve ihale: 11 Temmuz 2017 ihalesi, 3,049 milyar TL (Emlaknews, Birgün);
     // IC İçtaş projeyi kendi sitesinde "devam ediyor" olarak gösteriyor.
     contractor: 'Makyol – Astur – IC İçtaş İş Ortaklığı',
+    contractorLinks: [{ label: 'IC İçtaş proje sayfası', url: 'https://www.ictas.com.tr/TR/insaat/ProjeDetay/57' }],
     tenderDate: 'Temmuz 2017',
     tenderAmount: '3,05 milyar TL',
     description: 'M7 hattını Mahmutbey\'den batıya doğru uzatarak Bölge Parkı, Atatürk Mahallesi, Toplu Konutlar, Tema Park ve Hastane istasyonlarına bağlayan 7,2 km\'lik metro etabı.',
@@ -383,8 +395,9 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
       {
         date: 'Ağustos 2021',
-        text: 'Mahmutbey–Kanuni Sultan Süleyman Hastanesi ilk etabında yapım işleri başladı; o dönemki hedef 2024\'tü.',
+        text: 'Mahmutbey–Kanuni Sultan Süleyman Hastanesi ilk etabında yapım işleri başladı; ilk harç 30 Ağustos\'ta döküldü. O dönemki hedef 2024\'tü.',
         sources: [
+          { label: 'İBB TV', url: 'https://www.youtube.com/watch?v=QrfT-Bk6_RY' },
           { label: 'Yeni Birlik', url: 'https://www.gazetebirlik.com/istanbul-haberleri/mahmutbey-metrosu-esenyurta-uzaniyor/66101' },
           { label: 'Haberler.com', url: 'https://www.haberler.com/haberler/mahmutbey-bahcesehir-esenyurt-metro-hatti-nin-ilk-14364056-haberi/' },
         ],
