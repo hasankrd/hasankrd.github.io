@@ -227,7 +227,8 @@ export default function App() {
         </div>
       </main>
 
-      {/* Bottom Timeline Date Slider with 2 Action Buttons on the Right */}
+      {/* Bottom Timeline Date Slider with 2 Action Buttons on the Right (hidden while the construction lines panel is open) */}
+      {!isConstructionModalOpen && (
       <TimelineSlider
         currentDate={currentDate}
         onChangeDate={setCurrentDate}
@@ -242,6 +243,7 @@ export default function App() {
         onToggleProjects={handleToggleProjects}
         onOpenYearlyStats={() => setIsYearlyStatsOpen(true)}
       />
+      )}
     </div>
   );
 }
