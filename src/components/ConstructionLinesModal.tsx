@@ -15,7 +15,8 @@ import {
 
 interface ConstructionLinesModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  onClose: () => void; // paneli kapatır ve seçili hattı haritadan kaldırır
+  onMinimize?: () => void; // seçimi koruyarak paneli gizler (mobilde haritayı göstermek için)
   selectedLine: FutureProjectLine | null;
   onSelectLine: (line: FutureProjectLine | null) => void;
 }
@@ -23,6 +24,7 @@ interface ConstructionLinesModalProps {
 export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
   isOpen,
   onClose,
+  onMinimize,
   selectedLine,
   onSelectLine,
 }) => {
@@ -207,7 +209,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                 onSelectLine(line);
                 // On mobile screens, automatically close drawer so the user sees the map update immediately
                 if (typeof window !== 'undefined' && window.innerWidth < 768) {
-                  onClose();
+                  (onMinimize ?? onClose)();
                 }
               }
             };
@@ -326,7 +328,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={onClose}
+              onClick={onMinimize ?? onClose}
               className="md:hidden px-2.5 py-1 rounded-xl text-amber-950 bg-amber-400 hover:bg-amber-300 font-bold transition-all cursor-pointer"
             >
               Haritada Gör

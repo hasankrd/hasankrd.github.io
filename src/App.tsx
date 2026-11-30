@@ -110,7 +110,12 @@ export default function App() {
         {isConstructionModalOpen && (
           <ConstructionLinesModal
             isOpen={isConstructionModalOpen}
-            onClose={() => setIsConstructionModalOpen(false)}
+            onClose={() => {
+              setIsConstructionModalOpen(false);
+              setSelectedConstructionLine(null);
+              setIsConstructionDetailsOpen(false);
+            }}
+            onMinimize={() => setIsConstructionModalOpen(false)}
             selectedLine={selectedConstructionLine}
             onSelectLine={(line) => {
               setSelectedConstructionLine(line);
