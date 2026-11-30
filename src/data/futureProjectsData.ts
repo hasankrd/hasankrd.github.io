@@ -282,6 +282,44 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       { name: 'Tema Park', coordinates: [28.772825, 41.058333], isTransfer: true, transfers: ['M11'] },
       { name: 'Hastane', coordinates: [28.763036, 41.05635] },
     ],
+    vehicles: [
+      {
+        label: 'İşletme',
+        value: 'Bu etap M7 filosuyla işletilecek; sürücüsüz, 4 vagonlu setler.',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/istanbul-driverless-metro-line-m7-opens/57678.article' },
+        ],
+      },
+      {
+        label: 'Üretici',
+        value: 'Hyundai Rotem (Hyundai Eurotem ortaklığı ile)',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/istanbul-driverless-metro-line-m7-opens/57678.article' },
+        ],
+      },
+      {
+        label: 'İlk sipariş (2016)',
+        value: '75 set × 4 vagon = 300 araç; 316 milyon $; teslimat 2016–2021',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://railwaygazette.com/istanbul-metro-line-m7-trains-ordered/42409.article' },
+        ],
+      },
+      {
+        label: 'Uzatma için ek setler',
+        value: '20 tren seti daha (toplam 95 set); teslim durumu bilinmiyor.',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/48223.article' },
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/istanbul-driverless-metro-line-m7-opens/57678.article' },
+        ],
+      },
+      {
+        label: 'Bugünkü M7 filosu',
+        value: '80 araç; Sakarya\'da üretilen 144 yeni aracın 104\'ü mevcut M7 hattına katılacak.',
+        sources: [
+          { label: 'DonanımHaber', url: 'https://www.donanimhaber.com/sakarya-da-uretilen-yeni-metro-araclari-istanbul-a-geliyor--200278' },
+        ],
+      },
+    ],
     chronology: [
       {
         date: '11 Temmuz 2017',
@@ -289,6 +327,13 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
         sources: [
           { label: 'Birgün', url: 'https://www.birgun.net/haber/imamoglu-oyle-engellemeler-oyle-sikintilar-yasiyoruz-ki-bazen-insan-utanc-duyuyor-410341' },
           { label: 'Emlaknews', url: 'https://www.emlaknews.com.tr/haberler/mahmutbey-esenyurt-metro-hattina-2-ilave-istasyon-geliyor/' },
+        ],
+      },
+      {
+        date: 'Ağustos – Eylül 2017',
+        text: 'Sözleşme 21 Ağustos 2017\'de imzalandı, yer teslimi 5 Eylül 2017\'de yapıldı.',
+        sources: [
+          { label: 'Birgün', url: 'https://www.birgun.net/haber/imamoglu-oyle-engellemeler-oyle-sikintilar-yasiyoruz-ki-bazen-insan-utanc-duyuyor-410341' },
         ],
       },
       {
