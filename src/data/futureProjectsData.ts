@@ -30,6 +30,7 @@ export interface FutureProjectLine {
     account: string;
     url: string;
     date?: string; // X gönderilerinde tarih, gönderi kimliğinden hesaplandı
+    title?: string; // 2–4 kelimelik kısa başlık (gönderi/video içeriğinden)
   }[];
   chronology?: {
     date: string;
@@ -122,15 +123,15 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
     officialPosts: [
-      { platform: 'X', account: 'Pelin Alpkökin (İBB Genel Sekreter Yardımcısı)', date: '15.11.2025', url: 'https://x.com/alpkokin_pelin/status/1989762038307156431' },
-      { platform: 'X', account: 'Nuri Aslan (İBB Başkanvekili)', date: '04.06.2026', url: 'https://x.com/nuriaslan_tr/status/2062612093723988328' },
-      { platform: 'X', account: 'Nuri Aslan (İBB Başkanvekili)', date: '29.07.2026', url: 'https://x.com/nuriaslan_tr/status/2082508569321086991' },
-      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '16.10.2025', url: 'https://x.com/RAYLISISTEM_DB/status/1978809406239191132' },
-      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '05.06.2026', url: 'https://x.com/RAYLISISTEM_DB/status/2062837828485013996' },
-      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '29.07.2026', url: 'https://x.com/RAYLISISTEM_DB/status/2082545020893085904' },
-      { platform: 'YouTube', account: 'İBB TV', url: 'https://www.youtube.com/watch?v=nJuvKKI6aAE' },
-      { platform: 'YouTube', account: 'İBB TV', url: 'https://www.youtube.com/watch?v=w9IZ8htpVlM' },
-      { platform: 'YouTube', account: 'İBB TV', url: 'https://www.youtube.com/watch?v=ywIStZa8n-k' },
+      { platform: 'X', account: 'Pelin Alpkökin (İBB Genel Sekreter Yardımcısı)', date: '15.11.2025', title: 'Barbaros–Malazgirt kazısı', url: 'https://x.com/alpkokin_pelin/status/1989762038307156431' },
+      { platform: 'X', account: 'Nuri Aslan (İBB Başkanvekili)', date: '04.06.2026', title: 'Şantiyede ekip buluşması', url: 'https://x.com/nuriaslan_tr/status/2062612093723988328' },
+      { platform: 'X', account: 'Nuri Aslan (İBB Başkanvekili)', date: '29.07.2026', title: 'Şantiyede tünel incelemesi', url: 'https://x.com/nuriaslan_tr/status/2082508569321086991' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '16.10.2025', title: 'İlk etapta yapım incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/1978809406239191132' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '05.06.2026', title: 'Peron tünellerinde kaplama', url: 'https://x.com/RAYLISISTEM_DB/status/2062837828485013996' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '29.07.2026', title: 'Başkanvekiliyle saha incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/2082545020893085904' },
+      { platform: 'YouTube', account: 'İBB TV', date: '25.03.2021', title: 'Yapım yeniden başlıyor', url: 'https://www.youtube.com/watch?v=w9IZ8htpVlM' },
+      { platform: 'YouTube', account: 'İBB TV', date: '27.03.2021', title: 'Yapımı yeniden başlatıyoruz', url: 'https://www.youtube.com/watch?v=nJuvKKI6aAE' },
+      { platform: 'YouTube', account: 'İBB TV', date: '05.01.2026', title: 'Yapım devam ediyor', url: 'https://www.youtube.com/watch?v=ywIStZa8n-k' },
     ],
     chronology: [
       {

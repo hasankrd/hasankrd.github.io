@@ -20,7 +20,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
 
   // Paylaşımları platform → hesap sırasıyla grupla
   const postGroups = (line.officialPosts || []).reduce<
-    { platform: string; accounts: { account: string; posts: { url: string; date?: string }[] }[] }[]
+    { platform: string; accounts: { account: string; posts: { url: string; date?: string; title?: string }[] }[] }[]
   >((groups, p) => {
     let g = groups.find((x) => x.platform === p.platform);
     if (!g) {
@@ -32,7 +32,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
       a = { account: p.account, posts: [] };
       g.accounts.push(a);
     }
-    a.posts.push({ url: p.url, date: p.date });
+    a.posts.push({ url: p.url, date: p.date, title: p.title });
     return groups;
   }, []);
 
@@ -275,17 +275,20 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                         {g.accounts.map((a) => (
                           <div key={a.account}>
                             <p className="text-xs font-semibold text-neutral-200">{a.account}</p>
-                            <div className="flex flex-wrap gap-1.5 mt-1">
+                            <div className="flex flex-col gap-1 mt-1">
                               {a.posts.map((p, i) => (
                                 <a
                                   key={p.url}
                                   href={p.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
+                                  className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 hover:text-white hover:border-neutral-600 transition-colors"
                                 >
-                                  <ExternalLink className="w-3 h-3 shrink-0" />
-                                  <span>{p.date || `Video ${i + 1}`}</span>
+                                  <span className="flex items-center gap-1.5 min-w-0">
+                                    <ExternalLink className="w-3 h-3 shrink-0 text-neutral-500" />
+                                    <span className="truncate">{p.title || `Video ${i + 1}`}</span>
+                                  </span>
+                                  {p.date && <span className="font-mono text-[10px] text-neutral-500 shrink-0">{p.date}</span>}
                                 </a>
                               ))}
                             </div>
