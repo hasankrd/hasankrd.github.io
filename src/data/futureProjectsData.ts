@@ -256,7 +256,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     // Yüklenici ve ihale: 11 Temmuz 2017 ihalesi, 3,049 milyar TL (Emlaknews, Birgün);
     // IC İçtaş projeyi kendi sitesinde "devam ediyor" olarak gösteriyor.
     contractor: 'Makyol – Astur – IC İçtaş İş Ortaklığı',
-    contractorLinks: [{ label: 'IC İçtaş proje sayfası', url: 'https://www.ictas.com.tr/TR/insaat/ProjeDetay/57' }],
+    contractorLinks: [{ label: 'IC İçtaş proje sayfası', url: 'https://www.ictas.com.tr/proje/mahmutbey-bahcesehir-esenyurt-metro/' }],
     tenderDate: 'Temmuz 2017',
     tenderAmount: '3,05 milyar TL',
     description: 'M7 hattını Mahmutbey\'den batıya doğru uzatarak Bölge Parkı, Atatürk Mahallesi, Toplu Konutlar, Tema Park ve Hastane istasyonlarına bağlayan 7,2 km\'lik metro etabı.',
