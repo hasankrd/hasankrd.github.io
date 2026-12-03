@@ -131,6 +131,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '16.10.2025', title: 'İlk etapta yapım incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/1978809406239191132' },
       { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '05.06.2026', title: 'Peron tünellerinde kaplama', url: 'https://x.com/RAYLISISTEM_DB/status/2062837828485013996' },
       { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '29.07.2026', title: 'Başkanvekiliyle saha incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/2082545020893085904' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '03.12.2026', title: 'Kazı ve kamu tasarrufu', url: 'https://x.com/RAYLISISTEM_DB/status/2128526459677360383' },
       { platform: 'YouTube', account: 'İBB TV', date: '25.03.2021', title: 'Yapım yeniden başlıyor', url: 'https://www.youtube.com/watch?v=w9IZ8htpVlM' },
       { platform: 'YouTube', account: 'İBB TV', date: '27.03.2021', title: 'Yapımı yeniden başlatıyoruz', url: 'https://www.youtube.com/watch?v=nJuvKKI6aAE' },
       { platform: 'YouTube', account: 'İBB TV', date: '05.01.2026', title: 'Yapım devam ediyor', url: 'https://www.youtube.com/watch?v=ywIStZa8n-k' },
