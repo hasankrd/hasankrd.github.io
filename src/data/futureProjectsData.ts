@@ -434,6 +434,143 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
   },
+  {
+    id: 'const-m7-yildiz-kabatas',
+    code: 'M7',
+    name: 'Yıldız - Kabataş Uzatması',
+    shortName: 'Yıldız - Kabataş',
+    category: 'construction',
+    color: '#F490B3',
+    // metrometre.com hattı "Beklemede" gösteriyor: kaba inşaat Temmuz 2026'da bitti, ikmal ihalesi bekleniyor.
+    statusText: 'Beklemede',
+    // Fiziki ilerleme: %68,6 (Ekim 2026 sonu) — kaynak: İBB Çözüm Merkezi,
+    // metrometre.com/hat/3-m7-yildiz-kabatas (19.11.2026) üzerinden. Açılış hedefi açıklanmadı.
+    progressPercent: 68.6,
+    progressAsOf: 'Ekim 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
+    targetYear: 'Açıklanmadı',
+    targetSource: 'metrometre.com',
+    progressDetailsUrl: 'https://metrometre.com/hat/3-m7-yildiz-kabatas',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk ve istasyon sayısı: metrometre.com (3,2 km, 3 istasyon — Yıldız dahil).
+    // Not: Alarko 2025 faaliyet raporu Kabataş–Yıldız kesimini 2,6 km / 2 istasyon,
+    // İBB Raylı Sistemler (20.04.2026) ise 4,5 km / 2 istasyon olarak veriyor.
+    lengthKm: 3.2,
+    stationCount: 3,
+    // Yüklenici: Alsim Alarko; 14.05.2015 KAP duyurusu — Mecidiyeköy–Kabataş kesimi ve depo inşaatı
+    // + tüm hattın ince işleri ve elektromekanik sistemleri, 369 milyon € (KDV hariç) (Borsatek).
+    contractor: 'Alsim Alarko',
+    contractorLinks: [{ label: 'Alarko proje sayfası', url: 'https://alarko.com.tr/en/projects/istanbul-metro-kabatas-mecidiyekoy-mahmutbey-rail-system-line/' }],
+    tenderDate: 'Mayıs 2015',
+    tenderAmount: '369 milyon € (tüm M7 Kabataş–Mahmutbey paketi)',
+    description: 'M7 hattını Yıldız\'dan Beşiktaş üzerinden Kabataş\'a uzatarak T1, F1 ve vapur iskeleleriyle bağlayacak etap.',
+    coordinates: [
+      // YAKLAŞIK güzergah: Yıldız mevcut harita verisinden; Beşiktaş ve Kabataş Wikipedia koordinatlarından.
+      [29.009844, 41.054006], // Yıldız
+      [29.0074, 41.0436], // Beşiktaş
+      [29.0, 41.0392],
+      [28.993, 41.0347], // Kabataş
+    ],
+    stations: [
+      { name: 'Beşiktaş', coordinates: [29.0074, 41.0436] },
+      { name: 'Kabataş', coordinates: [28.993, 41.0347], isTransfer: true, transfers: ['T1', 'F1'] },
+    ],
+    vehicles: [
+      {
+        label: 'İşletme',
+        value: 'Bu etap mevcut M7 filosuyla işletilecek; sürücüsüz, 4 vagonlu setler.',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/istanbul-driverless-metro-line-m7-opens/57678.article' },
+        ],
+      },
+      {
+        label: 'Üretici',
+        value: 'Hyundai Rotem (Hyundai Eurotem ortaklığı ile)',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/istanbul-driverless-metro-line-m7-opens/57678.article' },
+          { label: 'RailTurkey', url: 'https://tr.railturkey.org/2016/07/08/kabatas-mecidiyekoy-mahmutbey-metro-projesi/' },
+        ],
+      },
+      {
+        label: 'Bugünkü M7 filosu',
+        value: '80 araç; Sakarya\'da üretilen 144 yeni aracın 104\'ü mevcut M7 hattına katılacak.',
+        sources: [
+          { label: 'DonanımHaber', url: 'https://www.donanimhaber.com/sakarya-da-uretilen-yeni-metro-araclari-istanbul-a-geliyor--200278' },
+        ],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'Pelin Alpkökin (İBB Genel Sekreter Yardımcısı)', date: '18.05.2023', title: 'Arkeoloji kazıları sürüyor', url: 'https://x.com/alpkokin_pelin/status/1658947213538590728' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '21.07.2023', title: 'Tünel ve istasyon işleri', url: 'https://x.com/RAYLISISTEM_DB/status/1682323784299077633' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '25.04.2025', title: 'İstasyon yapımı sürüyor', url: 'https://x.com/RAYLISISTEM_DB/status/1915762812971815247' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '06.05.2025', title: 'Hız kesmeden çalışma', url: 'https://x.com/RAYLISISTEM_DB/status/1919776327634227446' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '07.05.2025', title: 'Kabataş\'ta yönetici incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/1920150685208723896' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '20.04.2026', title: 'Nuri Aslan saha incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/2046275799029010708' },
+    ],
+    chronology: [
+      {
+        date: 'Mayıs 2015',
+        text: 'Mecidiyeköy–Kabataş kesimi ve tüm hattın elektromekanik işleri 369 milyon € (KDV hariç) bedelle Alsim Alarko\'ya verildi; inşaat törenle başlatıldı.',
+        sources: [
+          { label: 'Borsatek (KAP)', url: 'https://www.borsatek.com/alarko-metro-insaa-edecek-6307h/' },
+          { label: 'Daily Sabah', url: 'https://dailysabah.com/istanbul/2015/05/21/new-metro-line-to-connect-istanbuls-mecidiyekoy-and-kabatas' },
+        ],
+      },
+      {
+        date: '2016',
+        text: 'Beşiktaş istasyonu alanında İstanbul Arkeoloji Müzeleri kurtarma kazılarına başladı; Tunç Çağı\'na ait kurgan tipi mezarlar bulundu.',
+        sources: [
+          { label: 'Hürriyet Daily News', url: 'https://www.hurriyetdailynews.com/amp/new-istanbul-metro-station-to-open-in-besiktas-after-excavations-are-completed-117355' },
+          { label: 'NTV', url: 'https://www.ntv.com.tr/sanat/kazilarda-besiktasin-arkeolojik-stratigrafisi-ortaya-cikarildi,2JOjfkWJ20aZOhbyNux-wg' },
+        ],
+      },
+      {
+        date: 'Kasım 2019',
+        text: 'Mecidiyeköy–Kabataş arasındaki tünel kazıları tamamlandı; 6 Kasım\'da Fulya\'da TBM çıkarma töreni yapıldı.',
+        sources: [
+          { label: 'Hürriyet', url: 'https://www.hurriyet.com.tr/ekonomi/kabatas-mecidiyekoy-mahmutbey-metrosunda-sona-yaklasildi-41366502' },
+          { label: 'bianet', url: 'https://bianet.org/haber/kabatas-mecidiyekoy-mahmutbey-metro-hattinda-tuneller-bitti-215335' },
+        ],
+      },
+      {
+        date: '2 Ocak 2023',
+        text: 'Mecidiyeköy–Fulya–Yıldız kesimi açıldı; arkeolojik kazılar nedeniyle Yıldız–Kabataş bölümü geride kaldı.',
+        sources: [
+          { label: 'Medyascope', url: 'https://medyascope.tv/2023/01/02/mecidiyekoy-fulya-yildiz-metro-hatti-acildi/' },
+          { label: 'Medyascope', url: 'https://medyascope.tv/2023/01/20/istanbulda-bir-ayda-uc-metro-hatti-aciliyor-metrolarda-son-durum-nedir/' },
+        ],
+      },
+      {
+        date: '25 Aralık 2024',
+        text: 'İdari düzenlemeyle keşfi %20\'nin üzerinde artan işler Alsim Alarko sözleşmesinden çıkarıldı; Beşiktaş\'taki kazılar istasyonun gecikmesine ve tasarımın revizyonuna yol açmıştı.',
+        sources: [
+          { label: 'Alarko 2025 Faaliyet Raporu', url: 'https://www.alarko.com.tr/media/sptpwrcw/2025-faaliyet-raporu.pdf' },
+        ],
+      },
+      {
+        date: 'Şubat – Mart 2026',
+        text: 'Kalan işler için ikmal ihalesine çıkıldı; ihale Mart\'ta iptal edildi.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/3-m7-yildiz-kabatas' },
+        ],
+      },
+      {
+        date: 'Temmuz – Ağustos 2026',
+        text: 'Kabataş\'ta kaba inşaat tamamlandı, sahada çalışma durdu; Beşiktaş\'taki arkeolojik kazılar bitti.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/3-m7-yildiz-kabatas' },
+        ],
+      },
+      {
+        date: 'Eylül 2026',
+        text: 'İBB, yeni ihale çalışmalarının sürdüğünü ve ihalenin EKAP\'ta yayımlanacağını bildirdi.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/3-m7-yildiz-kabatas' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
