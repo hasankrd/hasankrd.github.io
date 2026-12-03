@@ -601,31 +601,59 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderAmount: '2,47 milyar TL',
     description: 'Kadıköy Göztepe\'den Ataşehir ve Finans Merkezi üzerinden Ümraniye Kazım Karabekir\'e uzanan, Marmaray, M4 ve M5 ile aktarmalı sürücüsüz metro hattı.',
     coordinates: [
-      // YAKLAŞIK güzergah: istasyon noktaları tahmini (Çarşı, Finans Merkezi ve aktarma çevreleri sitedeki veriden); kesin koordinatlar bekleniyor.
-      [29.0628, 40.9727], // 60. Yıl Parkı
-      [29.064, 40.979], // Tütüncü Mehmet Efendi
-      [29.078, 40.9825], // Sahrayıcedit
-      [29.09, 40.9855], // Yenisahra
-      [29.1085, 40.9935], // Ataşehir
-      [29.1192, 41.0041], // Finans Merkezi
-      [29.114, 41.011], // Site
-      [29.108, 41.018], // Atakent
-      [29.097359, 41.025798], // Çarşı
-      [29.101, 41.03], // SBÜ Hastanesi
-      [29.108, 41.037], // Kazım Karabekir
+      // Güzergah: istasyonlar Hasan'ın verdiği kesin koordinatlar; ara kıvrımlar paylaşılan harita görüntüsünden (yaklaşık)
+      [29.056411, 40.969222], // 60. Yıl Parkı
+      [29.061160, 40.973686],
+      [29.066631, 40.978708], // Tütüncü Mehmet Efendi
+      [29.069364, 40.980406],
+      [29.072305, 40.981053],
+      [29.076983, 40.980106], // Sahrayıcedit
+      [29.081773, 40.979552],
+      [29.085550, 40.979756],
+      [29.088689, 40.981287],
+      [29.090566, 40.983195],
+      [29.092067, 40.984911], // Yenisahra
+      [29.095677, 40.986796],
+      [29.100195, 40.988686],
+      [29.104192, 40.990769], // Ataşehir
+      [29.108422, 40.994533],
+      [29.111179, 40.998016],
+      [29.113947, 41.001619], // Finans Merkezi
+      [29.115582, 41.003906],
+      [29.115768, 41.005920],
+      [29.114535, 41.007590],
+      [29.112633, 41.008625], // Site
+      [29.110629, 41.011511],
+      [29.107511, 41.014297],
+      [29.104405, 41.015683],
+      [29.101681, 41.015950], // Atakent
+      [29.098071, 41.016747],
+      [29.096248, 41.019262],
+      [29.096038, 41.022713],
+      [29.096167, 41.025169],
+      [29.096917, 41.027017], // Çarşı
+      [29.097593, 41.028729],
+      [29.099578, 41.030037],
+      [29.101100, 41.030681], // SBÜ Hastanesi
+      [29.103715, 41.032705],
+      [29.104872, 41.034977],
+      [29.104066, 41.037335],
+      [29.101787, 41.039756],
+      [29.100065, 41.041409],
+      [29.098814, 41.042764], // Kazım Karabekir
     ],
     stations: [
-      { name: '60. Yıl Parkı', coordinates: [29.0628, 40.9727] },
-      { name: 'Tütüncü Mehmet Efendi', coordinates: [29.064, 40.979], isTransfer: true, transfers: ['Marmaray'] },
-      { name: 'Sahrayıcedit', coordinates: [29.078, 40.9825] },
-      { name: 'Yenisahra', coordinates: [29.09, 40.9855], isTransfer: true, transfers: ['M4'] },
-      { name: 'Ataşehir', coordinates: [29.1085, 40.9935] },
-      { name: 'Finans Merkezi', coordinates: [29.1192, 41.0041] },
-      { name: 'Site', coordinates: [29.114, 41.011] },
-      { name: 'Atakent', coordinates: [29.108, 41.018] },
-      { name: 'Çarşı', coordinates: [29.097359, 41.025798], isTransfer: true, transfers: ['M5'] },
-      { name: 'SBÜ Hastanesi', coordinates: [29.101, 41.03] },
-      { name: 'Kazım Karabekir', coordinates: [29.108, 41.037] },
+      { name: '60. Yıl Parkı', coordinates: [29.056411, 40.969222] },
+      { name: 'Tütüncü Mehmet Efendi', coordinates: [29.066631, 40.978708], isTransfer: true, transfers: ['Marmaray'] },
+      { name: 'Sahrayıcedit', coordinates: [29.076983, 40.980106] },
+      { name: 'Yenisahra', coordinates: [29.092067, 40.984911], isTransfer: true, transfers: ['M4'] },
+      { name: 'Ataşehir', coordinates: [29.104192, 40.990769] },
+      { name: 'Finans Merkezi', coordinates: [29.113947, 41.001619] },
+      { name: 'Site', coordinates: [29.112633, 41.008625] },
+      { name: 'Atakent', coordinates: [29.101681, 41.015950] },
+      { name: 'Çarşı', coordinates: [29.096917, 41.027017], isTransfer: true, transfers: ['M5'] },
+      { name: 'SBÜ Hastanesi', coordinates: [29.101100, 41.030681] },
+      { name: 'Kazım Karabekir', coordinates: [29.098814, 41.042764] },
     ],
     vehicles: [
       {
