@@ -571,6 +571,176 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
   },
+  {
+    id: 'const-m12-goztepe-umraniye',
+    code: 'M12',
+    name: 'Göztepe - Ataşehir - Ümraniye Metro Hattı',
+    shortName: 'Göztepe - Ümraniye',
+    category: 'construction',
+    color: '#CAD300',
+    statusText: 'İnşaatı Devam Ediyor',
+    // Fiziki ilerleme: %96 (Ekim 2026 sonu) — kaynak: İBB Çözüm Merkezi,
+    // metrometre.com/hat/6-m12-goztepe-umraniye-metro-hatti (19.11.2026) üzerinden.
+    // Hedef açılış: 19 Aralık 2026 (Nuri Aslan, İBB Meclisi Kasım 2026; metrometre).
+    progressPercent: 96,
+    progressAsOf: 'Ekim 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
+    targetYear: '19 Aralık 2026',
+    targetSource: 'metrometre.com (İBB açıklaması)',
+    progressDetailsUrl: 'https://metrometre.com/hat/6-m12-goztepe-umraniye-metro-hatti',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk ve istasyonlar: metrometre.com (12,4 km, 11 istasyon). İBB açıklamalarında 13 km geçiyor.
+    lengthKm: 12.4,
+    stationCount: 11,
+    // Yüklenici: Gülermak–Nurol–Makyol Adi Ortaklığı (KAP, Gülermak iştirak listesi; Nurol).
+    // Sözleşme 14.04.2017 (Nurol); ihale bedeli 2.469 milyon TL (CNN Türk).
+    contractor: 'Gülermak – Nurol – Makyol İş Ortaklığı',
+    contractorLinks: [{ label: 'Nurol proje haberi', url: 'https://nurol.com.tr/en?p=12352' }],
+    tenderDate: 'Nisan 2017',
+    tenderAmount: '2,47 milyar TL',
+    description: 'Kadıköy Göztepe\'den Ataşehir ve Finans Merkezi üzerinden Ümraniye Kazım Karabekir\'e uzanan, Marmaray, M4 ve M5 ile aktarmalı sürücüsüz metro hattı.',
+    coordinates: [
+      // YAKLAŞIK güzergah: istasyon noktaları tahmini (Çarşı, Finans Merkezi ve aktarma çevreleri sitedeki veriden); kesin koordinatlar bekleniyor.
+      [29.0628, 40.9727], // 60. Yıl Parkı
+      [29.064, 40.979], // Tütüncü Mehmet Efendi
+      [29.078, 40.9825], // Sahrayıcedit
+      [29.09, 40.9855], // Yenisahra
+      [29.1085, 40.9935], // Ataşehir
+      [29.1192, 41.0041], // Finans Merkezi
+      [29.114, 41.011], // Site
+      [29.108, 41.018], // Atakent
+      [29.097359, 41.025798], // Çarşı
+      [29.101, 41.03], // SBÜ Hastanesi
+      [29.108, 41.037], // Kazım Karabekir
+    ],
+    stations: [
+      { name: '60. Yıl Parkı', coordinates: [29.0628, 40.9727] },
+      { name: 'Tütüncü Mehmet Efendi', coordinates: [29.064, 40.979], isTransfer: true, transfers: ['Marmaray'] },
+      { name: 'Sahrayıcedit', coordinates: [29.078, 40.9825] },
+      { name: 'Yenisahra', coordinates: [29.09, 40.9855], isTransfer: true, transfers: ['M4'] },
+      { name: 'Ataşehir', coordinates: [29.1085, 40.9935] },
+      { name: 'Finans Merkezi', coordinates: [29.1192, 41.0041] },
+      { name: 'Site', coordinates: [29.114, 41.011] },
+      { name: 'Atakent', coordinates: [29.108, 41.018] },
+      { name: 'Çarşı', coordinates: [29.097359, 41.025798], isTransfer: true, transfers: ['M5'] },
+      { name: 'SBÜ Hastanesi', coordinates: [29.101, 41.03] },
+      { name: 'Kazım Karabekir', coordinates: [29.108, 41.037] },
+    ],
+    vehicles: [
+      {
+        label: 'Araç sayısı',
+        value: 'Sakarya\'da üretilen 144 yeni metro aracının 40\'ı bu hatta kullanılacak.',
+        sources: [
+          { label: 'Karar', url: 'https://www.karar.com/sehir-haberleri/m7-yeni-metro-araclari-ne-zaman-gelecek-ibb-yeni-vagon-siparisi-ne-2045893' },
+          { label: 'Nefes', url: 'https://www.nefes.com.tr/istanbula-144-yeni-metro-araci-3311' },
+          { label: 'DonanımHaber', url: 'https://www.donanimhaber.com/sakarya-da-uretilen-yeni-metro-araclari-istanbul-a-geliyor--200278' },
+        ],
+      },
+      {
+        label: 'Sefer aralığı',
+        value: 'Pik saatte 5 dakika',
+        sources: [
+          { label: 'Nefes', url: 'https://www.nefes.com.tr/istanbula-144-yeni-metro-araci-3311' },
+        ],
+      },
+      {
+        label: 'İşletme',
+        value: 'Tam otomatik sürücüsüz; saatte tek yönde 44 bin yolcu kapasitesi.',
+        sources: [
+          { label: 'Endeks24 (Metro İstanbul)', url: 'https://www.endeks24.com/umraniye-den-goztepe-ye-21-dakika-m12-metrosu-19-aralik-ta-acilacak' },
+        ],
+      },
+      {
+        label: 'Sinyalizasyon',
+        value: 'SMA 2 sertifikası alındı, SAT testlerine başlandı (Ekim 2026).',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/6-m12-goztepe-umraniye-metro-hatti' },
+        ],
+      },
+    ],
+    chronology: [
+      {
+        date: '14 Nisan 2017',
+        text: 'İnşaat ve elektromekanik işlerin sözleşmesi 2,47 milyar TL bedelle Gülermak–Nurol–Makyol ortaklığıyla imzalandı.',
+        sources: [
+          { label: 'Nurol', url: 'https://nurol.com.tr/en?p=12352' },
+          { label: 'CNN Türk', url: 'https://www.cnnturk.com/ekonomi/turkiye/chpden-suc-duyurusu-zarar-en-az-1-milyar-lira-721983' },
+        ],
+      },
+      {
+        date: '2018',
+        text: 'Finansman eksikliği nedeniyle çalışmalar durdu; Temmuz 2019\'da fiziki ilerleme %4 civarındaydı.',
+        sources: [
+          { label: 'Medyascope', url: 'https://medyascope.tv/2023/06/16/imamoglu-umraniye-atasehir-goztepe-metro-hattinin-ilk-ray-kaynatma-toreninde-hat-2017den-beri-ihmal-edilmis-uc-bucuk-yildir-gumbur-gumbur-calisiyoruz/' },
+          { label: 'Sözcü', url: 'https://www.sozcu.com.tr/ekrem-imamoglu-dunyanin-en-onemli-metro-atilimlarindan-birini-yapiyoruz-wp6656730' },
+        ],
+      },
+      {
+        date: 'Ağustos – Eylül 2019',
+        text: 'EBRD ve Karadeniz Ticaret ve Kalkınma Bankası ile 175 milyon € kredi anlaşması imzalandı (27 Ağustos); yapım 20 Eylül\'de törenle yeniden başladı.',
+        sources: [
+          { label: 'Sözcü', url: 'https://www.sozcu.com.tr/ekrem-imamoglu-dunyanin-en-onemli-metro-atilimlarindan-birini-yapiyoruz-wp6656730' },
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/urban-rail/istanbul-metro-financing-packages-agreed/54700.article' },
+        ],
+      },
+      {
+        date: 'Eylül 2021',
+        text: 'TBM geçiş töreni yapıldı; fiziki ilerleme %40\'a yaklaştı.',
+        sources: [
+          { label: 'Sözcü', url: 'https://www.sozcu.com.tr/ekrem-imamoglu-dunyanin-en-onemli-metro-atilimlarindan-birini-yapiyoruz-wp6656730' },
+          { label: 'Birgün', url: 'https://www.birgun.net/haber/imamoglu-dunyanin-en-onemli-metro-atilimlarindan-birini-yapiyoruz-359130' },
+        ],
+      },
+      {
+        date: 'Ekim 2022',
+        text: 'EBRD ile 75 milyon € ek kredi anlaşması imzalandı; o dönemki açılış hedefi 2024\'tü.',
+        sources: [
+          { label: 'Birgün', url: 'https://www.birgun.net/haber/avrupa-imar-ve-kalkinma-bankasi-ndan-ibb-ye-metro-icin-75-milyon-euro-ek-kredi-406268' },
+          { label: 'EBRD', url: 'https://www.ebrd.com/home/news-and-events/news/2022/ebrd-loan-to-support-istanbul-metro-construction.html' },
+        ],
+      },
+      {
+        date: 'Haziran 2023',
+        text: 'İlk ray kaynatma töreni yapıldı.',
+        sources: [
+          { label: 'Medyascope', url: 'https://medyascope.tv/2023/06/16/imamoglu-umraniye-atasehir-goztepe-metro-hattinin-ilk-ray-kaynatma-toreninde-hat-2017den-beri-ihmal-edilmis-uc-bucuk-yildir-gumbur-gumbur-calisiyoruz/' },
+        ],
+      },
+      {
+        date: '14 Mart 2024',
+        text: 'İlk test sürüşü Ataşehir–Finans Merkezi arasında yapıldı.',
+        sources: [
+          { label: 'Nurol (World of Nurol 36)', url: 'https://nurol.com.tr/dergi/world-of-nurol-magazine-36/files/basic-html/page42.html' },
+          { label: 'İşçi Haber', url: 'https://www.iscihaber.net/istanbul/umraniye-atasehir-goztepe-metrosunda-ikinci-test/278242' },
+        ],
+      },
+      {
+        date: '16 Haziran 2026',
+        text: 'Ataşehir ile 60. Yıl Parkı arasında test sürüşü yapıldı; İBB yıl sonunda açılış hedefini duyurdu.',
+        sources: [
+          { label: 'Karar', url: 'https://www.karar.com/sehir-haberleri/m12-umraniye-atasehir-goztepe-metro-hatti-ne-zaman-acilacak-11-2061422' },
+          { label: 'Timeturk', url: 'https://www.timeturk.com/umraniye-atasehir-goztepe-metrosu-yil-sonunda-aciliyor' },
+        ],
+      },
+      {
+        date: '30 Ekim 2026',
+        text: 'Sürücüsüz modda test sürüşü yapıldı.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/6-m12-goztepe-umraniye-metro-hatti' },
+          { label: 'Sözcü', url: 'https://www.sozcu.com.tr/umraniyeatasehirgoztepe-metrosunda-test-surusu-yapildi-p374420' },
+        ],
+      },
+      {
+        date: 'Kasım 2026',
+        text: 'Nuri Aslan, İBB Meclisi bütçe görüşmelerinde hattın 19 Aralık 2026\'da açılacağını açıkladı.',
+        sources: [
+          { label: 'Timeturk', url: 'https://www.timeturk.com/umraniye-atasehir-goztepe-metrosu-19-aralikta-aciliyor' },
+          { label: '24 Saat', url: 'https://www.24saatgazetesi.com/ibbnin-yeni-metro-hatti-icin-tarih-verildi' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
