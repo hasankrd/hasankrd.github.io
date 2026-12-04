@@ -825,15 +825,30 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderAmount: '2,90 milyar TL + KDV',
     description: 'M10 Pendik Merkez – Sabiha Gökçen Havalimanı hattının, Pendik Merkez\'i Kaynarca Merkez üzerinden Fevzi Çakmak–Hastane\'de M4 ile birleştiren ilk etabı.',
     coordinates: [
-      // YAKLAŞIK güzergah: Pendik Merkez ve Kaynarca Merkez tahmini; Fevzi Çakmak–Hastane sitedeki mevcut M4 verisinden.
-      [29.2317, 40.8806], // Pendik Merkez
-      [29.2440, 40.8838],
-      [29.2545, 40.8862], // Kaynarca Merkez
+      // Güzergah: Pendik Merkez ve Kaynarca Merkez Hasan'ın verdiği koordinatlar, Fevzi Çakmak M4 verisi; ara kıvrımlar paylaşılan görüntüden (yaklaşık)
+      [29.232850, 40.880728], // Pendik Merkez
+      [29.235455, 40.880857],
+      [29.238059, 40.880946],
+      [29.240655, 40.880879],
+      [29.243756, 40.880484],
+      [29.246833, 40.879539],
+      [29.249384, 40.878490],
+      [29.250898, 40.877468],
+      [29.252393, 40.876053],
+      [29.253897, 40.874835],
+      [29.255938, 40.873996],
+      [29.257495, 40.873916],
+      [29.259077, 40.874425],
+      [29.260320, 40.875454],
+      [29.261014, 40.877008],
+      [29.261347, 40.878611], // Kaynarca Merkez
+      [29.261655, 40.881610],
+      [29.262060, 40.884853],
       [29.262649, 40.888829], // Fevzi Çakmak - Hastane (M4)
     ],
     stations: [
-      { name: 'Pendik Merkez', coordinates: [29.2317, 40.8806], isTransfer: true, transfers: ['Marmaray', 'YHT'] },
-      { name: 'Kaynarca Merkez', coordinates: [29.2545, 40.8862], isTransfer: true, transfers: ['M4'] },
+      { name: 'Pendik Merkez', coordinates: [29.232850, 40.880728], isTransfer: true, transfers: ['Marmaray', 'YHT'] },
+      { name: 'Kaynarca Merkez', coordinates: [29.261347, 40.878611], isTransfer: true, transfers: ['M4'] },
     ],
     vehicles: [
       {
