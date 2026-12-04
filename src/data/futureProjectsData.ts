@@ -1367,6 +1367,128 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
   },
+  {
+    id: 'const-t7-feshane-bayrampasa',
+    code: 'T7',
+    name: 'Feshane - Bayrampaşa Tramvay Hattı',
+    shortName: 'Feshane - Bayrampaşa',
+    category: 'construction',
+    color: '#7B72B2',
+    statusText: 'İnşaatı Devam Ediyor',
+    // Fiziki ilerleme: %50,6 (Ekim 2026) — İBB Çözüm Merkezi, metrometre.com/hat/38-t7-feshane-bayrampasa-tramvay-hatti (19.11.2026).
+    progressPercent: 50.6,
+    progressAsOf: 'Ekim 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
+    targetYear: 'Haziran 2028',
+    targetSource: 'metrometre.com',
+    progressDetailsUrl: 'https://metrometre.com/hat/38-t7-feshane-bayrampasa-tramvay-hatti',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // metrometre.com: 3,1 km, 4 istasyon (Feshane hariç). İBB: 3,2 km, 5 istasyon.
+    lengthKm: 3.1,
+    stationCount: 4,
+    // Yüklenici: Antaş Altyapı – Gelişim Yapı İş Ortaklığı; sözleşme 11.03.2024, 3.278.000.000 TL; yer teslimi 25.03.2024.
+    contractor: 'Antaş Altyapı – Gelişim Yapı İş Ortaklığı',
+    contractorLinks: [{ label: 'Metro İstanbul proje sayfası', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=0&q=24' }],
+    tenderDate: 'Şubat 2024',
+    tenderAmount: '3,28 milyar TL',
+    description: 'T5 Eminönü – Alibeyköy tramvayına Feshane\'de bağlanarak Eyüpsultan üzerinden Bayrampaşa\'ya uzanacak, Bayrampaşa-Maltepe\'de M1 ile aktarmalı tramvay hattı.',
+    coordinates: [
+      // YAKLAŞIK güzergah: Feshane (T5) ve Bayrampaşa-Maltepe (M1) sitedeki veriden; diğer istasyonlar tahmini, kesin koordinatlar bekleniyor.
+      [28.938018, 41.045554], // Feshane (T5)
+      [28.9345, 41.0475], // Eyüpsultan
+      [28.929, 41.044], // Belediye
+      [28.920324, 41.034116], // Bayrampaşa-Maltepe
+      [28.91, 41.0437], // Bayrampaşa
+    ],
+    stations: [
+      { name: 'Eyüpsultan', coordinates: [28.9345, 41.0475] },
+      { name: 'Belediye', coordinates: [28.929, 41.044] },
+      { name: 'Bayrampaşa-Maltepe', coordinates: [28.920324, 41.034116], isTransfer: true, transfers: ['M1A', 'M1B', 'T4'] },
+      { name: 'Bayrampaşa', coordinates: [28.91, 41.0437] },
+    ],
+    vehicles: [
+      {
+        label: 'İşletme',
+        value: 'T5 ile entegre işletilecek; Eminönü – Bayrampaşa arasında aktarmasız sefer yapılacak. Tek yön yolculuk süresi 7,45 dakika.',
+        sources: [
+          { label: 'İBB UYM', url: 'https://uym.ibb.gov.tr/kurumsal/haberler-ve-duyurular/yeni-tramvay-hatt%C4%B1n%C4%B1n-yap%C4%B1m%C4%B1-devam-ediyor' },
+        ],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '24.01.2025', title: 'Bayrampaşa Meydan incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/1882824893122646098' },
+      { platform: 'YouTube', account: 'İBB TV', date: '19.12.2023', title: 'Hat geliyor', url: 'https://www.youtube.com/watch?v=v7vlVSdxUD0' },
+      { platform: 'YouTube', account: 'İBB TV', date: '23.03.2024', title: 'Sözleşme imzalandı', url: 'https://www.youtube.com/shorts/wk3i0iweS-o' },
+      { platform: 'YouTube', account: 'İBB TV', date: '30.07.2024', title: 'Yapıma başlanıyor', url: 'https://www.youtube.com/shorts/Eb_SsqmKb_w' },
+      { platform: 'YouTube', account: 'İBB TV', date: '26.08.2024', title: 'Çalışmalar başladı', url: 'https://www.youtube.com/shorts/p42LJIHW3bA' },
+      { platform: 'YouTube', account: 'İBB TV', date: '02.01.2025', title: 'Hatta son durum', url: 'https://www.youtube.com/watch?v=0sxktnsSko4' },
+      { platform: 'YouTube', account: 'İBB TV', date: '10.01.2026', title: 'Çalışmalar sürüyor', url: 'https://www.youtube.com/watch?v=nPQMWYy_pa8' },
+      { platform: 'YouTube', account: 'İBB TV', date: '21.10.2026', title: 'Çalışmalar hızlandı', url: 'https://www.youtube.com/shorts/WsqiDDdHQTE' },
+    ],
+    chronology: [
+      {
+        date: '2022',
+        text: 'Projeler revize edilerek 25 milyon € tasarruf sağlandı.',
+        sources: [
+          { label: 'İBB UYM', url: 'https://uym.ibb.gov.tr/kurumsal/haberler-ve-duyurular/ey%C3%BCpsultan-bayrampa%C5%9Fa-tramvay-hatt%C4%B1n%C4%B1n-yap%C4%B1m%C4%B1na-ba%C5%9Flan%C4%B1yor' },
+        ],
+      },
+      {
+        date: 'Şubat 2023',
+        text: 'Fizibilite ve uygulama projeleri Ulaştırma ve Altyapı Bakanlığı AYGM tarafından onaylandı.',
+        sources: [
+          { label: 'Cumhuriyet', url: 'https://www.cumhuriyet.com.tr/yerel-gundem/ibb-den-feshane-bayrampasa-tramvay-hatti-projesi-aciklamasi-baslamadigi-iddiasi-yalan-2418023' },
+        ],
+      },
+      {
+        date: 'Şubat – Mart 2024',
+        text: 'Kamu Yatırım Programı\'na alınmayan hat için İBB öz kaynakla ihaleye çıktı; 11 Mart\'ta Antaş – Gelişim ortaklığıyla 3,28 milyar TL\'lik sözleşme imzalandı, 25 Mart\'ta yer teslimi yapıldı.',
+        sources: [
+          { label: 'Anka', url: 'https://ankahaber.net/haber/detay/eyupsultan__bayrampasa_tramvay_hattinin_yapimina_ozkaynak_kullanimiyla_baslandiimamoglu_sen_onaylamiyor_musun_biz_de_basliyoruz_kiminle_milletin_parasiyla_193165' },
+          { label: 'Yatırımlar', url: 'https://yatirimlar.com/haber/feshane-bayrampasa-tramvay-hatti-projesi-nde-14-oraninda-fiziki-ilerleme-kaydedildi_237521' },
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=0&q=24' },
+        ],
+      },
+      {
+        date: '22 Ağustos 2024',
+        text: 'Temel atma töreni yapıldı; açılış hedefi 2027\'nin ilk yarısı olarak verildi.',
+        sources: [
+          { label: 'Eyüpsultan Belediyesi', url: 'https://eyupsultan.bel.tr/tr/main/news/eyupsultan-bayrampasa-tramvay-hattinin-yapimi/17692' },
+          { label: 'Hürriyet', url: 'https://www.hurriyet.com.tr/gundem/istanbula-yeni-tramvay-bayrampasa-denize-kavusacak-42510274' },
+        ],
+      },
+      {
+        date: 'Aralık 2024',
+        text: 'Fiziki ilerleme %6\'ya ulaştı.',
+        sources: [
+          { label: 'İBB UYM', url: 'https://uym.ibb.gov.tr/kurumsal/haberler-ve-duyurular/yeni-tramvay-hatt%C4%B1n%C4%B1n-yap%C4%B1m%C4%B1-devam-ediyor' },
+        ],
+      },
+      {
+        date: 'Temmuz 2025',
+        text: 'Fiziki ilerleme %14\'e ulaştı.',
+        sources: [
+          { label: 'Yatırımlar', url: 'https://yatirimlar.com/haber/feshane-bayrampasa-tramvay-hatti-projesi-nde-14-oraninda-fiziki-ilerleme-kaydedildi_237521' },
+          { label: 'Cumhuriyet', url: 'https://www.cumhuriyet.com.tr/yerel-gundem/ibb-den-feshane-bayrampasa-tramvay-hatti-projesi-aciklamasi-baslamadigi-iddiasi-yalan-2418023' },
+        ],
+      },
+      {
+        date: 'Haziran – Temmuz 2026',
+        text: 'Açılış hedefi Haziran 2027\'den Haziran 2028\'e kaydı; Bayrampaşa istasyonunda beton dökümüne başlandı.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/38-t7-feshane-bayrampasa-tramvay-hatti' },
+        ],
+      },
+      {
+        date: 'Ekim 2026',
+        text: 'Yaklaşık 1,5 km\'lik yer üstü kesimde altyapı deplasesi ve yapım aşamasına geçildi; yer altı kesiminde tünel ve istasyon imalatları sürüyor.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/38-t7-feshane-bayrampasa-tramvay-hatti' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
