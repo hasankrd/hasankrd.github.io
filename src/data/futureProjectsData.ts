@@ -1243,17 +1243,39 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderAmount: '1,19 milyar TL',
     description: 'Altunizade\'de M5 ve Metrobüs\'ü Ferah Mahallesi ve Büyük Çamlıca Camii üzerinden Bosna Bulvarı\'na bağlayan, Ulaştırma ve Altyapı Bakanlığı tarafından yapılan metro hattı.',
     coordinates: [
-      // YAKLAŞIK güzergah: Altunizade sitedeki M5 verisinden; diğer istasyonlar tahmini, kesin koordinatlar bekleniyor.
-      [29.048436, 41.021774], // Altunizade
-      [29.058, 41.025], // Ferah Mahallesi
-      [29.07, 41.027], // Çamlıca Camii
-      [29.08, 41.03], // Bosna Bulvarı
+      // Güzergah: istasyonlar Hasan'ın verdiği koordinatlar; ara kıvrımlar paylaşılan görüntüden (yaklaşık)
+      [29.047269, 41.022289], // Altunizade
+      [29.051383, 41.023179],
+      [29.055497, 41.024041],
+      [29.058860, 41.024833],
+      [29.060743, 41.024779],
+      [29.062646, 41.024015],
+      [29.064551, 41.023195],
+      [29.066439, 41.022941],
+      [29.069062, 41.023325],
+      [29.071677, 41.023963],
+      [29.073531, 41.024902],
+      [29.074742, 41.026000], // Ferah Mahallesi
+      [29.075354, 41.027220],
+      [29.075029, 41.028268],
+      [29.073840, 41.029325],
+      [29.072301, 41.030257],
+      [29.070933, 41.031055],
+      [29.070262, 41.032107],
+      [29.070281, 41.033020],
+      [29.070813, 41.033667],
+      [29.071792, 41.034178], // Çamlıca Camii
+      [29.072786, 41.035008],
+      [29.074260, 41.035845],
+      [29.076064, 41.036054],
+      [29.077672, 41.035511],
+      [29.078747, 41.034869], // Bosna Bulvarı
     ],
     stations: [
-      { name: 'Altunizade', coordinates: [29.048436, 41.021774], isTransfer: true, transfers: ['M5', 'Metrobüs'] },
-      { name: 'Ferah Mahallesi', coordinates: [29.058, 41.025] },
-      { name: 'Çamlıca Camii', coordinates: [29.07, 41.027] },
-      { name: 'Bosna Bulvarı', coordinates: [29.08, 41.03] },
+      { name: 'Altunizade', coordinates: [29.047269, 41.022289], isTransfer: true, transfers: ['M5', 'Metrobüs'] },
+      { name: 'Ferah Mahallesi', coordinates: [29.074742, 41.026000] },
+      { name: 'Çamlıca Camii', coordinates: [29.071792, 41.034178] },
+      { name: 'Bosna Bulvarı', coordinates: [29.078747, 41.034869] },
     ],
     vehicles: [
       {
