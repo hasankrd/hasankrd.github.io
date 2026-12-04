@@ -1084,6 +1084,119 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
   },
+  {
+    id: 'const-m13-yenidogan-emek',
+    code: 'M13',
+    name: 'Yenidoğan - Emek Metro Hattı (1. Etap)',
+    shortName: 'Yenidoğan - Emek',
+    category: 'construction',
+    color: '#FF4B58',
+    // metrometre.com: "Beklemede", ilerleme 8+ aydır %8,2'de sabit.
+    statusText: 'Beklemede',
+    progressPercent: 8.2,
+    progressAsOf: 'Ekim 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
+    targetYear: 'Açıklanmadı',
+    targetSource: 'metrometre.com',
+    progressDetailsUrl: 'https://metrometre.com/hat/66-m13-yenidogan-emek-metro-hatti',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // metrometre.com: 6,3 km, 5 istasyon. İBB (11.03.2024): 6,7 km, 5 istasyon.
+    lengthKm: 6.3,
+    stationCount: 5,
+    // 14.04.2017 sözleşmesi: Doğuş İnşaat – Özaltın İnşaat – Yapı Merkezi İş Ortaklığı; ~2.342 milyon TL,
+    // Çekmeköy–Sancaktepe–Sultanbeyli hattıyla ortak paket (Doğuş İnşaat).
+    contractor: 'Doğuş İnşaat – Özaltın İnşaat – Yapı Merkezi İş Ortaklığı',
+    contractorLinks: [{ label: 'Doğuş İnşaat duyurusu', url: 'https://www.dogusinsaat.com.tr/tr/dogus-insaattan-istanbula-yeni-metro-hatti' }],
+    tenderDate: 'Mart 2017',
+    tenderAmount: '2,34 milyar TL (Çekmeköy–Sancaktepe–Sultanbeyli ile ortak paket)',
+    description: 'Yenidoğan – Sancaktepe – Finans Merkezi – Söğütlüçeşme metro hattının Yenidoğan ile Emek arasındaki ilk etabı; Sarıgazi\'de M5 ile aktarmalı.',
+    coordinates: [
+      // YAKLAŞIK güzergah: Sarıgazi sitedeki M5 verisinden; diğer istasyonlar tahmini, kesin koordinatlar bekleniyor.
+      [29.247, 41.023], // Yenidoğan
+      [29.233, 41.028], // Cumhuriyet
+      [29.22, 41.0215], // Aydınlar
+      [29.2125, 41.01], // Sarıgazi (M5)
+      [29.216, 41.0], // Emek
+    ],
+    stations: [
+      { name: 'Yenidoğan', coordinates: [29.247, 41.023] },
+      { name: 'Cumhuriyet', coordinates: [29.233, 41.028] },
+      { name: 'Aydınlar', coordinates: [29.22, 41.0215] },
+      { name: 'Sarıgazi', coordinates: [29.2125, 41.01], isTransfer: true, transfers: ['M5'] },
+      { name: 'Emek', coordinates: [29.216, 41.0] },
+    ],
+    vehicles: [
+      {
+        label: 'Tren dizisi',
+        value: 'Yenidoğan – Emek arasında 4 vagonlu bir hat olarak hizmet vermek üzere tasarlandı.',
+        sources: [
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/haber/detay/m13-sogutlucesme-yenidogan-metro-projesi-metro-istanbuldan-200623' },
+        ],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'Pelin Alpkökin (İBB Genel Sekreter Yardımcısı)', date: '08.07.2022', title: 'Sarıgazi aktarma ziyareti', url: 'https://x.com/alpkokin_pelin/status/1545284646501482498' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '05.11.2023', title: 'Güzergah ve proje çalışmaları', url: 'https://x.com/RAYLISISTEM_DB/status/1721202108924404165' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '19.03.2024', title: 'Hat tarihçesi ve yeni güzergah', url: 'https://x.com/RAYLISISTEM_DB/status/1770117216828072134' },
+      { platform: 'YouTube', account: 'İBB TV', date: '20.06.2023', title: 'Uygulama projesi protokolü', url: 'https://www.youtube.com/watch?v=7TdtrQVT1KY' },
+      { platform: 'YouTube', account: 'İBB TV', date: '17.02.2024', title: 'Söğütlüçeşme\'ye uzatılıyor', url: 'https://www.youtube.com/watch?v=aMy1wm8zRP0' },
+    ],
+    chronology: [
+      {
+        date: 'Mart – Nisan 2017',
+        text: 'Çekmeköy–Sancaktepe–Sultanbeyli ile birlikte ihale edildi (3 Mart); sözleşme 14 Nisan\'da Doğuş–Özaltın–Yapı Merkezi ortaklığıyla imzalandı.',
+        sources: [
+          { label: 'Doğuş İnşaat', url: 'https://www.dogusinsaat.com.tr/tr/dogus-insaattan-istanbula-yeni-metro-hatti' },
+          { label: 'İBB Raylı Sistemler (X)', url: 'https://x.com/RAYLISISTEM_DB/status/1770117216828072134' },
+        ],
+      },
+      {
+        date: '29 Aralık 2017',
+        text: 'Bazı şaftlarda imalata başlanmışken proje finansman sorunları nedeniyle durduruldu.',
+        sources: [
+          { label: 'İBB Raylı Sistemler (X)', url: 'https://x.com/RAYLISISTEM_DB/status/1770117216828072134' },
+        ],
+      },
+      {
+        date: '2021',
+        text: 'Kredi onayı çıkmayan hatta, çevre güvenliği için şaftlar geçici dolguyla güvenceye alındı.',
+        sources: [
+          { label: 'İBB Raylı Sistemler (X)', url: 'https://x.com/RAYLISISTEM_DB/status/1770117216828072134' },
+          { label: 'Vikipedi', url: 'https://tr.wikipedia.org/wiki/M13_(%C4%B0stanbul_Metrosu)' },
+        ],
+      },
+      {
+        date: '20 Haziran 2023',
+        text: 'Hat Söğütlüçeşme\'ye uzatılarak yeniden tasarlandı; uygulama projesi protokolü Metro İstanbul ile imzalandı.',
+        sources: [
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/haber/detay/m13-sogutlucesme-yenidogan-metro-projesi-metro-istanbuldan-200623' },
+        ],
+      },
+      {
+        date: '10 Mart 2024',
+        text: 'Yenidoğan–Emek ilk etabının yapım çalışmaları törenle başlatıldı.',
+        sources: [
+          { label: 'İBB UYM', url: 'https://uym.ibb.gov.tr/kurumsal/haberler-ve-duyurular/yenido%C4%9Fan-s%C3%B6%C4%9F%C3%BCtl%C3%BC%C3%A7e%C5%9Fme-metro-hatt%C4%B1n%C4%B1n-ilk-etab%C4%B1n%C4%B1n-yap%C4%B1m-%C3%A7al%C4%B1%C5%9Fmalar%C4%B1n%C4%B1-ba%C5%9Flatt%C4%B1' },
+          { label: 'Gazete Kadıköy', url: 'https://gazetekadikoy.com.tr/gundem/yenidogan--sogutlucesme-metro-hattinin-ilk-etabina-baslandi' },
+        ],
+      },
+      {
+        date: '2026',
+        text: 'Fiziki ilerleme Şubat\'tan bu yana %8,2\'de sabit; çalışmalar İBB öz kaynağıyla sürüyor, hızlanması hattın Kamu Yatırım Programı\'na alınmasına ve kredi onayına bağlı.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/66-m13-yenidogan-emek-metro-hatti' },
+        ],
+      },
+      {
+        date: '30 Ekim 2026',
+        text: 'İBB Raylı Sistem Dairesi Başkanı Ceyhun Avşar hattın inşaatına başlanacağını açıkladı.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/66-m13-yenidogan-emek-metro-hatti' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
