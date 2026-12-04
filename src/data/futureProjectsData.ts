@@ -797,6 +797,159 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
   },
+  {
+    id: 'const-m10-pendik-fevzi-cakmak',
+    code: 'M10',
+    name: 'Pendik Merkez - Kaynarca Merkez - Fevzi Çakmak Etabı',
+    shortName: 'Pendik Merkez - Fevzi Çakmak',
+    category: 'construction',
+    color: '#4CAA3C',
+    statusText: 'İnşaatı Devam Ediyor',
+    // Fiziki ilerleme: %91 (Eylül 2026 sonu) — kaynak: İBB Çözüm Merkezi,
+    // metrometre.com/hat/49-m10-pendik-merkez-fevzi-cakmak (19.11.2026) üzerinden. Hedef: Haziran 2027 (metrometre).
+    progressPercent: 91,
+    progressAsOf: 'Eylül 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
+    targetYear: 'Haziran 2027',
+    targetSource: 'metrometre.com',
+    progressDetailsUrl: 'https://metrometre.com/hat/49-m10-pendik-merkez-fevzi-cakmak',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk/istasyon: metrometre.com (4,1 km, 2 istasyon; Fevzi Çakmak–Hastane mevcut M4 istasyonu).
+    lengthKm: 4.1,
+    stationCount: 2,
+    // Yüklenici: Özgün İnşaat; 30.09.2022 sözleşme, 2.896.691.026 TL + KDV (Metro İstanbul, Railway Gazette).
+    contractor: 'Özgün İnşaat',
+    contractorLinks: [{ label: 'Metro İstanbul proje sayfası', url: 'https://www.metro.istanbul/en/Hatlarimiz/ProjeHalindekiHatlar' }],
+    tenderDate: 'Eylül 2022',
+    tenderAmount: '2,90 milyar TL + KDV',
+    description: 'M10 Pendik Merkez – Sabiha Gökçen Havalimanı hattının, Pendik Merkez\'i Kaynarca Merkez üzerinden Fevzi Çakmak–Hastane\'de M4 ile birleştiren ilk etabı.',
+    coordinates: [
+      // YAKLAŞIK güzergah: Pendik Merkez ve Kaynarca Merkez tahmini; Fevzi Çakmak–Hastane sitedeki mevcut M4 verisinden.
+      [29.2317, 40.8806], // Pendik Merkez
+      [29.2440, 40.8838],
+      [29.2545, 40.8862], // Kaynarca Merkez
+      [29.262649, 40.888829], // Fevzi Çakmak - Hastane (M4)
+    ],
+    stations: [
+      { name: 'Pendik Merkez', coordinates: [29.2317, 40.8806], isTransfer: true, transfers: ['Marmaray', 'YHT'] },
+      { name: 'Kaynarca Merkez', coordinates: [29.2545, 40.8862], isTransfer: true, transfers: ['M4'] },
+    ],
+    vehicles: [
+      {
+        label: 'Araçlar',
+        value: 'Ankara\'da üretilen 100 yeni yerli metro aracı (4 vagonlu 25 set) M4 ve M10 hatlarında ortak kullanılacak.',
+        sources: [
+          { label: 'Cumhuriyet', url: 'https://www.cumhuriyet.com.tr/yerel-gundem/ibb-hem-metro-hatlari-hem-metro-araclari-yapiyor-2426079' },
+          { label: 'İBB Raylı Sistemler (X)', url: 'https://x.com/RAYLISISTEM_DB/status/2002750019036684535' },
+        ],
+      },
+      {
+        label: 'İşletme',
+        value: 'M4 Kadıköy – Sabiha Gökçen Havalimanı hattıyla entegre işletilecek.',
+        sources: [
+          { label: 'İBB Raylı Sistemler (X)', url: 'https://x.com/RAYLISISTEM_DB/status/2002750019036684535' },
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/en/news/detail/halted-metro-construction-restarted' },
+        ],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '21.12.2025', title: '100 yeni metro aracı', url: 'https://x.com/RAYLISISTEM_DB/status/2002750019036684535' },
+      { platform: 'YouTube', account: 'İBB TV', date: '03.02.2020', title: 'Yapım yeniden başlıyor', url: 'https://www.youtube.com/watch?v=O7MCzFoc-I8' },
+      { platform: 'YouTube', account: 'İBB TV', date: '21.12.2020', title: 'İnşaat sürüyor', url: 'https://www.youtube.com/watch?v=omaAwk-2tWQ' },
+      { platform: 'YouTube', account: 'İBB TV', date: '31.10.2021', title: '2023 sonu hedefi', url: 'https://www.youtube.com/watch?v=FDAqxRKc3S0' },
+      { platform: 'YouTube', account: 'İBB TV', date: '22.08.2023', title: 'TBM kazısı tamamlandı', url: 'https://www.youtube.com/watch?v=yajnmc9iWhM' },
+      { platform: 'YouTube', account: 'İBB TV', date: '10.04.2024', title: 'İlerleme %66', url: 'https://www.youtube.com/shorts/S84wiQHxqJU' },
+      { platform: 'YouTube', account: 'İBB TV', date: '05.08.2024', title: 'Hat tamamlanıyor', url: 'https://www.youtube.com/watch?v=wY1xFpRUkkU' },
+      { platform: 'YouTube', account: 'İBB TV', date: '22.07.2025', title: 'İlerleme %86', url: 'https://www.youtube.com/shorts/gzUXWERHtrs' },
+      { platform: 'YouTube', account: 'İBB TV', date: '07.07.2026', title: 'Hattı tamamlıyoruz', url: 'https://www.youtube.com/shorts/XtJAFBqj98Y' },
+    ],
+    chronology: [
+      {
+        date: '14 Nisan 2017',
+        text: 'Kaynarca–Pendik–Tuzla Metrosu sözleşmesi Cengiz – Alsim Alarko ortaklığıyla 1,61 milyar TL (KDV hariç) bedelle imzalandı.',
+        sources: [
+          { label: 'CNN Türk', url: 'https://www.cnnturk.com/ekonomi/turkiye/kaynarca-pendik-tuzla-metrosu-ihalesi-iptal-edildi-719187' },
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/construction-restarts-on-more-links-to-istanbuls-second-airport/62730.article' },
+        ],
+      },
+      {
+        date: '29 Aralık 2017',
+        text: 'Fiziki ilerleme binde 2 iken çalışmalar dönemin İBB yönetiminin yazısıyla durduruldu.',
+        sources: [
+          { label: 'Son Dakika', url: 'https://www.sondakika.com/ekonomi/haber-istanbul-da-kaynarca-pendik-tuzla-metro-hatti-nda--16253589/' },
+        ],
+      },
+      {
+        date: 'Kasım 2019 – Şubat 2020',
+        text: 'Fransız Kalkınma Ajansı\'ndan 86 milyon € kredi sağlandı (8 Kasım 2019); 1. etaba öncelik verilerek yapım Şubat 2020\'de yeniden başladı.',
+        sources: [
+          { label: 'Politika', url: 'https://www.politikam.com/ekrem-imamoglu-ekonomiyi-de-metroyu-da-bilene-teslim-edeceksin' },
+          { label: 'Karar', url: 'https://www.karar.com/2-once-duran-kaynarca-pendik-tuzla-metro-hatti-calismalari-yeniden-basladi-1463703' },
+        ],
+      },
+      {
+        date: 'Aralık 2020',
+        text: 'Eurobond ihracıyla projeye 34 milyon € ek finansman sağlandı.',
+        sources: [
+          { label: 'Yeni Birlik', url: 'https://www.gazetebirlik.com/istanbul-haberleri/2-metro-hatti-icin-yeniden-ihale-yapilacak-81745/81745' },
+        ],
+      },
+      {
+        date: '2021',
+        text: 'TBM\'ler tünele indirilerek kazı başladı.',
+        sources: [
+          { label: 'Sözcü', url: 'https://sozcu.com.tr/2021/gunun-icinden/imamoglu-kaynarca-pendik-tuzla-metrosunda-tunel-kazilarini-baslatti-6527948' },
+        ],
+      },
+      {
+        date: 'Nisan 2022',
+        text: '15 Nisan 2022 tarihli Cumhurbaşkanı Kararı\'nın tanıdığı fesih hakkıyla yüklenici sözleşmeyi tek taraflı feshetti.',
+        sources: [
+          { label: 'Politika', url: 'https://www.politikam.com/ekrem-imamoglu-ekonomiyi-de-metroyu-da-bilene-teslim-edeceksin' },
+          { label: 'T24', url: 'https://t24.com.tr/yazarlar/cigdem-toker/istanbul-metrolarinda-kaostan-cozume,44064' },
+        ],
+      },
+      {
+        date: '30 Eylül 2022',
+        text: 'Pendik Merkez–Kaynarca Merkez–Fevzi Çakmak etabı yeniden ihale edildi; Özgün İnşaat ile 2,90 milyar TL\'lik sözleşme imzalandı.',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/construction-restarts-on-more-links-to-istanbuls-second-airport/62730.article' },
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/en/Hatlarimiz/ProjeHalindekiHatlar' },
+        ],
+      },
+      {
+        date: '22 Ağustos 2023',
+        text: 'TBM kazısı bitirme töreni yapıldı; fiziki ilerleme %50,8\'e ulaştı.',
+        sources: [
+          { label: 'Son Dakika', url: 'https://www.sondakika.com/ekonomi/haber-istanbul-da-kaynarca-pendik-tuzla-metro-hatti-nda--16253589/' },
+        ],
+      },
+      {
+        date: 'Temmuz 2025',
+        text: 'Fiziki ilerleme %86\'ya ulaştı; çalışmalar İBB öz kaynaklarıyla sürdü.',
+        sources: [
+          { label: 'BirGün', url: 'https://www.birgun.net/haber/pendik-kaynarca-fevzi-cakmak-metro-hatti-projesinde-yuzde-86-fiziksel-ilerleme-saglandi-638518' },
+          { label: 'Karar', url: 'https://www.karar.com/ekonomi-haberleri/feshedildi-kredisi-onaylanmadi-yine-de-bitiyor-iste-istanbulun-yeni-1975993' },
+        ],
+      },
+      {
+        date: 'Haziran 2026',
+        text: 'Nuri Aslan şantiyeyi inceledi; açılış için 2026 sonu veya 2027\'nin ilk yarısını hedef gösterdi.',
+        sources: [
+          { label: 'Gazete Oksijen', url: 'https://gazeteoksijen.com/turkiye/ibb-tarih-verdi-istanbula-yeni-metro-hatti-geliyor-280018' },
+          { label: 'İnternet Haber', url: 'https://www.internethaber.com/pendik-kaynarca-fevzi-cakmak-metro-hattinin-acilis-tarihi-belli-oldu-2448306h.htm' },
+        ],
+      },
+      {
+        date: 'Ağustos – Eylül 2026',
+        text: 'Tünelde ray döşeme sürdü, Pendik Merkez\'de Marmaray aktarma bağlantısı kazısı başladı; açılış hedefi Haziran 2027\'ye kaydı.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/49-m10-pendik-merkez-fevzi-cakmak' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
