@@ -1394,18 +1394,33 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderAmount: '3,28 milyar TL',
     description: 'T5 Eminönü – Alibeyköy tramvayına Feshane\'de bağlanarak Eyüpsultan üzerinden Bayrampaşa\'ya uzanacak, Bayrampaşa-Maltepe\'de M1 ile aktarmalı tramvay hattı.',
     coordinates: [
-      // YAKLAŞIK güzergah: Feshane (T5) ve Bayrampaşa-Maltepe (M1) sitedeki veriden; diğer istasyonlar tahmini, kesin koordinatlar bekleniyor.
-      [28.938018, 41.045554], // Feshane (T5)
-      [28.9345, 41.0475], // Eyüpsultan
-      [28.929, 41.044], // Belediye
-      [28.920324, 41.034116], // Bayrampaşa-Maltepe
-      [28.91, 41.0437], // Bayrampaşa
+      // Güzergah: istasyonlar Hasan'ın verdiği koordinatlar; ara kıvrımlar paylaşılan görüntüden (yaklaşık)
+      [28.937897, 41.045586], // Feshane
+      [28.937039, 41.046315],
+      [28.935683, 41.046310],
+      [28.934401, 41.045903],
+      [28.933311, 41.045925], // Eyüpsultan
+      [28.931536, 41.045720],
+      [28.930599, 41.044719],
+      [28.929215, 41.042805],
+      [28.927356, 41.040503], // Belediye
+      [28.926028, 41.038668],
+      [28.924701, 41.036834],
+      [28.923340, 41.035288],
+      [28.921528, 41.034294], // Bayrampaşa-Maltepe
+      [28.920378, 41.033214],
+      [28.918482, 41.031874],
+      [28.916860, 41.030084],
+      [28.916057, 41.030215],
+      [28.914854, 41.031298],
+      [28.913698, 41.032602],
+      [28.912931, 41.033564], // Bayrampaşa
     ],
     stations: [
-      { name: 'Eyüpsultan', coordinates: [28.9345, 41.0475] },
-      { name: 'Belediye', coordinates: [28.929, 41.044] },
-      { name: 'Bayrampaşa-Maltepe', coordinates: [28.920324, 41.034116], isTransfer: true, transfers: ['M1A', 'M1B', 'T4'] },
-      { name: 'Bayrampaşa', coordinates: [28.91, 41.0437] },
+      { name: 'Eyüpsultan', coordinates: [28.933311, 41.045925] },
+      { name: 'Belediye', coordinates: [28.927356, 41.040503] },
+      { name: 'Bayrampaşa-Maltepe', coordinates: [28.921528, 41.034294], isTransfer: true, transfers: ['M1A', 'M1B', 'T4'] },
+      { name: 'Bayrampaşa', coordinates: [28.912931, 41.033564] },
     ],
     vehicles: [
       {
