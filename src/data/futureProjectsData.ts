@@ -1217,6 +1217,134 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
   },
+  {
+    id: 'const-m14-altunizade-bosna-bulvari',
+    code: 'M14',
+    name: 'Altunizade - Bosna Bulvarı Metro Hattı',
+    shortName: 'Altunizade - Bosna Bulvarı',
+    category: 'construction',
+    color: '#B16400',
+    statusText: 'İnşaatı Devam Ediyor',
+    // Fiziki ilerleme: %76 (Eylül 2026) — kaynak: UAB'nin CİMER yanıtı, metrometre.com üzerinden (19.11.2026).
+    progressPercent: 76,
+    progressAsOf: 'Eylül 2026',
+    progressSource: 'Ulaştırma ve Altyapı Bakanlığı CİMER yanıtı (metrometre.com üzerinden)',
+    targetYear: 'Aralık 2027',
+    targetSource: 'metrometre.com',
+    progressDetailsUrl: 'https://metrometre.com/hat/64-m14-altunizade-bosna-bulvari-metro-hatti',
+    authority: 'UAB',
+    authorityFullName: 'Ulaştırma ve Altyapı Bakanlığı',
+    // metrometre.com: 4,5 km, 4 istasyon. UAB: 4,53 km.
+    lengthKm: 4.5,
+    stationCount: 4,
+    // İKN 2021/293638 (21/b pazarlık), teklifler 31.05.2021; 1.185.779.047 TL (Taahhüt Haber).
+    contractor: 'Çelikler – Fernas – Güryapı İş Ortaklığı',
+    tenderDate: 'Mayıs 2021',
+    tenderAmount: '1,19 milyar TL',
+    description: 'Altunizade\'de M5 ve Metrobüs\'ü Ferah Mahallesi ve Büyük Çamlıca Camii üzerinden Bosna Bulvarı\'na bağlayan, Ulaştırma ve Altyapı Bakanlığı tarafından yapılan metro hattı.',
+    coordinates: [
+      // YAKLAŞIK güzergah: Altunizade sitedeki M5 verisinden; diğer istasyonlar tahmini, kesin koordinatlar bekleniyor.
+      [29.048436, 41.021774], // Altunizade
+      [29.058, 41.025], // Ferah Mahallesi
+      [29.07, 41.027], // Çamlıca Camii
+      [29.08, 41.03], // Bosna Bulvarı
+    ],
+    stations: [
+      { name: 'Altunizade', coordinates: [29.048436, 41.021774], isTransfer: true, transfers: ['M5', 'Metrobüs'] },
+      { name: 'Ferah Mahallesi', coordinates: [29.058, 41.025] },
+      { name: 'Çamlıca Camii', coordinates: [29.07, 41.027] },
+      { name: 'Bosna Bulvarı', coordinates: [29.08, 41.03] },
+    ],
+    vehicles: [
+      {
+        label: 'Araç temini',
+        value: 'Araçların temini, montajı ve işletmeye alınması yapım ihalesinin kapsamında.',
+        sources: [
+          { label: 'Taahhüt Haber', url: 'https://taahhuthaber.com/download/ulastirma-bakanligi-nin-293638-celikler-taahhut-fernas-insaat-guryapi/' },
+        ],
+      },
+      {
+        label: 'Peron ayırıcı kapılar',
+        value: 'Tasarım, kurulum ve devreye alma için yüklenici ortaklık ile AstraG arasında sözleşme imzalandı (Ekim 2026).',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/64-m14-altunizade-bosna-bulvari-metro-hatti' },
+        ],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'Abdulkadir Uraloğlu (Ulaştırma ve Altyapı Bakanı)', date: '06.04.2024', title: 'Kazım Karabekir uzatması', url: 'https://x.com/a_uraloglu/status/1776597161326600330' },
+      { platform: 'X', account: 'Abdulkadir Uraloğlu (Ulaştırma ve Altyapı Bakanı)', date: '21.03.2025', title: 'Ümraniye Spor Köyü uzatması', url: 'https://x.com/a_uraloglu/status/1903098670930682332' },
+      { platform: 'X', account: 'Abdulkadir Uraloğlu (Ulaştırma ve Altyapı Bakanı)', date: '17.05.2025', title: 'Basın açıklaması (canlı)', url: 'https://x.com/a_uraloglu/status/1923670109651963925' },
+      { platform: 'X', account: 'Abdulkadir Uraloğlu (Ulaştırma ve Altyapı Bakanı)', date: '29.12.2025', title: 'Şantiye ziyareti', url: 'https://x.com/a_uraloglu/status/2005626914669568491' },
+      { platform: 'YouTube', account: 'Abdulkadir Uraloğlu (Ulaştırma ve Altyapı Bakanı)', date: '16.12.2023', title: 'Hat tanıtımı', url: 'https://www.youtube.com/watch?v=ArhtqyK9kFc' },
+    ],
+    chronology: [
+      {
+        date: '17 Ağustos 2015',
+        text: 'Altunizade – Çamlıca metro projesi için proje ihalesine çıkıldı; ilk tasarım 3,5 km\'lik bir hattı.',
+        sources: [
+          { label: 'Vikipedi', url: 'https://tr.wikipedia.org/wiki/M14_(%C4%B0stanbul_Metrosu)' },
+        ],
+      },
+      {
+        date: '1 Mart 2021',
+        text: 'Ulaştırma ve Altyapı Bakanı Adil Karaismailoğlu, 4,5 km\'lik Altunizade – Ferah Mahallesi – Çamlıca hattını Bakanlığın yapacağını duyurdu.',
+        sources: [
+          { label: 'Sabah', url: 'https://www.sabah.com.tr/ekonomi/2021/03/01/son-dakika-haberi-bakan-adil-karaismailoglu-tarih-verdi-iki-yeni-rayli-sistem-hatti-geliyor' },
+        ],
+      },
+      {
+        date: 'Mayıs 2021',
+        text: 'Pazarlık usulü ihalede (teklifler 31 Mayıs) Çelikler – Fernas – Güryapı ortaklığı 1.185.779.047 TL ile işi aldı.',
+        sources: [
+          { label: 'Taahhüt Haber', url: 'https://taahhuthaber.com/download/ulastirma-bakanligi-nin-293638-celikler-taahhut-fernas-insaat-guryapi/' },
+        ],
+      },
+      {
+        date: 'Temmuz 2021',
+        text: 'Bakanlık ihale işlemlerinin tamamlandığını ve temelin yakında atılacağını açıkladı.',
+        sources: [
+          { label: 'RayHaber', url: 'https://rayhaber.com/2021/07/altunizade-ferah-mahallesi-camlica-rayli-sistem-hatti-mujdesi/' },
+        ],
+      },
+      {
+        date: 'Aralık 2023',
+        text: 'Ana hat, peron ve bağlantı tünellerinde kazı-destek imalatlarının %84\'ü tamamlandı; açılış hedefi 2025 olarak verildi.',
+        sources: [
+          { label: 'Anadolu Ajansı', url: 'https://www.aa.com.tr/tr/gundem/bakan-uraloglu-altunizade-ferah-mahallesi-camlica-camii-bosna-bulvari-metro-hattini-2025-yilinda-acmayi-hedefliyoruz/3083395' },
+        ],
+      },
+      {
+        date: 'Nisan 2024 – Mart 2025',
+        text: 'Cumhurbaşkanı kararlarıyla Bosna Bulvarı – Kazım Karabekir ve Kazım Karabekir – Ümraniye Spor Köyü uzatmalarının yapımını da Bakanlık üstlendi.',
+        sources: [
+          { label: 'Uraloğlu (X)', url: 'https://x.com/a_uraloglu/status/1776597161326600330' },
+          { label: 'Uraloğlu (X)', url: 'https://x.com/a_uraloglu/status/1903098670930682332' },
+        ],
+      },
+      {
+        date: 'Aralık 2025',
+        text: 'Ana hat tünel kazıları tamamlandı; Bakanlık fiziki ilerlemeyi %83 olarak açıkladı.',
+        sources: [
+          { label: 'UAB', url: 'https://www.uab.gov.tr/haberler/altunizade-camlica-camii-bosna-bulvari-metro-hatti-nda-calismalar-hizla-devam-ediyor/' },
+        ],
+      },
+      {
+        date: 'Ocak – Şubat 2026',
+        text: 'Genel elektrik işleri için Orge Enerji ile 8,3 milyon € + KDV\'lik sözleşme imzalandı.',
+        sources: [
+          { label: 'Borsa Gündem', url: 'https://www.borsagundem.com.tr/orge-enerji-altunizade-bosna-bulvari-metro-projesi-sozlesmesini-imzaladi' },
+        ],
+      },
+      {
+        date: 'Temmuz – Eylül 2026',
+        text: 'Altunizade\'den başlayan ray serimi Ferah Mahallesi\'ne doğru ilerledi; Bosna Bulvarı istasyonu yüzeye ulaştı.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/64-m14-altunizade-bosna-bulvari-metro-hatti' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
