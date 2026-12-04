@@ -965,6 +965,125 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       },
     ],
   },
+  {
+    id: 'const-m4-tavsantepe-kaynarca',
+    code: 'M4',
+    name: 'Tavşantepe - Kaynarca Merkez Uzatması',
+    shortName: 'Tavşantepe - Kaynarca Merkez',
+    category: 'construction',
+    color: '#E81E77',
+    statusText: 'İnşaatı Devam Ediyor',
+    // Fiziki ilerleme: %91 (Eylül 2026 sonu) — İBB Çözüm Merkezi, metrometre.com/hat/70-m4-tavsantepe-kaynarca-merkez (19.11.2026).
+    progressPercent: 91,
+    progressAsOf: 'Eylül 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
+    targetYear: 'Haziran 2027',
+    targetSource: 'metrometre.com',
+    progressDetailsUrl: 'https://metrometre.com/hat/70-m4-tavsantepe-kaynarca-merkez',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // metrometre.com: 1,1 km, 2 istasyon (Tavşantepe dahil).
+    lengthKm: 1.1,
+    stationCount: 2,
+    // Aynı sözleşme: Pendik Merkez–Kaynarca Merkez–Fevzi Çakmak ve Tavşantepe–Kaynarca Merkez kesimi (1. Etap), Özgün İnşaat.
+    contractor: 'Özgün İnşaat',
+    contractorLinks: [{ label: 'Metro İstanbul proje sayfası', url: 'https://www.metro.istanbul/en/Hatlarimiz/ProjeHalindekiHatlar' }],
+    tenderDate: 'Eylül 2022',
+    tenderAmount: '2,90 milyar TL + KDV (M10 Pendik–Fevzi Çakmak etabıyla ortak sözleşme)',
+    description: 'M4 hattını Tavşantepe\'den Kaynarca Merkez\'e uzatarak M10 ile aktarma sağlayacak kesim.',
+    coordinates: [
+      // Tavşantepe sitedeki M4 verisi, Kaynarca Merkez Hasan'ın verdiği koordinat; ara noktalar M10 için paylaşılan görüntüden (yaklaşık).
+      [29.248717, 40.882035], // Tavşantepe
+      [29.252079, 40.880582],
+      [29.254668, 40.880357],
+      [29.257266, 40.880329],
+      [29.25932, 40.879764],
+      [29.260593, 40.879181],
+      [29.261347, 40.878611], // Kaynarca Merkez
+    ],
+    stations: [
+      { name: 'Kaynarca Merkez', coordinates: [29.261347, 40.878611], isTransfer: true, transfers: ['M10'] },
+    ],
+    vehicles: [
+      {
+        label: 'Araçlar',
+        value: 'Ankara\'da üretilen 100 yeni yerli metro aracı (4 vagonlu 25 set) M4 ve M10 hatlarında kullanılacak.',
+        sources: [
+          { label: 'Cumhuriyet', url: 'https://www.cumhuriyet.com.tr/yerel-gundem/ibb-hem-metro-hatlari-hem-metro-araclari-yapiyor-2426079' },
+          { label: 'İBB Raylı Sistemler (X)', url: 'https://x.com/RAYLISISTEM_DB/status/2002750019036684535' },
+        ],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '21.12.2025', title: 'M4\'e 100 yeni araç', url: 'https://x.com/RAYLISISTEM_DB/status/2002750019036684535' },
+      { platform: 'YouTube', account: 'İBB TV', date: '03.02.2020', title: 'Yapım yeniden başlıyor', url: 'https://www.youtube.com/watch?v=O7MCzFoc-I8' },
+      { platform: 'YouTube', account: 'İBB TV', date: '31.10.2021', title: 'TBM kazısı başladı', url: 'https://www.youtube.com/watch?v=FDAqxRKc3S0' },
+      { platform: 'YouTube', account: 'İBB TV', date: '22.08.2023', title: 'TBM kazısı tamamlandı', url: 'https://www.youtube.com/watch?v=yajnmc9iWhM' },
+      { platform: 'YouTube', account: 'İBB TV', date: '02.08.2024', title: 'Çalışmalar sürüyor', url: 'https://www.youtube.com/shorts/AsGUsvDQKB8' },
+      { platform: 'YouTube', account: 'İBB TV', date: '22.07.2025', title: 'İlerleme %86', url: 'https://www.youtube.com/shorts/gzUXWERHtrs' },
+    ],
+    chronology: [
+      {
+        date: '14 Nisan 2017',
+        text: 'Kaynarca–Pendik–Tuzla Metrosu (Tavşantepe–Kaynarca–Tuzla ve Pendik–Kaynarca) sözleşmesi Cengiz – Alsim Alarko ortaklığıyla imzalandı.',
+        sources: [
+          { label: 'CNN Türk', url: 'https://www.cnnturk.com/ekonomi/turkiye/kaynarca-pendik-tuzla-metrosu-ihalesi-iptal-edildi-719187' },
+          { label: 'Son Dakika', url: 'https://www.sondakika.com/ekonomi/haber-istanbul-da-kaynarca-pendik-tuzla-metro-hatti-nda--16253589/' },
+        ],
+      },
+      {
+        date: '29 Aralık 2017',
+        text: 'Fiziki ilerleme binde 2 iken çalışmalar dönemin İBB yönetiminin yazısıyla durduruldu.',
+        sources: [
+          { label: 'Son Dakika', url: 'https://www.sondakika.com/ekonomi/haber-istanbul-da-kaynarca-pendik-tuzla-metro-hatti-nda--16253589/' },
+        ],
+      },
+      {
+        date: 'Şubat 2020',
+        text: 'AFD\'nin 86 milyon € kredisiyle, Tavşantepe–Kaynarca Merkez kesimini de kapsayan 1. etabın yapımı yeniden başladı.',
+        sources: [
+          { label: 'Yeni Birlik', url: 'https://www.gazetebirlik.com/istanbul-haberleri/2-metro-hatti-icin-yeniden-ihale-yapilacak-81745/81745' },
+          { label: 'Politika', url: 'https://www.politikam.com/ekrem-imamoglu-ekonomiyi-de-metroyu-da-bilene-teslim-edeceksin' },
+        ],
+      },
+      {
+        date: 'Nisan 2022',
+        text: '15 Nisan 2022 tarihli Cumhurbaşkanı Kararı\'nın tanıdığı fesih hakkıyla yüklenici sözleşmeyi tek taraflı feshetti.',
+        sources: [
+          { label: 'Politika', url: 'https://www.politikam.com/ekrem-imamoglu-ekonomiyi-de-metroyu-da-bilene-teslim-edeceksin' },
+          { label: 'T24', url: 'https://t24.com.tr/yazarlar/cigdem-toker/istanbul-metrolarinda-kaostan-cozume,44064' },
+        ],
+      },
+      {
+        date: '30 Eylül 2022',
+        text: 'M4\'ün son uzatması ve M10 etabı için Özgün İnşaat ile yeni sözleşme imzalandı.',
+        sources: [
+          { label: 'Railway Gazette', url: 'https://www.railwaygazette.com/metro/construction-restarts-on-more-links-to-istanbuls-second-airport/62730.article' },
+        ],
+      },
+      {
+        date: '22 Ağustos 2023',
+        text: '1. etapta TBM kazısı tamamlandı; fiziki ilerleme %50,8\'e ulaştı.',
+        sources: [
+          { label: 'Son Dakika', url: 'https://www.sondakika.com/ekonomi/haber-istanbul-da-kaynarca-pendik-tuzla-metro-hatti-nda--16253589/' },
+        ],
+      },
+      {
+        date: 'Haziran 2026',
+        text: 'Nuri Aslan şantiyeyi inceledi; açılış için 2026 sonu veya 2027\'nin ilk yarısını hedef gösterdi.',
+        sources: [
+          { label: 'Gazete Oksijen', url: 'https://gazeteoksijen.com/turkiye/ibb-tarih-verdi-istanbula-yeni-metro-hatti-geliyor-280018' },
+        ],
+      },
+      {
+        date: 'Ağustos – Eylül 2026',
+        text: 'Tavşantepe–Kaynarca Merkez arasında ray kaynağı yapıldı, M4 tünellerinin şaftı kapatıldı; açılış hedefi Haziran 2027\'ye kaydı.',
+        sources: [
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/70-m4-tavsantepe-kaynarca-merkez' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
