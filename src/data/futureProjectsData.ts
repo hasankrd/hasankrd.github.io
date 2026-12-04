@@ -1373,7 +1373,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     name: 'Feshane - Bayrampaşa Tramvay Hattı',
     shortName: 'Feshane - Bayrampaşa',
     category: 'construction',
-    color: '#7B72B2',
+    color: '#C6D6A9',
     statusText: 'İnşaatı Devam Ediyor',
     // Fiziki ilerleme: %50,6 (Ekim 2026) — İBB Çözüm Merkezi, metrometre.com/hat/38-t7-feshane-bayrampasa-tramvay-hatti (19.11.2026).
     progressPercent: 50.6,

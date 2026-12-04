@@ -29,7 +29,7 @@ export const METRO_OFFICIAL_COLORS: Record<string, string> = {
   'T4':  '#FF7E42',
   'T5':  '#7B72B2',
   'T6':  '#E77C7C',
-  'T7':  '#7B72B2',
+  'T7':  '#C6D6A9',
 
   // Funicular Lines
   'F1':  '#7A745A',
