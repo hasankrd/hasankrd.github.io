@@ -1112,19 +1112,39 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderAmount: '2,34 milyar TL (Çekmeköy–Sancaktepe–Sultanbeyli ile ortak paket)',
     description: 'Yenidoğan – Sancaktepe – Finans Merkezi – Söğütlüçeşme metro hattının Yenidoğan ile Emek arasındaki ilk etabı; Sarıgazi\'de M5 ile aktarmalı.',
     coordinates: [
-      // YAKLAŞIK güzergah: Sarıgazi sitedeki M5 verisinden; diğer istasyonlar tahmini, kesin koordinatlar bekleniyor.
-      [29.247, 41.023], // Yenidoğan
-      [29.233, 41.028], // Cumhuriyet
-      [29.22, 41.0215], // Aydınlar
-      [29.2125, 41.01], // Sarıgazi (M5)
-      [29.216, 41.0], // Emek
+      // Güzergah: istasyonlar Hasan'ın verdiği koordinatlar; ara kıvrımlar paylaşılan görüntüden (yaklaşık)
+      [29.245725, 41.013983], // Yenidoğan
+      [29.242930, 41.015456],
+      [29.240750, 41.017073],
+      [29.239800, 41.019163],
+      [29.239140, 41.022886],
+      [29.238177, 41.026141],
+      [29.236612, 41.027994],
+      [29.233516, 41.028813],
+      [29.230434, 41.028327],
+      [29.228283, 41.027428], // Cumhuriyet
+      [29.225494, 41.026427],
+      [29.222402, 41.024627],
+      [29.220554, 41.022740],
+      [29.218712, 41.020149],
+      [29.217180, 41.017794],
+      [29.215769, 41.015675], // Aydınlar
+      [29.214260, 41.013294],
+      [29.212926, 41.011573],
+      [29.211875, 41.010375], // Sarıgazi
+      [29.211133, 41.008454],
+      [29.208791, 41.007345],
+      [29.205837, 41.006491],
+      [29.203799, 41.005301],
+      [29.202681, 41.003686],
+      [29.202036, 41.002219], // Emek
     ],
     stations: [
-      { name: 'Yenidoğan', coordinates: [29.247, 41.023] },
-      { name: 'Cumhuriyet', coordinates: [29.233, 41.028] },
-      { name: 'Aydınlar', coordinates: [29.22, 41.0215] },
-      { name: 'Sarıgazi', coordinates: [29.2125, 41.01], isTransfer: true, transfers: ['M5'] },
-      { name: 'Emek', coordinates: [29.216, 41.0] },
+      { name: 'Yenidoğan', coordinates: [29.245725, 41.013983] },
+      { name: 'Cumhuriyet', coordinates: [29.228283, 41.027428] },
+      { name: 'Aydınlar', coordinates: [29.215769, 41.015675] },
+      { name: 'Sarıgazi', coordinates: [29.211875, 41.010375], isTransfer: true, transfers: ['M5'] },
+      { name: 'Emek', coordinates: [29.202036, 41.002219] },
     ],
     vehicles: [
       {
