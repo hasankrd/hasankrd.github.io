@@ -1419,7 +1419,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     officialPosts: [
       { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '24.01.2025', title: 'Bayrampaşa Meydan incelemesi', url: 'https://x.com/RAYLISISTEM_DB/status/1882824893122646098' },
       { platform: 'YouTube', account: 'İBB TV', date: '19.12.2023', title: 'Hat geliyor', url: 'https://www.youtube.com/watch?v=v7vlVSdxUD0' },
-      { platform: 'YouTube', account: 'İBB TV', date: '23.03.2024', title: 'Sözleşme imzalandı', url: 'https://www.youtube.com/shorts/wk3i0iweS-o' },
+      { platform: 'YouTube', account: 'İBB TV', date: '23.03.2024', title: 'Hattın tanıtımı', url: 'https://www.youtube.com/shorts/wk3i0iweS-o' },
       { platform: 'YouTube', account: 'İBB TV', date: '30.07.2024', title: 'Yapıma başlanıyor', url: 'https://www.youtube.com/shorts/Eb_SsqmKb_w' },
       { platform: 'YouTube', account: 'İBB TV', date: '26.08.2024', title: 'Çalışmalar başladı', url: 'https://www.youtube.com/shorts/p42LJIHW3bA' },
       { platform: 'YouTube', account: 'İBB TV', date: '02.01.2025', title: 'Hatta son durum', url: 'https://www.youtube.com/watch?v=0sxktnsSko4' },
