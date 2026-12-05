@@ -1666,4 +1666,68 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { name: 'TÜYAP', isTransfer: true, transfers: ['Metrobüs'] },
     ],
   },
+  {
+    id: 'proj-m5-sultanbeyli-kurtkoy',
+    code: 'M5',
+    name: 'Sultanbeyli - Kurtköy YHT/ViaPort Uzatması',
+    shortName: 'Sultanbeyli–Kurtköy',
+    category: 'project',
+    color: '#683166',
+    statusText: 'Projelendirme aşamasında',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    lengthKm: 5.4,
+    stationCount: 4,
+    description:
+      'M5 hattının Sultanbeyli\'den Kurtköy\'e, ileride yapılması planlanan Kurtköy hızlı tren istasyonu ve ViaPort bölgesine uzatılması. İlk projesi 2016\'da hazırlandı; İBB\'nin projelendirdiği hatlar arasında yer alıyor.',
+    projectStages: [
+      {
+        label: 'Etüt-proje ve fizibilite',
+        status: 'done',
+        date: '2016',
+        note: 'İlk proje ve fizibilite çalışmaları 2016\'da tamamlanmıştı; proje o dönem öncelikli projeler arasında değildi.',
+        sources: [{ label: 'RayHaber (28.04.2016)', url: 'https://rayhaber.com/2016/04/sultanbeyli-kurtkoy-hizli-tren-istasyonu-metro-hatti-projesi-ced-sureci-basladi/' }],
+      },
+      {
+        label: 'ÇED',
+        status: 'pending',
+        date: 'Nisan 2016',
+        note: 'ÇED süreci Nisan 2016\'da başladı; sonucuna dair bir kaynak bulunamadı.',
+        sources: [{ label: 'RayHaber (28.04.2016)', url: 'https://rayhaber.com/2016/04/sultanbeyli-kurtkoy-hizli-tren-istasyonu-metro-hatti-projesi-ced-sureci-basladi/' }],
+      },
+      {
+        label: 'Güncel projelendirme (İBB)',
+        status: 'current',
+        date: 'Ekim 2026',
+        note: 'İBB\'nin projelendirdiği hatlar listesinde 5,4 km ve 4 istasyon olarak yer alıyor.',
+        sources: [{ label: 'Karar (22.10.2026)', url: 'https://www.karar.com/sehir-haberleri/istanbulda-hangi-metro-hatlari-acilacak-istanbul-yeni-yapilacak-metro-2079929' }],
+      },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '28 Nisan 2016',
+        text: 'Sultanbeyli – Kurtköy Hızlı Tren İstasyonu Metro Hattı için ÇED süreci başladı; toplam yatırım maliyeti 320 milyon TL olarak belirlendi. Proje ve fizibilite çalışmalarının tamamlandığı, yapım ihalesi hazırlıklarının 2019 sonrasında başlayacağı bildirildi.',
+        sources: [{ label: 'RayHaber (28.04.2016)', url: 'https://rayhaber.com/2016/04/sultanbeyli-kurtkoy-hizli-tren-istasyonu-metro-hatti-projesi-ced-sureci-basladi/' }],
+      },
+      {
+        date: '2016',
+        text: 'Hattın 5,35 km uzunluğunda olacağı ve Gölet, Akşemsettin, Fuar Alanı ile Kurtköy Hızlı Tren istasyonlarından oluşacağı açıklandı. O dönem yapıma 2019\'da başlanması, hattın 2023 başında açılması öngörülüyordu.',
+        sources: [{ label: 'RayHaber (2016)', url: 'https://rayhaber.com/2016/04/sultanbeyli-kurtkoy-metrosuna-4-yeni-istasyon/' }, { label: 'RailwayTurkey (25.08.2016)', url: 'https://www.railwayturkey.com/sultanbeyli-kurtk246y-metrosuna-4-yeni-istasyon/' }],
+      },
+      {
+        date: '22 Ekim 2026',
+        text: 'Hat, İBB\'nin projelendirdiği raylı sistem hatları arasında 5,4 km ve 4 istasyonlu “M5 Sultanbeyli – Kurtköy YHT/ViaPort” uzatması olarak yer aldı; açılış tarihi verilmedi.',
+        sources: [{ label: 'Karar (22.10.2026)', url: 'https://www.karar.com/sehir-haberleri/istanbulda-hangi-metro-hatlari-acilacak-istanbul-yeni-yapilacak-metro-2079929' }],
+      },
+    ],
+    // Güzergah ve istasyon koordinatları Hasan'dan alınacak
+    coordinates: [],
+    stations: [
+      { name: 'Gölet' },
+      { name: 'Akşemsettin' },
+      { name: 'Fuar Alanı' },
+      { name: 'Kurtköy YHT/ViaPort' },
+    ],
+  },
 ];
