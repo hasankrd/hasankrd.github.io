@@ -7,9 +7,8 @@ import { StationDetailsPanel } from './components/StationDetailsPanel';
 import { LineDetailsPanel } from './components/LineDetailsPanel';
 import { YearlyStatsModal } from './components/YearlyStatsModal';
 import { ConstructionLinesModal } from './components/ConstructionLinesModal';
-import { FutureProjectsModal } from './components/FutureProjectsModal';
 import { ConstructionLineDetailsPanel } from './components/ConstructionLineDetailsPanel';
-import { UNDER_CONSTRUCTION_LINES, FutureProjectLine } from './data/futureProjectsData';
+import { UNDER_CONSTRUCTION_LINES, PLANNED_PROJECT_LINES, FutureProjectLine } from './data/futureProjectsData';
 import { LineDetail, getLineDetail } from './data/linesData';
 
 export default function App() {
@@ -41,6 +40,8 @@ export default function App() {
 
   // Construction lines modal and active line on map
   const [isConstructionModalOpen, setIsConstructionModalOpen] = useState<boolean>(false);
+  // Sol listede hangi bölüm gösteriliyor: inşaatı devam edenler veya proje aşamasındakiler
+  const [listMode, setListMode] = useState<'construction' | 'project'>('construction');
   const [selectedConstructionLine, setSelectedConstructionLine] = useState<FutureProjectLine | null>(null);
   const [isConstructionDetailsOpen, setIsConstructionDetailsOpen] = useState<boolean>(false);
 
@@ -51,26 +52,34 @@ export default function App() {
     setSelectedLayer(null);
   };
 
-  // Planned Projects button state (reserved for future instructions)
-  const [isProjectsActive, setIsProjectsActive] = useState<boolean>(false);
-
-  const handleToggleConstruction = () => {
-    setIsConstructionModalOpen((prev) => !prev);
+  // Aynı sol paneli istenen bölümle açar; aynı bölümün butonuna tekrar basılırsa kapatır
+  const handleToggleList = (mode: 'construction' | 'project') => {
+    if (isConstructionModalOpen && listMode === mode) {
+      setIsConstructionModalOpen(false);
+      return;
+    }
+    if (listMode !== mode) {
+      setSelectedConstructionLine(null);
+      setIsConstructionDetailsOpen(false);
+    }
+    setListMode(mode);
+    setIsConstructionModalOpen(true);
   };
+  const handleToggleConstruction = () => handleToggleList('construction');
 
   // Synchronize selected construction line if dataset updates
   useEffect(() => {
     if (selectedConstructionLine) {
-      const refreshed = UNDER_CONSTRUCTION_LINES.find((l: FutureProjectLine) => l.id === selectedConstructionLine.id);
+      const refreshed = [...UNDER_CONSTRUCTION_LINES, ...PLANNED_PROJECT_LINES].find(
+        (l: FutureProjectLine) => l.id === selectedConstructionLine.id
+      );
       if (refreshed && refreshed !== selectedConstructionLine) {
         setSelectedConstructionLine(refreshed);
       }
     }
   }, [selectedConstructionLine]);
 
-  const handleToggleProjects = () => {
-    setIsProjectsActive((prev) => !prev);
-  };
+  const handleToggleProjects = () => handleToggleList('project');
 
   const handleSelectLine = (line: LineDetail | null) => {
     setSelectedLine(line);
@@ -109,7 +118,9 @@ export default function App() {
         {/* Under Construction Lines List Panel on the Left Side of the Map */}
         {isConstructionModalOpen && (
           <ConstructionLinesModal
+            key={listMode}
             isOpen={isConstructionModalOpen}
+            mode={listMode}
             onClose={() => {
               setIsConstructionModalOpen(false);
               setSelectedConstructionLine(null);
@@ -163,7 +174,10 @@ export default function App() {
               setIsConstructionDetailsOpen(false);
             }}
             onOpenConstructionDetails={openConstructionDetails}
-            onOpenConstructionList={() => setIsConstructionModalOpen(true)}
+            onOpenConstructionList={() => {
+              if (selectedConstructionLine) setListMode(selectedConstructionLine.category);
+              setIsConstructionModalOpen(true);
+            }}
             selectedLine={selectedLine}
             onSelectLine={handleSelectLine}
           />
@@ -217,18 +231,6 @@ export default function App() {
             currentDate={currentDate}
           />
 
-          {/* Planned Projects Modal */}
-          {isProjectsActive && (
-            <FutureProjectsModal
-              isOpen={isProjectsActive}
-              onClose={() => setIsProjectsActive(false)}
-              initialTab="project"
-              showConstructionOnMap={false}
-              showProjectsOnMap={false}
-              onToggleConstructionOnMap={() => {}}
-              onToggleProjectsOnMap={() => {}}
-            />
-          )}
         </div>
       </main>
 
@@ -242,8 +244,14 @@ export default function App() {
         onChangeFilterMode={setFilterMode}
         minYear={1989}
         maxYear={2026}
-        isConstructionActive={isConstructionModalOpen || selectedConstructionLine !== null}
-        isProjectsActive={isProjectsActive}
+        isConstructionActive={
+          (isConstructionModalOpen && listMode === 'construction') ||
+          selectedConstructionLine?.category === 'construction'
+        }
+        isProjectsActive={
+          (isConstructionModalOpen && listMode === 'project') ||
+          selectedConstructionLine?.category === 'project'
+        }
         onToggleConstruction={handleToggleConstruction}
         onToggleProjects={handleToggleProjects}
         onOpenYearlyStats={() => setIsYearlyStatsOpen(true)}

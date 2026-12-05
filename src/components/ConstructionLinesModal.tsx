@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { FutureProjectLine, UNDER_CONSTRUCTION_LINES } from '../data/futureProjectsData';
+import { FutureProjectLine, PLANNED_PROJECT_LINES, UNDER_CONSTRUCTION_LINES } from '../data/futureProjectsData';
 import {
   Calendar,
   CheckCircle2,
   Clock,
   Compass,
+  DraftingCompass,
   HardHat,
   Layers,
   MapPin,
@@ -15,6 +16,7 @@ import {
 
 interface ConstructionLinesModalProps {
   isOpen: boolean;
+  mode?: 'construction' | 'project'; // inşaatı devam edenler veya proje aşamasındakiler
   onClose: () => void; // paneli kapatır ve seçili hattı haritadan kaldırır
   onMinimize?: () => void; // seçimi koruyarak paneli gizler (mobilde haritayı göstermek için)
   selectedLine: FutureProjectLine | null;
@@ -23,6 +25,7 @@ interface ConstructionLinesModalProps {
 
 export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
   isOpen,
+  mode = 'construction',
   onClose,
   onMinimize,
   selectedLine,
@@ -30,9 +33,11 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [authorityFilter, setAuthorityFilter] = useState<'all' | 'İBB' | 'UAB'>('all');
+  const isProject = mode === 'project';
+  const LINES = isProject ? PLANNED_PROJECT_LINES : UNDER_CONSTRUCTION_LINES;
 
   const filteredLines = useMemo(() => {
-    return UNDER_CONSTRUCTION_LINES.filter((line) => {
+    return LINES.filter((line) => {
       if (authorityFilter !== 'all' && line.authority !== authorityFilter) {
         return false;
       }
@@ -45,21 +50,21 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
         line.stations.some((s) => s.name.toLowerCase().includes(q))
       );
     });
-  }, [searchQuery, authorityFilter]);
+  }, [LINES, searchQuery, authorityFilter]);
 
   const totalKm = useMemo(() => {
-    return UNDER_CONSTRUCTION_LINES.reduce((sum, l) => sum + l.lengthKm, 0);
-  }, []);
+    return LINES.reduce((sum, l) => sum + l.lengthKm, 0);
+  }, [LINES]);
 
   const avgProgress = useMemo(() => {
-    if (UNDER_CONSTRUCTION_LINES.length === 0) return '0';
-    const total = UNDER_CONSTRUCTION_LINES.reduce((sum, l) => sum + (l.progressPercent || 0), 0);
-    const avg = total / UNDER_CONSTRUCTION_LINES.length;
+    if (LINES.length === 0) return '0';
+    const total = LINES.reduce((sum, l) => sum + (l.progressPercent || 0), 0);
+    const avg = total / LINES.length;
     return avg.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
-  }, []);
+  }, [LINES]);
 
-  const ibbCount = useMemo(() => UNDER_CONSTRUCTION_LINES.filter((l) => l.authority === 'İBB').length, []);
-  const uabCount = useMemo(() => UNDER_CONSTRUCTION_LINES.filter((l) => l.authority === 'UAB').length, []);
+  const ibbCount = useMemo(() => LINES.filter((l) => l.authority === 'İBB').length, [LINES]);
+  const uabCount = useMemo(() => LINES.filter((l) => l.authority === 'UAB').length, [LINES]);
 
   if (!isOpen) return null;
 
@@ -75,23 +80,25 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
         className="fixed md:relative inset-y-0 left-0 z-50 md:z-20 w-[88vw] max-w-[360px] sm:max-w-[400px] md:w-[380px] lg:w-[420px] h-full shrink-0 bg-neutral-950 border-r border-neutral-800 flex flex-col overflow-hidden text-neutral-100 select-text shadow-2xl animate-in slide-in-from-left duration-200"
-        aria-label="İnşaası Devam Eden Raylı Sistemler Paneli"
+        aria-label={isProject ? 'Proje Aşamasındaki Raylı Sistemler Paneli' : 'İnşaası Devam Eden Raylı Sistemler Paneli'}
       >
       {/* Header */}
       <div className="px-4 py-3.5 border-b border-neutral-800 bg-neutral-950/90 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="p-2 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 shadow-inner shrink-0">
-            <HardHat className="w-5 h-5" />
+          <div className={`p-2 rounded-xl shadow-inner shrink-0 border ${isProject ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' : 'bg-amber-500/15 text-amber-400 border-amber-500/30'}`}>
+            {isProject ? <DraftingCompass className="w-5 h-5" /> : <HardHat className="w-5 h-5" />}
           </div>
           <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-bold text-white font-heading truncate flex items-center gap-1.5">
-              <span>İnşaası Devam Edenler</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                {UNDER_CONSTRUCTION_LINES.length} Hat
+              <span>{isProject ? 'Proje Aşamasındakiler' : 'İnşaası Devam Edenler'}</span>
+              <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full border ${isProject ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' : 'bg-amber-500/20 text-amber-300 border-amber-500/30'}`}>
+                {LINES.length} Hat
               </span>
             </h2>
             <p className="text-[11px] text-neutral-400 truncate">
-              {totalKm.toFixed(1)} km • Ort. %{avgProgress} Tamamlandı
+              {isProject
+                ? `${totalKm.toFixed(1)} km • Proje ve onay aşamasında`
+                : `${totalKm.toFixed(1)} km • Ort. %${avgProgress} Tamamlandı`}
             </p>
           </div>
         </div>
@@ -114,7 +121,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Hat adı, kod veya istasyon ara (M12, M1B, M7)..."
+            placeholder={isProject ? 'Hat adı, kod veya istasyon ara...' : 'Hat adı, kod veya istasyon ara (M12, M1B, M7)...'}
             className="w-full bg-neutral-950/80 border border-neutral-800 rounded-xl pl-8.5 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500/80"
           />
           {searchQuery && (
@@ -139,7 +146,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                   : 'text-neutral-400 hover:text-neutral-200'
               }`}
             >
-              Tümü ({UNDER_CONSTRUCTION_LINES.length})
+              Tümü ({LINES.length})
             </button>
             <button
               type="button"
@@ -195,7 +202,11 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
 
         {filteredLines.length === 0 ? (
           <div className="py-12 text-center text-neutral-400 text-xs">
-            Arama kriterlerine uygun inşaat hattı bulunamadı.
+            {LINES.length === 0
+              ? 'Bu bölümde henüz hat yok.'
+              : isProject
+              ? 'Arama kriterlerine uygun proje hattı bulunamadı.'
+              : 'Arama kriterlerine uygun inşaat hattı bulunamadı.'}
           </div>
         ) : (
           filteredLines.map((line) => {
@@ -273,7 +284,13 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                     </button>
                   </div>
 
-                  {/* Middle: Progress Bar & Predicted Open Date */}
+                  {/* Middle: Progress Bar & Predicted Open Date (proje hatlarında durum) */}
+                  {isProject ? (
+                  <div className="flex items-center gap-2 pt-1 border-t border-neutral-800/60 text-[11px] text-indigo-300">
+                    <DraftingCompass className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{line.statusText}</span>
+                  </div>
+                  ) : (
                   <div className="flex items-center justify-between gap-3 pt-1 border-t border-neutral-800/60 text-xs">
                     {/* Progress */}
                     <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -305,6 +322,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                     </div>
                     )}
                   </div>
+                  )}
 
                 </div>
               </div>
