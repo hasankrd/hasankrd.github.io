@@ -727,6 +727,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     // Add station markers along the construction route
     if (selectedConstructionLine.stations) {
       selectedConstructionLine.stations.forEach((st) => {
+        if (!st.coordinates) return;
         const [lng, lat] = st.coordinates;
         const icon = L.divIcon({
           className: 'construction-station-divicon',
@@ -768,7 +769,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
               <span style="background: ${selectedConstructionLine.color}; color: #ffffff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">
                 ${selectedConstructionLine.code}
               </span>
-              <span style="font-size: 10px; color: #fbbf24; font-weight: 700;">İnşaatı Sürüyor</span>
+              <span style="font-size: 10px; color: ${selectedConstructionLine.category === 'project' ? '#a5b4fc' : '#fbbf24'}; font-weight: 700;">${selectedConstructionLine.category === 'project' ? 'Proje Aşamasında' : 'İnşaatı Sürüyor'}</span>
             </div>
             <h4 style="font-size: 13px; font-weight: 700; color: #f8fafc; margin: 0 0 4px 0;">
               ${st.name} İstasyonu
@@ -838,9 +839,17 @@ export const EarthMap: React.FC<EarthMapProps> = ({
             <span className="text-xs text-neutral-300 font-medium truncate max-w-[120px] sm:max-w-none">
               {selectedConstructionLine.shortName}
             </span>
-            <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
-              %{selectedConstructionLine.progressPercent?.toLocaleString('tr-TR')}
-            </span>
+            {selectedConstructionLine.progressPercent !== undefined ? (
+              <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                %{selectedConstructionLine.progressPercent.toLocaleString('tr-TR')}
+              </span>
+            ) : (
+              selectedConstructionLine.category === 'project' && (
+                <span className="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 shrink-0">
+                  Proje
+                </span>
+              )
+            )}
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
@@ -849,7 +858,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
                 type="button"
                 onClick={onOpenConstructionDetails}
                 className="flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:text-white px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 transition-colors cursor-pointer"
-                title="İnşaat hattının detaylarını görüntüle"
+                title="Hattın detaylarını görüntüle"
               >
                 <Train className="w-3 h-3" />
                 <span>Detaylar</span>
@@ -861,7 +870,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
                 type="button"
                 onClick={onOpenConstructionList}
                 className="text-[11px] font-semibold text-amber-400 hover:text-amber-300 px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 border border-amber-500/30 transition-colors cursor-pointer"
-                title="İnşaat hatları listesini aç"
+                title="Hat listesini aç"
               >
                 Liste
               </button>
@@ -871,7 +880,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
               type="button"
               onClick={onUnselectConstructionLine}
               className="flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-white px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 transition-colors cursor-pointer"
-              title="Seçili inşaat hattını haritadan kaldır"
+              title="Seçili hattı haritadan kaldır"
             >
               <span>Kaldır</span>
               <X className="w-3 h-3" />

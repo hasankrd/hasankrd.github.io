@@ -33,6 +33,16 @@ export interface FutureProjectLine {
     date?: string; // X gönderilerinde tarih, gönderi kimliğinden hesaplandı
     title?: string; // 2–4 kelimelik kısa başlık (gönderi/video içeriğinden)
   }[];
+  // Proje aşamasındaki hatlar: ilerleme % yerine aşama adımları
+  projectStages?: {
+    label: string; // ör. "Etüt-proje", "ÇED", "Yatırım programı"
+    status: 'done' | 'current' | 'pending';
+    date?: string;
+    note?: string;
+    sources?: { label: string; url: string }[];
+  }[];
+  designer?: string; // Proje müellifi (projeyi hazırlayan firma)
+  designerSources?: { label: string; url: string }[];
   chronology?: {
     date: string;
     text: string;
@@ -46,7 +56,7 @@ export interface FutureProjectLine {
   coordinates: [number, number][]; // [lng, lat] for line polyline
   stations: {
     name: string;
-    coordinates: [number, number]; // [lng, lat]
+    coordinates?: [number, number]; // [lng, lat] — Hasan'dan alınana kadar boş kalabilir
     isTransfer?: boolean;
     transfers?: string[];
   }[];
@@ -1508,4 +1518,152 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
 
 // Proje aşamasındaki hatlar: inşaat hatlarıyla aynı şablon (FutureProjectLine) kullanılacak.
 // Her hat doğrulanmış bilgi + kaynak bağlantısı ile eklenecek; koordinatlar Hasan'dan alınacak.
-export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [];
+export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
+  {
+    id: 'proj-m20-sefakoy-tuyap',
+    code: 'M20',
+    name: 'Sefaköy - Beylikdüzü (TÜYAP) Metrosu',
+    shortName: 'Sefaköy–TÜYAP',
+    category: 'project',
+    color: '#E056FD', // geçici renk — Hasan'dan teyit bekliyor
+    statusText: 'Yatırım programı onayı bekliyor',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    lengthKm: 18.5,
+    stationCount: 10,
+    description:
+      'Sefaköy ile Beylikdüzü TÜYAP arasında metrobüs aksını izleyen metro hattı. Projesi 2022\'de Ulaştırma ve Altyapı Bakanlığı tarafından onaylandı; yapıma başlanabilmesi için Cumhurbaşkanlığı Kamu Yatırım Programı\'na alınması gerekiyor.',
+    projectStages: [
+      {
+        label: 'Etüt-proje',
+        status: 'done',
+        date: '2020',
+        note: 'Eski proje güncelliğini yitirdiği için 2020\'de güncel proje hazırlandı.',
+        sources: [{ label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' }],
+      },
+      {
+        label: 'Proje ve fizibilite onayı (UAB – AYGM)',
+        status: 'done',
+        date: 'Temmuz 2022',
+        sources: [
+          { label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' },
+          { label: 'Yeni Birlik', url: 'https://www.gazetebirlik.com/istanbul-haberleri/ibbden-sefakoy-tuyap-metrosu-icin-5-basvuru-hazirligi/180332' },
+        ],
+      },
+      {
+        label: 'ÇED',
+        status: 'done',
+        date: 'Eylül 2022',
+        note: 'Süreç Ağustos 2022\'de başladı, Eylül 2022\'de tamamlandı.',
+        sources: [
+          { label: 'RayHaber (06.08.2022)', url: 'https://rayhaber.com/2022/08/sefakoy-tuyap-metro-hatti-icin-ced-sureci-basladi/' },
+          { label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' },
+        ],
+      },
+      {
+        label: 'Dış finansman',
+        status: 'done',
+        note: 'İBB\'ye göre dış finansman kaynağı hazır; kullanılabilmesi için yatırım programına alınma şartı var.',
+        sources: [{ label: 'Medyascope (27.06.2024)', url: 'https://medyascope.tv/2024/06/27/ibb-beylikduzu-metrosu-icin-besinci-kez-onay-istedi/' }],
+      },
+      {
+        label: 'Kamu Yatırım Programı',
+        status: 'current',
+        note: '2022\'den bu yana yapılan 9 başvuru kabul edilmedi; İBB 10. başvuruya hazırlanıyor (Ağustos 2026).',
+        sources: [{ label: 'Sözcü (02.08.2026)', url: 'https://www.sozcu.com.tr/5-kilometrede-koseyi-donecekler-p341622' }],
+      },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2019',
+        text: 'İBB\'nin incelemesinde hattın eski projesinin güncelliğini yitirdiği tespit edildi; proje çalışmalarına başlandı.',
+        sources: [
+          { label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' },
+          { label: 'Diken', url: 'https://www.diken.com.tr/?p=1064029' },
+        ],
+      },
+      {
+        date: '2020',
+        text: 'Hat için güncel proje hazırlandı.',
+        sources: [{ label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' }],
+      },
+      {
+        date: 'Mayıs 2021',
+        text: 'İBB ile Avrupa İmar ve Kalkınma Bankası (EBRD), Yeşil Şehir Eylem Planı kapsamında finansman için mutabakat zaptı imzaladı.',
+        sources: [{ label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' }],
+      },
+      {
+        date: 'Temmuz 2022',
+        text: 'Projeler ve fizibilite raporu tamamlandı; Ulaştırma ve Altyapı Bakanlığı (AYGM) tarafından onaylandı.',
+        sources: [
+          { label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' },
+          { label: 'Yeni Birlik', url: 'https://www.gazetebirlik.com/istanbul-haberleri/ibbden-sefakoy-tuyap-metrosu-icin-5-basvuru-hazirligi/180332' },
+        ],
+      },
+      {
+        date: 'Ağustos – Eylül 2022',
+        text: 'ÇED süreci başladı ve Eylül 2022\'de tamamlandı.',
+        sources: [
+          { label: 'RayHaber (06.08.2022)', url: 'https://rayhaber.com/2022/08/sefakoy-tuyap-metro-hatti-icin-ced-sureci-basladi/' },
+          { label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' },
+        ],
+      },
+      {
+        date: 'Ocak 2023',
+        text: 'İBB Meclisi, hat için 925.396.200 dolarlık dış borçlanma talebini oy birliğiyle kabul etti. Hat 2023 yatırım programına alınmadı.',
+        sources: [{ label: 'Medyascope (20.01.2023)', url: 'https://medyascope.tv/2023/01/20/istanbulda-bir-ayda-uc-metro-hatti-aciliyor-metrolarda-son-durum-nedir/' }],
+      },
+      {
+        date: '15 Ocak 2024',
+        text: 'Resmî Gazete\'de yayımlanan 2024 Yatırım Programı\'na hat yine alınmadı.',
+        sources: [{ label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' }],
+      },
+      {
+        date: 'Haziran 2024',
+        text: 'İBB, Kamu Yatırım Programı\'na alınması için 5. kez başvurdu.',
+        sources: [
+          { label: 'Medyascope (27.06.2024)', url: 'https://medyascope.tv/2024/06/27/ibb-beylikduzu-metrosu-icin-besinci-kez-onay-istedi/' },
+          { label: 'Sözcü (27.06.2024)', url: 'https://www.sozcu.com.tr/ibb-beylikduzu-metrosu-icin-5-kez-cumhurbaskanligi-na-basvurdu-p59814' },
+        ],
+      },
+      {
+        date: '2025',
+        text: '2025 yılı yatırım programına alınmadı.',
+        sources: [{ label: 'Nefes', url: 'https://www.nefes.com.tr/ibbnin-beylikduzu-metro-projesi-altinci-kez-reddedildi-8764' }],
+      },
+      {
+        date: 'Ocak 2026',
+        text: '2026 yılı yatırım programına da alınmadı.',
+        sources: [{ label: 'Vikipedi (M20)', url: 'https://en.wikipedia.org/wiki/M20_(Istanbul_Metro)' }],
+      },
+      {
+        date: 'Ağustos 2026',
+        text: 'Yatırım programına yapılan 9 başvurunun kabul edilmediği, İBB\'nin 10. başvuruya hazırlandığı bildirildi.',
+        sources: [{ label: 'Sözcü (02.08.2026)', url: 'https://www.sozcu.com.tr/5-kilometrede-koseyi-donecekler-p341622' }],
+      },
+      {
+        date: '21 Ekim 2026',
+        text: 'İBB Başkanvekili Nuri Aslan, hattın yatırım programına alınması için Cumhurbaşkanı\'na onay çağrısı yaptı; hattın günde yaklaşık 1 milyon yolcu taşıyacağını söyledi.',
+        sources: [
+          { label: 'Habererk (ANKA)', url: 'https://www.habererk.com/haber/ibb-den-erdogan-a-sefakoy-beylikduzu-metrosu-icin-imza-cagrisi_357142/' },
+          { label: 'RayHaber', url: 'https://rayhaber.com/2026/10/sefakoy-beylikduzu-metrosu-icin-cumhurbaskani-erdogana-imza-cagrisi/' },
+        ],
+      },
+    ],
+    // Güzergah ve istasyon koordinatları Hasan'dan alınacak
+    coordinates: [],
+    stations: [
+      { name: 'Sefaköy' },
+      { name: 'Cennet' },
+      { name: 'Küçükçekmece' },
+      { name: 'Reşitpaşa' },
+      { name: 'Avcılar Merkez' },
+      { name: 'Cihangir' },
+      { name: 'Saadetdere' },
+      { name: 'Beylikdüzü' },
+      { name: 'Yıldırım Beyazıt' },
+      { name: 'TÜYAP', isTransfer: true, transfers: ['Metrobüs'] },
+    ],
+  },
+];

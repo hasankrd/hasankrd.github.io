@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { Building, ChevronDown, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
+import { Building, Check, ChevronDown, DraftingCompass, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -14,6 +14,7 @@ interface ConstructionLineDetailsPanelProps {
  */
 export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanelProps> = ({ line, onClose }) => {
   const progress = line.progressPercent;
+  const isProject = line.category === 'project';
   const [isChronologyOpen, setIsChronologyOpen] = useState(false);
   const [isPostsOpen, setIsPostsOpen] = useState(false);
   const [isVehiclesOpen, setIsVehiclesOpen] = useState(false);
@@ -48,7 +49,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
         onClick={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
         className="fixed inset-x-0 bottom-0 sm:absolute sm:top-4 sm:right-4 sm:bottom-auto sm:left-auto z-[500] w-full sm:max-w-md lg:max-w-[460px] max-h-[85vh] bg-neutral-950/98 backdrop-blur-2xl border-t sm:border border-neutral-800 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-neutral-100 select-text pointer-events-auto animate-in slide-in-from-bottom duration-300 sm:animate-slide-in-right"
-        aria-label="İnşaat Hattı Detay Paneli"
+        aria-label={isProject ? 'Proje Hattı Detay Paneli' : 'İnşaat Hattı Detay Paneli'}
       >
         {/* Mobile handle */}
         <div onClick={onClose} className="sm:hidden flex items-center justify-center py-2 shrink-0 cursor-pointer">
@@ -66,8 +67,12 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                 <Train className="w-3.5 h-3.5" />
                 <span>{line.code}</span>
               </span>
-              <span className="px-2.5 py-1 rounded-xl bg-neutral-900 border border-amber-500/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5">
-                <HardHat className="w-3.5 h-3.5" />
+              <span
+                className={`px-2.5 py-1 rounded-xl bg-neutral-900 border text-xs font-semibold flex items-center gap-1.5 ${
+                  isProject ? 'border-indigo-500/40 text-indigo-300' : 'border-amber-500/40 text-amber-300'
+                }`}
+              >
+                {isProject ? <DraftingCompass className="w-3.5 h-3.5" /> : <HardHat className="w-3.5 h-3.5" />}
                 <span>{line.statusText}</span>
               </span>
             </div>
@@ -114,6 +119,101 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
               )}
               {line.targetYear && line.targetSource && (
                 <p className="text-[10px] text-neutral-500 mt-0.5">Hedef açılış kaynağı: {line.targetSource}</p>
+              )}
+            </div>
+          )}
+
+          {/* Project stages (proje aşamasındaki hatlar) */}
+          {line.projectStages && line.projectStages.length > 0 && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-3.5">
+              <p className="text-xs text-neutral-400 mb-3">Proje aşaması</p>
+              <ol className="space-y-0">
+                {line.projectStages.map((st, i) => {
+                  const isLast = i === line.projectStages!.length - 1;
+                  return (
+                    <li key={i} className="relative flex gap-3 pb-3 last:pb-0">
+                      {!isLast && (
+                        <span
+                          className={`absolute left-[9px] top-5 bottom-0 w-px ${
+                            st.status === 'done' ? 'bg-indigo-400/70' : 'bg-neutral-700'
+                          }`}
+                        />
+                      )}
+                      <span
+                        className={`relative z-10 mt-0.5 w-[19px] h-[19px] shrink-0 rounded-full flex items-center justify-center border ${
+                          st.status === 'done'
+                            ? 'bg-indigo-500 border-indigo-400 text-white'
+                            : st.status === 'current'
+                            ? 'bg-neutral-950 border-amber-400 ring-2 ring-amber-400/30'
+                            : 'bg-neutral-950 border-neutral-700'
+                        }`}
+                      >
+                        {st.status === 'done' && <Check className="w-3 h-3" />}
+                        {st.status === 'current' && <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold flex flex-wrap items-baseline gap-x-2">
+                          <span
+                            className={
+                              st.status === 'done'
+                                ? 'text-white'
+                                : st.status === 'current'
+                                ? 'text-amber-300'
+                                : 'text-neutral-500'
+                            }
+                          >
+                            {st.label}
+                          </span>
+                          {st.date && <span className="text-[10px] font-mono text-neutral-400">{st.date}</span>}
+                        </p>
+                        {st.note && <p className="text-[11px] text-neutral-400 leading-snug mt-0.5">{st.note}</p>}
+                        {st.sources && st.sources.length > 0 && (
+                          <p className="text-[10px] text-neutral-500 mt-0.5 flex flex-wrap gap-x-2">
+                            <span>Kaynak:</span>
+                            {st.sources.map((src, j) => (
+                              <a
+                                key={j}
+                                href={src.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-neutral-600 hover:text-neutral-300"
+                              >
+                                {src.label}
+                              </a>
+                            ))}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+              {line.targetYear && (
+                <p className="text-[11px] text-neutral-400 mt-3 pt-2 border-t border-neutral-800">
+                  Hedef açılış <span className="font-mono font-bold text-white">{line.targetYear}</span>
+                  {line.targetSource && <span className="text-neutral-500"> • {line.targetSource}</span>}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Proje müellifi */}
+          {line.designer && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-3.5">
+              <div className="flex items-center gap-1.5 text-xs text-neutral-400 mb-1.5">
+                <DraftingCompass className="w-3.5 h-3.5" />
+                <span>Proje müellifi</span>
+              </div>
+              <p className="text-sm font-semibold text-white">{line.designer}</p>
+              {line.designerSources && line.designerSources.length > 0 && (
+                <p className="text-[10px] text-neutral-500 mt-1 flex flex-wrap gap-x-2">
+                  <span>Kaynak:</span>
+                  {line.designerSources.map((src, j) => (
+                    <a key={j} href={src.url} target="_blank" rel="noopener noreferrer" className="underline decoration-neutral-600 hover:text-neutral-300">
+                      {src.label}
+                    </a>
+                  ))}
+                </p>
               )}
             </div>
           )}
