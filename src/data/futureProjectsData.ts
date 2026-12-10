@@ -1909,8 +1909,8 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     ],
   },
   {
-    id: 'proj-m17-vezneciler-fenertepe',
-    code: 'M17',
+    id: 'proj-m-vezneciler-fenertepe',
+    code: 'M',
     name: 'Vezneciler - Sultangazi - Fenertepe Metrosu',
     shortName: 'Vezneciler–Fenertepe',
     category: 'project',
@@ -1977,7 +1977,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       },
       {
         date: '22 Ekim 2026',
-        text: 'İBB\'nin planlanan metro hatları listesinde “M17 Vezneciler – Fenertepe” olarak 23,7 km ve 17 istasyonla yer aldı.',
+        text: 'İBB\'nin planlanan metro hatları listesinde “Vezneciler – Fenertepe” olarak 23,7 km ve 17 istasyonla yer aldı.',
         sources: [{ label: 'Karar (22.10.2026)', url: 'https://www.karar.com/sehir-haberleri/istanbulda-hangi-metro-hatlari-acilacak-istanbul-yeni-yapilacak-metro-2079929' }],
       },
     ],
