@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from './types';
 import { INITIAL_SAMPLE_LAYERS } from './data/sampleLayers';
 import { EarthMap } from './components/EarthMap';
@@ -10,6 +10,9 @@ import { ConstructionLinesModal } from './components/ConstructionLinesModal';
 import { ConstructionLineDetailsPanel } from './components/ConstructionLineDetailsPanel';
 import { UNDER_CONSTRUCTION_LINES, PLANNED_PROJECT_LINES, FutureProjectLine } from './data/futureProjectsData';
 import { LineDetail, getLineDetail } from './data/linesData';
+import { getLayerOperator } from './utils/lineStats';
+
+export type OperatorFilter = 'all' | 'İBB' | 'UAB';
 
 export default function App() {
   // Layers state containing Istanbul and Türkiye historical time series
@@ -26,6 +29,13 @@ export default function App() {
 
   // Base map imagery style: 'hybrid' (satellite with district borders & labels), 'satellite', or 'night'
   const [baseMapStyle, setBaseMapStyle] = useState<BaseMapStyle>('hybrid');
+
+  // Ana sayfa işletmeci filtresi: tüm hatlar, yalnız İBB ya da yalnız UAB işletmesindeki hatlar
+  const [operatorFilter, setOperatorFilter] = useState<OperatorFilter>('all');
+  const visibleLayers = useMemo(
+    () => (operatorFilter === 'all' ? layers : layers.filter((l) => getLayerOperator(l) === operatorFilter)),
+    [layers, operatorFilter]
+  );
 
   // Selected feature for station inspection on click
   const [selectedFeature, setSelectedFeature] = useState<any | null>(null);
@@ -142,7 +152,9 @@ export default function App() {
         {/* Map View Area */}
         <div className="relative flex-1 h-full overflow-hidden min-w-0">
           <EarthMap
-            layers={layers}
+            layers={visibleLayers}
+            operatorFilter={operatorFilter}
+            onChangeOperatorFilter={setOperatorFilter}
             currentDate={currentDate}
             filterMode={filterMode}
             baseMapStyle={baseMapStyle}

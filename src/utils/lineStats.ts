@@ -75,6 +75,32 @@ export function getLayerAuthority(layer: KmlLayerItem): LineAuthority {
   return 'Metro İstanbul';
 }
 
+export type LineOperator = 'İBB' | 'UAB';
+
+/**
+ * Hattı İŞLETEN kurum (yapan kurumdan farklı olabilir: ör. M3 ve M4'ün UAB'nin yaptığı
+ * uzatmaları da Metro İstanbul tarafından işletilir).
+ * - UAB: Marmaray (B1) ve M11 — TCDD Taşımacılık işletir.
+ *   Kaynak: https://en.wikipedia.org/wiki/Istanbul_Metro (M11 dışındaki metro hatlarını Metro İstanbul işletir),
+ *   https://www.railwaygazette.com/metro/automated-metro-to-istanbul-airport-opens/63425.article
+ * - İBB: diğer tüm hatlar (Metro İstanbul; F2 ve T2 İETT).
+ */
+export function getLayerOperator(layer: KmlLayerItem): LineOperator {
+  const id = layer.id.toLowerCase();
+  const name = layer.name.toLowerCase();
+  const category = (layer.category || '').toLowerCase();
+  if (
+    id.includes('marmaray') ||
+    category.includes('marmaray') ||
+    name.includes('marmaray') ||
+    id.includes('-m11-') ||
+    category.startsWith('m11')
+  ) {
+    return 'UAB';
+  }
+  return 'İBB';
+}
+
 export interface NetworkStats {
   totalKm: number;
   uabKm: number;
