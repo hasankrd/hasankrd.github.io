@@ -273,6 +273,10 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     const fg = L.featureGroup().addTo(map);
     geoJsonGroupRef.current = fg;
 
+    // Seçili inşaat/proje hattı diğer hatların üstünde çizilsin diye ayrı bir katman (pane)
+    const constructionPane = map.createPane('constructionPane');
+    constructionPane.style.zIndex = '450';
+
     // Feature group for selected construction line overlay
     const constrFg = L.featureGroup().addTo(map);
     constructionGroupRef.current = constrFg;
@@ -683,20 +687,47 @@ export const EarthMap: React.FC<EarthMapProps> = ({
 
     if (latLngs.length === 0) return;
 
-    // Glowing casing under-stroke for high visibility
+    // Parlama: hattın arkasında bulanık, yavaşça nabız gibi atan geniş bir hale
     L.polyline(latLngs, {
+      pane: 'constructionPane',
       color: selectedConstructionLine.color,
-      weight: 12,
-      opacity: 0.35,
+      weight: 26,
+      opacity: 0.55,
       lineCap: 'round',
       lineJoin: 'round',
+      interactive: false,
+      className: 'construction-glow',
+    }).addTo(group);
+
+    // İkinci, daha sıkı parlama katmanı
+    L.polyline(latLngs, {
+      pane: 'constructionPane',
+      color: selectedConstructionLine.color,
+      weight: 14,
+      opacity: 0.5,
+      lineCap: 'round',
+      lineJoin: 'round',
+      interactive: false,
+      className: 'construction-glow-inner',
+    }).addTo(group);
+
+    // Koyu kontur: hattı alttaki uydu görüntüsünden ve diğer hatlardan ayırır
+    L.polyline(latLngs, {
+      pane: 'constructionPane',
+      color: '#0a0a0a',
+      weight: 10,
+      opacity: 0.75,
+      lineCap: 'round',
+      lineJoin: 'round',
+      interactive: false,
     }).addTo(group);
 
     // Main dashed construction track
     const mainLine = L.polyline(latLngs, {
+      pane: 'constructionPane',
       color: selectedConstructionLine.color,
       weight: 6,
-      opacity: 0.95,
+      opacity: 1,
       dashArray: '10, 6',
       lineCap: 'round',
       lineJoin: 'round',
@@ -705,6 +736,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
 
     // Wide transparent touch buffer for effortless touch target on mobile
     const touchBuffer = L.polyline(latLngs, {
+      pane: 'constructionPane',
       color: 'transparent',
       weight: 24,
       opacity: 0.001,
@@ -795,14 +827,43 @@ export const EarthMap: React.FC<EarthMapProps> = ({
       });
     }
 
-    // Smoothly fly map to center the construction line
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-    mapInstanceRef.current.fitBounds(mainLine.getBounds(), {
-      padding: isMobile ? [32, 32] : [80, 80],
-      maxZoom: 15,
-      animate: true,
-      duration: 1.0,
-    });
+    // Hattı, üstteki bilgi şeridi ve sağdaki (mobilde alttaki) detay paneli tarafından
+    // örtülmeyen görünür alanın ortasına sığdır.
+    const map = mapInstanceRef.current;
+    const bounds = mainLine.getBounds();
+    const fitToVisibleArea = () => {
+      const size = map.getSize();
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+      const margin = isMobile ? 24 : 48;
+      const topBanner = isMobile ? 64 : 80;
+      let paddingTopLeft: L.PointExpression;
+      let paddingBottomRight: L.PointExpression;
+      if (isMobile) {
+        // Mobilde detay paneli alttan açılır (en fazla ekranın %85'i); hattı üst kısma yerleştir.
+        const bottomSheet = Math.min(size.y * 0.55, Math.max(size.y - topBanner - 160, 0));
+        paddingTopLeft = [margin, topBanner];
+        paddingBottomRight = [margin, bottomSheet + margin];
+      } else {
+        // Masaüstünde detay paneli sağda (lg: 460px, sm–md: 448px) + 16px kenar boşluğu.
+        const panelWidth = window.innerWidth >= 1024 ? 460 : 448;
+        const rightCover = Math.min(panelWidth + 16 + margin, Math.max(size.x - 320, margin));
+        paddingTopLeft = [margin, topBanner];
+        paddingBottomRight = [rightCover, margin];
+      }
+      map.fitBounds(bounds, {
+        paddingTopLeft,
+        paddingBottomRight,
+        maxZoom: 15,
+        animate: true,
+        duration: 1.0,
+      });
+    };
+    // Sol liste açılırken harita yeniden boyutlanabilir; boyut oturduktan sonra sığdır.
+    const fitTimer = window.setTimeout(() => {
+      map.invalidateSize();
+      fitToVisibleArea();
+    }, 60);
+    return () => window.clearTimeout(fitTimer);
   }, [selectedConstructionLine]);
 
   // Zoom controls

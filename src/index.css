@@ -190,6 +190,24 @@ input[type="range"]::-moz-range-thumb {
   filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
 }
 
+/* Seçili inşaat/proje hattının arkasındaki parlama */
+.construction-glow {
+  filter: blur(7px);
+  animation: construction-glow-pulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.construction-glow-inner {
+  filter: blur(2.5px);
+  pointer-events: none;
+}
+@keyframes construction-glow-pulse {
+  0%, 100% { stroke-opacity: 0.35; }
+  50% { stroke-opacity: 0.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .construction-glow { animation: none; }
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
