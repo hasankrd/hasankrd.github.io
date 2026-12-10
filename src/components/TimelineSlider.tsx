@@ -171,9 +171,18 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
 
   // Shaded period on the rail: first event → today
   const lineSpan = useMemo(() => {
-    if (lineEvents.length === 0) return null;
-    const first = lineEvents[0].percent;
+    const firstOpening = lineEvents.find((e) => e.kind === 'opening');
+    if (!firstOpening) return null;
+    const first = firstOpening.percent;
     return { left: first, width: 100 - first };
+  }, [lineEvents]);
+
+  // Construction period on the rail: construction start → first opening
+  const constructionSpan = useMemo(() => {
+    const start = lineEvents.find((e) => e.kind === 'construction-start');
+    const firstOpening = lineEvents.find((e) => e.kind === 'opening');
+    if (!start || !firstOpening || firstOpening.percent <= start.percent) return null;
+    return { left: start.percent, width: firstOpening.percent - start.percent };
   }, [lineEvents]);
 
   // Mayor segments drawn above the timeline rail (same scale as the slider)
@@ -280,6 +289,21 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           }`}
           style={selectedLine ? { borderColor: selectedLine.color } : undefined}
         >
+          {selectedLine && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setSelectedLineCode('');
+              }}
+              title="Hat seçimini temizle"
+              aria-label="Hat seçimini temizle"
+              className="absolute top-1 right-1 p-0.5 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-700 cursor-pointer"
+            >
+              <X className="w-3 h-3" />
+            </button>
+          )}
           <Route className="w-5 h-5 shrink-0" style={{ color: selectedLine?.color ?? '#6ee7b7' }} />
           <span className="text-[10.5px] font-semibold leading-tight text-center text-emerald-200">Hat Seç</span>
           <select
@@ -619,6 +643,17 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   </option>
                 ))}
               </select>
+              {selectedLine && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedLineCode('')}
+                  title="Hat seçimini temizle"
+                  aria-label="Hat seçimini temizle"
+                  className="p-1.5 rounded-lg bg-neutral-800/90 border border-neutral-700 text-neutral-400 hover:text-white cursor-pointer min-h-[32px]"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             {/* Belediye Başkanlarını Göster (left of the rail) */}
               <button
                 type="button"
@@ -757,15 +792,23 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                     style={{ left: `${lineSpan.left}%`, width: `${lineSpan.width}%`, backgroundColor: selectedLine.color }}
                   />
                 )}
+                {selectedLine && constructionSpan && (
+                  <div
+                    className="absolute h-2.5 rounded-lg pointer-events-none z-[25] opacity-60"
+                    style={{
+                      left: `${constructionSpan.left}%`,
+                      width: `${constructionSpan.width}%`,
+                      backgroundImage: `repeating-linear-gradient(135deg, ${selectedLine.color} 0 3px, transparent 3px 7px)`,
+                    }}
+                  />
+                )}
                 {selectedLine && (
                   <div className="absolute inset-x-0 h-2.5 pointer-events-none z-30">
                     {lineEvents.map((ev, i) => {
-                      const isFirst = i === 0;
+                      const isFirst = lineEvents.findIndex((e) => e.kind === 'opening') === i;
                       const kindLabel =
                         ev.kind === 'construction-start'
                           ? 'İnşaat başlangıcı'
-                          : ev.kind === 'tender'
-                          ? 'İhale'
                           : ev.kind === 'other'
                           ? 'Gelişme'
                           : isFirst

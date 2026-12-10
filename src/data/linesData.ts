@@ -13,7 +13,7 @@ export interface LineVehicleInfo {
   imageUrl?: string;
 }
 
-export type LineMilestoneKind = 'tender' | 'construction-start' | 'opening' | 'other';
+export type LineMilestoneKind = 'construction-start' | 'opening' | 'other';
 
 export interface LineMilestone {
   date: string;
@@ -260,6 +260,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Seyrantepe (Şube Hattı)', isInterchange: true, transfers: ['F3', 'Ali Sami Yen Spor Kompleksi'] },
     ],
     milestones: [
+      { date: '19 Ağustos 1992', year: 1992, month: 8, kind: 'construction-start', title: 'Temel atıldı, inşaat başladı', description: 'Taksim – 4. Levent metrosunun temeli atılarak inşaata başlandı.', sourceUrl: 'https://www.wikiwand.com/en/articles/M2_(Istanbul_Metro)' },
       { date: '16 Eylül 2000', year: 2000, month: 9, title: 'Taksim – 4. Levent Açılışı', description: 'Hattın ilk etabı 6 istasyonla Taksim ile 4. Levent arasında hizmete açıldı.', lengthKm: 8.5 },
       { date: '30 Ocak 2009', year: 2009, month: 1, title: 'Şişhane ve Atatürk Oto Sanayi', description: 'Kuzeyde Atatürk Oto Sanayi, güneyde Şişhane istasyonları açıldı.', lengthKm: 5.6 },
       { date: '11 Kasım 2010', year: 2010, month: 11, title: 'Seyrantepe Şubesi', description: 'Sanayi Mahallesi – Seyrantepe şube hattı hizmete girdi.', lengthKm: 1.5 },
@@ -408,6 +409,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Sabiha Gökçen Havalimanı' },
     ],
     milestones: [
+      { date: '29 Ocak 2005', year: 2005, month: 1, kind: 'construction-start', title: 'Temel atma töreni', description: 'Kadıköy – Kartal metrosunun temel atma töreni yapıldı.', sourceUrl: 'https://www.takvim.com.tr/Guncel/2013/08/20/ilklerin-projesi' },
       { date: '17 Ağustos 2012', year: 2012, month: 8, title: 'Kadıköy – Kartal Açılışı', description: 'Anadolu Yakası’nın ilk metrosu olarak 16 istasyonla açıldı.', lengthKm: 21.7 },
       { date: '29 Ekim 2013', year: 2013, month: 10, title: 'Ayrılık Çeşmesi Marmaray Bağlantısı', description: 'Marmaray tüp geçişiyle doğrudan aktarma sağlandı.' },
       { date: '10 Ekim 2016', year: 2016, month: 10, title: 'Tavşantepe Uzatması', description: 'Kartal – Tavşantepe kesimi açıldı.', lengthKm: 4.4 },
@@ -483,6 +485,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Samandıra Merkez' },
     ],
     milestones: [
+      { date: '20 Mart 2012', year: 2012, month: 3, kind: 'construction-start', title: 'Yer teslimi, inşaat başladı', description: 'Yer teslimiyle yapıma başlandı; resmi temel atma töreni 6 Haziran 2012’de yapıldı.', sourceUrl: 'https://www.cnnturk.com/turkiye/uskudar-umraniye-cekmekoy-sancaktepe-metrosu-ne-zaman-aciliyor-710832' },
       { date: '15 Aralık 2017', year: 2017, month: 12, title: 'Üsküdar – Yamanevler Açılışı', description: 'Türkiye’nin ilk sürücüsüz metrosu olarak 9 istasyonla hizmete girdi.', lengthKm: 10.5 },
       { date: '21 Ekim 2018', year: 2018, month: 10, title: 'Yamanevler – Çekmeköy Açılışı', description: 'Hat Çekmeköy’e ulaştı.', lengthKm: 9.5 },
       { date: '16 Mart 2024', year: 2024, month: 3, title: 'Çekmeköy – Samandıra Merkez Etabı', description: 'Sancaktepe ve Samandıra Merkez uzatması hizmete alındı.', lengthKm: 6.5 },
@@ -538,6 +541,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Boğaziçi Üniversitesi - Hisarüstü', isInterchange: true, transfers: ['F4'] },
     ],
     milestones: [
+      { date: '3 Ocak 2013', year: 2013, month: 1, kind: 'construction-start', title: 'İnşaat başladı', description: 'Levent – Hisarüstü metrosunun inşaatına başlandı.', sourceUrl: 'https://www.railwayturkey.com/levent-hisar252st252-metrosu-a231ildi/' },
       { date: '19 Nisan 2015', year: 2015, month: 4, title: 'Hattın Tamamının Açılışı', description: 'Levent ile Hisarüstü arasındaki 3.3 km’lik mini metro hattı hizmete girdi.', lengthKm: 3.3 },
       { date: '28 Ekim 2022', year: 2022, month: 10, title: 'F4 Aşiyan Bağlantısı', description: 'Hisarüstü istasyonundan F4 Füniküleri ile Boğaz sahiline bağlantı sağlandı.' },
     ],
@@ -607,6 +611,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Mahmutbey', isInterchange: true, transfers: ['M3'] },
     ],
     milestones: [
+      { date: '9 Şubat 2014', year: 2014, month: 2, kind: 'construction-start', title: 'Temel atma töreni', description: 'Mecidiyeköy – Mahmutbey metrosunun temel atma töreni Alibeyköy’de yapıldı.', sourceUrl: 'https://www.yeniakit.com.tr/haber/baykal-kaseti-de-o-yapinin-isi-10848.html' },
       { date: '28 Ekim 2020', year: 2020, month: 10, title: 'Mecidiyeköy – Mahmutbey Açılışı', description: 'Hattın ilk etabı 15 istasyonla hizmete girdi.', lengthKm: 18.0 },
       { date: '2 Ocak 2023', year: 2023, month: 1, title: 'Yıldız ve Fulya İstasyonları Açılışı', description: 'Beşiktaş Yıldız uzatması açıldı.', lengthKm: 2.0 },
     ],
@@ -671,6 +676,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Parseller' },
     ],
     milestones: [
+      { date: '26 Şubat 2016', year: 2016, month: 2, kind: 'construction-start', title: 'İnşaat başladı', description: 'Dudullu – Bostancı metrosunun yapımına başlandı.', sourceUrl: 'https://www.gazetebirlik.com/istanbul-haberleri/metro-icin-rekabet-yok/45599' },
       { date: '6 Ocak 2023', year: 2023, month: 1, title: 'Hattın Tamamının Açılışı', description: 'Bostancı ile Parseller arasındaki 14.3 km’lik sürücüsüz hat hizmete girdi.', lengthKm: 14.3 },
     ],
     description:
@@ -734,6 +740,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Olimpiyat', isInterchange: true, transfers: ['M3'] },
     ],
     milestones: [
+      { date: '15 Şubat 2016', year: 2016, month: 2, kind: 'construction-start', title: 'İnşaat başladı', description: 'Ataköy – İkitelli metrosunda yapım çalışmaları başladı.', sourceUrl: 'https://www.dogrula.org/ekipten/istanbulda-hangi-metro-projesi-ne-zaman-baslatildi/' },
       { date: '29 Mayıs 2021', year: 2021, month: 5, title: 'İkitelli Sanayi – Bahariye Açılışı', description: 'Hattın ilk etabı hizmete girdi.', lengthKm: 2.1 },
       { date: '18 Mart 2024', year: 2024, month: 3, title: 'Ataköy – Bahariye Etabı Açılışı', description: 'Ataköy sahiline kadar uzatılan hat Marmaray ve M1A ile birleşti.', lengthKm: 13.4 },
     ],
@@ -796,6 +803,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Arnavutköy Hastane' },
     ],
     milestones: [
+      { date: '9 Aralık 2016', year: 2016, month: 12, kind: 'construction-start', title: 'Yer teslimi, inşaat başladı', description: 'Gayrettepe – İstanbul Havalimanı metrosunda yer teslimiyle işlere başlandı.', sourceUrl: 'https://www.aa.com.tr/tr/gundem/istanbulun-3-yeni-metro-hattina-kavusmasi-icin-geri-sayim/2643928' },
       { date: '22 Ocak 2023', year: 2023, month: 1, title: 'Kâğıthane – Kargo Terminali Açılışı', description: 'Hattın ilk etabı 34 km olarak açıldı.', lengthKm: 34.0 },
       { date: '29 Ocak 2024', year: 2024, month: 1, title: 'Gayrettepe Uzatması', description: 'Gayrettepe istasyonu açılarak M2 ve Metrobüs entegrasyonu sağlandı.', lengthKm: 3.5 },
       { date: '19 Mart 2024', year: 2024, month: 3, title: 'Arnavutköy Hastane Etabı', description: 'Havalimanından Arnavutköy Hastane istasyonuna kadar olan kesim açıldı.', lengthKm: 14.0 },
@@ -891,6 +899,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Gebze', isInterchange: true, transfers: ['YHT'] },
     ],
     milestones: [
+      { date: '9 Mayıs 2004', year: 2004, month: 5, kind: 'construction-start', title: 'Temel atma töreni', description: 'Marmaray projesinin temeli atılarak inşaata başlandı.', sourceUrl: 'https://isgweb.azurewebsites.net/passengers-and-visitors/transport-and-parking/transportation/rail-transport/marmaray-project' },
       { date: '29 Ekim 2013', year: 2013, month: 10, title: 'Boğaz Tüp Tüneli Açılışı (Yüzyılın Projesi)', description: 'Kazlıçeşme – Ayrılık Çeşmesi arasındaki batırma tüp tünel açıldı.', lengthKm: 13.6 },
       { date: '12 Mart 2019', year: 2019, month: 3, title: 'Halkalı – Gebze Kesintisiz Açılışı', description: 'Tüm yüzey banliyö hatları modernize edilerek kesintisiz 76.6 km açıldı.', lengthKm: 63.0 },
     ],
@@ -1112,6 +1121,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Alibeyköy Cep Otogarı' },
     ],
     milestones: [
+      { date: '9 Kasım 2016', year: 2016, month: 11, kind: 'construction-start', title: 'İnşaat başladı', description: 'Eminönü – Alibeyköy tramvay hattının inşaatına başlandı.', sourceUrl: 'https://www.dogrula.org/ekipten/istanbulda-hangi-metro-projesi-ne-zaman-baslatildi/' },
       { date: '1 Ocak 2021', year: 2021, month: 1, title: 'Cibali – Alibeyköy Cep Otogarı Açılışı', description: 'Hattın ilk etabı 12 istasyonla hizmete girdi.', lengthKm: 8.8 },
       { date: '30 Ağustos 2023', year: 2023, month: 8, title: 'Eminönü Uzatması Açılışı', description: 'Eminönü Meydanı ve Küçükpazar istasyonları açılarak M2 ve T1 aktarması tamamlandı.', lengthKm: 1.3 },
     ],
@@ -1272,6 +1282,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Beyoğlu', isInterchange: true, transfers: ['M2', 'T2'] },
     ],
     milestones: [
+      { date: '30 Haziran 1871', year: 1871, month: 6, kind: 'construction-start', title: 'İnşaat başladı', description: 'Karaköy – Beyoğlu Tünel’inin inşaat çalışmaları başladı.', sourceUrl: 'https://iett.istanbul/icerik/Tunnel' },
       { date: '17 Ocak 1875', year: 1875, month: 1, title: 'Tarihi Tünel Açılışı', description: 'Londra’dan sonra dünyanın 2. yeraltı demiryolu olarak Osmanlı İmparatorluğu döneminde açıldı.', lengthKm: 0.57 },
       { date: '1971', year: 1971, month: 1, title: 'Elektrikli Sisteme Geçiş', description: 'Buharlı sistemden modern elektrikli tahrikli çelik halat sistemine dönüştürüldü.' },
     ],
@@ -1375,6 +1386,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { name: 'Aşiyan', isInterchange: true, transfers: ['Şehir Hatları'] },
     ],
     milestones: [
+      { date: '21 Haziran 2017', year: 2017, month: 6, kind: 'construction-start', title: 'Yer teslimi, inşaat başladı', description: 'Rumelihisarüstü – Aşiyan füniküler hattının yapımına yer teslimiyle başlandı.', sourceUrl: 'https://medyascope.tv/2022/10/18/ibb-rumelihisarustu-asiyan-funikulerini-28-ekimde-hizmete-acacak/' },
       { date: '28 Ekim 2022', year: 2022, month: 10, title: 'Hattın Açılışı', description: 'Hisarüstü ile Aşiyan Sahili arasındaki yeraltı füniküleri açıldı.', lengthKm: 0.8 },
     ],
     description:
