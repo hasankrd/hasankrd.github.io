@@ -18,6 +18,8 @@ export interface MayorTerm {
   name: string;
   shortName: string;
   party: string;
+  /** Partinin tam adı (detay kartında gösterilir) */
+  partyFull: string;
   /** Vekil / atanmış başkan ise true */
   acting?: boolean;
   role?: string;
@@ -39,6 +41,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Bedrettin Dalan',
     shortName: 'Dalan',
     party: 'ANAP',
+    partyFull: 'Anavatan Partisi',
     start: { year: 1984, month: 3, day: 26 },
     end: { year: 1989, month: 3, day: 28 },
     color: '#64748b',
@@ -49,6 +52,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Nurettin Sözen',
     shortName: 'Sözen',
     party: 'SHP',
+    partyFull: 'Sosyaldemokrat Halkçı Parti',
     start: { year: 1989, month: 3, day: 28 },
     end: { year: 1994, month: 3, day: 27 },
     color: '#0ea5e9',
@@ -62,6 +66,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Recep Tayyip Erdoğan',
     shortName: 'Erdoğan',
     party: 'RP / FP',
+    partyFull: 'Refah Partisi / Fazilet Partisi',
     start: { year: 1994, month: 3, day: 27 },
     end: { year: 1998, month: 11, day: 6 },
     color: '#8b5cf6',
@@ -72,6 +77,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Ali Müfit Gürtuna',
     shortName: 'Gürtuna',
     party: 'FP',
+    partyFull: 'Fazilet Partisi',
     start: { year: 1998, month: 11, day: 12 },
     end: { year: 2004, month: 4, day: 1 },
     color: '#14b8a6',
@@ -85,6 +91,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Kadir Topbaş',
     shortName: 'Topbaş',
     party: 'AK Parti',
+    partyFull: 'Adalet ve Kalkınma Partisi',
     start: { year: 2004, month: 4, day: 1 },
     end: { year: 2017, month: 9, day: 22 },
     color: '#f59e0b',
@@ -102,6 +109,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Mevlüt Uysal',
     shortName: 'Uysal',
     party: 'AK Parti',
+    partyFull: 'Adalet ve Kalkınma Partisi',
     start: { year: 2017, month: 9, day: 28 },
     end: { year: 2019, month: 4, day: 17 },
     color: '#f97316',
@@ -112,6 +120,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Ekrem İmamoğlu',
     shortName: 'İmamoğlu',
     party: 'CHP',
+    partyFull: 'Cumhuriyet Halk Partisi',
     start: { year: 2019, month: 4, day: 17 },
     end: { year: 2019, month: 5, day: 6 },
     color: '#ef4444',
@@ -122,6 +131,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Ali Yerlikaya',
     shortName: 'Yerlikaya',
     party: 'Bağımsız',
+    partyFull: 'Bağımsız',
     acting: true,
     role: 'İstanbul Valisi, başkanvekili olarak atandı',
     start: { year: 2019, month: 5, day: 7 },
@@ -137,6 +147,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Ekrem İmamoğlu',
     shortName: 'İmamoğlu',
     party: 'CHP',
+    partyFull: 'Cumhuriyet Halk Partisi',
     start: { year: 2019, month: 6, day: 27 },
     end: { year: 2025, month: 3, day: 23 },
     color: '#ef4444',
@@ -150,6 +161,7 @@ export const ISTANBUL_MAYORS: MayorTerm[] = [
     name: 'Nuri Aslan',
     shortName: 'Aslan',
     party: 'CHP',
+    partyFull: 'Cumhuriyet Halk Partisi',
     acting: true,
     role: 'Başkanvekili (İBB Meclisi tarafından seçildi)',
     start: { year: 2025, month: 3, day: 26 },

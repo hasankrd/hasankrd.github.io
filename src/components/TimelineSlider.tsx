@@ -569,7 +569,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                         <span className="text-sm font-bold text-white">{selectedMayor.name}</span>
                       </div>
                       <div className="mt-1 text-[11px] text-neutral-300">
-                        {selectedMayor.party}
+                        {selectedMayor.partyFull}
                         {selectedMayor.role ? ` · ${selectedMayor.role}` : ''}
                       </div>
                       <div className="mt-1 text-[11px] font-mono text-cyan-300">
@@ -607,7 +607,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                           type="button"
                           key={m.id}
                           onClick={() => setSelectedMayorId(selectedMayorId === m.id ? null : m.id)}
-                          title={`${m.name} (${m.party}${m.acting ? ', vekil' : ''}) · ${formatMayorDay(m.start)} – ${m.end ? formatMayorDay(m.end) : 'Görevde'}`}
+                          title={`${m.name} (${m.partyFull}${m.acting ? ', vekil' : ''}) · ${formatMayorDay(m.start)} – ${m.end ? formatMayorDay(m.end) : 'Görevde'}`}
                           style={{
                             left: `${seg.left}%`,
                             width: `${seg.width}%`,
