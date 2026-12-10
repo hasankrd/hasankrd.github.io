@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import {
   MONTH_NAMES_FULL,
@@ -211,7 +212,29 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
 
   return (
     <div className="w-full bg-neutral-900/98 backdrop-blur-xl border-t border-neutral-800 shadow-2xl px-2.5 py-2 sm:px-6 sm:py-3 short:py-1.5 short:pl-[max(1rem,env(safe-area-inset-left))] short:pr-[max(1rem,env(safe-area-inset-right))] z-40 transition-all select-none pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] short:pb-[max(0.375rem,env(safe-area-inset-bottom,0px))]">
-      <div className="max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1">
+      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[84px]">
+        {/* Belediye Başkanları toggle (desktop): own column at the far left */}
+        <button
+          type="button"
+          onClick={() => {
+          setShowMayors((v) => !v);
+          setSelectedMayorId(null);
+        }}
+          title="İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster / gizle"
+          aria-pressed={showMayors}
+          className={`hidden sm:flex absolute left-0 top-0 bottom-0 w-[72px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+            showMayors
+              ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
+              : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
+          }`}
+        >
+          <Landmark className="w-5 h-5 shrink-0" />
+          <span>Belediye Başkanları</span>
+          <span className={`text-[9px] font-bold uppercase tracking-wider ${showMayors ? 'text-white/90' : 'text-rose-400/80'}`}>
+            {showMayors ? 'Gizle' : 'Göster'}
+          </span>
+        </button>
+
         {/* If Mobile Collapsed: Show minimal slim bar */}
         {isMobileCollapsed ? (
           <div className="flex sm:hidden short:flex items-center justify-between gap-1.5 py-0.5">
@@ -506,7 +529,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               }}
               title="Seçili tarihte görevde olan İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster"
               aria-pressed={showMayors}
-              className={`self-start sm:self-center flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all active:scale-95 shadow-sm cursor-pointer shrink-0 sm:max-w-[130px] sm:text-left leading-tight min-h-[32px] sm:min-h-[38px] ${
+              className={`sm:hidden self-start flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] ${
                 showMayors
                   ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
                   : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
@@ -518,12 +541,11 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
 
             {/* Continuous Range Track & Year Markers */}
             <div className="relative flex-1 min-w-0 pt-0.5 pb-1 px-3 sm:px-0">
-              {/* Mayors band above the rail */}
-              {showMayors && (
-                <div className="relative w-full mb-1">
-                  {/* Selected mayor info card */}
-                  {selectedMayor && (
-                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-[min(320px,90vw)] rounded-xl bg-neutral-950 border border-neutral-700 shadow-2xl p-3 z-40 text-left">
+              {/* Selected mayor info card */}
+                  {selectedMayor &&
+                    createPortal(
+                    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]" onClick={() => setSelectedMayorId(null)}>
+                    <div onClick={(e) => e.stopPropagation()} className="relative w-[min(360px,92vw)] max-h-[80vh] overflow-y-auto rounded-2xl bg-neutral-950/98 border border-neutral-700 shadow-2xl p-4 text-left select-text">
                       <button
                         type="button"
                         onClick={() => setSelectedMayorId(null)}
@@ -551,16 +573,21 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                             href={src.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 hover:underline"
+                            className="flex items-start gap-1 text-[11px] text-sky-400 hover:text-sky-300 hover:underline"
                           >
-                            <ExternalLink className="w-3 h-3 shrink-0" />
-                            <span className="truncate">{src.label}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0 mt-0.5" />
+                            <span>{src.label}</span>
                           </a>
                         ))}
                       </div>
                     </div>
+                    </div>,
+                    document.body
                   )}
 
+              {/* Mayors band above the rail */}
+              {showMayors && (
+                <div className="relative w-full mb-1">
                   <div className="relative w-full h-5 sm:h-6 rounded-md bg-neutral-950/70 border border-neutral-800 overflow-hidden">
                     {mayorSegments.map((seg) => {
                       const m = seg.mayor;
