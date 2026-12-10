@@ -1982,7 +1982,11 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       },
     ],
     routeSource: {
-      text: 'İstasyon konumları ve güzergah iki proje haritası görselinden yaklaşık olarak çıkarıldı: Vezneciler–Mescid-i Selam arası Vezneciler–Sultangazi hat haritasından, Mescid-i Selam–Fenertepe arası Fenertepe uzatmasını gösteren İBB görselinden. Görseller mevcut istasyonlara (M2 Vezneciler, T4 Edirnekapı ve Cebeci, M7 Yenimahalle) göre konumlandırıldı; konumlarda birkaç yüz metrelik sapma olabilir. Habibler istasyonunun konumu bilinmiyor.',
+      text: 'Vezneciler–Mescid-i Selam arasındaki güzergah ve istasyon konumları Metro İstanbul\'un proje halindeki hatlar sayfasındaki hat haritasından, Mescid-i Selam–Fenertepe uzatması İBB Raylı Sistemler Dairesi Başkanlığı\'nın 3 Mayıs 2023\'te X\'te paylaştığı görselden alınmıştır. Haritalar mevcut istasyonlara (M2 Vezneciler, T4 Edirnekapı ve Cebeci, M7 Yenimahalle) göre konumlandırıldığı için konumlar yaklaşıktır. Habibler istasyonunun konumu bu kaynaklarda gösterilmediğinden haritada yer almıyor.',
+      sources: [
+        { label: 'Metro İstanbul – Proje Halindeki Hatlar', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=16' },
+        { label: 'İBB Raylı Sistemler Dairesi Başkanlığı (X, 03.05.2023)', url: 'https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3' },
+      ],
     },
     coordinates: [
       [28.959701, 41.012253],
