@@ -328,10 +328,43 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                       {/* Cumulative Total at Year End & Quick Jump Button */}
                       <div className="flex items-center gap-2">
                         <div className="text-right text-[11px] text-neutral-400 hidden sm:block">
-                          <span>Yıl Sonu Kümülatif Ağ: </span>
-                          <span className="font-bold text-white font-mono">
-                            {record.cumulativeTotalKm.toFixed(1)} km
-                          </span>
+                          <div>
+                            <span>Yıl Sonu Kümülatif Ağ: </span>
+                            <span className="font-bold text-white font-mono">
+                              {record.cumulativeTotalKm.toFixed(1)} km
+                            </span>
+                          </div>
+                          <div className="mt-0.5 flex items-center justify-end gap-2 font-mono text-[10.5px]">
+                            <span
+                              className="flex items-center gap-1"
+                              title="Metro İstanbul (İBB) yıl sonu kümülatif"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                              <span className="text-emerald-400 font-semibold">
+                                İBB {record.cumulativeMetroIstanbulKm.toFixed(1)} km
+                              </span>
+                              {record.cumulativeTotalKm > 0 && (
+                                <span className="text-neutral-500">
+                                  (%{((record.cumulativeMetroIstanbulKm / record.cumulativeTotalKm) * 100).toFixed(0)})
+                                </span>
+                              )}
+                            </span>
+                            <span className="text-neutral-600">/</span>
+                            <span
+                              className="flex items-center gap-1"
+                              title="UAB (Bakanlık / TCDD) yıl sonu kümülatif"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                              <span className="text-sky-400 font-semibold">
+                                UAB {record.cumulativeUabKm.toFixed(1)} km
+                              </span>
+                              {record.cumulativeTotalKm > 0 && (
+                                <span className="text-neutral-500">
+                                  (%{((record.cumulativeUabKm / record.cumulativeTotalKm) * 100).toFixed(0)})
+                                </span>
+                              )}
+                            </span>
+                          </div>
                         </div>
 
                         <button
