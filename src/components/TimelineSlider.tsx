@@ -20,12 +20,14 @@ import {
   DraftingCompass,
   HardHat,
   Landmark,
+  Route,
   Pause,
   Play,
   SkipBack,
   SkipForward,
   X,
 } from 'lucide-react';
+import { ISTANBUL_LINES_DATA, LineMilestone, LineMilestoneKind } from '../data/linesData';
 import { ISTANBUL_MAYORS, formatMayorDay, mayorDayToIndex } from '../data/mayorsData';
 import { calculateNetworkStats } from '../utils/lineStats';
 
@@ -63,6 +65,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   const [isMobileCollapsed, setIsMobileCollapsed] = useState<boolean>(false);
   const [showMayors, setShowMayors] = useState<boolean>(false);
   const [selectedMayorId, setSelectedMayorId] = useState<string | null>(null);
+  const [selectedLineCode, setSelectedLineCode] = useState<string>('');
 
   const today = useMemo(() => {
     const d = new Date();
@@ -136,6 +139,43 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
     });
   }, [layers, minIndex, totalMonths]);
 
+  // Lines that can be followed on the timeline (in service lines only)
+  const selectableLines = useMemo(
+    () =>
+      Object.values(ISTANBUL_LINES_DATA)
+        .filter((l) => l.status === 'active')
+        .sort((a, b) => a.code.localeCompare(b.code, 'tr', { numeric: true })),
+    []
+  );
+
+  const selectedLine = selectedLineCode ? ISTANBUL_LINES_DATA[selectedLineCode] ?? null : null;
+
+  // Selected line's events on the rail
+  const lineEvents = useMemo(() => {
+    if (!selectedLine) return [] as { m: LineMilestone; idx: number; percent: number; beforeRange: boolean; kind: LineMilestoneKind }[];
+    const span = totalMonths - 1;
+    return [...selectedLine.milestones]
+      .sort((a, b) => a.year * 12 + a.month - (b.year * 12 + b.month))
+      .map((m) => {
+        const idx = dateToMonthIndex({ year: m.year, month: m.month });
+        const raw = ((idx - minIndex) / span) * 100;
+        return {
+          m,
+          idx,
+          percent: Math.min(100, Math.max(0, raw)),
+          beforeRange: raw < 0,
+          kind: m.kind ?? 'opening',
+        };
+      });
+  }, [selectedLine, minIndex, totalMonths]);
+
+  // Shaded period on the rail: first event → today
+  const lineSpan = useMemo(() => {
+    if (lineEvents.length === 0) return null;
+    const first = lineEvents[0].percent;
+    return { left: first, width: 100 - first };
+  }, [lineEvents]);
+
   // Mayor segments drawn above the timeline rail (same scale as the slider)
   const mayorSegments = useMemo(() => {
     const span = totalMonths - 1;
@@ -206,10 +246,18 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   };
 
   // Jump to previous / next milestone date
-  const { prevDate, nextDate } = useMemo(
-    () => findAdjacentLayerDates(layers, currentDate),
-    [layers, currentDate]
-  );
+  const { prevDate, nextDate } = useMemo(() => {
+    if (lineEvents.length > 0) {
+      const inRange = lineEvents.filter((e) => !e.beforeRange);
+      const prev = [...inRange].reverse().find((e) => e.idx < currentIdx);
+      const next = inRange.find((e) => e.idx > currentIdx);
+      return {
+        prevDate: prev ? monthIndexToDate(prev.idx) : null,
+        nextDate: next ? monthIndexToDate(next.idx) : null,
+      };
+    }
+    return findAdjacentLayerDates(layers, currentDate);
+  }, [layers, currentDate, lineEvents, currentIdx]);
 
   const handleJumpPrev = () => {
     if (prevDate) onChangeDate(prevDate);
@@ -221,8 +269,34 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
 
   return (
     <div className="w-full bg-neutral-900/98 backdrop-blur-xl border-t border-neutral-800 shadow-2xl px-2.5 py-2 sm:px-6 sm:py-3 short:py-1.5 short:pl-[max(1rem,env(safe-area-inset-left))] short:pr-[max(1rem,env(safe-area-inset-right))] z-40 transition-all select-none pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] short:pb-[max(0.375rem,env(safe-area-inset-bottom,0px))]">
-      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[84px]">
-        {/* Belediye Başkanları toggle (desktop): own column at the far left */}
+      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[184px]">
+        {/* Hat seçici (desktop): left of the mayors button */}
+        <label
+          title="Seçtiğiniz hattın açılış ve uzatma tarihlerini tarih çizgisinde gösterir"
+          className={`hidden sm:flex absolute left-0 top-0 bottom-0 w-[88px] flex-col items-center justify-center gap-1.5 px-1.5 rounded-xl border transition-all shadow-sm cursor-pointer ${
+            selectedLine
+              ? 'bg-neutral-950 border-2'
+              : 'bg-neutral-800/90 hover:bg-neutral-700 border-emerald-500/30 hover:border-emerald-500/60'
+          }`}
+          style={selectedLine ? { borderColor: selectedLine.color } : undefined}
+        >
+          <Route className="w-5 h-5 shrink-0" style={{ color: selectedLine?.color ?? '#6ee7b7' }} />
+          <span className="text-[10.5px] font-semibold leading-tight text-center text-emerald-200">Hat Seç</span>
+          <select
+            value={selectedLineCode}
+            onChange={(e) => setSelectedLineCode(e.target.value)}
+            className="w-full rounded-md bg-neutral-900 border border-neutral-700 text-[11px] font-bold text-white px-1 py-0.5 cursor-pointer focus:outline-none focus:border-emerald-400"
+          >
+            <option value="">Yok</option>
+            {selectableLines.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.code}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        {/* Belediye Başkanları toggle (desktop) */}
         <button
           type="button"
           onClick={() => {
@@ -231,7 +305,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         }}
           title="İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster / gizle"
           aria-pressed={showMayors}
-          className={`hidden sm:flex absolute left-0 top-0 bottom-0 w-[72px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-[96px] top-0 bottom-0 w-[76px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             showMayors
               ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
@@ -529,24 +603,41 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
 
           {/* Middle/Bottom row: The Interactive Slider Rail + Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-4 pt-0.5">
+            {/* Mobile: line selector + mayors button */}
+            <div className="sm:hidden flex items-center gap-1.5">
+              <select
+                value={selectedLineCode}
+                onChange={(e) => setSelectedLineCode(e.target.value)}
+                title="Hat seç"
+                className="rounded-xl bg-neutral-800/90 border text-[11px] font-bold text-white px-2 py-1.5 min-h-[32px] cursor-pointer focus:outline-none"
+                style={{ borderColor: selectedLine?.color ?? 'rgba(16,185,129,0.35)' }}
+              >
+                <option value="">Hat seç</option>
+                {selectableLines.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.code}
+                  </option>
+                ))}
+              </select>
             {/* Belediye Başkanlarını Göster (left of the rail) */}
-            <button
-              type="button"
-              onClick={() => {
-                setShowMayors((v) => !v);
-                setSelectedMayorId(null);
-              }}
-              title="Seçili tarihte görevde olan İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster"
-              aria-pressed={showMayors}
-              className={`sm:hidden self-start flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] ${
-                showMayors
-                  ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
-                  : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
-              }`}
-            >
-              <Landmark className="w-3.5 h-3.5 shrink-0" />
-              <span>{showMayors ? 'Belediye Başkanlarını Gizle' : 'Belediye Başkanlarını Göster'}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMayors((v) => !v);
+                  setSelectedMayorId(null);
+                }}
+                title="Seçili tarihte görevde olan İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster"
+                aria-pressed={showMayors}
+                className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] ${
+                  showMayors
+                    ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
+                    : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
+                }`}
+              >
+                <Landmark className="w-3.5 h-3.5 shrink-0" />
+                <span>{showMayors ? 'Belediye Başkanlarını Gizle' : 'Belediye Başkanlarını Göster'}</span>
+              </button>
+            </div>
 
             {/* Continuous Range Track & Year Markers */}
             <div className="relative flex-1 min-w-0 pt-0.5 pb-1 px-3 sm:px-0">
@@ -659,8 +750,68 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   className="w-full h-2.5 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-cyan-400 z-20 focus:outline-none"
                 />
 
+                {/* Selected line: shaded service period + event markers */}
+                {selectedLine && lineSpan && (
+                  <div
+                    className="absolute h-2.5 rounded-lg pointer-events-none z-[25] opacity-35"
+                    style={{ left: `${lineSpan.left}%`, width: `${lineSpan.width}%`, backgroundColor: selectedLine.color }}
+                  />
+                )}
+                {selectedLine && (
+                  <div className="absolute inset-x-0 h-2.5 pointer-events-none z-30">
+                    {lineEvents.map((ev, i) => {
+                      const isFirst = i === 0;
+                      const kindLabel =
+                        ev.kind === 'construction-start'
+                          ? 'İnşaat başlangıcı'
+                          : ev.kind === 'tender'
+                          ? 'İhale'
+                          : ev.kind === 'other'
+                          ? 'Gelişme'
+                          : isFirst
+                          ? 'İlk açılış'
+                          : 'Açılış / uzatma';
+                      const isOpening = ev.kind === 'opening';
+                      return (
+                        <div
+                          key={`${ev.m.date}-${i}`}
+                          style={{ left: `${ev.percent}%` }}
+                          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center group pointer-events-auto cursor-pointer"
+                          onClick={() => !ev.beforeRange && onChangeDate({ year: ev.m.year, month: ev.m.month })}
+                        >
+                          <span
+                            style={{ backgroundColor: isOpening ? selectedLine.color : '#0a0a0a', borderColor: selectedLine.color }}
+                            className={`block border-2 shadow-md transition-transform group-hover:scale-125 ${
+                              isOpening ? 'w-3.5 h-3.5 sm:w-4 sm:h-4 rotate-45 rounded-[3px]' : 'w-3.5 h-3.5 rounded-full'
+                            } ${ev.idx === currentIdx ? 'ring-2 ring-white' : ''}`}
+                          />
+                          <div
+                            className={`absolute bottom-6 hidden group-hover:flex flex-col gap-0.5 w-[230px] px-2.5 py-2 rounded-lg bg-neutral-950 border text-left shadow-2xl z-50 ${
+                              ev.percent < 15 ? 'left-0' : ev.percent > 85 ? 'right-0' : 'left-1/2 -translate-x-1/2'
+                            }`}
+                            style={{ borderColor: selectedLine.color }}
+                          >
+                            <span className="text-[10px] uppercase tracking-wider font-semibold" style={{ color: selectedLine.color }}>
+                              {selectedLine.code} · {kindLabel}
+                            </span>
+                            <span className="text-[11px] font-bold text-white">{ev.m.title}</span>
+                            <span className="text-[10.5px] font-mono text-cyan-300">
+                              {ev.m.date}
+                              {ev.m.lengthKm ? ` · ${ev.m.lengthKm} km` : ''}
+                            </span>
+                            <span className="text-[10.5px] text-neutral-300 leading-snug">{ev.m.description}</span>
+                            {ev.beforeRange && (
+                              <span className="text-[10px] text-amber-300">Tarih çizgisinin başlangıcından (1989) önce</span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
                 {/* Milestone Dots on Timeline */}
-                <div className="absolute inset-x-0 h-2.5 pointer-events-none z-10">
+                <div className={`absolute inset-x-0 h-2.5 pointer-events-none z-10 ${selectedLine ? 'opacity-25' : ''}`}>
                   {dateMilestones.map((marker) => (
                     <div
                       key={marker.idx}

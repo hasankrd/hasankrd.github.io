@@ -13,6 +13,8 @@ export interface LineVehicleInfo {
   imageUrl?: string;
 }
 
+export type LineMilestoneKind = 'tender' | 'construction-start' | 'opening' | 'other';
+
 export interface LineMilestone {
   date: string;
   year: number;
@@ -20,6 +22,10 @@ export interface LineMilestone {
   title: string;
   description: string;
   lengthKm?: number;
+  /** Olay türü; belirtilmezse 'opening' (işletmeye açılış) kabul edilir */
+  kind?: LineMilestoneKind;
+  /** Bilginin kaynağı */
+  sourceUrl?: string;
 }
 
 export interface LineStationItem {
