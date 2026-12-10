@@ -580,8 +580,12 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   )}
 
               {/* Mayors band above the rail */}
-              {showMayors && (
-                <div className="relative w-full mb-1">
+              {/* Space is always reserved so the panel height does not change when toggled */}
+              {(
+                <div
+                  className={`relative w-full mb-1 ${showMayors ? '' : 'invisible pointer-events-none'}`}
+                  aria-hidden={!showMayors}
+                >
                   <div className="relative w-full h-5 sm:h-6 rounded-md bg-neutral-950/70 border border-neutral-800 overflow-hidden">
                     {mayorSegments.map((seg) => {
                       const m = seg.mayor;
