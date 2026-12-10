@@ -18,7 +18,6 @@ import {
   ChevronUp,
   Clock,
   DraftingCompass,
-  ExternalLink,
   HardHat,
   Landmark,
   Pause,
@@ -574,21 +573,6 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                       </div>
                       <div className="mt-1 text-[11px] font-mono text-cyan-300">
                         {formatMayorDay(selectedMayor.start)} – {selectedMayor.end ? formatMayorDay(selectedMayor.end) : 'Görevde'}
-                      </div>
-                      <div className="mt-2 pt-2 border-t border-neutral-800 flex flex-col gap-1">
-                        <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">Kaynaklar</span>
-                        {selectedMayor.sources.map((src) => (
-                          <a
-                            key={src.url}
-                            href={src.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-start gap-1 text-[11px] text-sky-400 hover:text-sky-300 hover:underline"
-                          >
-                            <ExternalLink className="w-3 h-3 shrink-0 mt-0.5" />
-                            <span>{src.label}</span>
-                          </a>
-                        ))}
                       </div>
                     </div>
                     </div>,
