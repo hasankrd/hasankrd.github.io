@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { Building, Check, ChevronDown, DraftingCompass, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
+import { Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -192,6 +192,27 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                 <p className="text-[11px] text-neutral-400 mt-3 pt-2 border-t border-neutral-800">
                   Hedef açılış <span className="font-mono font-bold text-white">{line.targetYear}</span>
                   {line.targetSource && <span className="text-neutral-500"> • {line.targetSource}</span>}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Güzergah kaynağı */}
+          {line.routeSource && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-3.5">
+              <div className="flex items-center gap-1.5 text-xs text-neutral-400 mb-1.5">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Güzergah ve istasyon konumları</span>
+              </div>
+              <p className="text-[11px] text-neutral-300 leading-snug">{line.routeSource.text}</p>
+              {line.routeSource.sources && line.routeSource.sources.length > 0 && (
+                <p className="text-[10px] text-neutral-500 mt-1 flex flex-wrap gap-x-2">
+                  <span>Kaynak:</span>
+                  {line.routeSource.sources.map((src, j) => (
+                    <a key={j} href={src.url} target="_blank" rel="noopener noreferrer" className="underline decoration-neutral-600 hover:text-neutral-300">
+                      {src.label}
+                    </a>
+                  ))}
                 </p>
               )}
             </div>
