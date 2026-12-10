@@ -80,7 +80,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
         </div>
 
         {/* Hero Section with Line Imagery or Modern Technical Texture */}
-        <div className="relative w-full h-44 sm:h-56 bg-neutral-900 shrink-0 overflow-hidden">
+        <div className="relative w-full h-44 sm:h-56 short:h-36 bg-neutral-900 shrink-0 overflow-hidden">
           {line.imageUrl && !imageError ? (
             <>
               <img
@@ -163,11 +163,11 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
               <Route className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
               <span>{line.shortName || 'İstanbul Raylı Sistem Hattı'}</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white font-heading tracking-tight drop-shadow-md leading-tight">
+            <h2 className="text-xl sm:text-2xl short:text-lg font-black text-white font-heading tracking-tight drop-shadow-md leading-tight short:line-clamp-1">
               {line.name}
             </h2>
             {line.imageCaption && (
-              <p className="text-[10px] text-neutral-400 line-clamp-1 mt-0.5 drop-shadow">
+              <p className="text-[10px] text-neutral-400 line-clamp-1 mt-0.5 drop-shadow short:hidden">
                 📷 {line.imageCaption}
               </p>
             )}

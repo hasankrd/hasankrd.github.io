@@ -100,7 +100,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
       const isStart = y === effectiveMinYear;
       const isEnd = y === effectiveMaxYear;
       const isTenYear = y % 10 === 0;
-      const isFiveYear = y % 5 === 0 && y !== 1990; // Avoid crowding next to 1989
+      const isFiveYear = y % 5 === 0 && y !== 1990 && effectiveMaxYear - y >= 3; // Avoid crowding next to 1989 and the end year
       const showLabel = isStart || isEnd || isFiveYear;
       const showLabelMobile = isStart || isEnd || isTenYear;
       const isMajor = showLabel || y % 5 === 0;
@@ -175,11 +175,11 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   };
 
   return (
-    <div className="w-full bg-neutral-900/98 backdrop-blur-xl border-t border-neutral-800 shadow-2xl px-2.5 py-2 sm:px-6 sm:py-3 z-40 transition-all select-none pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]">
-      <div className="max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3">
+    <div className="w-full bg-neutral-900/98 backdrop-blur-xl border-t border-neutral-800 shadow-2xl px-2.5 py-2 sm:px-6 sm:py-3 short:py-1.5 short:pl-[max(1rem,env(safe-area-inset-left))] short:pr-[max(1rem,env(safe-area-inset-right))] z-40 transition-all select-none pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] short:pb-[max(0.375rem,env(safe-area-inset-bottom,0px))]">
+      <div className="max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1">
         {/* If Mobile Collapsed: Show minimal slim bar */}
         {isMobileCollapsed ? (
-          <div className="flex sm:hidden items-center justify-between gap-1.5 py-0.5">
+          <div className="flex sm:hidden short:flex items-center justify-between gap-1.5 py-0.5">
             {/* Active Date Badge */}
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-neutral-950/80 border border-cyan-500/40 shadow-inner">
               <Calendar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -253,9 +253,9 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         ) : null}
 
         {/* Full View (Always shown on desktop, hidden on mobile if collapsed) */}
-        <div className={`flex flex-col gap-2 sm:gap-3 ${isMobileCollapsed ? 'hidden sm:flex' : 'flex'}`}>
+        <div className={`flex flex-col gap-2 sm:gap-3 short:gap-1 ${isMobileCollapsed ? 'hidden sm:flex short:hidden' : 'flex'}`}>
           {/* Top Section: Date Badge, Playback Controls, Filter Mode, and Stats */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center short:flex-row short:items-center justify-between gap-2 sm:gap-3">
             {/* Row 1: Date Badge, Jump to Today, and Playback */}
             <div className="flex items-center justify-between gap-1.5 sm:gap-2">
               {/* Active Date Badge & Today Button */}
@@ -368,7 +368,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsMobileCollapsed(true)}
-                  className="sm:hidden p-1 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-400 hover:text-white border border-neutral-700/60 ml-0.5"
+                  className="sm:hidden short:block p-1 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-400 hover:text-white border border-neutral-700/60 ml-0.5"
                   title="Küçült"
                 >
                   <ChevronDown className="w-3.5 h-3.5" />
@@ -386,7 +386,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span>Yıllık İstatistik</span>
+                <span className="short:hidden">Yıllık İstatistik</span>
               </button>
 
               {/* Filter Mode Selector with Km Display under each tab */}
@@ -433,7 +433,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               </div>
 
               {/* Total Km and Builder Breakdown (Metro İstanbul vs UAB) */}
-              <div className="flex items-center gap-1 sm:gap-2 text-[8.5px] sm:text-[11px] px-2 py-1 sm:py-1.5 rounded-lg bg-neutral-950/80 border border-neutral-800 shadow-sm whitespace-nowrap">
+              <div className="flex short:hidden items-center gap-1 sm:gap-2 text-[8.5px] sm:text-[11px] px-2 py-1 sm:py-1.5 rounded-lg bg-neutral-950/80 border border-neutral-800 shadow-sm whitespace-nowrap">
                 <div className="flex items-center gap-1 text-neutral-300">
                   <span className="text-neutral-400 hidden xs:inline">
                     {filterMode === 'cumulative' ? 'Top:' : 'Açılan:'}
@@ -526,13 +526,13 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             </div>
 
             {/* Action Buttons: 3-item grid on mobile, stacked on desktop */}
-            <div className="grid grid-cols-3 sm:flex sm:flex-col gap-1.5 shrink-0 justify-center w-full sm:w-auto">
+            <div className="grid grid-cols-3 sm:flex sm:flex-col short:flex-row gap-1.5 shrink-0 justify-center w-full sm:w-auto">
               {/* İnşaası Devam Edenler */}
               <button
                 type="button"
                 onClick={onToggleConstruction}
                 title="İnşaası devam eden raylı sistem hatlarını görüntüle"
-                className={`flex items-center justify-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all active:scale-95 shadow-sm whitespace-nowrap cursor-pointer min-h-[36px] sm:min-h-[38px] ${
+                className={`flex items-center justify-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all active:scale-95 shadow-sm whitespace-nowrap cursor-pointer min-h-[36px] sm:min-h-[38px] short:min-h-[32px] ${
                   isConstructionActive
                     ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-amber-500/25 ring-2 ring-amber-400/40'
                     : 'bg-neutral-800/90 hover:bg-neutral-700 text-amber-400 hover:text-amber-300 border-amber-500/30 hover:border-amber-500/60'
@@ -540,8 +540,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               >
                 <HardHat className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">
-                  <span className="sm:hidden">İnşaat</span>
-                  <span className="hidden sm:inline">İnşaası Devam Edenler</span>
+                  <span className="sm:hidden short:inline">İnşaat</span>
+                  <span className="hidden sm:inline short:hidden">İnşaası Devam Edenler</span>
                 </span>
               </button>
 
@@ -550,7 +550,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 type="button"
                 onClick={onToggleProjects}
                 title="Proje ve planlama aşamasındaki raylı sistem hatlarını görüntüle"
-                className={`flex items-center justify-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all active:scale-95 shadow-sm whitespace-nowrap cursor-pointer min-h-[36px] sm:min-h-[38px] ${
+                className={`flex items-center justify-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all active:scale-95 shadow-sm whitespace-nowrap cursor-pointer min-h-[36px] sm:min-h-[38px] short:min-h-[32px] ${
                   isProjectsActive
                     ? 'bg-indigo-500 text-white font-bold border-indigo-400 shadow-indigo-500/25 ring-2 ring-indigo-400/40'
                     : 'bg-neutral-800/90 hover:bg-neutral-700 text-indigo-400 hover:text-indigo-300 border-indigo-500/30 hover:border-indigo-500/60'
@@ -558,8 +558,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               >
                 <DraftingCompass className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">
-                  <span className="sm:hidden">Projeler</span>
-                  <span className="hidden sm:inline">Proje Aşamasındakiler</span>
+                  <span className="sm:hidden short:inline">Projeler</span>
+                  <span className="hidden sm:inline short:hidden">Proje Aşamasındakiler</span>
                 </span>
               </button>
 

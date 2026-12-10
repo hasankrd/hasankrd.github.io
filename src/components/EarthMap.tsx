@@ -952,7 +952,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
       </div>
 
       {/* Right Side Navigation Tools: placed bottom-right on mobile to stay clear of top headers */}
-      <div className="absolute right-2.5 sm:right-4 bottom-4 sm:bottom-auto sm:top-18 z-[400] flex flex-col gap-1.5 sm:gap-2 pointer-events-auto">
+      <div className="absolute right-2.5 sm:right-4 bottom-4 sm:bottom-auto sm:top-18 short:top-auto short:bottom-6 z-[400] flex flex-col gap-1.5 sm:gap-2 short:gap-1 pointer-events-auto">
         {/* Reset to Istanbul Center */}
         <button
           type="button"

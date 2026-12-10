@@ -204,7 +204,7 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
         </div>
 
         {/* Top Media Hero Area */}
-        <div className="relative w-full h-40 sm:h-64 bg-neutral-900 shrink-0 overflow-hidden">
+        <div className="relative w-full h-40 sm:h-64 short:h-36 bg-neutral-900 shrink-0 overflow-hidden">
           {isPoint && stationDetail?.imageUrl && !imageError ? (
             <>
               <img
@@ -232,7 +232,7 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-neutral-800 pointer-events-none">
                 <Train className="w-32 h-32 opacity-15" />
               </div>
-              <div className="relative z-10 hidden sm:block">
+              <div className="relative z-10 hidden sm:block short:hidden">
                 <span className="text-xs uppercase font-mono tracking-widest text-neutral-400">
                   {isPoint ? `${lineBadgeText} Raylı Sistem Hattı` : 'Hat Güzergahı'}
                 </span>
@@ -295,7 +295,7 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
             {stationDetail?.cleanName || cleanName}
           </h2>
           {stationDetail?.imageCaption && (
-            <p className="text-[10px] text-neutral-400 line-clamp-1 mt-1 drop-shadow">
+            <p className="text-[10px] text-neutral-400 line-clamp-1 mt-1 drop-shadow short:hidden">
               📷 {stationDetail.imageCaption}
             </p>
           )}
