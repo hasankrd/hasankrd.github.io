@@ -17,12 +17,16 @@ import {
   ChevronUp,
   Clock,
   DraftingCompass,
+  ExternalLink,
   HardHat,
+  Landmark,
   Pause,
   Play,
   SkipBack,
   SkipForward,
+  X,
 } from 'lucide-react';
+import { ISTANBUL_MAYORS, formatMayorDay, mayorDayToIndex } from '../data/mayorsData';
 import { calculateNetworkStats } from '../utils/lineStats';
 
 interface TimelineSliderProps {
@@ -57,6 +61,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playSpeed, setPlaySpeed] = useState<number>(1000); // ms per month
   const [isMobileCollapsed, setIsMobileCollapsed] = useState<boolean>(false);
+  const [showMayors, setShowMayors] = useState<boolean>(false);
+  const [selectedMayorId, setSelectedMayorId] = useState<string | null>(null);
 
   const today = useMemo(() => {
     const d = new Date();
@@ -129,6 +135,35 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
       };
     });
   }, [layers, minIndex, totalMonths]);
+
+  // Mayor segments drawn above the timeline rail (same scale as the slider)
+  const mayorSegments = useMemo(() => {
+    const span = totalMonths - 1;
+    const toPercent = (x: number) => Math.min(100, Math.max(0, ((x - minIndex) / span) * 100));
+    const todayIdx = dateToMonthIndex(today) + 1;
+    return ISTANBUL_MAYORS.map((m) => {
+      const startIdx = mayorDayToIndex(m.start);
+      const endIdx = m.end ? mayorDayToIndex(m.end) : Math.max(todayIdx, maxIndex);
+      const left = toPercent(startIdx);
+      const right = toPercent(endIdx);
+      return { mayor: m, startIdx, endIdx, left, width: right - left };
+    }).filter((seg) => seg.width > 0);
+  }, [minIndex, maxIndex, totalMonths, today]);
+
+  // Mayor in office at the middle of the selected month
+  const currentMayor = useMemo(() => {
+    const mid = currentIdx + 0.5;
+    let found: (typeof mayorSegments)[number] | null = null;
+    for (const seg of mayorSegments) {
+      if (seg.startIdx <= mid && mid < seg.endIdx) found = seg;
+    }
+    return found?.mayor ?? null;
+  }, [mayorSegments, currentIdx]);
+
+  const selectedMayor = useMemo(
+    () => ISTANBUL_MAYORS.find((m) => m.id === selectedMayorId) ?? null,
+    [selectedMayorId]
+  );
 
   // Playback loop
   useEffect(() => {
@@ -462,8 +497,132 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
 
           {/* Middle/Bottom row: The Interactive Slider Rail + Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-4 pt-0.5">
+            {/* Belediye Başkanlarını Göster (left of the rail) */}
+            <button
+              type="button"
+              onClick={() => {
+                setShowMayors((v) => !v);
+                setSelectedMayorId(null);
+              }}
+              title="Seçili tarihte görevde olan İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster"
+              aria-pressed={showMayors}
+              className={`self-start sm:self-center flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all active:scale-95 shadow-sm cursor-pointer shrink-0 sm:max-w-[130px] sm:text-left leading-tight min-h-[32px] sm:min-h-[38px] ${
+                showMayors
+                  ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
+                  : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
+              }`}
+            >
+              <Landmark className="w-3.5 h-3.5 shrink-0" />
+              <span>{showMayors ? 'Belediye Başkanlarını Gizle' : 'Belediye Başkanlarını Göster'}</span>
+            </button>
+
             {/* Continuous Range Track & Year Markers */}
             <div className="relative flex-1 min-w-0 pt-0.5 pb-1 px-3 sm:px-0">
+              {/* Mayors band above the rail */}
+              {showMayors && (
+                <div className="relative w-full mb-1">
+                  {/* Selected mayor info card */}
+                  {selectedMayor && (
+                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-[min(320px,90vw)] rounded-xl bg-neutral-950 border border-neutral-700 shadow-2xl p-3 z-40 text-left">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedMayorId(null)}
+                        className="absolute top-2 right-2 p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer"
+                        title="Kapat"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                      <div className="flex items-center gap-2 pr-6">
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: selectedMayor.color }} />
+                        <span className="text-sm font-bold text-white">{selectedMayor.name}</span>
+                      </div>
+                      <div className="mt-1 text-[11px] text-neutral-300">
+                        {selectedMayor.party}
+                        {selectedMayor.role ? ` · ${selectedMayor.role}` : ''}
+                      </div>
+                      <div className="mt-1 text-[11px] font-mono text-cyan-300">
+                        {formatMayorDay(selectedMayor.start)} – {selectedMayor.end ? formatMayorDay(selectedMayor.end) : 'Görevde'}
+                      </div>
+                      <div className="mt-2 pt-2 border-t border-neutral-800 flex flex-col gap-1">
+                        <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">Kaynaklar</span>
+                        {selectedMayor.sources.map((src) => (
+                          <a
+                            key={src.url}
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 hover:underline"
+                          >
+                            <ExternalLink className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{src.label}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="relative w-full h-5 sm:h-6 rounded-md bg-neutral-950/70 border border-neutral-800 overflow-hidden">
+                    {mayorSegments.map((seg) => {
+                      const m = seg.mayor;
+                      const isCurrent = currentMayor?.id === m.id;
+                      return (
+                        <button
+                          type="button"
+                          key={m.id}
+                          onClick={() => setSelectedMayorId(selectedMayorId === m.id ? null : m.id)}
+                          title={`${m.name} (${m.party}${m.acting ? ', vekil' : ''}) · ${formatMayorDay(m.start)} – ${m.end ? formatMayorDay(m.end) : 'Görevde'}`}
+                          style={{
+                            left: `${seg.left}%`,
+                            width: `${seg.width}%`,
+                            backgroundColor: `${m.color}${isCurrent ? 'cc' : '40'}`,
+                            borderColor: m.color,
+                            backgroundImage: m.acting
+                              ? 'repeating-linear-gradient(135deg, rgba(0,0,0,0.25) 0 4px, transparent 4px 8px)'
+                              : undefined,
+                          }}
+                          className={`absolute top-0 bottom-0 border-l flex items-center justify-center overflow-hidden cursor-pointer transition-colors hover:brightness-125 ${
+                            isCurrent ? 'ring-1 ring-inset ring-white/70 z-10' : ''
+                          }`}
+                        >
+                          <span
+                            className={`px-1 truncate text-[9px] sm:text-[10.5px] font-semibold ${
+                              isCurrent ? 'text-white' : 'text-neutral-200'
+                            } ${seg.width >= 9 ? 'inline' : seg.width >= 4 ? 'hidden sm:inline' : 'hidden'}`}
+                          >
+                            {seg.width >= 14 ? m.name : m.shortName}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Current mayor caption */}
+                  <div className="mt-1 flex items-center gap-1.5 text-[10px] sm:text-[11px] text-neutral-400 min-h-[14px]">
+                    {currentMayor ? (
+                      <>
+                        <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: currentMayor.color }} />
+                        <span>
+                          {formatDateLong(currentDate)}:{' '}
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMayorId(currentMayor.id)}
+                            className="font-bold text-white hover:underline cursor-pointer"
+                          >
+                            {currentMayor.name}
+                          </button>{' '}
+                          <span className="text-neutral-500">
+                            ({currentMayor.party}
+                            {currentMayor.acting ? ', başkanvekili' : ''})
+                          </span>
+                        </span>
+                      </>
+                    ) : (
+                      <span>Bu tarih için kayıt yok</span>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {/* Range Track */}
               <div className="relative flex items-center h-7 touch-manipulation">
                 <input
