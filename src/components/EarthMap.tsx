@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import { isLayerActiveAtDate, formatDateLong } from '../utils/dateUtils';
-import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, X, HardHat, Train } from 'lucide-react';
+import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, X, HardHat, Train, Eye, EyeOff } from 'lucide-react';
 import { getOfficialMetroColor } from '../data/metroColors';
 import { FutureProjectLine } from '../data/futureProjectsData';
 import { LineDetail, getLineDetail } from '../data/linesData';
@@ -172,6 +172,13 @@ export const EarthMap: React.FC<EarthMapProps> = ({
 
   const [is3DView, setIs3DView] = useState<boolean>(false);
   const [currentZoom, setCurrentZoom] = useState<number>(ISTANBUL_DEFAULT_ZOOM);
+  // Seçili proje/inşaat hattı dışındaki tüm hatları gizle (yalnızca seçilen hattı göster)
+  const [isolateSelectedLine, setIsolateSelectedLine] = useState<boolean>(false);
+  const isolateActive = isolateSelectedLine && !!selectedConstructionLine;
+  // Başka bir hat seçildiğinde ya da seçim kaldırıldığında varsayılan görünüme dön
+  useEffect(() => {
+    setIsolateSelectedLine(false);
+  }, [selectedConstructionLine?.id]);
 
   // Zoom percentage calculation: Istanbul default zoom 13 is calibrated as 100%.
   const zoomPercent = Math.max(5, Math.round(100 + (currentZoom - ISTANBUL_DEFAULT_ZOOM) * 20));
@@ -387,7 +394,9 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     stationMarkersRef.current.clear();
 
     // Filter active layers matching current timeline date
-    const activeLayers = layers.filter((layer) => isLayerActiveAtDate(layer, currentDate, filterMode));
+    const activeLayers = isolateActive
+      ? []
+      : layers.filter((layer) => isLayerActiveAtDate(layer, currentDate, filterMode));
 
     activeLayers.forEach((layer) => {
       if (!layer.geoJson || !layer.geoJson.features) return;
@@ -674,7 +683,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
 
       group.addLayer(leafletGeoJson);
     });
-  }, [layers, currentDate, filterMode, onSelectPlacemark, activePlacemark, selectedLine, onSelectLine]);
+  }, [layers, currentDate, filterMode, onSelectPlacemark, activePlacemark, selectedLine, onSelectLine, isolateActive]);
 
   // Render selected construction line on map if user selected one from the list
   useEffect(() => {
@@ -918,6 +927,21 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsolateSelectedLine((v) => !v)}
+              aria-pressed={isolateSelectedLine}
+              className={`flex items-center gap-1 text-[11px] font-semibold px-2 py-1 rounded-lg border transition-colors cursor-pointer ${
+                isolateSelectedLine
+                  ? 'bg-indigo-500/30 text-indigo-200 border-indigo-400/60 hover:bg-indigo-500/40'
+                  : 'bg-neutral-800 text-neutral-300 border-neutral-700 hover:bg-neutral-700 hover:text-white'
+              }`}
+              title={isolateSelectedLine ? 'Diğer hatları da göster' : 'Haritada yalnızca seçilen hattı göster'}
+            >
+              {isolateSelectedLine ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+              <span className="hidden sm:inline">{isolateSelectedLine ? 'Tüm hatlar' : 'Yalnız bu hat'}</span>
+            </button>
+
             {onOpenConstructionDetails && (
               <button
                 type="button"
