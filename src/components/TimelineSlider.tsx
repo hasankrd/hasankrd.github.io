@@ -166,6 +166,16 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
     [selectedMayorId]
   );
 
+  // Close the mayor details card with Escape
+  useEffect(() => {
+    if (!selectedMayorId) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedMayorId(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedMayorId]);
+
   // Playback loop
   useEffect(() => {
     if (!isPlaying) return;
@@ -550,7 +560,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                         type="button"
                         onClick={() => setSelectedMayorId(null)}
                         className="absolute top-2 right-2 p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer"
-                        title="Kapat"
+                        title="Kapat (Esc)"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
