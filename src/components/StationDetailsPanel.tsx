@@ -232,7 +232,7 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-neutral-800 pointer-events-none">
                 <Train className="w-32 h-32 opacity-15" />
               </div>
-              <div className="relative z-10">
+              <div className="relative z-10 hidden sm:block">
                 <span className="text-xs uppercase font-mono tracking-widest text-neutral-400">
                   {isPoint ? `${lineBadgeText} Raylı Sistem Hattı` : 'Hat Güzergahı'}
                 </span>

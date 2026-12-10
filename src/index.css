@@ -60,6 +60,24 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid rgba(56, 189, 248, 0.3) !important;
 }
 
+/* Leaflet kontrolleri varsayılan z-index 1000 ile panel ve pencerelerin üstüne çıkıyordu */
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 400 !important;
+}
+
+/* Mobilde atıf yazısı daha küçük ve alt çubuğun altında kalmasın */
+@media (max-width: 639px) {
+  .leaflet-control-attribution {
+    font-size: 9px !important;
+    padding: 0 4px !important;
+    max-width: 70vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .leaflet-container {
   background-color: #030712 !important;
   font-family: 'Inter', sans-serif !important;

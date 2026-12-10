@@ -73,13 +73,13 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
       {/* Mobile Backdrop */}
       <div
         onClick={onClose}
-        className="md:hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-40 transition-opacity animate-in fade-in"
+        className="md:hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-[590] transition-opacity animate-in fade-in"
       />
 
       <aside
         onClick={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
-        className="fixed md:relative inset-y-0 left-0 z-50 md:z-20 w-[88vw] max-w-[360px] sm:max-w-[400px] md:w-[380px] lg:w-[420px] h-full shrink-0 bg-neutral-950 border-r border-neutral-800 flex flex-col overflow-hidden text-neutral-100 select-text shadow-2xl animate-in slide-in-from-left duration-200"
+        className="fixed md:relative inset-y-0 left-0 z-[600] md:z-20 w-[88vw] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] md:pt-0 md:pb-0 max-w-[360px] sm:max-w-[400px] md:w-[380px] lg:w-[420px] h-full shrink-0 bg-neutral-950 border-r border-neutral-800 flex flex-col overflow-hidden text-neutral-100 select-text shadow-2xl animate-in slide-in-from-left duration-200"
         aria-label={isProject ? 'Proje Aşamasındaki Raylı Sistemler Paneli' : 'İnşaası Devam Eden Raylı Sistemler Paneli'}
       >
       {/* Header */}
@@ -260,7 +260,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                           >
                             {line.authority}
                           </span>
-                          <span className="text-[10px] text-neutral-400 font-mono">
+                          <span className="text-[10px] text-neutral-400 font-mono whitespace-nowrap">
                             {line.lengthKm} km • {line.stationCount} İst.
                           </span>
                         </div>
@@ -273,14 +273,15 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                         e.stopPropagation();
                         handleCardClick();
                       }}
-                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-all shrink-0 active:scale-95 cursor-pointer ${
+                      aria-label="Haritada gör"
+                      className={`flex items-center gap-1 p-2 sm:px-2.5 sm:py-1.5 rounded-xl text-[11px] font-semibold transition-all shrink-0 active:scale-95 cursor-pointer ${
                         isSelected
                           ? 'bg-amber-500 text-neutral-950 font-bold border border-amber-400 shadow-amber-500/30'
                           : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white border border-neutral-700'
                       }`}
                     >
-                      <MapPin className="w-3 h-3 shrink-0" />
-                      <span>{isSelected ? 'Haritada' : 'Haritada Gör'}</span>
+                      <MapPin className="w-3.5 h-3.5 sm:w-3 sm:h-3 shrink-0" />
+                      <span className="hidden sm:inline">{isSelected ? 'Haritada' : 'Haritada Gör'}</span>
                     </button>
                   </div>
 

@@ -463,7 +463,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           {/* Middle/Bottom row: The Interactive Slider Rail + Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-4 pt-0.5">
             {/* Continuous Range Track & Year Markers */}
-            <div className="relative flex-1 min-w-0 pt-0.5 pb-1">
+            <div className="relative flex-1 min-w-0 pt-0.5 pb-1 px-3 sm:px-0">
               {/* Range Track */}
               <div className="relative flex items-center h-7 touch-manipulation">
                 <input

@@ -79,26 +79,26 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[650] flex items-center justify-center p-2 sm:p-6 bg-neutral-950/85 backdrop-blur-md animate-fade-in pointer-events-auto">
+    <div className="fixed inset-0 z-[650] flex items-center justify-center p-2 sm:p-6 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-neutral-950/85 backdrop-blur-md animate-fade-in pointer-events-auto">
       <div
-        className="relative w-full max-w-5xl h-[94vh] sm:h-auto sm:max-h-[92%] bg-neutral-900 border border-neutral-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-neutral-100 animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-5xl h-full sm:h-auto sm:max-h-[92%] bg-neutral-900 border border-neutral-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-neutral-100 animate-in fade-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-neutral-800 bg-neutral-950/85 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 shadow-inner">
+        <div className="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-neutral-800 bg-neutral-950/85 flex items-start sm:items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="hidden sm:block p-2.5 rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 shadow-inner">
               <BarChart3 className="w-6 h-6" />
             </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-white font-heading flex items-center gap-2">
+            <div className="min-w-0">
+              <h2 className="text-[15px] sm:text-lg leading-snug font-bold text-white font-heading flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span>İstanbul Raylı Sistemler — Yıllık İstatistikler</span>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                <span className="hidden sm:inline text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                   1875 & 1989 — 2026
                 </span>
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-[11px] sm:text-xs text-neutral-400 mt-0.5">
                 Yıl yıl açılan hat uzunlukları ve Metro İstanbul (İBB) vs UAB yapım dağılımı
               </p>
             </div>
@@ -107,7 +107,7 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl bg-neutral-800/80 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors border border-neutral-700/60"
+            className="p-2 rounded-xl bg-neutral-800/80 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors border border-neutral-700/60 shrink-0"
             title="Kapat"
           >
             <X className="w-5 h-5" />
