@@ -48,7 +48,7 @@ export interface FutureProjectLine {
   chronology?: {
     date: string;
     text: string;
-    sources: { label: string; url: string }[];
+    sources: { label: string; url?: string }[]; // url yoksa kaynak adı düz metin gösterilir
   }[];
   authority: 'İBB' | 'UAB';
   authorityFullName: string;
@@ -1974,6 +1974,14 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         date: '26 Kasım 2024',
         text: 'İBB\'nin 2025 bütçe sunumunda fizibilite ve güzergâh etüdü süren hatlar arasında “Ayvansaray–Fenertepe Metro Hattı” ve ayrı bir “Laleli–Ayvansaray Tramvay Hattı” sayıldı.',
         sources: [{ label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'Cumhuriyet (26.11.2024)', url: 'https://www.cumhuriyet.com.tr/turkiye/ibb-baskani-imamoglu-ibbnin-2025-butce-sunumunda-konustu-millete-2272999' }],
+      },
+      {
+        date: '2025',
+        text: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'nda hat, Ayvansaray–Fenertepe Metro Hattı (18 km) ve Laleli–Ayvansaray Tramvay Hattı (4 km) olarak iki ayrı proje şeklinde yer aldı. 2019–2024 faaliyet raporlarında hatla ilgili bilgi bulunmuyor.',
+        sources: [
+          { label: 'İBB 2025 Yılı Faaliyet Raporu' },
+          { label: 'Nurol İnşaat Faaliyet Raporu (Haziran 2025)', url: 'https://www.nurolinsaat.com.tr/wp-content/uploads/2025/08/nurol-insaat-faaliyet-raporu-30062025.pdf' },
+        ],
       },
       {
         date: '22 Ekim 2026',
