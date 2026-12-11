@@ -1127,6 +1127,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderDate: 'Mart 2017',
     tenderAmount: '2,34 milyar TL (Çekmeköy–Sancaktepe–Sultanbeyli ile ortak paket)',
     description: 'Yenidoğan – Sancaktepe – Finans Merkezi – Söğütlüçeşme metro hattının Yenidoğan ile Emek arasındaki ilk etabı; Sarıgazi\'de M5 ile aktarmalı.',
+    relatedLine: { id: 'proj-m13-emek-sogutlucesme', label: 'Proje aşamasındaki Emek–Söğütlüçeşme uzatmasını göster' },
     coordinates: [
       // Güzergah: istasyonlar Hasan'ın verdiği koordinatlar; ara kıvrımlar paylaşılan görüntüden (yaklaşık)
       [29.245725, 41.013983], // Yenidoğan

@@ -38,6 +38,26 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
     return groups;
   }, []);
 
+  // Aynı hattın diğer etabına bağlantı (inşaat ↔ proje)
+  const relatedLineButton =
+    line.relatedLine && onOpenRelatedLine ? (
+      <button
+        type="button"
+        onClick={() => onOpenRelatedLine(line.relatedLine!.id)}
+        className="w-full flex items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-800/70 hover:bg-neutral-700 px-3 py-2 text-[11px] font-semibold text-neutral-100 transition-colors cursor-pointer"
+      >
+        <span className="flex items-center gap-1.5">
+          {isProject ? (
+            <HardHat className="w-3.5 h-3.5 text-amber-400" />
+          ) : (
+            <DraftingCompass className="w-3.5 h-3.5 text-indigo-300" />
+          )}
+          {line.relatedLine.label}
+        </span>
+        <span aria-hidden="true">→</span>
+      </button>
+    ) : null;
+
   return (
     <>
       {/* Mobile backdrop */}
@@ -246,21 +266,12 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                   ))}
                 </p>
               )}
-              {line.relatedLine && onOpenRelatedLine && (
-                <button
-                  type="button"
-                  onClick={() => onOpenRelatedLine(line.relatedLine!.id)}
-                  className="mt-2.5 w-full flex items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-800/70 hover:bg-neutral-700 px-3 py-2 text-[11px] font-semibold text-neutral-100 transition-colors cursor-pointer"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <HardHat className="w-3.5 h-3.5 text-amber-400" />
-                    {line.relatedLine.label}
-                  </span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              )}
+              {relatedLineButton && <div className="mt-2.5">{relatedLineButton}</div>}
             </div>
           )}
+
+          {/* Güzergah kutusu olmayan hatlarda ilgili hat bağlantısı ayrı gösterilir */}
+          {!line.routeSource && relatedLineButton}
 
           {/* Proje müellifi */}
           {line.designer && (
