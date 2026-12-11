@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Maximize2, X } from 'lucide-react';
 import { FutureProjectLine } from '../data/futureProjectsData';
 
 type Programs = NonNullable<FutureProjectLine['investmentPrograms']>;
@@ -17,7 +19,7 @@ const BAR = '#fcd34d'; // amber-300: bölümün vurgu rengi
 const GRID = '#262626';
 const AXIS = '#737373';
 
-export const InvestmentProgramCharts: React.FC<{ programs: Programs }> = ({ programs }) => {
+const ChartsBody: React.FC<{ programs: Programs; large?: boolean }> = ({ programs, large }) => {
   const rows = programs
     .map((p) => {
       const m = pickMain(p.items);
@@ -62,11 +64,11 @@ export const InvestmentProgramCharts: React.FC<{ programs: Programs }> = ({ prog
     ));
 
   return (
-    <div className="space-y-4">
-      <figure className="rounded-lg bg-neutral-950/60 border border-neutral-800 p-2.5">
-        <figcaption className="text-[11px] font-semibold text-neutral-200 mb-1">
+    <div className={large ? 'grid gap-4 md:grid-cols-2' : 'space-y-4'}>
+      <figure className={`rounded-lg bg-neutral-950/60 border border-neutral-800 ${large ? 'p-4' : 'p-2.5'}`}>
+        <figcaption className={`${large ? 'text-sm' : 'text-[11px]'} font-semibold text-neutral-200 mb-1`}>
           Programa yazılan yıllık tutar
-          <span className="block text-[10px] font-normal text-neutral-500">Ana yapım kalemi, milyon TL (nominal)</span>
+          <span className={`block ${large ? 'text-xs' : 'text-[10px]'} font-normal text-neutral-500`}>Ana yapım kalemi, milyon TL (nominal)</span>
         </figcaption>
         <svg viewBox={`0 0 ${W} ${H1}`} className="w-full h-auto" role="img" aria-label="Yatırım programlarında ana yapım kaleminin yıllık tutarı">
           {ticks1.map((t) => (
@@ -105,15 +107,15 @@ export const InvestmentProgramCharts: React.FC<{ programs: Programs }> = ({ prog
           })}
           {xLabels(H1)}
         </svg>
-        <p className="text-[10px] text-neutral-500 mt-1 leading-snug">
+        <p className={`${large ? 'text-xs' : 'text-[10px]'} text-neutral-500 mt-1 leading-snug`}>
           Birkaç bin TL'lik sembolik tutarlar grafikte sıfır gibi görünür; kesin değerler aşağıdaki listede. Çubuğun üzerine gelince tutar görünür.
         </p>
       </figure>
 
-      <figure className="rounded-lg bg-neutral-950/60 border border-neutral-800 p-2.5">
-        <figcaption className="text-[11px] font-semibold text-neutral-200 mb-1">
+      <figure className={`rounded-lg bg-neutral-950/60 border border-neutral-800 ${large ? 'p-4' : 'p-2.5'}`}>
+        <figcaption className={`${large ? 'text-sm' : 'text-[11px]'} font-semibold text-neutral-200 mb-1`}>
           Programa yazılan bitiş yılı
-          <span className="block text-[10px] font-normal text-neutral-500">Ana yapım kalemi</span>
+          <span className={`block ${large ? 'text-xs' : 'text-[10px]'} font-normal text-neutral-500`}>Ana yapım kalemi</span>
         </figcaption>
         <svg viewBox={`0 0 ${W} ${H2}`} className="w-full h-auto" role="img" aria-label="Yatırım programlarında ana yapım kaleminin bitiş yılı">
           {ticks2.map((t) => (
@@ -141,10 +143,73 @@ export const InvestmentProgramCharts: React.FC<{ programs: Programs }> = ({ prog
           </text>
           {xLabels(H2)}
         </svg>
-        <p className="text-[10px] text-neutral-500 mt-1 leading-snug">
+        <p className={`${large ? 'text-xs' : 'text-[10px]'} text-neutral-500 mt-1 leading-snug`}>
           Program yılı {first.year} → {last.year} (+{last.year - first.year} yıl); öngörülen bitiş {first.endYear} → {last.endYear} (+{last.endYear - first.endYear} yıl).
         </p>
       </figure>
     </div>
+  );
+};
+
+/** Panel içindeki küçük grafikler + tıklayınca açılan büyük görünüm (pop-up). */
+export const InvestmentProgramCharts: React.FC<{ programs: Programs }> = ({ programs }) => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  return (
+    <>
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="absolute top-1.5 right-1.5 z-10 flex items-center gap-1 text-[10px] font-semibold px-2 py-1 rounded-full bg-neutral-800/90 text-neutral-200 border border-neutral-700 hover:bg-neutral-700 cursor-pointer"
+          aria-label="Grafikleri büyük göster"
+        >
+          <Maximize2 className="w-3 h-3" /> Büyüt
+        </button>
+        <div onClick={() => setOpen(true)} className="cursor-zoom-in" title="Büyük görmek için tıkla">
+          <ChartsBody programs={programs} />
+        </div>
+      </div>
+
+      {open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[3000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
+            onClick={() => setOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Yatırım programı grafikleri"
+          >
+            <div
+              className="relative w-full max-w-6xl max-h-full overflow-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-4 sm:p-6 text-neutral-100"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div>
+                  <p className="text-sm font-bold">İBB Yatırım ve Hizmet Programlarında</p>
+                  <p className="text-[11px] text-neutral-400">Ana yapım kalemi, program yıllarına göre</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="p-1.5 rounded-full hover:bg-neutral-800 text-neutral-300 cursor-pointer"
+                  aria-label="Kapat"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <ChartsBody programs={programs} large />
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
   );
 };
