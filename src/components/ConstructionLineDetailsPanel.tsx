@@ -195,17 +195,22 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                         {st.sources && st.sources.length > 0 && (
                           <p className="text-[10px] text-neutral-500 mt-0.5 flex flex-wrap gap-x-2">
                             <span>Kaynak:</span>
-                            {st.sources.map((src, j) => (
-                              <a
-                                key={j}
-                                href={src.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="underline decoration-neutral-600 hover:text-neutral-300"
-                              >
-                                {src.label}
-                              </a>
-                            ))}
+                            {st.sources.map((src, j) =>
+                              src.url ? (
+                                <a
+                                  key={j}
+                                  href={src.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline decoration-neutral-600 hover:text-neutral-300"
+                                >
+                                  {src.label}
+                                </a>
+                              ) : (
+                                // Bağlantısı olmayan belge kaynağı (ör. faaliyet raporu)
+                                <span key={j} className="text-neutral-400">{src.label}</span>
+                              )
+                            )}
                           </p>
                         )}
                       </div>

@@ -39,7 +39,7 @@ export interface FutureProjectLine {
     status: 'done' | 'current' | 'pending';
     date?: string;
     note?: string;
-    sources?: { label: string; url: string }[];
+    sources?: { label: string; url?: string }[]; // url yoksa kaynak adı düz metin gösterilir
   }[];
   // Panelin en üstünde gösterilen önemli not (ör. hattın bölünmesi, kapsam değişikliği)
   notice?: { title: string; text: string; sources?: { label: string; url?: string }[] };
@@ -2103,6 +2103,161 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { name: 'Mescid-i Selam', coordinates: [28.843047, 41.121727], isTransfer: true, transfers: ['T4'] },
       { name: 'Habibler' }, // konumu bilinmiyor
       { name: 'Fenertepe', coordinates: [28.778978, 41.137459] },
+    ],
+  },
+  {
+    id: 'proj-m13-emek-sogutlucesme',
+    code: 'M13',
+    name: 'Emek - Söğütlüçeşme Metro Hattı (2. Etap)',
+    shortName: 'Emek–Söğütlüçeşme',
+    category: 'project',
+    color: '#FF4B58', // inşaat halindeki M13 1. etabıyla aynı renk
+    statusText: 'Ön fizibilite ve güzergâh etütleri tamamlandı',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Metro İstanbul (20.06.2023): Yenidoğan–Emek'in 6,9 km'lik tasarımına uzatmayla 18 km eklendi, hattın tamamı 25 km.
+    lengthKm: 18,
+    // İBB TV (17.02.2024) haritasındaki Emek sonrası istasyonlar; Metro İstanbul hattın tamamı için 18 istasyon diyor.
+    stationCount: 10,
+    description:
+      'Yenidoğan – Söğütlüçeşme (M13) metro hattının Emek ile Söğütlüçeşme arasındaki ikinci etabı. Ataşehir, Finans Merkezi ve Göztepe üzerinden Kadıköy Söğütlüçeşme\'ye uzanır; Kadıköy, Ataşehir, Ümraniye, Sancaktepe ve Çekmeköy\'ü birbirine bağlar.',
+    projectStages: [
+      {
+        label: 'Söğütlüçeşme\'ye uzatılarak yeniden tasarım',
+        status: 'done',
+        date: 'Haziran 2023',
+        note: 'Yenidoğan–Emek hattı Söğütlüçeşme\'ye uzatılarak bütün bir hat olarak yeniden tasarlandı; uygulamaya esas kesin proje için Metro İstanbul ile protokol imzalandı.',
+        sources: [
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/haber/detay/m13-sogutlucesme-yenidogan-metro-projesi-metro-istanbuldan-200623' },
+          { label: 'Metro İstanbul (EN)', url: 'https://metro.istanbul/en/news/detail/the-project-of-the-m13-sogutlucesme-yenidogan-metro-line-is-from-metro-istanbul' },
+        ],
+      },
+      {
+        label: 'Ön fizibilite ve güzergâh etütleri',
+        status: 'done',
+        date: '2025',
+        note: 'İBB 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Tamamlanan” hatlar arasında yer alıyor.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      {
+        label: 'Uygulama projesi (Metro İstanbul)',
+        status: 'current',
+        note: 'Projenin tamamlandığına dair bir açıklama bulunamadı.',
+        sources: [
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/haber/detay/m13-sogutlucesme-yenidogan-metro-projesi-metro-istanbuldan-200623' },
+        ],
+      },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '20 Haziran 2023',
+        text: 'Yenidoğan–Emek hattı Söğütlüçeşme\'ye uzatılarak yeniden tasarlandı; uygulamaya esas kesin proje protokolü Metro İstanbul ile imzalandı. Uzatmayla hatta 18 km eklendiği, hattın tamamının 25 km ve 18 istasyonlu olacağı açıklandı.',
+        sources: [
+          { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/haber/detay/m13-sogutlucesme-yenidogan-metro-projesi-metro-istanbuldan-200623' },
+          { label: 'Metro İstanbul (EN)', url: 'https://metro.istanbul/en/news/detail/the-project-of-the-m13-sogutlucesme-yenidogan-metro-line-is-from-metro-istanbul' },
+        ],
+      },
+      {
+        date: '17 Şubat 2024',
+        text: 'İBB TV haberinde hattın İMES, Finans Merkezi, Göztepe, Şehir Hastanesi ve Söğütlüçeşme istasyonlarında diğer raylı sistem hatlarıyla entegre olacağı, Yenidoğan–Söğütlüçeşme yolculuk süresinin 35 dakika olacağı açıklandı.',
+        sources: [{ label: 'İBB TV (YouTube)', url: 'https://www.youtube.com/watch?v=aMy1wm8zRP0' }],
+      },
+      {
+        date: '2025',
+        text: 'İBB 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Tamamlanan” hatlar arasında yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      {
+        date: '2026',
+        text: 'İBB 2026 Yatırım ve Hizmet Programı\'nda “Emek–Söğütlüçeşme Metro Hattı İnşaat ve Elektromekanik Temin, Montaj ve İşletmeye Alma İşi” olarak, bitiş yılı 2030 şeklinde yer aldı.',
+        sources: [{ label: 'İBB 2026 Yatırım ve Hizmet Programı', url: 'https://uploads.ibb.istanbul/uploads/2026_Yatirim_ve_Hizmet_Programi_9943f86b53.pdf' }],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '05.11.2023', title: 'Güzergah ve proje çalışmaları', url: 'https://x.com/RAYLISISTEM_DB/status/1721202108924404165' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '19.03.2024', title: 'Hat tarihçesi ve yeni güzergah', url: 'https://x.com/RAYLISISTEM_DB/status/1770117216828072134' },
+      { platform: 'YouTube', account: 'İBB TV', date: '20.06.2023', title: 'Uygulama projesi protokolü', url: 'https://www.youtube.com/watch?v=7TdtrQVT1KY' },
+      { platform: 'YouTube', account: 'İBB TV', date: '17.02.2024', title: 'Söğütlüçeşme\'ye uzatılıyor', url: 'https://www.youtube.com/watch?v=aMy1wm8zRP0' },
+    ],
+    routeSource: {
+      text: 'İstasyon sırası ve güzergahın şekli İBB TV\'nin 17 Şubat 2024 tarihli haberinde gösterilen “Yenidoğan-Söğütlüçeşme Metro Hattı” haritasından alınmıştır; istasyon konumları bu haritaya göre belirlenmiştir, istasyonlar arası kıvrımlar yaklaşıktır. Haritada Emek–Söğütlüçeşme arasında 10 istasyon görünüyor; Metro İstanbul ise hattın tamamı için 18 istasyon açıklamıştır.',
+      sources: [{ label: 'İBB TV (YouTube, 17.02.2024)', url: 'https://www.youtube.com/watch?v=aMy1wm8zRP0' }],
+    },
+    coordinates: [
+      [29.202036, 41.002219], // Emek (1. etapla bağlantı)
+      [29.199204, 41.001202],
+      [29.196443, 41.000083],
+      [29.193682, 40.998964],
+      [29.190850, 40.997947],
+      [29.187878, 40.997135],
+      [29.184694, 40.996631], // Esenkent
+      [29.180290, 40.996525],
+      [29.175422, 40.996887],
+      [29.170340, 40.997560],
+      [29.165292, 40.998391],
+      [29.160528, 40.999225],
+      [29.156297, 40.999906], // İMES
+      [29.153715, 41.000393],
+      [29.151366, 41.000999],
+      [29.149156, 41.001606],
+      [29.146995, 41.002098],
+      [29.144791, 41.002356],
+      [29.142453, 41.002264], // Şerifali
+      [29.139193, 41.001287],
+      [29.135769, 40.999456],
+      [29.132274, 40.997237],
+      [29.128799, 40.995093],
+      [29.125437, 40.993490],
+      [29.122278, 40.992892], // Ataşehir
+      [29.119836, 40.993283],
+      [29.117560, 40.994237],
+      [29.115363, 40.995575],
+      [29.113161, 40.997120],
+      [29.110868, 40.998694],
+      [29.108400, 41.000119], // Finanskent
+      [29.105041, 41.001976],
+      [29.101411, 41.004175],
+      [29.097644, 41.006417],
+      [29.093874, 41.008405],
+      [29.090234, 41.009842],
+      [29.086858, 41.010431], // Gençlik Parkı
+      [29.084299, 41.010241],
+      [29.081696, 41.009626],
+      [29.079173, 41.008676],
+      [29.076852, 41.007479],
+      [29.074855, 41.006124],
+      [29.073306, 41.004700], // Libadiye
+      [29.072460, 41.003131],
+      [29.072229, 41.001294],
+      [29.072307, 40.999306],
+      [29.072389, 40.997285],
+      [29.072171, 40.995351],
+      [29.071347, 40.993622], // Göztepe
+      [29.069591, 40.991727],
+      [29.067265, 40.989796],
+      [29.064540, 40.987979],
+      [29.061591, 40.986427],
+      [29.058589, 40.985290],
+      [29.055706, 40.984719], // Şehir Hastanesi
+      [29.052952, 40.984852],
+      [29.050121, 40.985582],
+      [29.047240, 40.986710],
+      [29.044334, 40.988038],
+      [29.041428, 40.989366],
+      [29.038547, 40.990494], // Söğütlüçeşme
+    ],
+    stations: [
+      { name: 'Esenkent', coordinates: [29.184694, 40.996631] },
+      { name: 'İMES', coordinates: [29.156297, 40.999906], isTransfer: true, transfers: ['M8'] },
+      { name: 'Şerifali', coordinates: [29.142453, 41.002264] },
+      { name: 'Ataşehir', coordinates: [29.122278, 40.992892] },
+      { name: 'Finanskent', coordinates: [29.108400, 41.000119], isTransfer: true, transfers: ['M12', 'HIZRAY'] },
+      { name: 'Gençlik Parkı', coordinates: [29.086858, 41.010431] },
+      { name: 'Libadiye', coordinates: [29.073306, 41.004700] },
+      { name: 'Göztepe', coordinates: [29.071347, 40.993622], isTransfer: true, transfers: ['M4'] },
+      { name: 'Şehir Hastanesi', coordinates: [29.055706, 40.984719] },
+      { name: 'Söğütlüçeşme', coordinates: [29.038547, 40.990494], isTransfer: true, transfers: ['Marmaray', 'Metrobüs'] },
     ],
   },
 ];
