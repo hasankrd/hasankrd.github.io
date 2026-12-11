@@ -1691,9 +1691,80 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         items: [
           { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2029', amountThousandTL: 1 },
           { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2029', amountThousandTL: 120000 },
-          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2030', amountThousandTL: 1 },
+          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2029', amountThousandTL: 1 },
           { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2029', amountThousandTL: 120000, foreignCredit: true },
           { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2029', amountThousandTL: 1, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2025',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2029', amountThousandTL: 9000 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2028', amountThousandTL: 1500000 },
+          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2028', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2028', amountThousandTL: 1500000, foreignCredit: true },
+          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2028', amountThousandTL: 1, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2024',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2027', amountThousandTL: 3000 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2026', amountThousandTL: 35 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2026', amountThousandTL: 35, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2023',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2026', amountThousandTL: 7375 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2026', amountThousandTL: 3250555 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2026', amountThousandTL: 3250555, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2022',
+        url: 'https://finansman.ibb.istanbul/wp-content/uploads/2022/08/2022-YATIRIM-VE-HIZMET-PROGRAMI.pdf',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2025', amountThousandTL: 3221 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2025', amountThousandTL: 340927 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2025', amountThousandTL: 340927, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2021',
+        url: 'https://uploads.ibb.istanbul/uploads/2021_ibb_yatirim_hizmet_4ba1314243.pdf',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2023', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2023', amountThousandTL: 2 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2023', amountThousandTL: 2, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2020',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2022', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2024', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2024', amountThousandTL: 1, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2019',
+        // PDF s.27 satır 33, s.28 satır 42; dış kredi s.80–81 satır 22
+        url: 'https://uploads.ibb.istanbul/uploads/2019_istanbul_buyuksehir_belediyesi_performans_esasli_yatirim_ve_hizmet_programi_2019_a29ea03937.pdf',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2023', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2023', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2023', amountThousandTL: 1, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2018',
+        // İlk kez bu programda (kod PY201850003). PDF s.30 satır 19 (2018–2022); dış kredi s.96–97 satır 16
+        url: 'https://uploads.ibb.istanbul/uploads/2018_istanbul_buyuksehir_belediyesi_performans_esasli_yatirim_ve_hizmet_programi_2018_01783a07ba.pdf',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2022', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Yapımı', endYear: '2022', amountThousandTL: 1, foreignCredit: true },
         ],
       },
     ],

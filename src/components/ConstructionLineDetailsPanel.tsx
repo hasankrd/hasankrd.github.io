@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
+import { InvestmentProgramCharts } from './InvestmentProgramCharts';
 import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, FileText, HardHat, Landmark, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
@@ -507,6 +508,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
 
               {isProgramsOpen && (
                 <div className="px-3.5 pb-3.5 space-y-4 border-t border-neutral-800 pt-3">
+                  <InvestmentProgramCharts programs={line.investmentPrograms} />
                   {line.investmentPrograms.map((prog, i) => (
                     <div key={i}>
                       <p className="text-[11px] font-mono font-bold text-amber-300 mb-1.5">{prog.year} Yatırım Programı</p>
