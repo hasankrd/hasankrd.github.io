@@ -45,6 +45,8 @@ export interface FutureProjectLine {
   notice?: { title: string; text: string; sources?: { label: string; url?: string }[] };
   // Güzergah/istasyon konumlarının kaynağı (özellikle resmi koordinat yayımlanmamış proje hatlarında)
   routeSource?: { text: string; sources?: { label: string; url: string }[] };
+  // İBB faaliyet raporlarında hattın yıl yıl nasıl geçtiği; text yoksa "bilgi yok" gösterilir
+  activityReports?: { year: string; text?: string }[];
   // Aynı hattın başka bölümdeki kaydına bağlantı (ör. proje etabından inşaatı süren etaba)
   relatedLine?: { id: string; label: string };
   designer?: string; // Proje müellifi (projeyi hazırlayan firma)
@@ -1657,6 +1659,14 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
           { label: 'RayHaber', url: 'https://rayhaber.com/2026/10/sefakoy-beylikduzu-metrosu-icin-cumhurbaskani-erdogana-imza-cagrisi/' },
         ],
       },
+    ],
+    activityReports: [
+      { year: '2020', text: 'Yenikapı–İncirli Metro Hattı\'nın devamı olarak “İncirli – Sefaköy – Tüyap” adıyla yer aldı.' },
+      { year: '2021', text: '“Sefaköy – Beylikdüzü – Büyükçekmece (Tüyap)” adıyla yer aldı.' },
+      { year: '2022', text: '“Sefaköy – Beylikdüzü – Büyükçekmece (Tüyap)” adıyla yer aldı.' },
+      { year: '2023', text: 'Proje tasarım çalışmalarının 2023 yılında tamamlandığı belirtildi.' },
+      { year: '2024' },
+      { year: '2025' },
     ],
     // Güzergah: İBB Raylı Sistemler Dairesi Başkanlığı'nın X videosundaki sarı güzergah;
     // video karesi istasyon konumlarına (KML) göre istasyonlar arası parça parça eşlendi

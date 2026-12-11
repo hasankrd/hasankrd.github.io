@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
+import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, FileText, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -17,6 +17,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
   const progress = line.progressPercent;
   const isProject = line.category === 'project';
   const [isChronologyOpen, setIsChronologyOpen] = useState(false);
+  const [isReportsOpen, setIsReportsOpen] = useState(false);
   const [isPostsOpen, setIsPostsOpen] = useState(false);
   const [isVehiclesOpen, setIsVehiclesOpen] = useState(false);
 
@@ -435,6 +436,48 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                             <span key={j} className="text-neutral-400">{s.label}</span>
                           )
                         )}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+
+          {/* Collapsible activity reports (faaliyet raporlarında hattın yıl yıl geçişi) */}
+          {line.activityReports && line.activityReports.length > 0 && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setIsReportsOpen((v) => !v)}
+                aria-expanded={isReportsOpen}
+                className="w-full flex items-center justify-between gap-2 p-3.5 text-left hover:bg-neutral-800/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-200">
+                  <FileText className="w-3.5 h-3.5 text-amber-300" />
+                  Faaliyet Raporlarında
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform ${isReportsOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {isReportsOpen && (
+                <ol className="px-3.5 pb-3.5 space-y-3 border-t border-neutral-800 pt-3">
+                  {line.activityReports.map((r, i) => (
+                    <li key={i} className="relative pl-4">
+                      <span
+                        style={{ backgroundColor: r.text ? line.color : undefined }}
+                        className={`absolute left-0 top-1.5 w-2 h-2 rounded-full ${r.text ? '' : 'bg-neutral-700'}`}
+                      />
+                      <p className="text-[11px] font-mono font-bold text-amber-300">{r.year}</p>
+                      {r.text ? (
+                        <p className="text-xs text-neutral-200 leading-snug mt-0.5">{r.text}</p>
+                      ) : (
+                        <p className="text-xs text-neutral-500 italic leading-snug mt-0.5">Raporda hatla ilgili bilgi yok.</p>
+                      )}
+                      <p className="text-[10px] text-neutral-500 mt-1">
+                        Kaynak: <span className="text-neutral-400">İBB {r.year} Yılı Faaliyet Raporu</span>
                       </p>
                     </li>
                   ))}
