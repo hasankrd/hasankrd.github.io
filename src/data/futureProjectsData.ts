@@ -45,6 +45,8 @@ export interface FutureProjectLine {
   notice?: { title: string; text: string; sources?: { label: string; url?: string }[] };
   // Güzergah/istasyon konumlarının kaynağı (özellikle resmi koordinat yayımlanmamış proje hatlarında)
   routeSource?: { text: string; sources?: { label: string; url: string }[] };
+  // Aynı hattın başka bölümdeki kaydına bağlantı (ör. proje etabından inşaatı süren etaba)
+  relatedLine?: { id: string; label: string };
   designer?: string; // Proje müellifi (projeyi hazırlayan firma)
   designerSources?: { label: string; url: string }[];
   chronology?: {
@@ -2181,9 +2183,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { platform: 'YouTube', account: 'İBB TV', date: '17.02.2024', title: 'Söğütlüçeşme\'ye uzatılıyor', url: 'https://www.youtube.com/watch?v=aMy1wm8zRP0' },
     ],
     routeSource: {
-      text: 'İstasyon sırası ve güzergahın şekli İBB TV\'nin 17 Şubat 2024 tarihli haberinde gösterilen “Yenidoğan-Söğütlüçeşme Metro Hattı” haritasından alınmıştır; istasyon konumları bu haritaya göre belirlenmiştir, istasyonlar arası kıvrımlar yaklaşıktır. Haritada Emek–Söğütlüçeşme arasında 10 istasyon görünüyor; Metro İstanbul ise hattın tamamı için 18 istasyon açıklamıştır.',
+      text: 'İstasyon sırası ve güzergahın şekli İBB TV\'nin 17 Şubat 2024 tarihli haberinde gösterilen “Yenidoğan-Söğütlüçeşme Metro Hattı” haritasından alınmıştır; istasyon konumları bu haritaya göre belirlenmiştir, istasyonların konumu yaklaşıktır. Haritada Emek–Söğütlüçeşme arasında 10 istasyon görünüyor; Metro İstanbul ise hattın tamamı için 18 istasyon açıklamıştır.',
       sources: [{ label: 'İBB TV (YouTube, 17.02.2024)', url: 'https://www.youtube.com/watch?v=aMy1wm8zRP0' }],
     },
+    relatedLine: { id: 'const-m13-yenidogan-emek', label: 'İnşaatı süren Yenidoğan–Emek etabını göster' },
     coordinates: [
       [29.202036, 41.002219], // Emek (1. etapla bağlantı)
       [29.199204, 41.001202],
@@ -2248,6 +2251,8 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       [29.038547, 40.990494], // Söğütlüçeşme
     ],
     stations: [
+      // Emek 1. etabın (inşaat) son istasyonu; bu etabın başlangıcı olarak gösteriliyor, istasyon sayısına dahil değil
+      { name: 'Emek', coordinates: [29.202036, 41.002219] },
       { name: 'Esenkent', coordinates: [29.184694, 40.996631] },
       { name: 'İMES', coordinates: [29.156297, 40.999906], isTransfer: true, transfers: ['M8'] },
       { name: 'Şerifali', coordinates: [29.142453, 41.002264] },

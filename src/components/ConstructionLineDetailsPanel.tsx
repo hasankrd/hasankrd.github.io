@@ -5,6 +5,7 @@ import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, E
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
   onClose: () => void;
+  onOpenRelatedLine?: (id: string) => void; // relatedLine bağlantısına tıklanınca o hattı açar
 }
 
 /**
@@ -12,7 +13,7 @@ interface ConstructionLineDetailsPanelProps {
  * Uzatması yapılan mevcut hattın (ör. M1B) bilgileri burada gösterilmez;
  * yalnızca inşaat hattının kendi kaynaklı bilgileri yer alır.
  */
-export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanelProps> = ({ line, onClose }) => {
+export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanelProps> = ({ line, onClose, onOpenRelatedLine }) => {
   const progress = line.progressPercent;
   const isProject = line.category === 'project';
   const [isChronologyOpen, setIsChronologyOpen] = useState(false);
@@ -244,6 +245,19 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                     </a>
                   ))}
                 </p>
+              )}
+              {line.relatedLine && onOpenRelatedLine && (
+                <button
+                  type="button"
+                  onClick={() => onOpenRelatedLine(line.relatedLine!.id)}
+                  className="mt-2.5 w-full flex items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-800/70 hover:bg-neutral-700 px-3 py-2 text-[11px] font-semibold text-neutral-100 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <HardHat className="w-3.5 h-3.5 text-amber-400" />
+                    {line.relatedLine.label}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </button>
               )}
             </div>
           )}

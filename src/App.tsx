@@ -228,6 +228,15 @@ export default function App() {
             <ConstructionLineDetailsPanel
               line={selectedConstructionLine}
               onClose={() => setIsConstructionDetailsOpen(false)}
+              onOpenRelatedLine={(id) => {
+                // İlgili hattı (ör. inşaatı süren etap) kendi bölümünün listesiyle birlikte açar
+                const target = [...UNDER_CONSTRUCTION_LINES, ...PLANNED_PROJECT_LINES].find((l) => l.id === id);
+                if (!target) return;
+                setListMode(target.category);
+                setIsConstructionModalOpen(true);
+                setSelectedConstructionLine(target);
+                openConstructionDetails();
+              }}
             />
           )}
 
