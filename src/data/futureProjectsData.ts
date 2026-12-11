@@ -41,6 +41,8 @@ export interface FutureProjectLine {
     note?: string;
     sources?: { label: string; url: string }[];
   }[];
+  // Panelin en üstünde gösterilen önemli not (ör. hattın bölünmesi, kapsam değişikliği)
+  notice?: { title: string; text: string; sources?: { label: string; url?: string }[] };
   // Güzergah/istasyon konumlarının kaynağı (özellikle resmi koordinat yayımlanmamış proje hatlarında)
   routeSource?: { text: string; sources?: { label: string; url: string }[] };
   designer?: string; // Proje müellifi (projeyi hazırlayan firma)
@@ -1952,6 +1954,14 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       },
       { label: 'Yapım ihalesi', status: 'pending' },
     ],
+    notice: {
+      title: 'Hat ikiye bölündü',
+      text: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'nda bu hat tek proje olarak değil, Ayvansaray–Fenertepe Metro Hattı (18 km) ve Laleli–Ayvansaray Tramvay Hattı (4 km) olarak iki ayrı proje şeklinde yer alıyor. 2019–2024 faaliyet raporlarında hatla ilgili bilgi bulunmuyor.',
+      sources: [
+        { label: 'İBB 2025 Yılı Faaliyet Raporu' },
+        { label: 'Nurol İnşaat Faaliyet Raporu (Haziran 2025)', url: 'https://www.nurolinsaat.com.tr/wp-content/uploads/2025/08/nurol-insaat-faaliyet-raporu-30062025.pdf' },
+      ],
+    },
     designer: 'IDOM (Vezneciler–Sultangazi ön ve kesin proje)',
     designerSources: [{ label: 'IDOM', url: 'https://idom.com/en/?p=14909' }],
     chronology: [

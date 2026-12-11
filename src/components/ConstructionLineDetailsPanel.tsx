@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
+import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -119,6 +119,31 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
               )}
               {line.targetYear && line.targetSource && (
                 <p className="text-[10px] text-neutral-500 mt-0.5">Hedef açılış kaynağı: {line.targetSource}</p>
+              )}
+            </div>
+          )}
+
+          {/* Öne çıkan not: hattın kapsamını/durumunu değiştiren önemli bilgi */}
+          {line.notice && (
+            <div className="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-3.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300 mb-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                <span>{line.notice.title}</span>
+              </div>
+              <p className="text-xs text-neutral-100 leading-snug">{line.notice.text}</p>
+              {line.notice.sources && line.notice.sources.length > 0 && (
+                <p className="text-[10px] text-neutral-400 mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5">
+                  <span>Kaynak:</span>
+                  {line.notice.sources.map((src, j) =>
+                    src.url ? (
+                      <a key={j} href={src.url} target="_blank" rel="noopener noreferrer" className="underline decoration-neutral-600 hover:text-neutral-200">
+                        {src.label}
+                      </a>
+                    ) : (
+                      <span key={j} className="text-neutral-300">{src.label}</span>
+                    )
+                  )}
+                </p>
               )}
             </div>
           )}
