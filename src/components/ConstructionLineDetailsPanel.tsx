@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, FileText, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
+import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, FileText, HardHat, Landmark, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -18,6 +18,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
   const isProject = line.category === 'project';
   const [isChronologyOpen, setIsChronologyOpen] = useState(false);
   const [isReportsOpen, setIsReportsOpen] = useState(false);
+  const [isProgramsOpen, setIsProgramsOpen] = useState(false);
   const [isPostsOpen, setIsPostsOpen] = useState(false);
   const [isVehiclesOpen, setIsVehiclesOpen] = useState(false);
 
@@ -482,6 +483,64 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                     </li>
                   ))}
                 </ol>
+              )}
+            </div>
+          )}
+
+          {/* Collapsible investment programs (İBB Yatırım ve Hizmet Programı kalemleri) */}
+          {line.investmentPrograms && line.investmentPrograms.length > 0 && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setIsProgramsOpen((v) => !v)}
+                aria-expanded={isProgramsOpen}
+                className="w-full flex items-center justify-between gap-2 p-3.5 text-left hover:bg-neutral-800/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-200">
+                  <Landmark className="w-3.5 h-3.5 text-amber-300" />
+                  Yatırım Programlarında
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform ${isProgramsOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {isProgramsOpen && (
+                <div className="px-3.5 pb-3.5 space-y-4 border-t border-neutral-800 pt-3">
+                  {line.investmentPrograms.map((prog, i) => (
+                    <div key={i}>
+                      <p className="text-[11px] font-mono font-bold text-amber-300 mb-1.5">{prog.year} Yatırım Programı</p>
+                      <ul className="space-y-1.5">
+                        {prog.items.map((it, j) => (
+                          <li key={j} className="rounded-lg bg-neutral-950/60 border border-neutral-800 px-2.5 py-1.5">
+                            <p className="text-xs text-neutral-200 leading-snug flex flex-wrap items-center gap-1.5">
+                              {it.foreignCredit && (
+                                <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                                  Dış kredi
+                                </span>
+                              )}
+                              <span>{it.name}</span>
+                            </p>
+                            <p className="text-[10px] text-neutral-400 mt-0.5 font-mono">
+                              Bitiş {it.endYear} • {prog.year} tutarı{' '}
+                              <span className="text-white font-bold">{it.amountThousandTL.toLocaleString('tr-TR')} bin TL</span>
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-[10px] text-neutral-500 mt-1">
+                        Kaynak:{' '}
+                        {prog.url ? (
+                          <a href={prog.url} target="_blank" rel="noopener noreferrer" className="underline decoration-neutral-600 hover:text-neutral-300">
+                            İBB {prog.year} Yatırım ve Hizmet Programı
+                          </a>
+                        ) : (
+                          <span className="text-neutral-400">İBB {prog.year} Yatırım ve Hizmet Programı</span>
+                        )}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           )}

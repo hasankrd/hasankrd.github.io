@@ -47,6 +47,12 @@ export interface FutureProjectLine {
   routeSource?: { text: string; sources?: { label: string; url: string }[] };
   // İBB faaliyet raporlarında hattın yıl yıl nasıl geçtiği; text yoksa "bilgi yok" gösterilir
   activityReports?: { year: string; text?: string }[];
+  // İBB Yatırım ve Hizmet Programı kalemleri (tutarlar bin TL)
+  investmentPrograms?: {
+    year: string;
+    url?: string; // programın PDF bağlantısı (varsa)
+    items: { name: string; endYear: string; amountThousandTL: number; foreignCredit?: boolean }[];
+  }[];
   // Aynı hattın başka bölümdeki kaydına bağlantı (ör. proje etabından inşaatı süren etaba)
   relatedLine?: { id: string; label: string };
   designer?: string; // Proje müellifi (projeyi hazırlayan firma)
@@ -1667,6 +1673,29 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { year: '2023', text: 'Proje tasarım çalışmalarının 2023 yılında tamamlandığı belirtildi.' },
       { year: '2024' },
       { year: '2025' },
+    ],
+    investmentPrograms: [
+      {
+        year: '2027',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2029', amountThousandTL: 12 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2029', amountThousandTL: 144999 },
+          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2030', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2029', amountThousandTL: 120833, foreignCredit: true },
+          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2030', amountThousandTL: 1, foreignCredit: true },
+        ],
+      },
+      {
+        year: '2026',
+        url: 'https://uploads.ibb.istanbul/uploads/2026_Yatirim_ve_Hizmet_Programi_9943f86b53.pdf',
+        items: [
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metro Hattı Kontrollük, Mühendislik ve Danışmanlık Hizmet Alımı', endYear: '2029', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2029', amountThousandTL: 120000 },
+          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2030', amountThousandTL: 1 },
+          { name: 'Sefaköy-Avcılar-Beylikdüzü Metrosu', endYear: '2029', amountThousandTL: 120000, foreignCredit: true },
+          { name: 'Sefaköy-Beylikdüzü Metro Hattı Araç Alımı', endYear: '2029', amountThousandTL: 1, foreignCredit: true },
+        ],
+      },
     ],
     // Güzergah: İBB Raylı Sistemler Dairesi Başkanlığı'nın X videosundaki sarı güzergah;
     // video karesi istasyon konumlarına (KML) göre istasyonlar arası parça parça eşlendi
