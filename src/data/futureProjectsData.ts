@@ -2414,4 +2414,42 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     coordinates: [],
     stations: [],
   },
+  {
+    id: 'proj-m-uskudar-kadikoy',
+    code: 'M',
+    name: 'Üsküdar - Kadıköy Metro Hattı',
+    shortName: 'Üsküdar–Kadıköy',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Üsküdar ile Kadıköy arasında planlanan metro hattı. İBB, 2025 yılı bütçe sunumunda hattı ön fizibilite ve güzergâh etüt çalışmaları süren projeler arasında saydı. Üsküdar–Kadıköy–Maltepe Tramvay Hattı\'ndan ayrı bir projedir.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: 'Kasım 2024',
+        note: 'İBB\'nin 2025 bütçe sunumunda çalışmaların sürdüğü açıklandı.',
+        sources: [{ label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '26 Kasım 2024',
+        text: 'İBB Başkanı Ekrem İmamoğlu, 2025 yılı bütçe sunumunda Üsküdar–Kadıköy metro hattını ön fizibilite ve güzergâh etüt çalışmaları devam eden 9 raylı sistem projesi arasında saydı.',
+        sources: [{ label: 'Cumhuriyet (26.11.2024)', url: 'https://www.cumhuriyet.com.tr/turkiye/ibb-baskani-imamoglu-ibbnin-2025-butce-sunumunda-konustu-millete-2272999' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
+      },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
 ];
