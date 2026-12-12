@@ -2460,4 +2460,65 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     coordinates: [],
     stations: [],
   },
+  {
+    id: 'proj-t-uskudar-harem',
+    code: 'T',
+    name: 'Üsküdar - Harem Nostaljik Tramvay Hattı',
+    shortName: 'Üsküdar–Harem',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Proje aşamasında',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    lengthKm: 1.5,
+    stationCount: 6,
+    description:
+      'Salacak sahili düzenlemesi kapsamında Üsküdar Şemsi Paşa Camii önünden Harem girişine kadar sahil boyunca planlanan nostaljik tramvay hattı. Bataryalı, yerli üretim 3 araçla 10 dakikalık bir yolculuk öngörülüyor.',
+    projectStages: [
+      {
+        label: 'Salacak kentsel tasarım yarışması',
+        status: 'done',
+        date: '2022',
+        note: 'Tramvay hattı, İBB\'nin 2022\'de yaptığı yarışmayla belirlenen Salacak sahili planlarının parçası.',
+        sources: [{ label: 'Hürriyet (25.02.2024)', url: 'https://www.hurriyet.com.tr/ekonomi/salacak-boyle-olacak-42410359' }],
+      },
+      {
+        label: 'Proje',
+        status: 'current',
+        note: 'Hat, İstanbul\'da proje aşamasındaki raylı sistem hatları arasında yer alıyor.',
+        sources: [{ label: 'Vikipedi', url: 'https://tr.wikipedia.org/wiki/%C4%B0stanbul\'da_proje_a%C5%9Famas%C4%B1ndaki_rayl%C4%B1_sistem_hatlar%C4%B1' }],
+      },
+      {
+        label: 'Yapım ve açılış',
+        status: 'pending',
+        note: 'İBB, Şubat 2024\'te tramvayı 2024 yılı sonuna doğru hizmete açmayı hedeflediğini açıklamıştı.',
+        sources: [{ label: 'Hürriyet (25.02.2024)', url: 'https://www.hurriyet.com.tr/ekonomi/salacak-boyle-olacak-42410359' }],
+      },
+    ],
+    chronology: [
+      {
+        date: '2022',
+        text: 'İBB, Salacak sahili için kentsel tasarım yarışması düzenledi; yarışmayla belirlenen planlarda Üsküdar–Harem arasında nostaljik tramvay yer aldı.',
+        sources: [{ label: 'Hürriyet (25.02.2024)', url: 'https://www.hurriyet.com.tr/ekonomi/salacak-boyle-olacak-42410359' }],
+      },
+      {
+        date: '25 Şubat 2024',
+        text: 'İBB Genel Sekreter Yardımcısı Arif Gürkan Alpay, Salacak kıyı bandının bir ay içinde, nostaljik tramvayın ise yıl sonuna doğru hizmete açılacağını söyledi. Hattın 1,5 km uzunluğunda ve 6 duraklı olacağı, Şemsi Paşa Camii önünden başlayıp Harem girişindeki Sahil Yolu durağında sona ereceği açıklandı.',
+        sources: [{ label: 'Hürriyet (25.02.2024)', url: 'https://www.hurriyet.com.tr/ekonomi/salacak-boyle-olacak-42410359' }],
+      },
+    ],
+    routeSource: {
+      text: 'Hattın durak adları biliniyor ancak güzergah ve durak konumları açık kaynaklarda koordinat olarak bulunamadığı için haritada gösterilmiyor. Hat, Üsküdar ile Harem arasında Salacak sahili boyunca uzanıyor.',
+      sources: [{ label: 'Hürriyet (25.02.2024)', url: 'https://www.hurriyet.com.tr/ekonomi/salacak-boyle-olacak-42410359' }],
+    },
+    coordinates: [],
+    stations: [
+      { name: 'Şemsi Paşa' },
+      { name: 'Rumi Mehmet Paşa' },
+      { name: 'Kız Kulesi' },
+      { name: 'Salacak' },
+      { name: 'İhsaniye' },
+      { name: 'Harem Sahil Yolu' },
+    ],
+  },
 ];
