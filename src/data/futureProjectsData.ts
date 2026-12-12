@@ -3157,22 +3157,118 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     stations: [],
   },
   {
-    id: "proj-t-esenler-cadde",
-    code: "T",
-    name: "Esenler Cadde Tramvayı (O-3 Otoyolu - YTÜ)",
-    shortName: "Esenler Cadde",
-    category: "project",
+    id: 'proj-t-esenler-cadde',
+    code: 'T',
+    name: 'Esenler Cadde Tramvayı (O-3 Otoyolu - YTÜ)',
+    shortName: 'Esenler Cadde',
+    category: 'project',
     projectClass: 1,
-    color: "#9AA0A6",
-    statusText: "Uygulama projesi tamamlandı",
-    authority: "İBB",
-    authorityFullName: "İstanbul Büyükşehir Belediyesi",
-    lengthKm: 2.2,
-    description: "Esenler'de O-3 Otoyolu ile Yıldız Teknik Üniversitesi (YTÜ) Davutpaşa arasında planlanan 2,2 km'lik cadde tramvayı.",
-    projectStages: [{"label": "Etüt ve güzergâh", "status": "done", "date": "2023", "note": "İBB Raylı Sistem Dairesi Başkanlığı hattı 2,2 km olarak paylaştı.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 03.05.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}, {"label": "İBB Raylı Sistem Dairesi Başkanlığı (2024)"}]}, {"label": "Uygulama projesi", "status": "done", "date": "2025", "note": "İBB'nin açıklamasına göre uygulama projesi tamamlandı.", "sources": [{"label": "Karar (24.11.2025)", "url": "https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301"}]}, {"label": "Yatırım programı ve yapım ihalesi", "status": "pending"}],
-    chronology: [{"date": "3 Mayıs 2023", "text": "İBB Raylı Sistem Dairesi Başkanlığı'nın paylaştığı proje haritasında 2,2 km'lik Esenler Cadde Tramvayı, O-3 Otoyolu ile YTÜ arasında gösterildi.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 03.05.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}]}, {"date": "2024", "text": "İBB Raylı Sistem Dairesi Başkanlığı hattı 2,2 km olarak yeniden paylaştı.", "sources": [{"label": "İBB Raylı Sistem Dairesi Başkanlığı (2024)"}]}, {"date": "Kasım 2025", "text": "Hat, İBB'nin yeni hatlar açıklamasında uygulama projesi tamamlanan hatlar arasında yer aldı.", "sources": [{"label": "Karar (24.11.2025)", "url": "https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301"}]}],
-    officialPosts: [{"platform": "X", "account": "İBB Raylı Sistemler Daire Başkanlığı", "date": "03.05.2023", "title": "Proje haritası", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}],
-    routeSource: {"text": "Hattın uç noktaları (O-3 Otoyolu ve YTÜ) proje haritasında gösteriliyor, ancak güzergah ve istasyon konumları koordinat olarak yayımlanmadığı için haritada gösterilmiyor.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 03.05.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}]},
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Uygulama projesi tamamlandı',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    lengthKm: 2.2, // Metro İstanbul, Esenler Belediyesi
+    // İstasyon adları resmi kaynaklarda yayımlanmadı
+    description:
+      'Esenler\'de Yıldız Teknik Üniversitesi Davutpaşa Kampüsü ile O-3 Otoyolu bağlantısı arasında planlanan 2,2 km\'lik tramvay hattı. Davutpaşa Caddesi ve Atışalanı Caddesi\'nden geçerek M1B Menderes istasyonuyla entegre olacak. Metro İstanbul\'a göre yolcu kapasitesi 3.000 yolcu/saat/yön, seyahat süresi 20 dakika. İlk yıllarda “Nostaljik Tren / Nostaljik Tramvay” adıyla anıldı.',
+    designer: 'Ove Arup Partner Int. Ltd.',
+    designerSources: [
+      { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=25' },
+    ],
+    vehicles: [
+      {
+        label: 'Planlanan araç (2016)',
+        value: '2 vagonlu nostaljik tramvay; orijinal nostaljik vagonların kullanılacağı belirtildi',
+        sources: [{ label: 'Esenler Belediyesi', url: 'https://esenler.bel.tr/haberler/genel/nostaljik-tren-ibb-den-gecti/' }],
+      },
+    ],
+    projectStages: [
+      {
+        label: 'İBB Meclisi kabulü',
+        status: 'done',
+        date: 'Eylül 2016',
+        note: '“Nostaljik Tren Projesi” adıyla İBB Meclisi\'nde kabul edildi.',
+        sources: [{ label: 'Esenler Belediyesi', url: 'https://esenler.bel.tr/haberler/genel/nostaljik-tren-ibb-den-gecti/' }],
+      },
+      {
+        label: 'Proje hizmeti',
+        status: 'done',
+        date: '20.07.2017',
+        note: 'Projeyi Ove Arup Partner Int. Ltd. üstlendi; proje bedeli 2.950.000,00 TL.',
+        sources: [{ label: 'Metro İstanbul', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=25' }],
+      },
+      {
+        label: 'Etüt ve güzergâh',
+        status: 'done',
+        date: '2023',
+        note: 'İBB Raylı Sistem Dairesi Başkanlığı hattı 2,2 km olarak paylaştı.',
+        sources: [
+          { label: 'İBB Raylı Sistem D.B. (X, 03.05.2023)', url: 'https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3' },
+          { label: 'İBB Raylı Sistem Dairesi Başkanlığı (2024)' },
+        ],
+      },
+      {
+        label: 'Uygulama projesi',
+        status: 'done',
+        date: '2025',
+        note: 'İBB\'nin açıklamasına göre uygulama projesi tamamlandı.',
+        sources: [{ label: 'Karar (24.11.2025)', url: 'https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301' }],
+      },
+      { label: 'Yatırım programı ve yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '22 Eylül 2016',
+        text: 'YTÜ Davutpaşa Kampüsü ile O-3 Otoyolu\'nu birleştirecek 2.200 metrelik “Nostaljik Tren” projesi İBB Meclisi\'nde kabul edildi. Hattın Davutpaşa Caddesi\'nden Atışalanı Caddesi\'ne geçerek Menderes Metro İstasyonu ile entegre olacağı, 2 vagonla hizmet vereceği açıklandı.',
+        sources: [{ label: 'Esenler Belediyesi', url: 'https://esenler.bel.tr/haberler/genel/nostaljik-tren-ibb-den-gecti/' }],
+      },
+      {
+        date: '20 Temmuz 2017',
+        text: 'Hattın proje işine başlandı. Yüklenici Ove Arup Partner Int. Ltd., proje bedeli 2.950.000,00 TL.',
+        sources: [{ label: 'Metro İstanbul', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=25' }],
+      },
+      {
+        date: 'Ocak 2019',
+        text: '“Esenler Nostaljik Tramvay Hattı” için ÇED süreci başladı. Basına yansıyan proje tanıtım dosyasına göre hat tek hatlı olacak, 5 durağı bulunacak, maliyeti 10,5 milyon TL olacak; depo ve bakım binası O-3 bağlantısı ucunda yer alacak. ÇED kararı açık kaynaklarda bulunamadı.',
+        sources: [
+          { label: 'Sözcü (14.01.2019)', url: 'https://www.sozcu.com.tr/2019/gundem/esenlere-nostaljik-tramvay-3117356/' },
+          { label: 'RayHaber (01.2019)', url: 'https://rayhaber.com/2019/01/esenler-nostaljik-tramvay-projesi-istanbul-valiligine-sunuldu/' },
+          { label: 'Yatırımlar Dergisi', url: 'https://www.yatirimlar.com/haber-Istanbul_B.B.nin_Esenler_Nostaljik_Tramvay_Hattinin_Uygulamaya_Esas_Kesin_Projesi_icin_CED_Sureci_Baslatildi-273227.htm' },
+        ],
+      },
+      {
+        date: '29 Mart 2023',
+        text: 'İBB Genel Sekreter Yardımcısı Pelin Alpkökin, YTÜ\'den Esenler Meydan\'a uzanan Esenler Cadde Tramvayı\'nın projelerinin güncellendiğini duyurdu.',
+        sources: [{ label: 'Pelin Alpkökin (X, 29.03.2023)', url: 'https://x.com/alpkokin_pelin/status/1641081589655392259' }],
+      },
+      {
+        date: '3 Mayıs 2023',
+        text: 'İBB Raylı Sistem Dairesi Başkanlığı\'nın paylaştığı proje haritasında 2,2 km\'lik Esenler Cadde Tramvayı, O-3 Otoyolu ile YTÜ arasında gösterildi.',
+        sources: [{ label: 'İBB Raylı Sistem D.B. (X, 03.05.2023)', url: 'https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3' }],
+      },
+      {
+        date: '2024',
+        text: 'İBB Raylı Sistem Dairesi Başkanlığı hattı 2,2 km olarak yeniden paylaştı.',
+        sources: [{ label: 'İBB Raylı Sistem Dairesi Başkanlığı (2024)' }],
+      },
+      {
+        date: 'Kasım 2025',
+        text: 'Hat, İBB\'nin yeni hatlar açıklamasında uygulama projesi tamamlanan hatlar arasında yer aldı.',
+        sources: [{ label: 'Karar (24.11.2025)', url: 'https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301' }],
+      },
+    ],
+    officialPosts: [
+      { platform: 'X', account: 'Pelin Alpkökin (İBB Genel Sekreter Yardımcısı)', date: '29.03.2023', title: 'Projeler güncellendi', url: 'https://x.com/alpkokin_pelin/status/1641081589655392259' },
+      { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '03.05.2023', title: 'Proje haritası', url: 'https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3' },
+    ],
+    routeSource: {
+      text: 'Esenler Belediyesi\'ne göre hat YTÜ Davutpaşa Kampüsü\'nden başlayıp Davutpaşa Caddesi\'ni geçiyor, Atışalanı Caddesi\'nde Menderes Metro İstasyonu ile entegre oluyor ve O-3 Otobanı\'na kadar uzanıyor; Metro İstanbul da hattın Esenler yaya yolundan geçeceğini belirtiyor. Güzergah ve istasyon koordinatları yayımlanmadığı, istasyon adları da resmi kaynaklarda verilmediği için hat haritada gösterilmiyor.',
+      sources: [
+        { label: 'Esenler Belediyesi', url: 'https://esenler.bel.tr/haberler/genel/nostaljik-tren-ibb-den-gecti/' },
+        { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=25' },
+        { label: 'İBB Raylı Sistem D.B. (X, 03.05.2023)', url: 'https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3' },
+      ],
+    },
     coordinates: [],
     stations: [],
   },
