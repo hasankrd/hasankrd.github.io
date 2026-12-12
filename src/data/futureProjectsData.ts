@@ -3256,4 +3256,24 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     coordinates: [],
     stations: [],
   },
+  {
+    id: "proj-f-sishane-tophane",
+    code: "F",
+    name: "Şişhane - Tophane Füniküler Hattı",
+    shortName: "Şişhane–Tophane",
+    category: "project",
+    projectClass: 4,
+    color: "#9AA0A6", // geçici renk — resmi renk yok
+    statusText: "Proje",
+    authority: "İBB",
+    authorityFullName: "İstanbul Büyükşehir Belediyesi",
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description: "İBB'nin 2020 Yılı Faaliyet Raporu'nda “Proje” aşamasındaki hatlar arasında yer alan füniküler hattı. Uzunluğu, istasyonları ve güzergahı açık kaynaklarda bulunamadı.",
+    projectStages: [{"label": "Proje", "status": "current", "date": "2020", "note": "İBB 2020 Yılı Faaliyet Raporu'nda proje aşamasında görünüyor.", "sources": [{"label": "İBB 2020 Yılı Faaliyet Raporu"}]}, {"label": "Kesin proje", "status": "pending"}, {"label": "Uygulama projesi", "status": "pending"}, {"label": "Yapım ihalesi", "status": "pending"}],
+    chronology: [{"date": "2020", "text": "Hat, İBB'nin 2020 Yılı Faaliyet Raporu'nda “Proje” aşamasındaki hatlar arasında yer aldı.", "sources": [{"label": "İBB 2020 Yılı Faaliyet Raporu"}]}],
+    activityReports: [{"year": "2020", "text": "“Proje” aşamasındaki hatlar arasında yer aldı."}],
+    routeSource: { text: "Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluğu ve istasyon sayısı da bulunamadı." },
+    coordinates: [],
+    stations: [],
+  },
 ];
