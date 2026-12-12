@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { DatePoint, KmlLayerItem } from '../types';
+import { matchesSearch } from '../utils/searchUtils';
 import { calculateYearlyStats, YearStatRecord } from '../utils/lineStats';
 import {
   BarChart3,
@@ -51,13 +52,11 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
     let list = [...yearlyRecords].reverse(); // Most recent years first by default
 
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery;
       list = list.filter((r) => {
-        if (r.year.toString().includes(q)) return true;
+        if (matchesSearch(r.year.toString(), q)) return true;
         return r.sections.some(
-          (s) =>
-            s.name.toLowerCase().includes(q) ||
-            (s.category && s.category.toLowerCase().includes(q))
+          (s) => matchesSearch(s.name, q) || matchesSearch(s.category, q)
         );
       });
     }

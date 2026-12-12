@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { matchesSearch } from '../utils/searchUtils';
 import { FutureProjectLine, PLANNED_PROJECT_LINES, PROJECT_CLASS_LABELS, UNDER_CONSTRUCTION_LINES } from '../data/futureProjectsData';
 import {
   Calendar,
@@ -46,12 +47,12 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
         return false;
       }
       if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery;
       return (
-        line.code.toLowerCase().includes(q) ||
-        line.name.toLowerCase().includes(q) ||
-        line.shortName.toLowerCase().includes(q) ||
-        line.stations.some((s) => s.name.toLowerCase().includes(q))
+        matchesSearch(line.code, q) ||
+        matchesSearch(line.name, q) ||
+        matchesSearch(line.shortName, q) ||
+        line.stations.some((s) => matchesSearch(s.name, q))
       );
     });
   }, [LINES, searchQuery, authorityFilter, isProject, classFilter]);
