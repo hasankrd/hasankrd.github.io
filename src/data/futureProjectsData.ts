@@ -64,8 +64,8 @@ export interface FutureProjectLine {
   }[];
   authority: 'İBB' | 'UAB';
   authorityFullName: string;
-  lengthKm: number;
-  stationCount: number;
+  lengthKm?: number; // açık kaynaklarda yoksa boş bırakılır, arayüzde "—" görünür
+  stationCount?: number;
   description: string;
   coordinates: [number, number][]; // [lng, lat] for line polyline
   stations: {
@@ -2375,5 +2375,43 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { name: 'Şehir Hastanesi', coordinates: [29.055706, 40.984719] },
       { name: 'Söğütlüçeşme', coordinates: [29.038547, 40.990494], isTransfer: true, transfers: ['Marmaray', 'Metrobüs'] },
     ],
+  },
+  {
+    id: 'proj-t-bostanci-kayisdagi',
+    code: 'T',
+    name: 'Bostancı - Kayışdağı Tramvay Hattı',
+    shortName: 'Bostancı–Kayışdağı',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Kadıköy Bostancı ile Ataşehir Kayışdağı arasında planlanan tramvay hattı. İBB, 2025 yılı bütçe sunumunda hattı ön fizibilite ve güzergâh etüt çalışmaları süren projeler arasında saydı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: 'Kasım 2024',
+        note: 'İBB\'nin 2025 bütçe sunumunda çalışmaların sürdüğü açıklandı.',
+        sources: [{ label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '26 Kasım 2024',
+        text: 'İBB Başkanı Ekrem İmamoğlu, 2025 yılı bütçe sunumunda Bostancı–Kayışdağı Tramvay Hattı\'nı ön fizibilite ve güzergâh etüt çalışmaları devam eden 9 raylı sistem projesi arasında saydı.',
+        sources: [{ label: 'Cumhuriyet (26.11.2024)', url: 'https://www.cumhuriyet.com.tr/turkiye/ibb-baskani-imamoglu-ibbnin-2025-butce-sunumunda-konustu-millete-2272999' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }, { label: 'Sözcü', url: 'https://www.sozcu.com.tr/istanbul-a-9-yeni-metro-ve-tramvay-hatti-iste-guzergahlar-p108497' }],
+      },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
   },
 ];

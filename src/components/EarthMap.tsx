@@ -913,6 +913,14 @@ export const EarthMap: React.FC<EarthMapProps> = ({
             <span className="text-xs text-neutral-300 font-medium truncate max-w-[120px] sm:max-w-none">
               {selectedConstructionLine.shortName}
             </span>
+            {selectedConstructionLine.coordinates.length === 0 && (
+              <span
+                className="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300 border border-neutral-700 shrink-0"
+                title="Açık kaynaklarda bu hattın güzergahı bulunamadığı için haritada gösterilmiyor"
+              >
+                Güzergah bilgisi yok
+              </span>
+            )}
             {selectedConstructionLine.progressPercent !== undefined ? (
               <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
                 %{selectedConstructionLine.progressPercent.toLocaleString('tr-TR')}

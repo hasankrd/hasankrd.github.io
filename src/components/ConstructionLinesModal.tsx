@@ -53,7 +53,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
   }, [LINES, searchQuery, authorityFilter]);
 
   const totalKm = useMemo(() => {
-    return LINES.reduce((sum, l) => sum + l.lengthKm, 0);
+    return LINES.reduce((sum, l) => sum + (l.lengthKm ?? 0), 0);
   }, [LINES]);
 
   const avgProgress = useMemo(() => {
@@ -261,7 +261,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                             {line.authority}
                           </span>
                           <span className="text-[10px] text-neutral-400 font-mono whitespace-nowrap">
-                            {line.lengthKm} km • {line.stationCount} İst.
+                            {line.lengthKm ?? '—'} km • {line.stationCount ?? '—'} İst.
                           </span>
                         </div>
                       </div>

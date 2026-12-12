@@ -102,7 +102,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
             </div>
             <h2 className="text-base sm:text-lg font-bold text-white font-heading leading-tight">{line.name}</h2>
             <p className="text-[11px] text-neutral-400 mt-1 font-mono">
-              {line.lengthKm} km • {line.stationCount} istasyon • {line.authority}
+              {line.lengthKm ?? '—'} km • {line.stationCount ?? '—'} istasyon • {line.authority}
             </p>
           </div>
 
