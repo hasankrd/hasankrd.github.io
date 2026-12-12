@@ -41,6 +41,9 @@ export interface FutureProjectLine {
     note?: string;
     sources?: { label: string; url?: string }[]; // url yoksa kaynak adı düz metin gösterilir
   }[];
+  // Proje hatlarının sınıfı (İBB faaliyet raporu / Raylı Sistem D.B. sınıflandırması)
+  // 1: Ön fizibilite ve güzergâh etütleri tamamlanan, 2: devam eden, 3: Kesin proje, 4: Proje
+  projectClass?: 1 | 2 | 3 | 4;
   // Panelin en üstünde gösterilen önemli not (ör. hattın bölünmesi, kapsam değişikliği)
   notice?: { title: string; text: string; sources?: { label: string; url?: string }[] };
   // Güzergah/istasyon konumlarının kaynağı (özellikle resmi koordinat yayımlanmamış proje hatlarında)
@@ -1533,6 +1536,14 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
 
 // Proje aşamasındaki hatlar: inşaat hatlarıyla aynı şablon (FutureProjectLine) kullanılacak.
 // Her hat doğrulanmış bilgi + kaynak bağlantısı ile eklenecek; koordinatlar Hasan'dan alınacak.
+// Proje aşamasındaki hatların sınıf başlıkları (listede bu sırayla gruplanır)
+export const PROJECT_CLASS_LABELS: Record<1 | 2 | 3 | 4, string> = {
+  1: 'Ön Fizibilite ve Güzergâh Etütleri Tamamlanan',
+  2: 'Ön Fizibilite ve Güzergâh Etütleri Devam Eden',
+  3: 'Kesin Proje',
+  4: 'Proje',
+};
+
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
   {
     id: 'proj-m20-sefakoy-tuyap',
@@ -1540,6 +1551,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Sefaköy - Beylikdüzü (TÜYAP) Metrosu',
     shortName: 'Sefaköy–TÜYAP',
     category: 'project',
+    projectClass: 1,
     color: '#E056FD', // geçici renk — Hasan'dan teyit bekliyor
     statusText: 'Yatırım programı onayı bekliyor',
     authority: 'İBB',
@@ -1965,6 +1977,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Sultanbeyli - Kurtköy YHT/ViaPort Uzatması',
     shortName: 'Sultanbeyli–Kurtköy',
     category: 'project',
+    projectClass: 1,
     color: '#683166',
     statusText: 'Projelendirme aşamasında',
     authority: 'İBB',
@@ -2029,6 +2042,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Vezneciler - Sultangazi - Fenertepe Metrosu',
     shortName: 'Vezneciler–Fenertepe',
     category: 'project',
+    projectClass: 1,
     color: '#F0912D', // geçici renk (proje haritasındaki turuncu) — Hasan'dan teyit bekliyor
     statusText: 'Projelendirme aşamasında',
     authority: 'İBB',
@@ -2224,6 +2238,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Emek - Söğütlüçeşme Metro Hattı (2. Etap)',
     shortName: 'Emek–Söğütlüçeşme',
     category: 'project',
+    projectClass: 1,
     color: '#FF4B58', // inşaat halindeki M13 1. etabıyla aynı renk
     statusText: 'Ön fizibilite ve güzergâh etütleri tamamlandı',
     authority: 'İBB',
@@ -2387,20 +2402,22 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Bostancı - Kayışdağı Tramvay Hattı',
     shortName: 'Bostancı–Kayışdağı',
     category: 'project',
+    projectClass: 1,
     color: '#9AA0A6', // geçici renk — resmi renk yok
-    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    statusText: 'Ön fizibilite ve güzergâh etütleri tamamlandı',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 4.1, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
       'Kadıköy Bostancı ile Ataşehir Kayışdağı arasında planlanan tramvay hattı. İBB, 2025 yılı bütçe sunumunda hattı ön fizibilite ve güzergâh etüt çalışmaları süren projeler arasında saydı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
-        status: 'current',
-        date: 'Kasım 2024',
-        note: 'İBB\'nin 2025 bütçe sunumunda çalışmaların sürdüğü açıklandı.',
-        sources: [{ label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
+        status: 'done',
+        date: '2025',
+        note: 'Kasım 2024\'teki bütçe sunumunda çalışmaların sürdüğü açıklanmıştı; İBB 2025 Yılı Faaliyet Raporu\'nda etütleri tamamlanan hatlar arasında yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }, { label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
       },
       { label: 'Etüt-proje', status: 'pending' },
       { label: 'ÇED', status: 'pending' },
@@ -2419,10 +2436,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Bostancı–Kayışdağı Tramvay Hattı” adıyla yer aldı.' },
+      { year: '2025', text: '4,1 km uzunluğunda, ön fizibilite ve güzergâh etütleri tamamlanan hatlar arasında yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2433,20 +2450,22 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Üsküdar - Kadıköy Metro Hattı',
     shortName: 'Üsküdar–Kadıköy',
     category: 'project',
+    projectClass: 1,
     color: '#9AA0A6', // geçici renk — resmi renk yok
-    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    statusText: 'Ön fizibilite ve güzergâh etütleri tamamlandı',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 5.1, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
       'Üsküdar ile Kadıköy arasında planlanan metro hattı. İBB, 2025 yılı bütçe sunumunda hattı ön fizibilite ve güzergâh etüt çalışmaları süren projeler arasında saydı. Üsküdar–Kadıköy–Maltepe Tramvay Hattı\'ndan ayrı bir projedir.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
-        status: 'current',
-        date: 'Kasım 2024',
-        note: 'İBB\'nin 2025 bütçe sunumunda çalışmaların sürdüğü açıklandı.',
-        sources: [{ label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
+        status: 'done',
+        date: '2025',
+        note: 'Kasım 2024\'teki bütçe sunumunda çalışmaların sürdüğü açıklanmıştı; İBB 2025 Yılı Faaliyet Raporu\'nda etütleri tamamlanan hatlar arasında yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }, { label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
       },
       { label: 'Etüt-proje', status: 'pending' },
       { label: 'ÇED', status: 'pending' },
@@ -2459,8 +2478,11 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         sources: [{ label: 'Cumhuriyet (26.11.2024)', url: 'https://www.cumhuriyet.com.tr/turkiye/ibb-baskani-imamoglu-ibbnin-2025-butce-sunumunda-konustu-millete-2272999' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
       },
     ],
+    activityReports: [
+      { year: '2025', text: '5,1 km uzunluğunda, ön fizibilite ve güzergâh etütleri tamamlanan hatlar arasında yer aldı.' },
+    ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2471,6 +2493,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Üsküdar - Harem Nostaljik Tramvay Hattı',
     shortName: 'Üsküdar–Harem',
     category: 'project',
+    projectClass: 1,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Proje aşamasında',
     authority: 'İBB',
@@ -2532,6 +2555,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'İTÜ - İstinye Füniküler Hattı',
     shortName: 'İTÜ–İstinye',
     category: 'project',
+    projectClass: 1,
     color: '#7A745A', // mevcut füniküler hatlarının rengi
     statusText: 'İhale iptal edildi, yeni ihale bekleniyor',
     authority: 'İBB',
@@ -2633,6 +2657,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Tekstilkent - Kazlıçeşme Metro Hattı',
     shortName: 'Tekstilkent–Kazlıçeşme',
     category: 'project',
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -2675,6 +2700,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Tüyap - Hadımköy Tramvay Hattı',
     shortName: 'Tüyap–Hadımköy',
     category: 'project',
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -2717,6 +2743,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'İTÜ - Ayazağa Füniküler Hattı',
     shortName: 'İTÜ–Ayazağa',
     category: 'project',
+    projectClass: 2,
     color: '#7A745A', // mevcut füniküler hatlarının rengi
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -2759,6 +2786,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Kartal Sahil - Uğurmumcu Metro Hattı',
     shortName: 'Kartal Sahil–Uğurmumcu',
     category: 'project',
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -2801,6 +2829,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Şişhane - Okmeydanı Metro Hattı',
     shortName: 'Şişhane–Okmeydanı',
     category: 'project',
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -2843,6 +2872,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Tuzla Tramvay Hattı',
     shortName: 'Tuzla Tramvayı',
     category: 'project',
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -2885,6 +2915,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Ambarlı - Hadımköy Metro Hattı',
     shortName: 'Ambarlı–Hadımköy',
     category: 'project',
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -2927,6 +2958,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Maltepe Sahil - Samandıra Metro Hattı',
     shortName: 'Maltepe Sahil–Samandıra',
     category: 'project',
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
@@ -3072,6 +3104,26 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     projectStages: [{"label": "Güzergâh", "status": "done", "date": "2024", "note": "İBB Raylı Sistem Dairesi Başkanlığı hattı 5,7 km olarak paylaştı.", "sources": [{"label": "İBB Raylı Sistem Dairesi Başkanlığı (2024)"}]}, {"label": "Ön fizibilite ve güzergâh etüdü", "status": "current", "date": "Kasım 2024", "note": "İBB'nin 2025 bütçe sunumunda çalışmaların sürdüğü açıklandı.", "sources": [{"label": "İBB 2025 Bütçe Sunumu (dk. 35)"}, {"label": "Habertürk", "url": "https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961"}]}, {"label": "Etüt-proje", "status": "pending"}, {"label": "ÇED", "status": "pending"}, {"label": "Yapım ihalesi", "status": "pending"}],
     chronology: [{"date": "2024", "text": "İBB Raylı Sistem Dairesi Başkanlığı, 5,7 km'lik Hacıosman–Çayırbaşı–Sarıyer metro hattını paylaştı.", "sources": [{"label": "İBB Raylı Sistem Dairesi Başkanlığı (2024)"}]}, {"date": "26 Kasım 2024", "text": "İBB Başkanı Ekrem İmamoğlu, 2025 bütçe sunumunda hattı ön fizibilite ve güzergâh etüt çalışmaları devam eden projeler arasında saydı.", "sources": [{"label": "İBB 2025 Bütçe Sunumu (dk. 35)"}, {"label": "Habertürk", "url": "https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961"}]}],
     routeSource: {"text": "Hattın güzergahı ve istasyon konumları açık kaynaklarda koordinat olarak bulunamadığı için haritada gösterilmiyor."},
+    coordinates: [],
+    stations: [],
+  },
+  {
+    id: "proj-t-esenler-cadde",
+    code: "T",
+    name: "Esenler Cadde Tramvayı (O-3 Otoyolu - YTÜ)",
+    shortName: "Esenler Cadde",
+    category: "project",
+    projectClass: 1,
+    color: "#9AA0A6",
+    statusText: "Uygulama projesi tamamlandı",
+    authority: "İBB",
+    authorityFullName: "İstanbul Büyükşehir Belediyesi",
+    lengthKm: 2.2,
+    description: "Esenler'de O-3 Otoyolu ile Yıldız Teknik Üniversitesi (YTÜ) Davutpaşa arasında planlanan 2,2 km'lik cadde tramvayı.",
+    projectStages: [{"label": "Etüt ve güzergâh", "status": "done", "date": "2023", "note": "İBB Raylı Sistem Dairesi Başkanlığı hattı 2,2 km olarak paylaştı.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 03.05.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}, {"label": "İBB Raylı Sistem Dairesi Başkanlığı (2024)"}]}, {"label": "Uygulama projesi", "status": "done", "date": "2025", "note": "İBB'nin açıklamasına göre uygulama projesi tamamlandı.", "sources": [{"label": "Karar (24.11.2025)", "url": "https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301"}]}, {"label": "Yatırım programı ve yapım ihalesi", "status": "pending"}],
+    chronology: [{"date": "3 Mayıs 2023", "text": "İBB Raylı Sistem Dairesi Başkanlığı'nın paylaştığı proje haritasında 2,2 km'lik Esenler Cadde Tramvayı, O-3 Otoyolu ile YTÜ arasında gösterildi.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 03.05.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}]}, {"date": "2024", "text": "İBB Raylı Sistem Dairesi Başkanlığı hattı 2,2 km olarak yeniden paylaştı.", "sources": [{"label": "İBB Raylı Sistem Dairesi Başkanlığı (2024)"}]}, {"date": "Kasım 2025", "text": "Hat, İBB'nin yeni hatlar açıklamasında uygulama projesi tamamlanan hatlar arasında yer aldı.", "sources": [{"label": "Karar (24.11.2025)", "url": "https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301"}]}],
+    officialPosts: [{"platform": "X", "account": "İBB Raylı Sistemler Daire Başkanlığı", "date": "03.05.2023", "title": "Proje haritası", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}],
+    routeSource: {"text": "Hattın uç noktaları (O-3 Otoyolu ve YTÜ) proje haritasında gösteriliyor, ancak güzergah ve istasyon konumları koordinat olarak yayımlanmadığı için haritada gösterilmiyor.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 03.05.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3"}]},
     coordinates: [],
     stations: [],
   },

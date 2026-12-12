@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { FutureProjectLine, PLANNED_PROJECT_LINES, UNDER_CONSTRUCTION_LINES } from '../data/futureProjectsData';
+import { FutureProjectLine, PLANNED_PROJECT_LINES, PROJECT_CLASS_LABELS, UNDER_CONSTRUCTION_LINES } from '../data/futureProjectsData';
 import {
   Calendar,
   CheckCircle2,
@@ -51,6 +51,19 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
       );
     });
   }, [LINES, searchQuery, authorityFilter]);
+
+  // Proje modunda hatları sınıflarına göre grupla (1 → 4, en sonda sınıflandırılmamışlar)
+  const sections = useMemo(() => {
+    if (!isProject) return [{ key: 'all', title: null as string | null, lines: filteredLines }];
+    const out: { key: string; title: string | null; lines: FutureProjectLine[] }[] = [];
+    ([1, 2, 3, 4] as const).forEach((c) => {
+      const ls = filteredLines.filter((l) => l.projectClass === c);
+      if (ls.length) out.push({ key: `c${c}`, title: `${c}. ${PROJECT_CLASS_LABELS[c]}`, lines: ls });
+    });
+    const rest = filteredLines.filter((l) => !l.projectClass);
+    if (rest.length) out.push({ key: 'none', title: 'Sınıflandırılmamış', lines: rest });
+    return out;
+  }, [isProject, filteredLines]);
 
   const totalKm = useMemo(() => {
     return LINES.reduce((sum, l) => sum + (l.lengthKm ?? 0), 0);
@@ -209,7 +222,15 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
               : 'Arama kriterlerine uygun inşaat hattı bulunamadı.'}
           </div>
         ) : (
-          filteredLines.map((line) => {
+          sections.map((sec) => (
+            <React.Fragment key={sec.key}>
+              {sec.title && (
+                <div className="flex items-center justify-between gap-2 pt-2 pb-0.5 px-1">
+                  <span className="text-[11px] font-semibold text-indigo-300 leading-tight">{sec.title}</span>
+                  <span className="text-[10px] font-mono text-neutral-500 shrink-0">{sec.lines.length} hat</span>
+                </div>
+              )}
+              {sec.lines.map((line) => {
             const isSelected = selectedLine?.id === line.id;
             const progress = line.progressPercent || 0;
 
@@ -328,7 +349,9 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                 </div>
               </div>
             );
-          })
+              })}
+            </React.Fragment>
+          ))
         )}
       </div>
 

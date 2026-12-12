@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FutureProjectLine } from '../data/futureProjectsData';
+import { FutureProjectLine, PROJECT_CLASS_LABELS } from '../data/futureProjectsData';
 import { InvestmentProgramCharts } from './InvestmentProgramCharts';
 import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, FileText, HardHat, Landmark, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
@@ -104,6 +104,11 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
             <p className="text-[11px] text-neutral-400 mt-1 font-mono">
               {line.lengthKm ?? '—'} km • {line.stationCount ?? '—'} istasyon • {line.authority}
             </p>
+            {line.projectClass && (
+              <p className="text-[11px] text-indigo-300 mt-1">
+                {line.projectClass}. sınıf · {PROJECT_CLASS_LABELS[line.projectClass]}
+              </p>
+            )}
           </div>
 
           <button
