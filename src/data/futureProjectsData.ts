@@ -2402,9 +2402,9 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: 'Bostancı - Kayışdağı Tramvay Hattı',
     shortName: 'Bostancı–Kayışdağı',
     category: 'project',
-    projectClass: 1,
+    projectClass: 2,
     color: '#9AA0A6', // geçici renk — resmi renk yok
-    statusText: 'Ön fizibilite ve güzergâh etütleri tamamlandı',
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
     lengthKm: 4.1, // İBB 2025 Yılı Faaliyet Raporu
@@ -2414,9 +2414,9 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
-        status: 'done',
+        status: 'current',
         date: '2025',
-        note: 'Kasım 2024\'teki bütçe sunumunda çalışmaların sürdüğü açıklanmıştı; İBB 2025 Yılı Faaliyet Raporu\'nda etütleri tamamlanan hatlar arasında yer aldı.',
+        note: 'Kasım 2024\'teki bütçe sunumunda çalışmaların sürdüğü açıklanmıştı; İBB 2025 Yılı Faaliyet Raporu\'na göre de etütler devam ediyor.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }, { label: 'Habertürk', url: 'https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961' }, { label: 'NTV', url: 'https://www.ntv.com.tr/galeri/turkiye/istanbula-9-yeni-metro-ve-tramvay-hatti-toplam-uzunlugu-76-kilometre,lzQz19OP4ESvM_fLLOSpJw' }],
       },
       { label: 'Etüt-proje', status: 'pending' },
@@ -2431,12 +2431,55 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       },
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Bostancı–Kayışdağı Tramvay Hattı” adıyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Bostancı–Kayışdağı Tramvay Hattı” adıyla, 4,1 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '4,1 km uzunluğunda, ön fizibilite ve güzergâh etütleri tamamlanan hatlar arasında yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 4,1 km uzunluğunda yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
+  {
+    id: 'proj-t-kayisdagi-cadde',
+    code: 'T',
+    name: 'Kayışdağı Cadde Tramvayı',
+    shortName: 'Kayışdağı Cadde Tramvayı',
+    category: 'project',
+    projectClass: 1,
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etütleri tamamlandı',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    lengthKm: 2.3, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütleri tamamlanan hatlar arasında yer alan tramvay hattı; uzunluğu raporda 2,3 km olarak verildi. İstasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'done',
+        date: '2025',
+        note: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'na göre etütler tamamlandı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 2,3 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Tamamlanan” hatlar arasında yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Tamamlanan” hatlar arasında, 2,3 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
       text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
