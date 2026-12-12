@@ -2786,4 +2786,168 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     coordinates: [],
     stations: [],
   },
+  {
+    id: 'proj-m-sishane-okmeydani',
+    code: 'M',
+    name: 'Şişhane - Okmeydanı Metro Hattı',
+    shortName: 'Şişhane–Okmeydanı',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Beyoğlu Şişhane ile Okmeydanı arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: '2025',
+        note: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'na göre çalışmalar devam ediyor.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
+  {
+    id: 'proj-t-tuzla',
+    code: 'T',
+    name: 'Tuzla Tramvay Hattı',
+    shortName: 'Tuzla Tramvayı',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Tuzla\'da planlanan tramvay hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: '2025',
+        note: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'na göre çalışmalar devam ediyor.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
+  {
+    id: 'proj-m-ambarli-hadimkoy',
+    code: 'M',
+    name: 'Ambarlı - Hadımköy Metro Hattı',
+    shortName: 'Ambarlı–Hadımköy',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Avcılar Ambarlı ile Arnavutköy Hadımköy arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: '2025',
+        note: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'na göre çalışmalar devam ediyor.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
+  {
+    id: 'proj-m-maltepe-sahil-samandira',
+    code: 'M',
+    name: 'Maltepe Sahil - Samandıra Metro Hattı',
+    shortName: 'Maltepe Sahil–Samandıra',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Maltepe sahili ile Sancaktepe Samandıra arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: '2025',
+        note: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'na göre çalışmalar devam ediyor.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
 ];
