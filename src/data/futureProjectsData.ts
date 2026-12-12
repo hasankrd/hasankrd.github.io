@@ -58,6 +58,12 @@ export interface FutureProjectLine {
   }[];
   // Aynı hattın başka bölümdeki kaydına bağlantı (ör. proje etabından inşaatı süren etaba)
   relatedLine?: { id: string; label: string };
+  // Açılır "Teknik Detaylar" bölümü (ör. faaliyet raporundaki proje parametreleri)
+  technicalDetails?: {
+    rows: { label: string; value: string }[];
+    notes?: string[];
+    sources: { label: string; url?: string }[];
+  };
   designer?: string; // Proje müellifi (projeyi hazırlayan firma)
   designerSources?: { label: string; url: string }[];
   chronology?: {
@@ -2680,7 +2686,32 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
+    technicalDetails: {
+      rows: [
+        { label: 'Toplam hat uzunluğu', value: '2.761,751 m' },
+        { label: 'İstasyon sayısı', value: '3' },
+        { label: 'Kot farkı (uç istasyonlar arası)', value: '128,5 m' },
+        { label: 'Maksimum boyuna eğim', value: '%12,0' },
+        { label: 'Minimum boyuna eğim', value: '%0,3' },
+        { label: 'Minimum yatay kurp yarıçapı', value: 'R = 200 m' },
+        { label: 'Minimum düşey kurp yarıçapı', value: 'R = 1.250 m' },
+        { label: 'İTÜ ray üst kotu', value: '99,86 m' },
+        { label: 'Reşitpaşa ray üst kotu', value: '91,38 m' },
+        { label: 'İstinye ray üst kotu', value: '-28,63 m' },
+        { label: 'İTÜ istasyonu', value: '17 m derinlikte, aç-kapa' },
+        { label: 'Reşitpaşa istasyonu', value: '33 m derinlikte, tünel' },
+        { label: 'İstinye istasyonu', value: '37 m derinlikte, tünel' },
+      ],
+      notes: [
+        'Hat İTÜ Ayazağa yerleşkesi ile İstinye arasında planlanıyor.',
+        'İstasyonlardaki imalatlara aç-kapa yapısından girilecek. Tünel, orta kısımdaki 220 m\'lik geçiş bölgesi dışında tek hat olarak inşa edilecek.',
+        'Hat tek hat işletme prensibiyle planlandı; hattın ortasındaki Reşitpaşa İstasyonu\'nda çift hatlı makas bölgesi oluşturularak karşılıklı ilerleyen dizilerin burada değiş tokuş yapması amaçlanıyor.',
+        'Proje hayata geçirildiğinde M2 Yenikapı–Hacıosman Metro Hattı ile ve o tarihte projelendirme aşamasındaki İstinye–İTÜ–Kağıthane Metro Hattı ile bağlantı sağlanacak.',
+      ],
+      sources: [{ label: 'İBB 2020 Yılı Faaliyet Raporu' }],
+    },
     activityReports: [
+      { year: '2020', text: 'İTÜ Ayazağa yerleşkesi ile İstinye arasında planlanan 3 istasyonlu, 2.761,751 m uzunluğunda füniküler hattı olarak teknik parametreleriyle yer aldı (ayrıntılar “Teknik Detaylar” bölümünde).' },
       { year: '2025', text: '“İTÜ-Ayazağa Füniküler Hattı” adıyla yer aldı; çalışmaların devam ettiği belirtildi.' },
     ],
     routeSource: {

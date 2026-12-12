@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FutureProjectLine, PROJECT_CLASS_LABELS } from '../data/futureProjectsData';
 import { InvestmentProgramCharts } from './InvestmentProgramCharts';
-import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, FileText, HardHat, Landmark, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
+import { AlertTriangle, Building, Check, MapPin, ChevronDown, DraftingCompass, ExternalLink, FileText, HardHat, Landmark, History, Megaphone, Ruler, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -22,6 +22,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
   const [isProgramsOpen, setIsProgramsOpen] = useState(false);
   const [isPostsOpen, setIsPostsOpen] = useState(false);
   const [isVehiclesOpen, setIsVehiclesOpen] = useState(false);
+  const [isTechOpen, setIsTechOpen] = useState(false);
 
   // Paylaşımları platform → hesap sırasıyla grupla
   const postGroups = (line.officialPosts || []).reduce<
@@ -347,6 +348,58 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                       <span>{l.label}</span>
                     </a>
                   ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Collapsible technical details */}
+          {line.technicalDetails && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setIsTechOpen((v) => !v)}
+                aria-expanded={isTechOpen}
+                className="w-full flex items-center justify-between gap-2 p-3.5 text-left hover:bg-neutral-800/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-200">
+                  <Ruler className="w-3.5 h-3.5 text-amber-300" />
+                  Teknik Detaylar
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform ${isTechOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {isTechOpen && (
+                <div className="px-3.5 pb-3.5 border-t border-neutral-800 pt-3 space-y-3">
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
+                    {line.technicalDetails.rows.map((r, i) => (
+                      <React.Fragment key={i}>
+                        <dt className="text-[11px] text-neutral-500">{r.label}</dt>
+                        <dd className="text-[11px] text-neutral-200 text-right tabular-nums">{r.value}</dd>
+                      </React.Fragment>
+                    ))}
+                  </dl>
+                  {line.technicalDetails.notes && line.technicalDetails.notes.length > 0 && (
+                    <ul className="space-y-1.5 list-disc pl-4">
+                      {line.technicalDetails.notes.map((n, i) => (
+                        <li key={i} className="text-[11px] text-neutral-300 leading-snug">{n}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="text-[10px] text-neutral-500 flex flex-wrap gap-x-2">
+                    <span>Kaynak:</span>
+                    {line.technicalDetails.sources.map((s, j) =>
+                      s.url ? (
+                        <a key={j} href={s.url} target="_blank" rel="noopener noreferrer" className="underline decoration-neutral-600 hover:text-neutral-300">
+                          {s.label}
+                        </a>
+                      ) : (
+                        <span key={j}>{s.label}</span>
+                      )
+                    )}
+                  </p>
                 </div>
               )}
             </div>
