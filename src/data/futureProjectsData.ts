@@ -2654,4 +2654,45 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     coordinates: [],
     stations: [],
   },
+  {
+    id: 'proj-t-tuyap-hadimkoy',
+    code: 'T',
+    name: 'Tüyap - Hadımköy Tramvay Hattı',
+    shortName: 'Tüyap–Hadımköy',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Büyükçekmece Tüyap ile Arnavutköy Hadımköy arasında planlanan tramvay hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: '2025',
+        note: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'na göre çalışmalar devam ediyor.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
 ];
