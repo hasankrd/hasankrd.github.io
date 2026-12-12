@@ -2613,4 +2613,45 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { name: 'İstinye', isTransfer: true, transfers: ['Şehir Hatları'] },
     ],
   },
+  {
+    id: 'proj-m-tekstilkent-kazlicesme',
+    code: 'M',
+    name: 'Tekstilkent - Kazlıçeşme Metro Hattı',
+    shortName: 'Tekstilkent–Kazlıçeşme',
+    category: 'project',
+    color: '#9AA0A6', // geçici renk — resmi renk yok
+    statusText: 'Planlama aşamasında',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Esenler Tekstilkent ile Zeytinburnu Kazlıçeşme arasında planlanan metro hattı. Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda yer aldı; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Planlama',
+        status: 'current',
+        date: '2025',
+        note: 'Hat İBB\'nin 2025 Yılı Faaliyet Raporu\'nda yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Tekstilkent–Kazlıçeşme Metro Hattı” adıyla yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Tekstilkent–Kazlıçeşme Metro Hattı” adıyla yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
 ];
