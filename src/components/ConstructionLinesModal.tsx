@@ -33,12 +33,16 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [authorityFilter, setAuthorityFilter] = useState<'all' | 'İBB' | 'UAB'>('all');
+  const [classFilter, setClassFilter] = useState<'all' | 1 | 2 | 3 | 4>('all');
   const isProject = mode === 'project';
   const LINES = isProject ? PLANNED_PROJECT_LINES : UNDER_CONSTRUCTION_LINES;
 
   const filteredLines = useMemo(() => {
     return LINES.filter((line) => {
       if (authorityFilter !== 'all' && line.authority !== authorityFilter) {
+        return false;
+      }
+      if (isProject && classFilter !== 'all' && line.projectClass !== classFilter) {
         return false;
       }
       if (!searchQuery.trim()) return true;
@@ -50,7 +54,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
         line.stations.some((s) => s.name.toLowerCase().includes(q))
       );
     });
-  }, [LINES, searchQuery, authorityFilter]);
+  }, [LINES, searchQuery, authorityFilter, isProject, classFilter]);
 
   // Proje modunda hatları sınıflarına göre grupla (1 → 4, en sonda sınıflandırılmamışlar)
   const sections = useMemo(() => {
@@ -74,6 +78,12 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
     const total = LINES.reduce((sum, l) => sum + (l.progressPercent || 0), 0);
     const avg = total / LINES.length;
     return avg.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  }, [LINES]);
+
+  const classCounts = useMemo(() => {
+    const c: Record<1 | 2 | 3 | 4, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    LINES.forEach((l) => { if (l.projectClass) c[l.projectClass] += 1; });
+    return c;
   }, [LINES]);
 
   const ibbCount = useMemo(() => LINES.filter((l) => l.authority === 'İBB').length, [LINES]);
@@ -128,6 +138,38 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
 
       {/* Search & Authority Filter */}
       <div className="px-3.5 py-2.5 bg-neutral-900/80 border-b border-neutral-800/80 flex flex-col gap-2 shrink-0">
+        {isProject && (
+          <div className="flex flex-col gap-1">
+            <div className="grid grid-cols-5 gap-1 bg-neutral-950 rounded-xl p-0.5 border border-neutral-800 text-[11px]">
+              {(['all', 1, 2, 3, 4] as const).map((c) => {
+                const active = classFilter === c;
+                const count = c === 'all' ? LINES.length : classCounts[c];
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setClassFilter(c)}
+                    title={c === 'all' ? 'Tüm sınıflar' : `${c}. sınıf · ${PROJECT_CLASS_LABELS[c]}`}
+                    className={`py-1 rounded-lg text-center transition-all cursor-pointer ${
+                      active
+                        ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 font-semibold shadow-xs'
+                        : count === 0
+                        ? 'text-neutral-600 hover:text-neutral-400 border border-transparent'
+                        : 'text-neutral-400 hover:text-neutral-200 border border-transparent'
+                    }`}
+                  >
+                    {c === 'all' ? `Tümü (${count})` : `${c}. Sınıf (${count})`}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[10.5px] text-indigo-300/80 px-1 leading-tight">
+              {classFilter === 'all'
+                ? 'Tüm sınıflar gösteriliyor'
+                : `${classFilter}. sınıf · ${PROJECT_CLASS_LABELS[classFilter]}`}
+            </p>
+          </div>
+        )}
         <div className="relative w-full">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
@@ -217,6 +259,8 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
           <div className="py-12 text-center text-neutral-400 text-xs">
             {LINES.length === 0
               ? 'Bu bölümde henüz hat yok.'
+              : isProject && classFilter !== 'all' && classCounts[classFilter] === 0
+              ? `${classFilter}. sınıfa (${PROJECT_CLASS_LABELS[classFilter]}) henüz hat eklenmedi.`
               : isProject
               ? 'Arama kriterlerine uygun proje hattı bulunamadı.'
               : 'Arama kriterlerine uygun inşaat hattı bulunamadı.'}
