@@ -2645,8 +2645,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       {
         label: 'Yeni yapım ihalesi',
         status: 'current',
-        note: 'Yeni ihalenin tarihi açıklanmadı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda hatla ilgili çalışmaların devam ettiği belirtildi.',
-        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+        note: 'Yeni ihalenin tarihi açıklanmadı.',
       },
     ],
     chronology: [
@@ -2680,11 +2679,6 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         text: 'Planlara Reşitpaşa istasyonu nedeniyle yapılan itiraz, İBB Meclisi Ulaşım ve Trafik Komisyonu ile İmar ve Bayındırlık Komisyonu tarafından reddedildi.',
         sources: [{ label: 'Sarıyer Gazetesi', url: 'https://sariyergazetesi.com/gundem/borsa-istanbul-itu-istinye-funikuler-hattinin-yapimina-itiraz-etti/' }],
       },
-      {
-        date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “İTÜ-Ayazağa Füniküler Hattı” adıyla, çalışmaların devam ettiği belirtilerek yer aldı.',
-        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
-      },
     ],
     technicalDetails: {
       rows: [
@@ -2712,7 +2706,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     },
     activityReports: [
       { year: '2020', text: 'İTÜ Ayazağa yerleşkesi ile İstinye arasında planlanan 3 istasyonlu, 2.761,751 m uzunluğunda füniküler hattı olarak teknik parametreleriyle yer aldı (ayrıntılar “Teknik Detaylar” bölümünde).' },
-      { year: '2025', text: '“İTÜ-Ayazağa Füniküler Hattı” adıyla yer aldı; çalışmaların devam ettiği belirtildi.' },
+      { year: '2025' },
     ],
     routeSource: {
       text: 'Güzergah ve istasyon konumları İBB 2020 Yılı Faaliyet Raporu\'ndaki güzergah görseline göre işaretlendi; güzergah çizgisi görselden aktarıldığı için yaklaşıktır. Hat İTÜ\'den Katar Caddesi yönünde yer altından İstinye iskelesine uzanıyor.',
