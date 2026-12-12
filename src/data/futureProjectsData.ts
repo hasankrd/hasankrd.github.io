@@ -2632,9 +2632,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 12, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Esenler Tekstilkent ile Zeytinburnu Kazlıçeşme arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Esenler Tekstilkent ile Zeytinburnu Kazlıçeşme arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 12 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2650,15 +2651,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 12 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 12 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2673,9 +2674,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 14.9, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Büyükçekmece Tüyap ile Arnavutköy Hadımköy arasında planlanan tramvay hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Büyükçekmece Tüyap ile Arnavutköy Hadımköy arasında planlanan tramvay hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 14,9 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2691,15 +2693,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 14,9 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 14,9 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2714,9 +2716,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 2, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Sarıyer İTÜ–Ayazağa bölgesinde planlanan füniküler hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda İTÜ–İstinye Füniküler Hattı\'ndan ayrı olarak yer aldı ve ön fizibilite ile güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Sarıyer İTÜ–Ayazağa bölgesinde planlanan füniküler hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda İTÜ–İstinye Füniküler Hattı\'ndan ayrı olarak yer aldı ve ön fizibilite ile güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 2 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2732,15 +2735,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 2 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 2 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2755,9 +2758,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 4.9, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Kartal sahili ile Uğurmumcu Mahallesi arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Kartal sahili ile Uğurmumcu Mahallesi arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 4,9 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2773,15 +2777,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 4,9 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 4,9 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2796,9 +2800,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 3.3, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Beyoğlu Şişhane ile Okmeydanı arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Beyoğlu Şişhane ile Okmeydanı arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 3,3 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2814,15 +2819,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 3,3 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 3,3 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2837,9 +2842,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 4.8, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Tuzla\'da planlanan tramvay hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Tuzla\'da planlanan tramvay hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 4,8 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2855,15 +2861,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 4,8 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 4,8 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2878,9 +2884,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 26.7, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Avcılar Ambarlı ile Arnavutköy Hadımköy arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Avcılar Ambarlı ile Arnavutköy Hadımköy arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 26,7 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2896,15 +2903,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 26,7 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 26,7 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
@@ -2919,9 +2926,10 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Ön fizibilite ve güzergâh etüdü',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    lengthKm: 9.2, // İBB 2025 Yılı Faaliyet Raporu
+    // İstasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
-      'Maltepe sahili ile Sancaktepe Samandıra arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+      'Maltepe sahili ile Sancaktepe Samandıra arasında planlanan metro hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; hattın uzunluğu raporda 9,2 km olarak verildi; istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
@@ -2937,15 +2945,15 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [
       {
         date: '2025',
-        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda 9,2 km uzunluğunda ve “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
         sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     activityReports: [
-      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla, 9,2 km uzunluğunda yer aldı.' },
     ],
     routeSource: {
-      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. İstasyon sayısı da henüz açıklanmadı.',
     },
     coordinates: [],
     stations: [],
