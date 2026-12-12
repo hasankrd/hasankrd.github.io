@@ -2521,4 +2521,96 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { name: 'Harem Sahil Yolu' },
     ],
   },
+  {
+    id: 'proj-f-itu-istinye',
+    code: 'F',
+    name: 'İTÜ - İstinye Füniküler Hattı',
+    shortName: 'İTÜ–İstinye',
+    category: 'project',
+    color: '#7A745A', // mevcut füniküler hatlarının rengi
+    statusText: 'İhale iptal edildi, yeni ihale bekleniyor',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    lengthKm: 2.65,
+    stationCount: 3,
+    description:
+      'M2 metrosunu İTÜ istasyonundan İstinye\'deki Şehir Hatları iskelesine bağlayacak, İTÜ, Reşitpaşa ve İstinye olmak üzere 3 istasyonlu füniküler hattı. Hat İTÜ\'den Katar Caddesi yönünde yer altından ilerleyip İstinye Arabalı Vapur İskelesi yanında sona erecek; en fazla %12 eğimle saatte tek yönde 3.000 yolcu taşıması öngörülüyor.',
+    projectStages: [
+      {
+        label: 'Etüt-proje',
+        status: 'done',
+        date: '2021',
+        note: 'Proje İBB Raylı Sistem Projeler Müdürlüğü tarafından hazırlandı.',
+        sources: [{ label: 'Emlak Kulisi (04.07.2021)', url: 'https://emlakkulisi.com/itu-istinye-funikuler-hatti-icin-dugmeye-basildi/678253' }],
+      },
+      {
+        label: 'ÇED',
+        status: 'pending',
+        date: 'Temmuz 2021',
+        note: 'ÇED süreci 2021 yazında başladı; sonucuna dair bir kaynak bulunamadı.',
+        sources: [{ label: 'Emlak Kulisi (04.07.2021)', url: 'https://emlakkulisi.com/itu-istinye-funikuler-hatti-icin-dugmeye-basildi/678253' }],
+      },
+      {
+        label: 'Yapım ihalesi (2022)',
+        status: 'done',
+        date: 'Ocak 2022',
+        note: 'İhale yapıldı ancak teklifler yaklaşık maliyetin çok üzerinde kaldığı için 2 Şubat 2022\'de iptal edildi.',
+        sources: [{ label: 'RayHaber (25.01.2022)', url: 'https://rayhaber.com/2022/01/itu-istinye-funikuler-hatti-insaat-ve-arac-alimi-ihalesinin-teklifleri-topladi/' }, { label: 'İhale Takip (İKN 2021/391124)', url: 'https://ihaletakip.com.tr/ihale/itu-istinye-funikuler-hatti-insaat-elektromekanik-ve-arac-alim-isi/2252456/' }],
+      },
+      {
+        label: 'İmar planları',
+        status: 'done',
+        date: 'Temmuz 2023',
+        note: '1/5000 ve 1/1000 ölçekli plan değişiklikleri 15 Temmuz 2023\'te onandı; askı sürecindeki itiraz İBB Meclisi komisyonlarınca reddedildi.',
+        sources: [{ label: 'Sarıyer Gazetesi', url: 'https://sariyergazetesi.com/gundem/borsa-istanbul-itu-istinye-funikuler-hattinin-yapimina-itiraz-etti/' }],
+      },
+      {
+        label: 'Yeni yapım ihalesi',
+        status: 'current',
+        note: 'Yeni ihalenin tarihi açıklanmadı.',
+      },
+    ],
+    chronology: [
+      {
+        date: 'Temmuz 2021',
+        text: 'İBB, 3 istasyonlu İTÜ–İstinye Füniküler Hattı için ÇED sürecini başlattı; projenin maliyeti 883.424.535 TL olarak öngörüldü.',
+        sources: [{ label: 'Emlak Kulisi (04.07.2021)', url: 'https://emlakkulisi.com/itu-istinye-funikuler-hatti-icin-dugmeye-basildi/678253' }],
+      },
+      {
+        date: '2021',
+        text: 'Hattın 2.650 metre uzunluğunda olacağı, İTÜ ve İstinye istasyonlarının 80 m, Reşitpaşa istasyonunun 150 m uzunluğunda inşa edileceği ve yapım süresinin 790 gün olacağı açıklandı.',
+        sources: [{ label: 'Türkiye Ajans', url: 'https://www.turkiyeajans.com/3-istasyonlu-essiz-funikuler-metroyu-bogaz-ile-bulusturacak/' }, { label: 'Arı24', url: 'https://ari24.com/haber/itu-istinye-arasi-funikuler-hatti-2512' }],
+      },
+      {
+        date: '21 Ocak 2022',
+        text: '“İTÜ–İstinye Füniküler Hattı İnşaat, Elektromekanik ve Araç Alımı” ihalesine 7 firma teklif verdi. Yaklaşık maliyeti 935.556.747 TL olan işte en düşük teklif Yapı Merkezi\'nin 3.690.956.051 TL\'lik teklifi oldu.',
+        sources: [{ label: 'RayHaber (25.01.2022)', url: 'https://rayhaber.com/2022/01/itu-istinye-funikuler-hatti-insaat-ve-arac-alimi-ihalesinin-teklifleri-topladi/' }],
+      },
+      {
+        date: '2 Şubat 2022',
+        text: 'İhale komisyonu, tekliflerin piyasa rayiç fiyatlarının çok üzerinde olduğu ve bütçe ödenekleriyle kamu yararı açısından kabul edilebilir olmadığı gerekçesiyle ihaleyi iptal etti.',
+        sources: [{ label: 'İhale Takip (İKN 2021/391124)', url: 'https://ihaletakip.com.tr/ihale/itu-istinye-funikuler-hatti-insaat-elektromekanik-ve-arac-alim-isi/2252456/' }],
+      },
+      {
+        date: '15 Temmuz 2023',
+        text: 'Hat için 1/5000 ölçekli nazım imar planı ve 1/1000 ölçekli uygulama imar planı değişiklikleri onandı; planlar Kasım–Aralık 2023\'te askıya çıkarıldı.',
+        sources: [{ label: 'Sarıyer Gazetesi', url: 'https://sariyergazetesi.com/gundem/borsa-istanbul-itu-istinye-funikuler-hattinin-yapimina-itiraz-etti/' }],
+      },
+      {
+        date: '2024',
+        text: 'Planlara Reşitpaşa istasyonu nedeniyle yapılan itiraz, İBB Meclisi Ulaşım ve Trafik Komisyonu ile İmar ve Bayındırlık Komisyonu tarafından reddedildi.',
+        sources: [{ label: 'Sarıyer Gazetesi', url: 'https://sariyergazetesi.com/gundem/borsa-istanbul-itu-istinye-funikuler-hattinin-yapimina-itiraz-etti/' }],
+      },
+    ],
+    routeSource: {
+      text: 'Hattın istasyonları ve genel güzergahı biliniyor (İTÜ\'den Katar Caddesi yönünde yer altından İstinye iskelesine), ancak güzergah ve istasyon konumları açık kaynaklarda koordinat olarak bulunamadığı için haritada gösterilmiyor.',
+      sources: [{ label: 'Arı24', url: 'https://ari24.com/haber/itu-istinye-arasi-funikuler-hatti-2512' }],
+    },
+    coordinates: [],
+    stations: [
+      { name: 'İTÜ', isTransfer: true, transfers: ['M2'] },
+      { name: 'Reşitpaşa' },
+      { name: 'İstinye', isTransfer: true, transfers: ['Şehir Hatları'] },
+    ],
+  },
 ];
