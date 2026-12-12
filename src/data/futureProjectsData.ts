@@ -3168,7 +3168,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
     lengthKm: 2.2, // Metro İstanbul, Esenler Belediyesi
-    // İstasyon adları resmi kaynaklarda yayımlanmadı
+    stationCount: 9, // Metro İstanbul hat şemasındaki 9 istasyon noktası; istasyon adları yayımlanmadı
     description:
       'Esenler\'de Yıldız Teknik Üniversitesi Davutpaşa Kampüsü ile O-3 Otoyolu bağlantısı arasında planlanan 2,2 km\'lik tramvay hattı. Davutpaşa Caddesi ve Atışalanı Caddesi\'nden geçerek M1B Menderes istasyonuyla entegre olacak. Metro İstanbul\'a göre yolcu kapasitesi 3.000 yolcu/saat/yön, seyahat süresi 20 dakika. İlk yıllarda “Nostaljik Tren / Nostaljik Tramvay” adıyla anıldı.',
     designer: 'Ove Arup Partner Int. Ltd.',
@@ -3262,15 +3262,41 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { platform: 'X', account: 'İBB Raylı Sistemler Daire Başkanlığı', date: '03.05.2023', title: 'Proje haritası', url: 'https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3' },
     ],
     routeSource: {
-      text: 'Esenler Belediyesi\'ne göre hat YTÜ Davutpaşa Kampüsü\'nden başlayıp Davutpaşa Caddesi\'ni geçiyor, Atışalanı Caddesi\'nde Menderes Metro İstasyonu ile entegre oluyor ve O-3 Otobanı\'na kadar uzanıyor; Metro İstanbul da hattın Esenler yaya yolundan geçeceğini belirtiyor. Güzergah ve istasyon koordinatları yayımlanmadığı, istasyon adları da resmi kaynaklarda verilmediği için hat haritada gösterilmiyor.',
+      text: 'İstasyon konumları tam bilinmemektedir; Metro İstanbul\'un hat sayfasındaki şemaya göre hatta 9 istasyon olacağı görülüyor (adları verilmemiş). Haritada yalnızca uç istasyonlar (O-3 Otoyolu ve YTÜ) gösteriliyor; ara istasyonlar konumları bilinmediği için işaretlenmedi. Güzergah, Esenler Belediyesi\'nin tarifine uygun olarak YTÜ Davutpaşa Kampüsü\'nden Davutpaşa Caddesi ve Atışalanı Caddesi üzerinden O-3 bağlantısına uzanacak şekilde yaklaşık çizilmiştir.',
       sources: [
         { label: 'Esenler Belediyesi', url: 'https://esenler.bel.tr/haberler/genel/nostaljik-tren-ibb-den-gecti/' },
         { label: 'Metro İstanbul', url: 'https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=25' },
         { label: 'İBB Raylı Sistem D.B. (X, 03.05.2023)', url: 'https://x.com/RAYLISISTEM_DB/status/1653707724058685440/photo/3' },
       ],
     },
-    coordinates: [],
-    stations: [],
+    coordinates: [
+      [28.877540, 41.047428],
+      [28.877903, 41.046908],
+      [28.878276, 41.046318],
+      [28.878995, 41.045160],
+      [28.879715, 41.043978],
+      [28.880369, 41.042797],
+      [28.881578, 41.040509],
+      [28.881921, 41.039332],
+      [28.882145, 41.038692],
+      [28.882322, 41.037853],
+      [28.882800, 41.037147],
+      [28.883836, 41.035950],
+      [28.885739, 41.033658],
+      [28.888080, 41.031877],
+      [28.890227, 41.030010],
+    ],
+    stations: [
+      { name: 'O-3 Otoyolu', coordinates: [28.877531, 41.047398] },
+      { name: '2. İstasyon' },
+      { name: '3. İstasyon' },
+      { name: '4. İstasyon' },
+      { name: '5. İstasyon' },
+      { name: '6. İstasyon' },
+      { name: '7. İstasyon' },
+      { name: '8. İstasyon' },
+      { name: 'Yıldız Teknik Üniversitesi', coordinates: [28.890228, 41.029979] },
+    ],
   },
   {
     id: "proj-m2-seyrantepe-alibeykoy",
