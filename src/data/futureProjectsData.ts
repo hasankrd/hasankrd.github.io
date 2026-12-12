@@ -2567,7 +2567,8 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       {
         label: 'Yeni yapım ihalesi',
         status: 'current',
-        note: 'Yeni ihalenin tarihi açıklanmadı.',
+        note: 'Yeni ihalenin tarihi açıklanmadı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda hatla ilgili çalışmaların devam ettiği belirtildi.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
       },
     ],
     chronology: [
@@ -2601,6 +2602,14 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         text: 'Planlara Reşitpaşa istasyonu nedeniyle yapılan itiraz, İBB Meclisi Ulaşım ve Trafik Komisyonu ile İmar ve Bayındırlık Komisyonu tarafından reddedildi.',
         sources: [{ label: 'Sarıyer Gazetesi', url: 'https://sariyergazetesi.com/gundem/borsa-istanbul-itu-istinye-funikuler-hattinin-yapimina-itiraz-etti/' }],
       },
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “İTÜ-Ayazağa Füniküler Hattı” adıyla, çalışmaların devam ettiği belirtilerek yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“İTÜ-Ayazağa Füniküler Hattı” adıyla yer aldı; çalışmaların devam ettiği belirtildi.' },
     ],
     routeSource: {
       text: 'Hattın istasyonları ve genel güzergahı biliniyor (İTÜ\'den Katar Caddesi yönünde yer altından İstinye iskelesine), ancak güzergah ve istasyon konumları açık kaynaklarda koordinat olarak bulunamadığı için haritada gösterilmiyor.',
@@ -2667,6 +2676,47 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
     description:
       'Büyükçekmece Tüyap ile Arnavutköy Hadımköy arasında planlanan tramvay hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda ön fizibilite ve güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
+    projectStages: [
+      {
+        label: 'Ön fizibilite ve güzergâh etüdü',
+        status: 'current',
+        date: '2025',
+        note: 'İBB\'nin 2025 Yılı Faaliyet Raporu\'na göre çalışmalar devam ediyor.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+      { label: 'Etüt-proje', status: 'pending' },
+      { label: 'ÇED', status: 'pending' },
+      { label: 'Yapım ihalesi', status: 'pending' },
+    ],
+    chronology: [
+      {
+        date: '2025',
+        text: 'Hat, İBB\'nin 2025 Yılı Faaliyet Raporu\'nda “Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.',
+        sources: [{ label: 'İBB 2025 Yılı Faaliyet Raporu' }],
+      },
+    ],
+    activityReports: [
+      { year: '2025', text: '“Ön Fizibilite ve Güzergâh Etütleri Devam Ediyor” durumuyla yer aldı.' },
+    ],
+    routeSource: {
+      text: 'Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluk ve istasyon sayısı da henüz açıklanmadı.',
+    },
+    coordinates: [],
+    stations: [],
+  },
+  {
+    id: 'proj-f-itu-ayazaga',
+    code: 'F',
+    name: 'İTÜ - Ayazağa Füniküler Hattı',
+    shortName: 'İTÜ–Ayazağa',
+    category: 'project',
+    color: '#7A745A', // mevcut füniküler hatlarının rengi
+    statusText: 'Ön fizibilite ve güzergâh etüdü',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
+    description:
+      'Sarıyer İTÜ–Ayazağa bölgesinde planlanan füniküler hattı. İBB\'nin 2025 Yılı Faaliyet Raporu\'nda İTÜ–İstinye Füniküler Hattı\'ndan ayrı olarak yer aldı ve ön fizibilite ile güzergâh etütlerinin devam ettiği belirtildi; uzunluğu, istasyonları ve güzergahı henüz açıklanmadı.',
     projectStages: [
       {
         label: 'Ön fizibilite ve güzergâh etüdü',
