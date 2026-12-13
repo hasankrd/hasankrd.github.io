@@ -58,6 +58,8 @@ export interface FutureProjectLine {
   }[];
   // Aynı hattın başka bölümdeki kaydına bağlantı (ör. proje etabından inşaatı süren etaba)
   relatedLine?: { id: string; label: string };
+  // Birden fazla ilgili hat gerektiğinde ek bağlantılar (relatedLine'dan sonra gösterilir)
+  relatedLines?: { id: string; label: string }[];
   // Açılır "Teknik Detaylar" bölümü (ör. faaliyet raporundaki proje parametreleri)
   technicalDetails?: {
     rows: { label: string; value: string }[];
@@ -3266,6 +3268,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     stationCount: 7,
     description: 'M7 Mahmutbey–Bahçeşehir–Esenyurt metro hattının ikinci etabı: Kanuni Sultan Süleyman Hastanesi\'nden Esenyurt Meydanı\'na 11,5 km\'lik, 7 istasyonlu uzatma. Hattın tamamı (Mahmutbey–Esenyurt Meydanı) yaklaşık 18,5 km ve 11 istasyonlu; ilk etap Mahmutbey–Hastane (6,8 km, 5 istasyon) inşa ediliyor.',
     relatedLine: { id: 'const-m7-mahmutbey-hastane', label: 'İnşaatı süren Mahmutbey–Hastane etabını göster' },
+    relatedLines: [{ id: 'proj-m7-esenyurt-saadetdere', label: 'Devamındaki Esenyurt Meydanı–Saadetdere uzatmasını göster' }],
     projectStages: [
       { label: 'Ön fizibilite ve güzergâh etüdü', status: 'done' },
       { label: 'Tasarım', status: 'current', date: 'Nisan 2026', note: 'İBB, Hastane–Esenyurt Meydanı arasını kapsayan 2. etapta planlama ve tasarım çalışmalarının sürdüğünü açıkladı.', sources: [{ label: 'İBB (15.04.2026): Esenyurt Metrosu\'nda çalışmalar kesintisiz sürüyor' }, { label: 'RayHaber (15.04.2026)', url: 'https://rayhaber.com/2026/04/esenyurt-metrosunda-calismalar-araliksiz-devam-ediyor/' }] },
@@ -3341,6 +3344,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     authorityFullName: "İstanbul Büyükşehir Belediyesi",
     lengthKm: 4.6,
     description: "M7 hattının Esenyurt'tan Saadetdere'ye uzatılması için planlanan 4,6 km'lik metro hattı.",
+    relatedLine: { id: 'proj-m7-hastane-esenyurt', label: 'Önceki Hastane–Esenyurt Meydanı uzatmasını göster' },
     projectStages: [{"label": "Etüt-proje", "status": "done", "date": "2023", "note": "İBB Raylı Sistem Dairesi Başkanlığı hattı 4,6 km olarak paylaştı.", "sources": [{"label": "İBB Raylı Sistem Dairesi Başkanlığı (2023)"}]}, {"label": "Uygulama projesi", "status": "done", "date": "2025", "note": "İBB'nin açıklamasına göre uygulama projesi tamamlandı.", "sources": [{"label": "Karar (24.11.2025)", "url": "https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301"}]}, {"label": "Yatırım programı ve yapım ihalesi", "status": "pending"}],
     chronology: [{"date": "2023", "text": "İBB Raylı Sistem Dairesi Başkanlığı, 4,6 km'lik Esenyurt–Saadetdere metro hattını paylaştı.", "sources": [{"label": "İBB Raylı Sistem Dairesi Başkanlığı (2023)"}]}, {"date": "Kasım 2025", "text": "Hat, İBB'nin yeni hatlar açıklamasında “M7 Esenyurt – Saadetdere” adıyla uygulama projesi tamamlanan hatlar arasında yer aldı.", "sources": [{"label": "Karar (24.11.2025)", "url": "https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301"}]}],
     routeSource: {"text": "Hattın güzergahı ve istasyon konumları açık kaynaklarda koordinat olarak bulunamadığı için haritada gösterilmiyor."},

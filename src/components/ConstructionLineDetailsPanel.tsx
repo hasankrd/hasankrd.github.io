@@ -43,23 +43,30 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
   }, []);
 
   // Aynı hattın diğer etabına bağlantı (inşaat ↔ proje)
+  // İlgili hat bağlantıları (ör. inşaatı süren etap, devamındaki proje etabı); simge hedefin bölümüne göre
+  const relatedLinks = [...(line.relatedLine ? [line.relatedLine] : []), ...(line.relatedLines ?? [])];
   const relatedLineButton =
-    line.relatedLine && onOpenRelatedLine ? (
-      <button
-        type="button"
-        onClick={() => onOpenRelatedLine(line.relatedLine!.id)}
-        className="w-full flex items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-800/70 hover:bg-neutral-700 px-3 py-2 text-[11px] font-semibold text-neutral-100 transition-colors cursor-pointer"
-      >
-        <span className="flex items-center gap-1.5">
-          {isProject ? (
-            <HardHat className="w-3.5 h-3.5 text-amber-400" />
-          ) : (
-            <DraftingCompass className="w-3.5 h-3.5 text-indigo-300" />
-          )}
-          {line.relatedLine.label}
-        </span>
-        <span aria-hidden="true">→</span>
-      </button>
+    relatedLinks.length > 0 && onOpenRelatedLine ? (
+      <div className="flex flex-col gap-1.5">
+        {relatedLinks.map((rel) => (
+          <button
+            key={rel.id}
+            type="button"
+            onClick={() => onOpenRelatedLine(rel.id)}
+            className="w-full flex items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-800/70 hover:bg-neutral-700 px-3 py-2 text-[11px] font-semibold text-neutral-100 transition-colors cursor-pointer"
+          >
+            <span className="flex items-center gap-1.5">
+              {rel.id.startsWith('const-') ? (
+                <HardHat className="w-3.5 h-3.5 text-amber-400" />
+              ) : (
+                <DraftingCompass className="w-3.5 h-3.5 text-indigo-300" />
+              )}
+              {rel.label}
+            </span>
+            <span aria-hidden="true">→</span>
+          </button>
+        ))}
+      </div>
     ) : null;
 
   return (
