@@ -47,7 +47,7 @@ export interface FutureProjectLine {
   // Panelin en üstünde gösterilen önemli not (ör. hattın bölünmesi, kapsam değişikliği)
   notice?: { title: string; text: string; sources?: { label: string; url?: string }[] };
   // Güzergah/istasyon konumlarının kaynağı (özellikle resmi koordinat yayımlanmamış proje hatlarında)
-  routeSource?: { text: string; sources?: { label: string; url: string }[] };
+  routeSource?: { text: string; sources?: { label: string; url?: string }[] }; // url yoksa kaynak adı düz metin gösterilir
   // İBB faaliyet raporlarında hattın yıl yıl nasıl geçtiği; text yoksa "bilgi yok" gösterilir
   activityReports?: { year: string; text?: string }[];
   // İBB Yatırım ve Hizmet Programı kalemleri (tutarlar bin TL)
@@ -3281,9 +3281,174 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [{"date": "2023", "text": "İBB Raylı Sistem Dairesi Başkanlığı, 21 km'lik Kadıköy – Bostancı – Maltepe – Cevizli tramvay hattını paylaştı. Hat 2023 faaliyet raporunda da yer aldı.", "sources": [{"label": "İBB Raylı Sistem Dairesi Başkanlığı (2023)"}, {"label": "İBB 2023 Yılı Faaliyet Raporu"}]}, {"date": "Haziran 2024", "text": "Üsküdar'a uzatılan hattın etüt raporu İBB Meclisi'nde oy birliğiyle kabul edildi. Metro İstanbul, hattın 21,3 km uzunluğunda ve 33 duraklı olacağını açıkladı.", "sources": [{"label": "Mynet", "url": "https://finans.mynet.com/haber/detay/ekonomi/istanbul-a-yeni-tramvay-hatti-anadolu-tramvayi-ibb-meclisi-nde-onaylandi-65-dakikaya-dusecek/484344/"}, {"label": "Metro İstanbul (X, 21.07.2024)", "url": "https://x.com/metroistanbul/status/1814993464141987963"}]}, {"date": "Ekim – Aralık 2024", "text": "İBB'nin ÇED başvurusu üzerine süreç 18 Ekim'de başladı; proje için “ÇED Gerekli Değildir” kararı verildi. Proje bedeli 8.045.647.428 TL olarak öngörüldü.", "sources": [{"label": "BirGün", "url": "https://www.birgun.net/haber/ibb-nin-3-ilceyi-birbirine-baglayacak-tramvay-projesine-onay-cikti-580985"}, {"label": "Gazete Kadıköy", "url": "https://www.gazetekadikoy.com.tr/gundem/ibbnin-uskudar-kadikoy-maltepe-tramvay-hatti-onaylandi"}, {"label": "Medyascope (03.12.2024)", "url": "https://medyascope.tv/2024/12/03/uskudar-kadikoy-maltepe-tramvay-hatti-icin-onay-cikti/"}]}, {"date": "26 Kasım 2024", "text": "İBB Başkanı Ekrem İmamoğlu, 2025 bütçe sunumunda Üsküdar–Kadıköy–Maltepe Tramvayı'nı öncelikli projeleri arasında anlattı.", "sources": [{"label": "İBB 2025 Bütçe Sunumu (dk. 31)"}, {"label": "Habertürk", "url": "https://www.haberturk.com/istanbul-a-yeni-gelecek-metro-teleferik-tramvay-hatlari-ne-zaman-acilacak-guzergahi-nedir-3741961"}]}, {"date": "3 Nisan 2025", "text": "İBB Raylı Sistem Dairesi Başkanlığı hattın proje çalışmalarını tamamladığını, yapıma 2025 içinde başlayıp hattı 2028'de açmayı hedeflediğini açıkladı.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 03.04.2025)", "url": "https://x.com/RAYLISISTEM_DB/status/1907819232814874870"}]}, {"date": "12 Aralık 2026", "text": "Yapım ihalesi hazırlıklarının tamamlandığı, 21,3 km ve 32 istasyonlu hattın Kadıköy–Maltepe arasındaki ilk etabının Kamu Yatırım Programı onayının ardından başlayacağı bildirildi.", "sources": [{"label": "Karar (12.12.2026)", "url": "https://www.karar.com/sehir-haberleri/ibbnin-kadikoy-meydani-projesinde-yeni-asama-rayli-sistem-agi-2089795"}]}],
     activityReports: [{"year": "2023", "text": "Kadıköy – Bostancı – Maltepe – Cevizli tramvay hattı olarak yer aldı."}, {"year": "2024", "text": "Hat raporda yer aldı."}],
     officialPosts: [{"platform": "X", "account": "Metro İstanbul", "date": "21.07.2024", "title": "İBB Meclisi onayı", "url": "https://x.com/metroistanbul/status/1814993464141987963"}, {"platform": "X", "account": "İBB Raylı Sistemler Daire Başkanlığı", "date": "03.04.2025", "title": "Proje çalışmaları tamamlandı", "url": "https://x.com/RAYLISISTEM_DB/status/1907819232814874870"}],
-    routeSource: {"text": "Hattın güzergahı ve istasyon konumları açık kaynaklarda koordinat olarak bulunamadığı için haritada gösterilmiyor. İstasyon listesi kaynaklarda yer alsa da konumları koordinat olarak yayımlanmadı."},
-    coordinates: [],
-    stations: [],
+    // Güzergah: Nihai PTD Tablo 9 (Hat-1 some noktaları, S-1…S-122), ED-50 UTM (D.O.M. 27) → WGS-84 (pyproj, EPSG:23035→4326).
+    // Tablodaki ikinci "S-50" satırı koordinatına göre aslında eksik S-30 noktası; S-29 ile S-31 arasına alındı.
+    // Duraklar: Tablo 11 (Orta Nokta Koordinatları), sıra ve adlar dosyadaki durak bölümlerinden; aktarmalar dosyanın entegrasyon listesinden.
+    routeSource: {
+      text: "Güzergah ve durak konumları, İBB Raylı Sistem Dairesi Başkanlığı'nın ÇED sürecine sunduğu Nihai Proje Tanıtım Dosyası'ndaki (Kasım 2024) koordinat tablolarından alındı: güzergah, çift hattın Hat-1 some (köşe) noktalarından, duraklar ise 33 durağın orta nokta koordinatlarından çizildi. Dosyada güzergah noktaları Üsküdar Meydanı ve Vergi Dairesi duraklarına kadar uzanmıyor; bu nedenle iki uçtaki duraklar çizginin biraz dışında görünüyor. Dosyada 33 durak yer alırken Aralık 2026 tarihli haberlerde istasyon sayısı 32 olarak geçiyor.",
+      sources: [
+        { label: "Üsküdar-Kadıköy-Maltepe Tramvay Hattı Nihai Proje Tanıtım Dosyası (İBB, Kasım 2024), Tablo 9 ve Tablo 11" },
+        { label: "Karar (12.12.2026)", url: "https://www.karar.com/sehir-haberleri/ibbnin-kadikoy-meydani-projesinde-yeni-asama-rayli-sistem-agi-2089795" },
+      ],
+    },
+    coordinates: [
+      [29.015707, 41.023840], // S-1
+      [29.015928, 41.022197], // S-2
+      [29.016695, 41.021663], // S-3
+      [29.017565, 41.020442], // S-4
+      [29.021585, 41.017647], // S-5
+      [29.023295, 41.016872], // S-6
+      [29.025707, 41.016261], // S-7
+      [29.024995, 41.015305], // S-8
+      [29.024467, 41.014722], // S-9
+      [29.023487, 41.013408], // S-10
+      [29.022142, 41.013072], // S-11
+      [29.020321, 41.013001], // S-12
+      [29.020040, 41.012365], // S-13
+      [29.019560, 41.011898], // S-14
+      [29.020302, 41.008733], // S-15
+      [29.020307, 41.007449], // S-16
+      [29.021103, 41.005488], // S-17
+      [29.021345, 41.005052], // S-18
+      [29.021699, 41.004263], // S-19
+      [29.022678, 41.001953], // S-20
+      [29.022795, 41.001560], // S-21
+      [29.023399, 41.000126], // S-22
+      [29.024505, 40.995593], // S-23
+      [29.024567, 40.992820], // S-24
+      [29.023823, 40.991406], // S-25
+      [29.029074, 40.990501], // S-26
+      [29.030418, 40.991067], // S-27
+      [29.031699, 40.991530], // S-28
+      [29.033032, 40.991826], // S-29
+      [29.034602, 40.992387], // S-30
+      [29.035605, 40.993148], // S-31
+      [29.036710, 40.993855], // S-32
+      [29.037552, 40.994364], // S-33
+      [29.038397, 40.993129], // S-34
+      [29.039809, 40.990857], // S-35
+      [29.041105, 40.989730], // S-36
+      [29.042384, 40.988863], // S-37
+      [29.043989, 40.987973], // S-38
+      [29.046093, 40.986992], // S-39
+      [29.047883, 40.986094], // S-40
+      [29.049308, 40.985515], // S-41
+      [29.050760, 40.985043], // S-42
+      [29.053273, 40.984630], // S-43
+      [29.055831, 40.984564], // S-44
+      [29.057430, 40.984423], // S-45
+      [29.059201, 40.984010], // S-46
+      [29.061364, 40.983548], // S-47
+      [29.062880, 40.983192], // S-48
+      [29.064844, 40.982787], // S-49
+      [29.065927, 40.982599], // S-50
+      [29.068679, 40.981666], // S-51
+      [29.070795, 40.981144], // S-52
+      [29.072786, 40.980705], // S-53
+      [29.075390, 40.980229], // S-54
+      [29.077974, 40.978656], // S-56
+      [29.078550, 40.977739], // S-57
+      [29.079469, 40.976532], // S-58
+      [29.080061, 40.975415], // S-59
+      [29.081537, 40.974250], // S-60
+      [29.082992, 40.972633], // S-61
+      [29.084187, 40.970195], // S-62
+      [29.084922, 40.969236], // S-63
+      [29.085602, 40.968239], // S-64
+      [29.086219, 40.967516], // S-65
+      [29.087014, 40.966429], // S-66
+      [29.087399, 40.965691], // S-67
+      [29.088309, 40.964673], // S-68
+      [29.088683, 40.964231], // S-69
+      [29.089482, 40.963363], // S-70
+      [29.092723, 40.961517], // S-71
+      [29.095232, 40.958975], // S-72
+      [29.095181, 40.958327], // S-73
+      [29.097110, 40.957447], // S-74
+      [29.097593, 40.957151], // S-75
+      [29.098923, 40.956474], // S-76
+      [29.100572, 40.955308], // S-77
+      [29.100506, 40.953166], // S-78
+      [29.101781, 40.951687], // S-79
+      [29.102613, 40.951054], // S-80
+      [29.104238, 40.950256], // S-81
+      [29.105289, 40.949420], // S-82
+      [29.106006, 40.948946], // S-83
+      [29.107085, 40.947389], // S-84
+      [29.108728, 40.946570], // S-85
+      [29.110229, 40.946181], // S-86
+      [29.111383, 40.945543], // S-87
+      [29.112018, 40.944686], // S-88
+      [29.112821, 40.944012], // S-89
+      [29.113696, 40.943148], // S-90
+      [29.115191, 40.941708], // S-91
+      [29.117494, 40.939567], // S-92
+      [29.117783, 40.939316], // S-93
+      [29.119116, 40.938078], // S-94
+      [29.120857, 40.937724], // S-95
+      [29.122423, 40.936595], // S-96
+      [29.123593, 40.935574], // S-97
+      [29.125817, 40.934091], // S-98
+      [29.126862, 40.932931], // S-99
+      [29.127588, 40.932432], // S-100
+      [29.128403, 40.931535], // S-101
+      [29.129138, 40.929409], // S-102
+      [29.129746, 40.926059], // S-103
+      [29.130299, 40.925323], // S-104
+      [29.130811, 40.924931], // S-105
+      [29.132006, 40.924370], // S-106
+      [29.133317, 40.923576], // S-107
+      [29.134145, 40.922980], // S-108
+      [29.134647, 40.922657], // S-109
+      [29.135364, 40.922111], // S-110
+      [29.135782, 40.921860], // S-111
+      [29.138207, 40.920152], // S-112
+      [29.139993, 40.919353], // S-113
+      [29.141950, 40.918383], // S-114
+      [29.143304, 40.917761], // S-115
+      [29.145223, 40.916783], // S-116
+      [29.146290, 40.916308], // S-117
+      [29.148822, 40.915099], // S-118
+      [29.150568, 40.915156], // S-119
+      [29.155719, 40.915865], // S-120
+      [29.159299, 40.917589], // S-121
+      [29.163311, 40.918114], // S-122
+    ],
+    stations: [
+      { name: 'Üsküdar Meydanı', coordinates: [29.015614, 41.025251], isTransfer: true, transfers: ['B1', 'M5'] },
+      { name: 'Üsküdar Kaymakamlık', coordinates: [29.017130, 41.021053] },
+      { name: 'Valide-i Atik', coordinates: [29.021080, 41.017998] },
+      { name: 'Zeynep Kamil', coordinates: [29.024731, 41.015014] },
+      { name: 'Karacaahmet', coordinates: [29.021266, 41.013038] },
+      { name: 'Numune Hastanesi', coordinates: [29.021225, 41.005269] },
+      { name: 'Haydarpaşa Teknik Lisesi', coordinates: [29.022533, 41.002297] },
+      { name: 'Rıhtım', coordinates: [29.024537, 40.994186], isTransfer: true, transfers: ['M4', 'T3'] },
+      { name: 'Altıyol', coordinates: [29.029878, 40.990839], isTransfer: true, transfers: ['T3'] },
+      { name: 'Söğütlüçeşme', coordinates: [29.037994, 40.993718], isTransfer: true, transfers: ['B1', 'YHT'] },
+      { name: 'Ziverbey', coordinates: [29.041622, 40.989380] },
+      { name: 'Kuyubaşı', coordinates: [29.049823, 40.985347] },
+      { name: 'Marmara Üniversitesi Hastane', coordinates: [29.055273, 40.984578] },
+      { name: 'Çemenzar', coordinates: [29.063902, 40.982981] },
+      { name: 'Göztepe', coordinates: [29.071588, 40.980969] },
+      { name: 'Sahrayıcedit', coordinates: [29.077027, 40.979644], isTransfer: true, transfers: ['M12'] },
+      { name: 'Tüccarbaşı', coordinates: [29.080761, 40.974862] },
+      { name: 'Kazasker', coordinates: [29.083990, 40.970596] },
+      { name: 'Ayşekadın', coordinates: [29.087996, 40.965024], isTransfer: true, transfers: ['M8'] },
+      { name: 'Şenesenevler', coordinates: [29.093538, 40.960692], isTransfer: true, transfers: ['M8'] },
+      { name: 'Bostancı', coordinates: [29.100081, 40.955655] },
+      { name: 'Altıntepe', coordinates: [29.102176, 40.951387] },
+      { name: 'Küçükyalı', coordinates: [29.108042, 40.946912], isTransfer: true, transfers: ['B1'] },
+      { name: 'Adnan Kahveci', coordinates: [29.112422, 40.944347] },
+      { name: 'İdealtepe', coordinates: [29.115986, 40.940969] },
+      { name: 'Kaymakamlık', coordinates: [29.122964, 40.936122] },
+      { name: 'Maltepe Belediye', coordinates: [29.127995, 40.931984] },
+      { name: 'Maltepe Meydanı', coordinates: [29.129538, 40.927204] },
+      { name: 'Maltepe', coordinates: [29.138858, 40.919861] },
+      { name: 'Orhangazi', coordinates: [29.142739, 40.918020] },
+      { name: 'Cevizli', coordinates: [29.148102, 40.915442] },
+      { name: 'Tugay Yolu', coordinates: [29.159959, 40.917675] },
+      { name: 'Vergi Dairesi', coordinates: [29.167230, 40.918571], isTransfer: true, transfers: ['M4'] },
+    ],
   },
   {
     id: "proj-f-yildiz-ortakoy",

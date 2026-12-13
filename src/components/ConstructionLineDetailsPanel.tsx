@@ -268,11 +268,15 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
               {line.routeSource.sources && line.routeSource.sources.length > 0 && (
                 <p className="text-[10px] text-neutral-500 mt-1 flex flex-wrap gap-x-2">
                   <span>Kaynak:</span>
-                  {line.routeSource.sources.map((src, j) => (
-                    <a key={j} href={src.url} target="_blank" rel="noopener noreferrer" className="underline decoration-neutral-600 hover:text-neutral-300">
-                      {src.label}
-                    </a>
-                  ))}
+                  {line.routeSource.sources.map((src, j) =>
+                    src.url ? (
+                      <a key={j} href={src.url} target="_blank" rel="noopener noreferrer" className="underline decoration-neutral-600 hover:text-neutral-300">
+                        {src.label}
+                      </a>
+                    ) : (
+                      <span key={j}>{src.label}</span>
+                    )
+                  )}
                 </p>
               )}
               {relatedLineButton && <div className="mt-2.5">{relatedLineButton}</div>}
