@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { CalendarClock, ChevronLeft, ChevronRight, Clock, ExternalLink, Layers, Route, Timer, Users } from 'lucide-react';
+import { BarChart3, CalendarClock, ChevronLeft, ChevronRight, Clock, ExternalLink, Layers, Route, Timer, Users } from 'lucide-react';
 import { OperatingLineProfile, MonthlyRidershipYear } from '../data/operatingLineProfiles';
 
 const MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
@@ -55,7 +55,7 @@ const niceCeil = (v: number) => {
   if (v <= 0) return 1;
   const pow = Math.pow(10, Math.floor(Math.log10(v)));
   const n = v / pow;
-  const step = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((c) => n <= c) ?? 10;
+  const step = [1, 1.2, 1.5, 1.6, 1.8, 2, 2.5, 3, 4, 5, 6, 8, 10].find((c) => n <= c) ?? 10;
   return step * pow;
 };
 
@@ -142,6 +142,96 @@ const MonthlyChart: React.FC<{ data: MonthlyRidershipYear; yMax: number; color: 
   );
 };
 
+
+/** Yıllık toplamlar; seçili yıl vurgulanır, bir yıla tıklanınca aylık grafik o yıla geçer. */
+const YearlyChart: React.FC<{
+  years: MonthlyRidershipYear[]; // yeniden eskiye
+  selectedYear: number;
+  onSelectYear: (year: number) => void;
+  color: string;
+}> = ({ years, selectedYear, onSelectYear, color }) => {
+  const [hover, setHover] = useState<number | null>(null);
+  const asc = useMemo(() => [...years].sort((a, b) => a.year - b.year), [years]);
+  const yMax = useMemo(() => niceCeil(Math.max(...asc.map((y) => y.total))), [asc]);
+  const plotW = W - PAD.l - PAD.r;
+  const plotH = H - PAD.t - PAD.b;
+  const slot = plotW / asc.length;
+  const barW = slot * 0.66;
+  const ticks = [0, yMax / 2, yMax];
+  const shownYear = hover ?? selectedYear;
+  const shown = asc.find((y) => y.year === shownYear) ?? asc[asc.length - 1];
+
+  return (
+    <div>
+      <div className="h-9 flex items-end justify-between gap-2 px-0.5">
+        <div className="min-w-0">
+          <div className="text-[10px] text-neutral-400">{shown.year} yılı toplamı</div>
+          <div className="text-sm font-bold text-white font-mono leading-tight">{fmtInt(shown.total)} yolcu</div>
+        </div>
+        <span className="text-[9px] text-neutral-500 shrink-0">eksen: milyon yolcu</span>
+      </div>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full h-auto select-none"
+        role="img"
+        aria-label="Yıllara göre toplam yolcu sayıları grafiği"
+        onMouseLeave={() => setHover(null)}
+      >
+        {ticks.map((t) => {
+          const y = PAD.t + plotH - (t / yMax) * plotH;
+          return (
+            <g key={t}>
+              <line x1={PAD.l} x2={W - PAD.r} y1={y} y2={y} stroke="#262626" strokeWidth={1} />
+              <text x={PAD.l - 5} y={y + 3} textAnchor="end" fontSize={9} fill="#737373" fontFamily="ui-monospace, monospace">
+                {fmtMillion(t)}
+              </text>
+            </g>
+          );
+        })}
+        {asc.map((d, i) => {
+          const h = (d.total / yMax) * plotH;
+          const x = PAD.l + i * slot + (slot - barW) / 2;
+          const y = PAD.t + plotH - h;
+          const active = d.year === shownYear;
+          const selected = d.year === selectedYear;
+          return (
+            <g
+              key={d.year}
+              onMouseEnter={() => setHover(d.year)}
+              onClick={() => onSelectYear(d.year)}
+              className="cursor-pointer"
+            >
+              <title>{`${d.year}: ${fmtInt(d.total)} yolcu`}</title>
+              <rect x={PAD.l + i * slot} y={PAD.t} width={slot} height={plotH} fill="transparent" />
+              <rect
+                x={x}
+                y={y}
+                width={barW}
+                height={Math.max(h, 1)}
+                rx={2.5}
+                fill={color}
+                opacity={active ? 1 : 0.55}
+                stroke={selected ? '#ffffff' : 'none'}
+                strokeWidth={selected ? 1.2 : 0}
+              />
+              <text
+                x={PAD.l + i * slot + slot / 2}
+                y={H - 7}
+                textAnchor="middle"
+                fontSize={8.5}
+                fill={active ? '#e5e5e5' : '#737373'}
+                fontWeight={active ? 700 : 400}
+              >
+                {`'${String(d.year).slice(2)}`}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+};
+
 const RidershipSection: React.FC<{ ridership: NonNullable<OperatingLineProfile['ridership']>; color: string }> = ({
   ridership,
   color,
@@ -199,6 +289,22 @@ const RidershipSection: React.FC<{ ridership: NonNullable<OperatingLineProfile['
       </div>
 
       <MonthlyChart data={data} yMax={yMax} color={color} />
+
+      <div className="pt-3 border-t border-neutral-800 space-y-1">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+          <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
+          <span>Yıllara Göre Yolcu Sayısı</span>
+        </h3>
+        <p className="text-[10px] text-neutral-500">
+          {years[years.length - 1].year}–{years[0].year} · bir yıla dokununca aylık grafik o yıla geçer
+        </p>
+        <YearlyChart
+          years={years}
+          selectedYear={data.year}
+          onSelectYear={(y) => setIdx(Math.max(0, years.findIndex((d) => d.year === y)))}
+          color={color}
+        />
+      </div>
 
       <div className="text-[10px] text-neutral-500 leading-relaxed space-y-1 pt-1 border-t border-neutral-800">
         <p>{ridership.scopeNote}</p>
