@@ -44,6 +44,7 @@ interface TimelineSliderProps {
   onToggleConstruction?: () => void;
   onToggleProjects?: () => void;
   onOpenYearlyStats?: () => void;
+  onHide?: () => void; // Zaman çizelgesi panelini tamamen gizler
 }
 
 export const TimelineSlider: React.FC<TimelineSliderProps> = ({
@@ -59,6 +60,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onToggleConstruction,
   onToggleProjects,
   onOpenYearlyStats,
+  onHide,
 }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playSpeed, setPlaySpeed] = useState<number>(1000); // ms per month
@@ -277,7 +279,20 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   };
 
   return (
-    <div className="w-full bg-neutral-900/98 backdrop-blur-xl border-t border-neutral-800 shadow-2xl px-2.5 py-2 sm:px-6 sm:py-3 short:py-1.5 short:pl-[max(1rem,env(safe-area-inset-left))] short:pr-[max(1rem,env(safe-area-inset-right))] z-40 transition-all select-none pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] short:pb-[max(0.375rem,env(safe-area-inset-bottom,0px))]">
+    <div className="relative w-full bg-neutral-900/98 backdrop-blur-xl border-t border-neutral-800 shadow-2xl px-2.5 py-2 sm:px-6 sm:py-3 short:py-1.5 short:pl-[max(1rem,env(safe-area-inset-left))] short:pr-[max(1rem,env(safe-area-inset-right))] z-40 transition-all select-none pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] short:pb-[max(0.375rem,env(safe-area-inset-bottom,0px))]">
+      {/* Zaman çizelgesini gizle: panelin üst kenarından taşan sekme */}
+      {onHide && (
+        <button
+          type="button"
+          onClick={onHide}
+          title="Zaman çizelgesini gizle"
+          aria-label="Zaman çizelgesini gizle"
+          className="absolute -top-7 left-3 sm:left-auto sm:right-6 flex items-center gap-1 h-7 px-2.5 rounded-t-lg bg-neutral-900/98 border border-b-0 border-neutral-800 text-[11px] font-semibold text-neutral-300 hover:text-white cursor-pointer"
+        >
+          <ChevronDown className="w-3.5 h-3.5" />
+          <span>Gizle</span>
+        </button>
+      )}
       <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[184px]">
         {/* Hat seçici (desktop): left of the mayors button */}
         <label

@@ -11,6 +11,7 @@ import { ConstructionLineDetailsPanel } from './components/ConstructionLineDetai
 import { UNDER_CONSTRUCTION_LINES, PLANNED_PROJECT_LINES, FutureProjectLine } from './data/futureProjectsData';
 import { LineDetail, getLineDetail } from './data/linesData';
 import { getLayerOperator } from './utils/lineStats';
+import { ChevronUp } from 'lucide-react';
 
 export type OperatorFilter = 'all' | 'İBB' | 'UAB';
 
@@ -44,6 +45,23 @@ export default function App() {
 
   // Selected transit line for rich inspection (LineDetailsPanel)
   const [selectedLine, setSelectedLine] = useState<LineDetail | null>(null);
+
+  // Alttaki zaman çizelgesi gizlenebilir; tercih bu tarayıcıda hatırlanır
+  const [isTimelineHidden, setIsTimelineHidden] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('timelineHidden') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const setTimelineHidden = (hidden: boolean) => {
+    setIsTimelineHidden(hidden);
+    try {
+      localStorage.setItem('timelineHidden', hidden ? '1' : '0');
+    } catch {
+      /* depolama kullanılamıyorsa yalnızca bu oturumda geçerli */
+    }
+  };
 
   // Yearly statistics popup modal state (displayed directly on map)
   const [isYearlyStatsOpen, setIsYearlyStatsOpen] = useState<boolean>(false);
@@ -252,11 +270,23 @@ export default function App() {
             currentDate={currentDate}
           />
 
+          {/* Zaman çizelgesi gizliyken haritanın altında küçük "göster" butonu */}
+          {isTimelineHidden && !isConstructionModalOpen && (
+            <button
+              type="button"
+              onClick={() => setTimelineHidden(false)}
+              title="Zaman çizelgesini göster"
+              className="absolute bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-neutral-900/95 backdrop-blur-xl border border-neutral-700 text-xs font-semibold text-neutral-200 hover:text-white shadow-2xl cursor-pointer"
+            >
+              <ChevronUp className="w-4 h-4 text-cyan-400" />
+              <span>Zaman Çizelgesi</span>
+            </button>
+          )}
         </div>
       </main>
 
       {/* Bottom Timeline Date Slider with 2 Action Buttons on the Right (hidden while the construction lines panel is open) */}
-      {!isConstructionModalOpen && (
+      {!isConstructionModalOpen && !isTimelineHidden && (
       <TimelineSlider
         currentDate={currentDate}
         onChangeDate={setCurrentDate}
@@ -276,6 +306,7 @@ export default function App() {
         onToggleConstruction={handleToggleConstruction}
         onToggleProjects={handleToggleProjects}
         onOpenYearlyStats={() => setIsYearlyStatsOpen(true)}
+        onHide={() => setTimelineHidden(true)}
       />
       )}
     </div>
