@@ -3262,8 +3262,9 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     statusText: 'Tasarım sürecinde',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
-    // Bu etabın ayrı uzunluğu ve istasyon sayısı resmi olarak açıklanmadı
-    description: 'M7 Mahmutbey–Bahçeşehir–Esenyurt metro hattının ikinci etabı: Kanuni Sultan Süleyman Hastanesi\'nden Esenyurt Meydanı\'na uzatma. Hattın tamamı (Mahmutbey–Esenyurt Meydanı) yaklaşık 18,5 km ve 11 istasyonlu; ilk etap Mahmutbey–Hastane (6,8 km, 5 istasyon) inşa ediliyor.',
+    lengthKm: 11.5,
+    stationCount: 7,
+    description: 'M7 Mahmutbey–Bahçeşehir–Esenyurt metro hattının ikinci etabı: Kanuni Sultan Süleyman Hastanesi\'nden Esenyurt Meydanı\'na 11,5 km\'lik, 7 istasyonlu uzatma. Hattın tamamı (Mahmutbey–Esenyurt Meydanı) yaklaşık 18,5 km ve 11 istasyonlu; ilk etap Mahmutbey–Hastane (6,8 km, 5 istasyon) inşa ediliyor.',
     relatedLine: { id: 'const-m7-mahmutbey-hastane', label: 'İnşaatı süren Mahmutbey–Hastane etabını göster' },
     projectStages: [
       { label: 'Ön fizibilite ve güzergâh etüdü', status: 'done' },
@@ -3274,7 +3275,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
       { date: '2017', text: 'Mahmutbey–Bahçeşehir–Esenyurt metro hattı (bu etap dahil) ihale edildi; İBB 2019\'da hattı fiziki ilerlemesi olmadan devraldı.', sources: [{ label: 'İBB (15.04.2026): Esenyurt Metrosu\'nda çalışmalar kesintisiz sürüyor' }, { label: 'RayHaber (15.04.2026)', url: 'https://rayhaber.com/2026/04/esenyurt-metrosunda-calismalar-araliksiz-devam-ediyor/' }] },
       { date: '15 Nisan 2026', text: 'İBB, hattın Kanuni Sultan Süleyman Hastanesi ile Esenyurt Meydanı arasını kapsayan 2. etabı için planlama ve tasarım çalışmalarının sürdüğünü açıkladı. Hattın tamamında çift yönde saatte 140 bin yolcu kapasitesi ve Mahmutbey–Esenyurt Meydanı arasında yaklaşık 28 dakikalık yolculuk öngörülüyor.', sources: [{ label: 'İBB (15.04.2026): Esenyurt Metrosu\'nda çalışmalar kesintisiz sürüyor' }, { label: 'RayHaber (15.04.2026)', url: 'https://rayhaber.com/2026/04/esenyurt-metrosunda-calismalar-araliksiz-devam-ediyor/' }] },
     ],
-    routeSource: { text: 'Güzergah ve istasyon konumları hattın güzergah görselinden alınmıştır. Görsel; Hastane ve Olimpiyat istasyonları ile Akbatı AVM ve Esenyurt Meydanı\'na göre uydu görüntüsüne oturtulduğu için konumlar yaklaşıktır (sapma yaklaşık 100 m). Görselde Hastane\'den sonra Tahtakale, Ispartakule, Bahçeşehir, Esenkent, Ardıçlı ve Esenyurt Meydanı olmak üzere 6 istasyon yer alıyor; çizilen güzergah yaklaşık 11,9 km. Etabın resmi uzunluğu açıklanmadı.' },
+    routeSource: { text: 'Güzergah ve istasyon konumları hattın güzergah görselinden alınmıştır. Görsel; Hastane ve Olimpiyat istasyonları ile Akbatı AVM ve Esenyurt Meydanı\'na göre uydu görüntüsüne oturtulduğu için konumlar yaklaşıktır (sapma yaklaşık 100 m). Etap 11,5 km ve 7 istasyonludur (Hastane, Tahtakale, Ispartakule, Bahçeşehir, Esenkent, Ardıçlı, Esenyurt Meydanı); görselden çizilen güzergah yaklaşık 11,9 km çıktığı için çizgi yaklaşıktır.' },
     coordinates: [
       [28.763036, 41.056350],
       [28.758061, 41.056512],
