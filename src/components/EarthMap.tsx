@@ -942,7 +942,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
       });
 
       const marker = L.marker([lat, lng], { icon, pane: 'depotPane', riseOnHover: true }).addTo(group);
-      const sources = d.sources
+      const sources = (d.sources ?? [])
         .map(
           (s) =>
             `<a href="${encodeURI(s.url)}" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">${escapeHtml(s.label)}</a>`
