@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { LineDetail, LineStationItem, LineMilestone } from '../data/linesData';
 import { getOfficialMetroColor } from '../data/metroColors';
 import { getDepotsForLine } from '../data/depotsData';
+import { getOperatingLineProfile } from '../data/operatingLineProfiles';
+import { OperatingLineOverview } from './OperatingLineOverview';
 import {
   Calendar,
   CheckCircle2,
@@ -51,7 +53,58 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
   const themeColor = getOfficialMetroColor(line.code) || line.color || '#EE2229';
   const vehicles = line.vehiclesUsed;
   const depots = getDepotsForLine(line.code);
+  // Yeni şablon: bu hat için profil verisi varsa başlık, sekme adları ve Genel Bakış ondan gelir
+  const profile = getOperatingLineProfile(line.code);
+  const heroImageUrl = profile?.heroImage.url ?? line.imageUrl;
   const hasDepots = depots.length > 0;
+
+  const depotButton = (
+    <>
+              {/* DEPOLARI GÖSTER: depolar haritada yalnızca bu düğme açıkken çizilir */}
+              {line.status === 'active' && onToggleDepots && (
+                <div className="space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={onToggleDepots}
+                    disabled={!hasDepots}
+                    aria-pressed={showDepots}
+                    className={`w-full px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-3 transition-all shadow-sm ${
+                      !hasDepots
+                        ? 'bg-neutral-900/50 border-neutral-800 text-neutral-500 cursor-not-allowed'
+                        : showDepots
+                        ? 'bg-neutral-800 border-neutral-600 text-white cursor-pointer'
+                        : 'bg-neutral-900/80 border-neutral-800 hover:border-neutral-600 text-neutral-200 cursor-pointer'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        style={hasDepots ? { borderColor: themeColor, color: themeColor } : undefined}
+                        className="p-1.5 rounded-lg border border-neutral-700 bg-neutral-950 shrink-0"
+                      >
+                        <Warehouse className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs font-semibold truncate">
+                        {showDepots ? 'Depoları Gizle' : 'Depoları Göster'}
+                      </span>
+                    </span>
+                    <span className="text-[10px] font-mono text-neutral-400 shrink-0">
+                      {hasDepots ? `${depots.length} depo` : 'Veri eklenmedi'}
+                    </span>
+                  </button>
+                  {showDepots && hasDepots && (
+                    <ul className="px-1 space-y-0.5 text-[10.5px] text-neutral-400">
+                      {depots.map((d) => (
+                        <li key={d.id} className="flex items-center gap-1.5">
+                          <span style={{ backgroundColor: themeColor }} className="w-1.5 h-1.5 rounded-full shrink-0" />
+                          <span className="truncate">{d.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+    </>
+  );
 
   const handleStationClick = (station: LineStationItem) => {
     if (onSelectStation) {
@@ -88,11 +141,11 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
         </div>
 
         {/* Hero Section with Line Imagery or Modern Technical Texture */}
-        <div className="relative w-full h-44 sm:h-56 short:h-36 bg-neutral-900 shrink-0 overflow-hidden">
-          {line.imageUrl && !imageError ? (
+        <div className={`relative w-full ${profile ? 'h-48 sm:h-60' : 'h-44 sm:h-56'} short:h-36 bg-neutral-900 shrink-0 overflow-hidden`}>
+          {heroImageUrl && !imageError ? (
             <>
               <img
-                src={line.imageUrl}
+                src={heroImageUrl}
                 alt={line.name}
                 loading="lazy"
                 onLoad={() => setImageLoaded(true)}
@@ -174,10 +227,24 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
             <h2 className="text-xl sm:text-2xl short:text-lg font-black text-white font-heading tracking-tight drop-shadow-md leading-tight short:line-clamp-1">
               {line.name}
             </h2>
-            {line.imageCaption && (
-              <p className="text-[10px] text-neutral-400 line-clamp-1 mt-0.5 drop-shadow short:hidden">
-                📷 {line.imageCaption}
+            {profile ? (
+              <p className="text-[10px] text-neutral-300/80 line-clamp-2 mt-1 drop-shadow short:hidden pointer-events-auto">
+                {profile.heroImage.caption} ·{' '}
+                <a
+                  href={profile.heroImage.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/30 underline-offset-2 hover:text-white"
+                >
+                  {profile.heroImage.credit}
+                </a>
               </p>
+            ) : (
+              line.imageCaption && (
+                <p className="text-[10px] text-neutral-400 line-clamp-1 mt-0.5 drop-shadow short:hidden">
+                  📷 {line.imageCaption}
+                </p>
+              )
             )}
           </div>
         </div>
@@ -207,10 +274,16 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
             }`}
           >
             <Train className="w-3.5 h-3.5 text-amber-400" />
-            <span>Trenler & Araçlar</span>
-            <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 font-mono">
-              Filo
-            </span>
+            {profile ? (
+              <span>Araçlar</span>
+            ) : (
+              <>
+                <span>Trenler & Araçlar</span>
+                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 font-mono">
+                  Filo
+                </span>
+              </>
+            )}
           </button>
 
           <button
@@ -223,7 +296,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
             }`}
           >
             <MapPin className="w-3.5 h-3.5 text-emerald-400" />
-            <span>İstasyonlar ({line.stationCount})</span>
+            <span>{profile ? 'İstasyonlar' : `İstasyonlar (${line.stationCount})`}</span>
           </button>
 
           {line.milestones && line.milestones.length > 0 && (
@@ -237,7 +310,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
               }`}
             >
               <Clock className="w-3.5 h-3.5 text-sky-400" />
-              <span>Kronoloji</span>
+              <span>{profile ? 'Hat Kronolojisi' : 'Kronoloji'}</span>
             </button>
           )}
         </div>
@@ -245,7 +318,13 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
         {/* Scrollable Content Body */}
         <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 py-4 space-y-5 text-xs">
           {/* TAB 1: OVERVIEW */}
-          {activeTab === 'overview' && (
+          {activeTab === 'overview' && profile && (
+            <OperatingLineOverview profile={profile} color={themeColor}>
+              {depotButton}
+            </OperatingLineOverview>
+          )}
+
+          {activeTab === 'overview' && !profile && (
             <div className="space-y-4">
               {/* PRIMARY 4 KPI CARDS: NAME, OPENING DATE, KILOMETER, STATION COUNT */}
               <div className="grid grid-cols-2 gap-2.5">
@@ -306,49 +385,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
                 </div>
               </div>
 
-              {/* DEPOLARI GÖSTER: depolar haritada yalnızca bu düğme açıkken çizilir */}
-              {line.status === 'active' && onToggleDepots && (
-                <div className="space-y-1.5">
-                  <button
-                    type="button"
-                    onClick={onToggleDepots}
-                    disabled={!hasDepots}
-                    aria-pressed={showDepots}
-                    className={`w-full px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-3 transition-all shadow-sm ${
-                      !hasDepots
-                        ? 'bg-neutral-900/50 border-neutral-800 text-neutral-500 cursor-not-allowed'
-                        : showDepots
-                        ? 'bg-neutral-800 border-neutral-600 text-white cursor-pointer'
-                        : 'bg-neutral-900/80 border-neutral-800 hover:border-neutral-600 text-neutral-200 cursor-pointer'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        style={hasDepots ? { borderColor: themeColor, color: themeColor } : undefined}
-                        className="p-1.5 rounded-lg border border-neutral-700 bg-neutral-950 shrink-0"
-                      >
-                        <Warehouse className="w-4 h-4" />
-                      </span>
-                      <span className="text-xs font-semibold truncate">
-                        {showDepots ? 'Depoları Gizle' : 'Depoları Göster'}
-                      </span>
-                    </span>
-                    <span className="text-[10px] font-mono text-neutral-400 shrink-0">
-                      {hasDepots ? `${depots.length} depo` : 'Veri eklenmedi'}
-                    </span>
-                  </button>
-                  {showDepots && hasDepots && (
-                    <ul className="px-1 space-y-0.5 text-[10.5px] text-neutral-400">
-                      {depots.map((d) => (
-                        <li key={d.id} className="flex items-center gap-1.5">
-                          <span style={{ backgroundColor: themeColor }} className="w-1.5 h-1.5 rounded-full shrink-0" />
-                          <span className="truncate">{d.name}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
+              {depotButton}
 
               {/* QUICK VEHICLE HIGHLIGHT CARD */}
               <div
