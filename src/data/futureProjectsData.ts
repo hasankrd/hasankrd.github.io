@@ -3696,26 +3696,6 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     stations: [],
   },
   {
-    id: "proj-m-haciosman-cayirbasi",
-    code: "M",
-    name: "Hacıosman - Çayırbaşı Raylı Sistem Hattı",
-    shortName: "Hacıosman–Çayırbaşı",
-    category: "project",
-    projectClass: 3,
-    color: "#9AA0A6", // geçici renk — resmi renk yok
-    statusText: "Kesin proje",
-    authority: "İBB",
-    authorityFullName: "İstanbul Büyükşehir Belediyesi",
-    // Uzunluk, istasyon sayısı ve güzergah açık kaynaklarda yayımlanmadı
-    description: "İBB'nin 2020 yılı faaliyet raporunda “Kesin Proje” aşamasındaki hatlar arasında yer aldı. Uzunluğu, istasyonları ve güzergahı açık kaynaklarda bulunamadı.",
-    projectStages: [{"label": "Kesin proje", "status": "current", "date": "2020", "note": "İBB 2020 faaliyet raporunda kesin proje aşamasında görünüyor.", "sources": [{"label": "İBB 2020 Yılı Faaliyet Raporu"}]}, {"label": "Uygulama projesi", "status": "pending"}, {"label": "Yapım ihalesi", "status": "pending"}],
-    chronology: [{"date": "2020", "text": "Hat, İBB'nin 2020 Yılı Faaliyet Raporu'nda “Kesin Proje” aşamasındaki hatlar arasında yer aldı.", "sources": [{"label": "İBB 2020 Yılı Faaliyet Raporu"}]}],
-    activityReports: [{"year": "2020", "text": "“Kesin Proje” aşamasındaki hatlar arasında yer aldı."}],
-    routeSource: { text: "Hattın güzergahı ve istasyonları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Uzunluğu ve istasyon sayısı da bulunamadı." },
-    coordinates: [],
-    stations: [],
-  },
-  {
     id: "proj-m-sefakoy-basaksehir",
     code: "M",
     name: "Sefaköy - Başakşehir Metro Hattı",
