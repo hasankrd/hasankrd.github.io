@@ -2121,10 +2121,11 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         sources: [{ label: 'IDOM', url: 'https://idom.com/en/?p=14909' }, { label: 'Takvim (21.10.2015)', url: 'https://www.takvim.com.tr/Ekonomi/2015/10/21/istanbullulara-mujde-yeni-metro-hatti-geliyor' }],
       },
       {
-        label: 'ÇED',
-        status: 'pending',
-        note: 'Proje tanıtım dosyası uygun bulunarak ÇED süreci başlatıldı; sonucuna dair bir kaynak bulunamadı.',
-        sources: [{ label: 'Yeni Akit', url: 'https://www.yeniakit.com.tr/haber/istanbula-3-yeni-metro-hatti-geliyor-171680.html' }],
+        label: 'ÇED (Vezneciler–Mescid-i Selam)',
+        status: 'done',
+        date: '05.11.2015',
+        note: 'ÇED süreci 20.10.2015\'te başladı; 05.11.2015\'te “ÇED Gerekli Değil/ÇED Olumlu” kararı verildi. Bu dosya yalnızca Vezneciler–Mescid-i Selam durakları arasını kapsıyor; Mescid-i Selam–Fenertepe uzatması bu ÇED sürecinin dışında.',
+        sources: [{ label: 'ÇŞİDB e-ÇED sistemi' }, { label: 'Yeni Akit', url: 'https://www.yeniakit.com.tr/haber/istanbula-3-yeni-metro-hatti-geliyor-171680.html' }],
       },
       {
         label: 'İmar planları (İBB Meclisi)',
@@ -2157,6 +2158,11 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
         date: 'Ekim 2015',
         text: 'İBB, Vezneciler–Sultangazi metro hattında çalışmalara başladığını duyurdu. Hattın 17,32 km uzunluğunda ve 15 istasyonlu olacağı, Vezneciler\'den Edirnekapı, Eyüp ve Gaziosmanpaşa üzerinden Sultangazi Mescid-i Selam\'a ulaşacağı, yatırım bedelinin 2 milyar 200 milyon TL olduğu açıklandı.',
         sources: [{ label: 'Takvim (21.10.2015)', url: 'https://www.takvim.com.tr/Ekonomi/2015/10/21/istanbullulara-mujde-yeni-metro-hatti-geliyor' }],
+      },
+      {
+        date: '20 Ekim – 5 Kasım 2015',
+        text: 'Hattın ÇED süreci 20.10.2015\'te başladı; 05.11.2015\'te “ÇED Gerekli Değil/ÇED Olumlu” kararı verildi. Bu ÇED dosyası yalnızca Vezneciler–Mescid-i Selam durakları arasını kapsıyor.',
+        sources: [{ label: 'ÇŞİDB e-ÇED sistemi' }, { label: 'Yeni Akit', url: 'https://www.yeniakit.com.tr/haber/istanbula-3-yeni-metro-hatti-geliyor-171680.html' }],
       },
       {
         date: '16 Şubat 2017',
