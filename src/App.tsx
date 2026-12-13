@@ -45,6 +45,11 @@ export default function App() {
 
   // Selected transit line for rich inspection (LineDetailsPanel)
   const [selectedLine, setSelectedLine] = useState<LineDetail | null>(null);
+  // Hat detaylarındaki "Depoları Göster" düğmesi: haritada yalnızca bu hattın depoları çizilir
+  const [showDepots, setShowDepots] = useState<boolean>(false);
+  useEffect(() => {
+    setShowDepots(false);
+  }, [selectedLine?.code]);
 
   // Alttaki zaman çizelgesi gizlenebilir; tercih bu tarayıcıda hatırlanır
   const [isTimelineHidden, setIsTimelineHidden] = useState<boolean>(() => {
@@ -210,6 +215,7 @@ export default function App() {
             }}
             selectedLine={selectedLine}
             onSelectLine={handleSelectLine}
+            depotLineCode={showDepots && selectedLine ? selectedLine.code : null}
           />
 
           {/* Right-Side Station Details Pop-up / Drawer */}
@@ -232,6 +238,8 @@ export default function App() {
               line={selectedLine}
               onClose={() => setSelectedLine(null)}
               onSelectStation={handleSelectStationFromLine}
+              showDepots={showDepots}
+              onToggleDepots={() => setShowDepots((v) => !v)}
               onFlyToLine={() => {
                 // If the selected line has stations, center map
                 if (selectedLine.stations && selectedLine.stations.length > 0) {

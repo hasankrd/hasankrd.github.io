@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LineDetail, LineStationItem, LineMilestone } from '../data/linesData';
 import { getOfficialMetroColor } from '../data/metroColors';
+import { getDepotsForLine } from '../data/depotsData';
 import {
   Calendar,
   CheckCircle2,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   ChevronRight,
   Activity,
+  Warehouse,
 } from 'lucide-react';
 
 interface LineDetailsPanelProps {
@@ -28,6 +30,8 @@ interface LineDetailsPanelProps {
   onClose: () => void;
   onSelectStation?: (stationName: string) => void;
   onFlyToLine?: (line: LineDetail) => void;
+  showDepots?: boolean;
+  onToggleDepots?: () => void;
 }
 
 export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
@@ -35,6 +39,8 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
   onClose,
   onSelectStation,
   onFlyToLine,
+  showDepots = false,
+  onToggleDepots,
 }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'vehicles' | 'stations' | 'milestones'>('overview');
   const [imageError, setImageError] = useState(false);
@@ -44,6 +50,8 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
 
   const themeColor = getOfficialMetroColor(line.code) || line.color || '#EE2229';
   const vehicles = line.vehiclesUsed;
+  const depots = getDepotsForLine(line.code);
+  const hasDepots = depots.length > 0;
 
   const handleStationClick = (station: LineStationItem) => {
     if (onSelectStation) {
@@ -297,6 +305,50 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
                   </span>
                 </div>
               </div>
+
+              {/* DEPOLARI GÖSTER: depolar haritada yalnızca bu düğme açıkken çizilir */}
+              {line.status === 'active' && onToggleDepots && (
+                <div className="space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={onToggleDepots}
+                    disabled={!hasDepots}
+                    aria-pressed={showDepots}
+                    className={`w-full px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-3 transition-all shadow-sm ${
+                      !hasDepots
+                        ? 'bg-neutral-900/50 border-neutral-800 text-neutral-500 cursor-not-allowed'
+                        : showDepots
+                        ? 'bg-neutral-800 border-neutral-600 text-white cursor-pointer'
+                        : 'bg-neutral-900/80 border-neutral-800 hover:border-neutral-600 text-neutral-200 cursor-pointer'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        style={hasDepots ? { borderColor: themeColor, color: themeColor } : undefined}
+                        className="p-1.5 rounded-lg border border-neutral-700 bg-neutral-950 shrink-0"
+                      >
+                        <Warehouse className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs font-semibold truncate">
+                        {showDepots ? 'Depoları Gizle' : 'Depoları Göster'}
+                      </span>
+                    </span>
+                    <span className="text-[10px] font-mono text-neutral-400 shrink-0">
+                      {hasDepots ? `${depots.length} depo` : 'Veri eklenmedi'}
+                    </span>
+                  </button>
+                  {showDepots && hasDepots && (
+                    <ul className="px-1 space-y-0.5 text-[10.5px] text-neutral-400">
+                      {depots.map((d) => (
+                        <li key={d.id} className="flex items-center gap-1.5">
+                          <span style={{ backgroundColor: themeColor }} className="w-1.5 h-1.5 rounded-full shrink-0" />
+                          <span className="truncate">{d.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
 
               {/* QUICK VEHICLE HIGHLIGHT CARD */}
               <div

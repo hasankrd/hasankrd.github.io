@@ -6,6 +6,7 @@ import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, 
 import { getOfficialMetroColor } from '../data/metroColors';
 import { FutureProjectLine } from '../data/futureProjectsData';
 import { LineDetail, getLineDetail } from '../data/linesData';
+import { getDepotsForLine } from '../data/depotsData';
 
 interface EarthMapProps {
   layers: KmlLayerItem[];
@@ -25,6 +26,8 @@ interface EarthMapProps {
   onSelectLine?: (line: LineDetail | null) => void;
   operatorFilter?: 'all' | 'İBB' | 'UAB';
   onChangeOperatorFilter?: (filter: 'all' | 'İBB' | 'UAB') => void;
+  /** Depoları gösterilecek işletmedeki hattın kodu; null ise depo katmanı boş kalır. */
+  depotLineCode?: string | null;
 }
 
 // Wayback releases per year from official Esri Wayback archive
@@ -155,6 +158,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   onOpenConstructionList,
   selectedLine,
   onSelectLine,
+  depotLineCode,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -162,6 +166,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   const overlayLabelsLayerRef = useRef<L.TileLayer | null>(null);
   const geoJsonGroupRef = useRef<L.FeatureGroup | null>(null);
   const constructionGroupRef = useRef<L.FeatureGroup | null>(null);
+  const depotGroupRef = useRef<L.FeatureGroup | null>(null);
   const stationMarkersRef = useRef<Map<string, L.Marker>>(new Map());
 
   const onUnselectRef = useRef(onUnselect);
@@ -291,6 +296,12 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     // Feature group for selected construction line overlay
     const constrFg = L.featureGroup().addTo(map);
     constructionGroupRef.current = constrFg;
+
+    // Depo sahaları: hatların üstünde, istasyon etiketlerinin altında
+    const depotPane = map.createPane('depotPane');
+    depotPane.style.zIndex = '460';
+    const depotFg = L.featureGroup().addTo(map);
+    depotGroupRef.current = depotFg;
 
     mapInstanceRef.current = map;
 
@@ -878,6 +889,96 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     }, 60);
     return () => window.clearTimeout(fitTimer);
   }, [selectedConstructionLine]);
+
+  // Seçili işletmedeki hattın depolarını (yalnızca "Depoları Göster" açıkken) çiz
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const group = depotGroupRef.current;
+    if (!map || !group) return;
+    group.clearLayers();
+    if (!depotLineCode) return;
+
+    const depots = getDepotsForLine(depotLineCode);
+    if (depots.length === 0) return;
+    const color = getOfficialMetroColor(depotLineCode) || '#f59e0b';
+    const escapeHtml = (t: string) =>
+      t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const bounds = L.latLngBounds([]);
+    depots.forEach((d) => {
+      const [lng, lat] = d.position;
+      bounds.extend([lat, lng]);
+
+      if (d.outline && d.outline.length > 2) {
+        const poly = L.polygon(
+          d.outline.map(([x, y]) => [y, x] as L.LatLngTuple),
+          {
+            pane: 'depotPane',
+            color,
+            weight: 2,
+            opacity: 0.95,
+            dashArray: '6, 4',
+            fillColor: color,
+            fillOpacity: 0.18,
+            interactive: false,
+          }
+        ).addTo(group);
+        bounds.extend(poly.getBounds());
+      }
+
+      const icon = L.divIcon({
+        className: 'depot-divicon',
+        html: `
+          <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;">
+            <div style="width:24px;height:24px;border-radius:7px;background:#0a0a0a;border:2px solid ${color};
+                        box-shadow:0 0 10px ${color}99;display:flex;align-items:center;justify-content:center;
+                        color:#fff;font:800 10px 'Inter',sans-serif;">D</div>
+            <div style="margin-top:3px;background:rgba(10,10,10,0.9);border:1px solid ${color}88;border-radius:5px;
+                        padding:1px 6px;font:700 10px 'Inter',sans-serif;color:#fff;white-space:nowrap;
+                        box-shadow:0 2px 6px rgba(0,0,0,0.8);">${escapeHtml(d.name)}</div>
+          </div>`,
+        iconSize: [120, 44],
+        iconAnchor: [60, 12],
+      });
+
+      const marker = L.marker([lat, lng], { icon, pane: 'depotPane', riseOnHover: true }).addTo(group);
+      const sources = d.sources
+        .map(
+          (s) =>
+            `<a href="${encodeURI(s.url)}" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">${escapeHtml(s.label)}</a>`
+        )
+        .join('<br/>');
+      marker.bindPopup(`
+        <div style="font-family:'Inter',sans-serif;min-width:200px;max-width:260px;">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;">
+            ${d.lineCodes
+              .map(
+                (c) =>
+                  `<span style="background:${getOfficialMetroColor(c) || color};color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;">${escapeHtml(c)}</span>`
+              )
+              .join('')}
+            <span style="font-size:10px;color:#fbbf24;font-weight:700;align-self:center;">Depo Sahası</span>
+          </div>
+          <h4 style="font-size:13px;font-weight:700;color:#f8fafc;margin:0 0 4px 0;">${escapeHtml(d.name)}</h4>
+          ${d.note ? `<div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">${escapeHtml(d.note)}</div>` : ''}
+          ${sources ? `<div style="font-size:10px;color:#94a3b8;border-top:1px solid rgba(255,255,255,0.1);padding-top:4px;">Kaynak:<br/>${sources}</div>` : ''}
+        </div>
+      `);
+    });
+
+    // Depoları sağdaki (mobilde alttaki) hat paneli tarafından örtülmeyen alana sığdır
+    if (bounds.isValid()) {
+      const size = map.getSize();
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+      const margin = isMobile ? 24 : 64;
+      const panelWidth = window.innerWidth >= 1024 ? 460 : 448;
+      const paddingTopLeft: L.PointExpression = [margin, isMobile ? 64 : 80];
+      const paddingBottomRight: L.PointExpression = isMobile
+        ? [margin, Math.min(size.y * 0.55, Math.max(size.y - 224, 0)) + margin]
+        : [Math.min(panelWidth + 16 + margin, Math.max(size.x - 320, margin)), margin];
+      map.fitBounds(bounds, { paddingTopLeft, paddingBottomRight, maxZoom: 16, animate: true, duration: 1.0 });
+    }
+  }, [depotLineCode]);
 
   // Zoom controls
   const handleZoomIn = () => mapInstanceRef.current?.zoomIn();
