@@ -22,7 +22,6 @@ import {
   Building,
   ArrowRight,
   ShieldCheck,
-  ChevronRight,
   Activity,
   Warehouse,
 } from 'lucide-react';
@@ -319,9 +318,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
         <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 py-4 space-y-5 text-xs">
           {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && profile && (
-            <OperatingLineOverview profile={profile} color={themeColor}>
-              {depotButton}
-            </OperatingLineOverview>
+            <OperatingLineOverview profile={profile} color={themeColor} />
           )}
 
           {activeTab === 'overview' && !profile && (
@@ -385,36 +382,6 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
                 </div>
               </div>
 
-              {depotButton}
-
-              {/* QUICK VEHICLE HIGHLIGHT CARD */}
-              <div
-                onClick={() => setActiveTab('vehicles')}
-                className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-neutral-900/80 to-neutral-900/80 border border-amber-500/30 hover:border-amber-400/60 transition-all cursor-pointer group flex items-center justify-between gap-3 shadow-md"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 shrink-0">
-                    <Train className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
-                      Kullanılan Araçlar & Filo
-                    </span>
-                    <h4 className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-amber-200 transition-colors">
-                      {vehicles?.model || 'Modern Metro Trenleri'}
-                    </h4>
-                    <p className="text-[10.5px] text-neutral-400 truncate">
-                      {vehicles?.manufacturer} • {vehicles?.formation} ({vehicles?.fleetSize})
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1 text-amber-400 text-xs font-semibold shrink-0 group-hover:translate-x-1 transition-transform">
-                  <span>İncele</span>
-                  <ChevronRight className="w-4 h-4" />
-                </div>
-              </div>
-
               {/* Operating Specs / Çalışma Saatleri & Yolcu */}
               {line.operatingSpecs && (
                 <div className="p-3.5 rounded-2xl bg-neutral-900/70 border border-neutral-800 space-y-2.5">
@@ -474,6 +441,8 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
           {/* TAB 2: VEHICLES USED (KULLANILAN ARAÇLAR) - EXPLICIT USER REQUIREMENT */}
           {activeTab === 'vehicles' && (
             <div className="space-y-4">
+              {depotButton}
+
               {/* Top Vehicle Hero Banner */}
               <div className="p-4 rounded-2xl bg-gradient-to-br from-neutral-900 via-neutral-900/90 to-neutral-950 border border-neutral-800 shadow-md">
                 <div className="flex items-center gap-2 mb-2">
