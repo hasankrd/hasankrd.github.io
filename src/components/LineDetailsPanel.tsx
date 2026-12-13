@@ -54,7 +54,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
   const depots = getDepotsForLine(line.code);
   // Yeni şablon: bu hat için profil verisi varsa başlık, sekme adları ve Genel Bakış ondan gelir
   const profile = getOperatingLineProfile(line.code);
-  const heroImageUrl = profile?.heroImage.url ?? line.imageUrl;
+  const heroImageUrl = profile ? profile.heroImage?.url : line.imageUrl;
   const hasDepots = depots.length > 0;
 
   const depotButton = (
@@ -226,7 +226,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
             <h2 className="text-xl sm:text-2xl short:text-lg font-black text-white font-heading tracking-tight drop-shadow-md leading-tight short:line-clamp-1">
               {line.name}
             </h2>
-            {profile ? (
+            {profile?.heroImage ? (
               <p className="text-[10px] text-neutral-300/80 line-clamp-2 mt-1 drop-shadow short:hidden pointer-events-auto">
                 {profile.heroImage.caption} ·{' '}
                 <a
@@ -239,7 +239,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
                 </a>
               </p>
             ) : (
-              line.imageCaption && (
+              !profile && line.imageCaption && (
                 <p className="text-[10px] text-neutral-400 line-clamp-1 mt-0.5 drop-shadow short:hidden">
                   📷 {line.imageCaption}
                 </p>

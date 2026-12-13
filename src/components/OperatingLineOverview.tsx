@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BarChart3, CalendarClock, ChevronLeft, ChevronRight, Clock, ExternalLink, Layers, Route, Timer, Users } from 'lucide-react';
-import { OperatingLineProfile, MonthlyRidershipYear } from '../data/operatingLineProfiles';
+import { OperatingLineProfile, RidershipYear, yearTotal } from '../data/operatingLineProfiles';
 
 const MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const MONTHS_LONG = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -59,7 +59,12 @@ const niceCeil = (v: number) => {
   return step * pow;
 };
 
-const MonthlyChart: React.FC<{ data: MonthlyRidershipYear; yMax: number; color: string }> = ({ data, yMax, color }) => {
+const MonthlyChart: React.FC<{ data: RidershipYear; months: (number | null)[]; yMax: number; color: string }> = ({
+  data,
+  months,
+  yMax,
+  color,
+}) => {
   const [hover, setHover] = useState<number | null>(null);
   useEffect(() => setHover(null), [data.year]);
 
@@ -68,8 +73,10 @@ const MonthlyChart: React.FC<{ data: MonthlyRidershipYear; yMax: number; color: 
   const slot = plotW / 12;
   const barW = slot * 0.66;
   const ticks = [0, yMax / 2, yMax];
-  const maxIdx = data.months.indexOf(Math.max(...data.months));
+  const vals = months.map((v) => v ?? -1);
+  const maxIdx = vals.indexOf(Math.max(...vals));
   const shown = hover ?? maxIdx;
+  const shownVal = months[shown];
 
   return (
     <div>
@@ -79,7 +86,9 @@ const MonthlyChart: React.FC<{ data: MonthlyRidershipYear; yMax: number; color: 
             {MONTHS_LONG[shown]} {data.year}
             {hover === null && <span className="text-neutral-500"> · en yoğun ay</span>}
           </div>
-          <div className="text-sm font-bold text-white font-mono leading-tight">{fmtInt(data.months[shown])} yolcu</div>
+          <div className="text-sm font-bold text-white font-mono leading-tight">
+            {shownVal === null ? 'veri yok' : `${fmtInt(shownVal)} yolcu`}
+          </div>
         </div>
         <span className="text-[9px] text-neutral-500 shrink-0">eksen: milyon yolcu</span>
       </div>
@@ -101,8 +110,8 @@ const MonthlyChart: React.FC<{ data: MonthlyRidershipYear; yMax: number; color: 
             </g>
           );
         })}
-        {data.months.map((v, i) => {
-          const h = (v / yMax) * plotH;
+        {months.map((v, i) => {
+          const h = ((v ?? 0) / yMax) * plotH;
           const x = PAD.l + i * slot + (slot - barW) / 2;
           const y = PAD.t + plotH - h;
           const active = i === shown;
@@ -118,7 +127,7 @@ const MonthlyChart: React.FC<{ data: MonthlyRidershipYear; yMax: number; color: 
                 x={x}
                 y={y}
                 width={barW}
-                height={Math.max(h, 1)}
+                height={v === null ? 0 : Math.max(h, 1)}
                 rx={2.5}
                 fill={color}
                 opacity={active ? 1 : 0.55}
@@ -145,14 +154,14 @@ const MonthlyChart: React.FC<{ data: MonthlyRidershipYear; yMax: number; color: 
 
 /** Yıllık toplamlar; seçili yıl vurgulanır, bir yıla tıklanınca aylık grafik o yıla geçer. */
 const YearlyChart: React.FC<{
-  years: MonthlyRidershipYear[]; // yeniden eskiye
+  years: RidershipYear[]; // yeniden eskiye
   selectedYear: number;
   onSelectYear: (year: number) => void;
   color: string;
 }> = ({ years, selectedYear, onSelectYear, color }) => {
   const [hover, setHover] = useState<number | null>(null);
   const asc = useMemo(() => [...years].sort((a, b) => a.year - b.year), [years]);
-  const yMax = useMemo(() => niceCeil(Math.max(...asc.map((y) => y.total))), [asc]);
+  const yMax = useMemo(() => niceCeil(Math.max(...asc.map((y) => yearTotal(y)))), [asc]);
   const plotW = W - PAD.l - PAD.r;
   const plotH = H - PAD.t - PAD.b;
   const slot = plotW / asc.length;
@@ -166,7 +175,7 @@ const YearlyChart: React.FC<{
       <div className="h-9 flex items-end justify-between gap-2 px-0.5">
         <div className="min-w-0">
           <div className="text-[10px] text-neutral-400">{shown.year} yılı toplamı</div>
-          <div className="text-sm font-bold text-white font-mono leading-tight">{fmtInt(shown.total)} yolcu</div>
+          <div className="text-sm font-bold text-white font-mono leading-tight">{fmtInt(yearTotal(shown))} yolcu</div>
         </div>
         <span className="text-[9px] text-neutral-500 shrink-0">eksen: milyon yolcu</span>
       </div>
@@ -189,7 +198,7 @@ const YearlyChart: React.FC<{
           );
         })}
         {asc.map((d, i) => {
-          const h = (d.total / yMax) * plotH;
+          const h = (yearTotal(d) / yMax) * plotH;
           const x = PAD.l + i * slot + (slot - barW) / 2;
           const y = PAD.t + plotH - h;
           const active = d.year === shownYear;
@@ -201,7 +210,7 @@ const YearlyChart: React.FC<{
               onClick={() => onSelectYear(d.year)}
               className="cursor-pointer"
             >
-              <title>{`${d.year}: ${fmtInt(d.total)} yolcu`}</title>
+              <title>{`${d.year}: ${fmtInt(yearTotal(d))} yolcu`}</title>
               <rect x={PAD.l + i * slot} y={PAD.t} width={slot} height={plotH} fill="transparent" />
               <rect
                 x={x}
@@ -240,9 +249,16 @@ const RidershipSection: React.FC<{ ridership: NonNullable<OperatingLineProfile['
   const [idx, setIdx] = useState(0);
   const data = years[idx];
   // Yıllar arası karşılaştırma kolay olsun diye tüm yıllar aynı ölçekte çizilir
-  const yMax = useMemo(() => niceCeil(Math.max(...years.flatMap((y) => y.months))), [years]);
+  const yMax = useMemo(
+    () => niceCeil(Math.max(...years.flatMap((y) => (y.months ?? []).map((v) => v ?? 0)))),
+    [years]
+  );
   const prev = years[idx + 1];
-  const change = prev ? ((data.total - prev.total) / prev.total) * 100 : null;
+  // Önceki yılın verisi yalnızca kısmi aylardan oluşuyorsa (hattın açıldığı yıl) değişim yüzdesi gösterilmez
+  const prevPartial = !!prev?.months && prev.months.some((v) => v === null);
+  const curPartial = !!data.months && data.months.some((v) => v === null);
+  const change =
+    prev && !prevPartial && !curPartial ? ((yearTotal(data) - yearTotal(prev)) / yearTotal(prev)) * 100 : null;
   const olderDisabled = idx >= years.length - 1;
   const newerDisabled = idx <= 0;
 
@@ -279,7 +295,7 @@ const RidershipSection: React.FC<{ ridership: NonNullable<OperatingLineProfile['
       <div className="flex items-baseline justify-between gap-2 px-0.5">
         <span className="text-[10px] uppercase tracking-wider text-neutral-400">{data.year} toplamı</span>
         <span className="flex items-baseline gap-2">
-          <span className="text-base font-black text-white font-mono">{fmtInt(data.total)}</span>
+          <span className="text-base font-black text-white font-mono">{fmtInt(yearTotal(data))}</span>
           {change !== null && (
             <span className={`text-[10px] font-mono ${change >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
               {change >= 0 ? '+' : '−'}%{Math.abs(change).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} ({prev.year}'e göre)
@@ -288,7 +304,22 @@ const RidershipSection: React.FC<{ ridership: NonNullable<OperatingLineProfile['
         </span>
       </div>
 
-      <MonthlyChart data={data} yMax={yMax} color={color} />
+      {data.months ? (
+        <MonthlyChart data={data} months={data.months} yMax={yMax} color={color} />
+      ) : (
+        <div className="h-28 flex items-center justify-center rounded-xl border border-dashed border-neutral-800 text-[11px] text-neutral-500 text-center px-4">
+          {data.year} faaliyet raporunda aylık döküm yok; yalnızca yıllık toplam verilmiş.
+        </div>
+      )}
+      <div className="text-[10px] text-neutral-500 leading-relaxed px-0.5 space-y-0.5">
+        <p>
+          <span className="text-neutral-400">{data.year} kaynağı:</span> {data.source}
+        </p>
+        {data.reportedTotal === null && data.sum !== null && (
+          <p>Raporda yıllık toplam verilmemiş; toplam aylardan hesaplandı.</p>
+        )}
+        {data.note && !/yıllık toplam sütunu yok|aylık döküm yok/.test(data.note) && <p>Not: {data.note}</p>}
+      </div>
 
       <div className="pt-3 border-t border-neutral-800 space-y-1">
         <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
@@ -308,12 +339,13 @@ const RidershipSection: React.FC<{ ridership: NonNullable<OperatingLineProfile['
 
       <div className="text-[10px] text-neutral-500 leading-relaxed space-y-1 pt-1 border-t border-neutral-800">
         <p>{ridership.scopeNote}</p>
-        <p className="flex flex-col gap-0.5">
-          <span>Kaynak:</span>
-          {ridership.sources.map((s) => (
-            <SourceLink key={s.url} label={s.label} url={s.url} />
-          ))}
-        </p>
+        {ridership.sourceLinks && (
+          <p className="flex flex-col gap-0.5">
+            {ridership.sourceLinks.map((l) => (
+              <SourceLink key={l.url} label={l.label} url={l.url} />
+            ))}
+          </p>
+        )}
       </div>
     </section>
   );
@@ -350,15 +382,17 @@ export const OperatingLineOverview: React.FC<{
         <Kpi
           icon={<Timer className="w-3.5 h-3.5 text-purple-400" />}
           label="Sefer süresi"
-          value={`${o.travelTimeMin} dk`}
-          sub="tek yönde"
+          value={o.travelTime}
+          sub={o.travelTimeNote}
         />
-        <Kpi
-          icon={<Clock className="w-3.5 h-3.5 text-sky-400" />}
-          label="Sefer sıklığı"
-          value={`${o.headwayMin} dk`}
-          sub={o.headwayNote}
-        />
+        {o.headway && (
+          <Kpi
+            icon={<Clock className="w-3.5 h-3.5 text-sky-400" />}
+            label="Sefer sıklığı"
+            value={o.headway}
+            sub={o.headwayNote}
+          />
+        )}
       </div>
       <p className="text-[10px] text-neutral-500 -mt-1.5 px-0.5">
         Kaynak: <SourceLink label={o.source.label} url={o.source.url} />
