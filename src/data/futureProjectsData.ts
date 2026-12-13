@@ -3269,7 +3269,7 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     name: "Üsküdar - Kadıköy - Maltepe Tramvay Hattı",
     shortName: "Üsküdar–Kadıköy–Maltepe",
     category: "project",
-    projectClass: 2,
+    projectClass: 1,
     color: "#9AA0A6",
     statusText: "İhale hazırlıkları tamamlandı, yatırım programı onayı bekleniyor",
     authority: "İBB",
