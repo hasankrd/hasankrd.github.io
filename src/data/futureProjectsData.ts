@@ -294,6 +294,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderDate: 'Temmuz 2017',
     tenderAmount: '3,05 milyar TL',
     description: 'M7 hattını Mahmutbey\'den batıya doğru uzatarak Bölge Parkı, Atatürk Mahallesi, Toplu Konutlar, Tema Park ve Hastane istasyonlarına bağlayan 7,2 km\'lik metro etabı.',
+    relatedLine: { id: 'proj-m7-hastane-esenyurt', label: 'Proje aşamasındaki Hastane–Esenyurt Meydanı uzatmasını göster' },
     coordinates: [
       // Güzergah: istasyonlar verilen kesin koordinatlar; ara kıvrımlar Hasan'ın paylaştığı şema ve harita görüntüsünden (yaklaşık)
       [28.831071, 41.055151], // Mahmutbey
@@ -3247,6 +3248,33 @@ export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
     chronology: [{"date": "10 Haziran 2023", "text": "İBB Raylı Sistem Dairesi Başkanlığı, Beylikdüzü ile Sabiha Gökçen Havalimanı arasındaki 74,5 km'lik HIZRAY hattını paylaştı.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 10.06.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1667552170470785024"}]}, {"date": "26 Kasım 2024", "text": "İBB Başkanı Ekrem İmamoğlu, 2025 bütçe sunumunda HIZRAY'ın proje çalışmalarının tamamlandığını söyledi.", "sources": [{"label": "Ekonomim", "url": "https://www.ekonomim.com/gundem/imamoglu-duyurdu-istanbula-9-yeni-metro-ve-tramvay-hatti-geliyor-iste-guzergahlar-haberi-783009"}]}, {"date": "Kasım 2025", "text": "İBB'nin yeni hatlar açıklamasında HIZRAY, uygulama projesi tamamlanan hatlar arasında yer aldı.", "sources": [{"label": "Karar (24.11.2025)", "url": "https://www.karar.com/sehir-haberleri/istanbulda-yeni-metro-hatlari-nerelere-yapilacak-2026da-hangi-metrolar-2009301"}]}],
     officialPosts: [{"platform": "X", "account": "İBB Raylı Sistemler Daire Başkanlığı", "date": "10.06.2023", "title": "HIZRAY güzergahı", "url": "https://x.com/RAYLISISTEM_DB/status/1667552170470785024"}],
     routeSource: {"text": "Hattın güzergahı ve istasyon konumları açık kaynaklarda koordinat olarak bulunamadığı için haritada gösterilmiyor. Uzunluk İBB Raylı Sistem Dairesi Başkanlığı'nın 2023 paylaşımından alındı.", "sources": [{"label": "İBB Raylı Sistem D.B. (X, 10.06.2023)", "url": "https://x.com/RAYLISISTEM_DB/status/1667552170470785024"}]},
+    coordinates: [],
+    stations: [],
+  },
+  {
+    id: 'proj-m7-hastane-esenyurt',
+    code: 'M7',
+    name: 'Hastane - Esenyurt Meydanı Uzatması',
+    shortName: 'Hastane–Esenyurt Meydanı',
+    category: 'project',
+    projectClass: 1,
+    color: '#F490B3',
+    statusText: 'Tasarım sürecinde',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Bu etabın ayrı uzunluğu ve istasyon sayısı resmi olarak açıklanmadı
+    description: 'M7 Mahmutbey–Bahçeşehir–Esenyurt metro hattının ikinci etabı: Kanuni Sultan Süleyman Hastanesi\'nden Esenyurt Meydanı\'na uzatma. Hattın tamamı (Mahmutbey–Esenyurt Meydanı) yaklaşık 18,5 km ve 11 istasyonlu; ilk etap Mahmutbey–Hastane (6,8 km, 5 istasyon) inşa ediliyor.',
+    relatedLine: { id: 'const-m7-mahmutbey-hastane', label: 'İnşaatı süren Mahmutbey–Hastane etabını göster' },
+    projectStages: [
+      { label: 'Ön fizibilite ve güzergâh etüdü', status: 'done' },
+      { label: 'Tasarım', status: 'current', date: 'Nisan 2026', note: 'İBB, Hastane–Esenyurt Meydanı arasını kapsayan 2. etapta planlama ve tasarım çalışmalarının sürdüğünü açıkladı.', sources: [{ label: 'İBB (15.04.2026): Esenyurt Metrosu\'nda çalışmalar kesintisiz sürüyor' }, { label: 'RayHaber (15.04.2026)', url: 'https://rayhaber.com/2026/04/esenyurt-metrosunda-calismalar-araliksiz-devam-ediyor/' }] },
+      { label: 'Yapım', status: 'pending' },
+    ],
+    chronology: [
+      { date: '2017', text: 'Mahmutbey–Bahçeşehir–Esenyurt metro hattı (bu etap dahil) ihale edildi; İBB 2019\'da hattı fiziki ilerlemesi olmadan devraldı.', sources: [{ label: 'İBB (15.04.2026): Esenyurt Metrosu\'nda çalışmalar kesintisiz sürüyor' }, { label: 'RayHaber (15.04.2026)', url: 'https://rayhaber.com/2026/04/esenyurt-metrosunda-calismalar-araliksiz-devam-ediyor/' }] },
+      { date: '15 Nisan 2026', text: 'İBB, hattın Kanuni Sultan Süleyman Hastanesi ile Esenyurt Meydanı arasını kapsayan 2. etabı için planlama ve tasarım çalışmalarının sürdüğünü açıkladı. Hattın tamamında çift yönde saatte 140 bin yolcu kapasitesi ve Mahmutbey–Esenyurt Meydanı arasında yaklaşık 28 dakikalık yolculuk öngörülüyor.', sources: [{ label: 'İBB (15.04.2026): Esenyurt Metrosu\'nda çalışmalar kesintisiz sürüyor' }, { label: 'RayHaber (15.04.2026)', url: 'https://rayhaber.com/2026/04/esenyurt-metrosunda-calismalar-araliksiz-devam-ediyor/' }] },
+    ],
+    routeSource: { text: 'Etabın güzergahı ve istasyon konumları açık kaynaklarda bulunamadığı için haritada gösterilmiyor. Etabın ayrı uzunluğu ve istasyon sayısı da resmi olarak açıklanmadı.' },
     coordinates: [],
     stations: [],
   },
