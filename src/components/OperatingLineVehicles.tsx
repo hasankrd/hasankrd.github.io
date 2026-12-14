@@ -1,7 +1,40 @@
-import React, { useMemo, useState } from 'react';
-import { BarChart3, Cpu, Gauge, Layers, Ruler, ShieldCheck, Train, Users, Zap } from 'lucide-react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
+import { BarChart3, Box, Cpu, Gauge, Layers, Ruler, ShieldCheck, Train, Users, Zap } from 'lucide-react';
 import { OperatingLineVehicles as VehiclesData, VehicleSpec } from '../data/operatingLineProfiles';
 import { SourceLink, niceCeil } from './OperatingLineOverview';
+
+const VehicleModel3D = lazy(() => import('./VehicleModel3D'));
+
+const Model3DSection: React.FC<{ model: NonNullable<VehiclesData['model3d']> }> = ({ model }) => {
+  const [open, setOpen] = useState(false);
+  const { note, ...spec } = model;
+  return (
+    <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2.5">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+          <Box className="w-3.5 h-3.5 text-violet-400" />
+          <span>3D Model</span>
+          <span className="text-[8.5px] normal-case tracking-normal px-1.5 rounded-full bg-violet-500/15 text-violet-300">şematik</span>
+        </h3>
+        {!open && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border border-neutral-700 bg-neutral-950 text-neutral-200 hover:border-neutral-500 cursor-pointer"
+          >
+            Modeli aç
+          </button>
+        )}
+      </div>
+      {open && (
+        <Suspense fallback={<div className="h-56 rounded-xl bg-neutral-950 border border-neutral-800 animate-pulse" />}>
+          <VehicleModel3D spec={spec} />
+        </Suspense>
+      )}
+      <p className="text-[10px] text-neutral-500 leading-snug">{note}</p>
+    </section>
+  );
+};
 
 const fmtInt = (v: number) => v.toLocaleString('tr-TR');
 
@@ -257,6 +290,8 @@ export const OperatingLineVehicles: React.FC<{
           ))}
         </div>
       </section>
+
+      {data.model3d && <Model3DSection model={data.model3d} />}
 
       <FleetChart data={data} colors={colors} types={types} />
 

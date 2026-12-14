@@ -63,6 +63,19 @@ export interface OperatingLineVehicles {
   fleetByYear: FleetYear[]; // eskiden yeniye
   scopeNote: string;
   sourceLinks?: ProfileSource[];
+  /** Şematik 3D model (VehicleModel3D). Ölçüler yaklaşık oranlardır, panelde rakam yazılmaz. */
+  model3d?: {
+    cars: number;
+    carLength: number;
+    width: number;
+    height: number;
+    doorsPerSide: number;
+    pantographCars: number[];
+    overhead: boolean;
+    bodyColor: string;
+    stripeColor: string;
+    note: string;
+  };
 }
 
 export interface OperatingLineProfile {
@@ -210,6 +223,18 @@ const M1_VEHICLES: OperatingLineVehicles = {
     { year: 2023, items: [{ type: 'ABB', count: 105 }], source: AR(2023, '32') },
     { year: 2024, items: [{ type: 'ABB', count: 105 }], source: AR(2024, '31') },
   ],
+  model3d: {
+    cars: 4,
+    carLength: 22,
+    width: 2.65,
+    height: 3.6,
+    doorsPerSide: 3,
+    pantographCars: [0, 2],
+    overhead: true,
+    bodyColor: '#e5e5e5',
+    stripeColor: '#EE2229',
+    note: "Şematik model: 4'lü dizi ve katenerden pantografla besleme kaynaklı bilgilerdir (bkz. Teknik Özellikler). Gövde ölçüleri, kapı sayısı, pantograf yerleri ve renkler yaklaşıktır; araç ölçüleri için resmi kaynak bulunduğunda güncellenecek.",
+  },
   scopeNote:
     'Faaliyet raporları araçları M1A ve M1B için tek satırda (ortak filo) veriyor. 2017–2018\'de listelenen 6 ROTEM vagonu raporlarda yalnızca bu iki yıl geçiyor. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).',
   sourceLinks: [
