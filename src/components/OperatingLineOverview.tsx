@@ -255,12 +255,50 @@ const RidershipSection: React.FC<{ ridership: NonNullable<OperatingLineProfile['
   );
   const prev = years[idx + 1];
   // Önceki yılın verisi yalnızca kısmi aylardan oluşuyorsa (hattın açıldığı yıl) değişim yüzdesi gösterilmez
-  const prevPartial = !!prev?.months && prev.months.some((v) => v === null);
-  const curPartial = !!data.months && data.months.some((v) => v === null);
+  const prevPartial = !!prev?.partial || (!!prev?.months && prev.months.some((v) => v === null));
+  const curPartial = !!data.partial || (!!data.months && data.months.some((v) => v === null));
   const change =
     prev && !prevPartial && !curPartial ? ((yearTotal(data) - yearTotal(prev)) / yearTotal(prev)) * 100 : null;
   const olderDisabled = idx >= years.length - 1;
   const newerDisabled = idx <= 0;
+  // Hiçbir yılda aylık döküm yoksa (ör. TCDD raporları) yalnızca yıllık grafik gösterilir
+  const monthlyAvailable = years.some((y) => y.months);
+
+  if (!monthlyAvailable) {
+    return (
+      <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2.5">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+          <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
+          <span>Yıllara Göre Yolcu Sayısı</span>
+        </h3>
+        <p className="text-[10px] text-neutral-500">
+          {years[years.length - 1].year}–{years[0].year} · aylık döküm yayımlanmıyor; bir yıla dokununca ayrıntısı görünür
+        </p>
+        <YearlyChart
+          years={years}
+          selectedYear={data.year}
+          onSelectYear={(y) => setIdx(Math.max(0, years.findIndex((d) => d.year === y)))}
+          color={color}
+        />
+        <div className="text-[10px] text-neutral-500 leading-relaxed px-0.5 space-y-0.5">
+          <p>
+            <span className="text-neutral-400">{data.year} kaynağı:</span> {data.source}
+          </p>
+          {data.note && <p>Not: {data.note}</p>}
+        </div>
+        <div className="text-[10px] text-neutral-500 leading-relaxed space-y-1 pt-1 border-t border-neutral-800">
+          <p>{ridership.scopeNote}</p>
+          {ridership.sourceLinks && (
+            <p className="flex flex-col gap-0.5">
+              {ridership.sourceLinks.map((l) => (
+                <SourceLink key={l.url} label={l.label} url={l.url} />
+              ))}
+            </p>
+          )}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2.5">

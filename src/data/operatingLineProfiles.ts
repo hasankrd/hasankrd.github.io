@@ -21,6 +21,8 @@ export interface RidershipYear {
   source: string;
   /** Raporun kendisindeki tutarsızlıklar vb. */
   note?: string;
+  /** Hattın yalnızca yılın bir kısmında işlediği yıl (değişim yüzdesi gösterilmez). */
+  partial?: boolean;
 }
 
 /** Yıllık grafikte ve başlıkta gösterilen toplam: raporun verdiği toplam, yoksa ayların toplamı. */
@@ -56,6 +58,8 @@ export interface FleetYear {
 export interface OperatingLineVehicles {
   /** Özet kartının dayandığı yıl (en güncel rapor). */
   summaryYear: number;
+  /** Özet kartının sağ üstündeki etiket; yoksa "<yıl> raporu". */
+  summaryLabel?: string;
   summary: VehicleCount[];
   unit: string; // ör. 'vagon'
   summaryNote?: string;
@@ -638,7 +642,125 @@ const F4_VEHICLES: OperatingLineVehicles = {
   ],
 };
 
+const B1_RIDERSHIP: NonNullable<OperatingLineProfile['ridership']> = {
+  scopeNote:
+    'Marmaray yolcu sayıları TCDD Taşımacılık faaliyet raporlarından alınmıştır. Raporlar aylık döküm vermiyor, yalnızca yıllık toplam var. 2013–2021 değerleri 2025 raporundaki grafikten (milyon, iki ondalık) okunmuştur.',
+  sourceLinks: [
+    { label: 'TCDD Taşımacılık — 2025 Faaliyet Raporu', url: 'https://adminapi.tcddtasimacilik.gov.tr/files/pdfs/Faaliyet%20Raporu%202025.pdf' },
+    { label: 'TCDD Taşımacılık — 2024 Faaliyet Raporu', url: 'https://adminapi.tcddtasimacilik.gov.tr/files/pdfs/2024%20Faaliyet%20Raporu.pdf' },
+    { label: 'TCDD Taşımacılık — 2023 Faaliyet Raporu', url: 'https://adminapi.tcddtasimacilik.gov.tr/files/pdfs/TCDD-Tasimacilik-2023-Faaliyet-Raporu.pdf' },
+  ],
+  years: [
+      { year: 2025, months: null, sum: null, reportedTotal: 221489874, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, PDF s.38", note: "Raporun Tablo 15'inde (s.33) 221.491 bin olarak geçiyor; metindeki sayı alındı." },
+      { year: 2024, months: null, sum: null, reportedTotal: 220186948, source: "TCDD Taşımacılık 2024 Faaliyet Raporu, PDF s.39" },
+      { year: 2023, months: null, sum: null, reportedTotal: 207811366, source: "TCDD Taşımacılık 2023 Faaliyet Raporu, PDF s.50" },
+      { year: 2022, months: null, sum: null, reportedTotal: 190754000, source: "TCDD Taşımacılık 2023 Faaliyet Raporu, Tablo 15 (PDF s.44)", note: "Raporda bin yolcu olarak (190.754 bin) verilmiş." },
+      { year: 2021, months: null, sum: null, reportedTotal: 115320000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (115,32 milyon)." },
+      { year: 2020, months: null, sum: null, reportedTotal: 85180000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Covid-19 salgını yılı. Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (85,18 milyon)." },
+      { year: 2019, months: null, sum: null, reportedTotal: 124270000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Gebze–Halkalı hattının tamamı 12 Mart 2019'da açıldı. Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (124,27 milyon)." },
+      { year: 2018, months: null, sum: null, reportedTotal: 67800000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (67,80 milyon)." },
+      { year: 2017, months: null, sum: null, reportedTotal: 63060000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (63,06 milyon)." },
+      { year: 2016, months: null, sum: null, reportedTotal: 62610000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (62,61 milyon)." },
+      { year: 2015, months: null, sum: null, reportedTotal: 60960000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (60,96 milyon)." },
+      { year: 2014, months: null, sum: null, reportedTotal: 43650000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (43,65 milyon)." },
+      { year: 2013, months: null, sum: null, reportedTotal: 3690000, source: "TCDD Taşımacılık 2025 Faaliyet Raporu, Şekil 3 (Marmaray yolcu sayıları, PDF s.39)", note: "Hat 29 Ekim 2013'te açıldı; yalnızca yılın son iki ayı. Raporun grafiğinde milyon olarak, iki ondalıkla verilmiş (3,69 milyon).", partial: true },
+  ],
+};
+
+const UAB_M11_OPENING: ProfileSource = {
+  label: 'UAB — Halkalı-Arnavutköy Hattı 31 Temmuz\'a Kadar Ücretsiz! (19 Haziran 2026)',
+  url: 'https://www.uab.gov.tr/haberler/halkali-arnavutkoey-hatti-31-temmuz-a-kadar-uecretsiz/',
+};
+const TCDD25_MARMARAY = { label: 'TCDD Taşımacılık 2025 Faaliyet Raporu, PDF s.38', url: 'https://adminapi.tcddtasimacilik.gov.tr/files/pdfs/Faaliyet%20Raporu%202025.pdf' };
+const WIKI_B1: ProfileSource = { label: 'Wikipedia — Marmaray [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/Marmaray' };
+const WIKI_M11: ProfileSource = { label: 'Wikipedia — M11 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M11_(Istanbul_Metro)' };
+
+const UAB_MARMARAY_2023: ProfileSource = {
+  label: 'UAB — Marmaray Avrupa Kıtası Nüfusundan Daha Fazla Yolcu Taşıdı (25 Temmuz 2023)',
+  url: 'https://www.uab.gov.tr/haberler/marmaray-avrupa-kitasi-nuefusundan-daha-fazla-yolcu-tasidi/',
+};
+
+const B1_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2023,
+  summaryLabel: 'UAB, Temmuz 2023',
+  summary: [
+    { type: "E32000 — 10 vagonlu set (34 adet)", count: 340 },
+    { type: "E32000 — 5 vagonlu set (20 adet)", count: 100 },
+  ],
+  unit: 'vagon',
+  summaryNote: 'UAB: toplam 54 tren setinde 440 vagonluk araç filosu.',
+  specs: [
+    { label: 'Maksimum hız', value: '100 km/sa', note: 'Wikipedia ticari hızı 45 km/sa olarak veriyor.', source: WIKI_B1, provisional: true },
+    { label: 'Güç / besleme', value: '25 kV, 50 Hz AC, katener (havai hat)', source: WIKI_B1, provisional: true },
+    { label: 'Dizi formasyonu', value: "10'lu ve 5'li diziler", note: "Filo 34 adet 10 vagonlu ve 20 adet 5 vagonlu setten oluşuyor. TCDD 2025 raporu: 16.12.2015'ten itibaren 10 vagonlu işletmeye ve 10 dakikalık sefer aralığına geçildi.", source: UAB_MARMARAY_2023 },
+    { label: 'Otomasyon seviyesi' },
+    { label: 'Ray açıklığı', value: '1.435 mm (normal hat)', source: WIKI_B1, provisional: true },
+    { label: 'Araç tipi', value: 'TCDD E32000 (Hyundai Rotem)', source: WIKI_B1, provisional: true, extra: true },
+    { label: 'Günlük sefer', value: '287 sefer', note: 'Günlük yolcu kapasitesi 877.072.', source: UAB_MARMARAY_2023, extra: true },
+  ],
+  fleetByYear: [],
+  scopeNote: 'Filo özeti UAB\'ın Temmuz 2023 açıklamasından alınmıştır. TCDD Taşımacılık faaliyet raporları Marmaray için yıllara göre araç sayısı vermediği için yıllık araç grafiği yok.',
+  sourceLinks: [UAB_MARMARAY_2023, TCDD25_MARMARAY],
+};
+
+const M11_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2025,
+  summary: [],
+  unit: 'vagon',
+  specs: [
+    { label: 'Maksimum hız', value: '120 km/sa', note: 'Açılış konuşmasında trenin 120 km/sa hıza ulaştığı söyleniyor; Wikipedia da işletme hızını 120 km/sa veriyor.', source: UAB_M11_OPENING },
+    { label: 'Güç / besleme', value: '1.500 V DC, katener (havai hat)', source: WIKI_M11, provisional: true },
+    { label: 'Dizi formasyonu' },
+    { label: 'Otomasyon seviyesi', value: 'Sürücüsüz', note: 'Wikipedia: hat 3 Ocak 2024\'te tam otomatik ve sürücüsüz işletmeye geçti.', source: WIKI_M11, provisional: true },
+    { label: 'Ray açıklığı', value: '1.435 mm (normal hat)', source: WIKI_M11, provisional: true },
+    { label: 'Sinyalizasyon', value: 'ASELSAN ve TÜBİTAK', note: 'Açılış konuşmasında sinyalizasyon sistemini ASELSAN ve TÜBİTAK\'ın geliştirdiği belirtiliyor.', source: UAB_M11_OPENING, extra: true },
+    { label: 'Araç tipi', value: 'CRRC Zhuzhou', note: 'Wikipedia hat için 176 metro aracı tedarik edildiğini yazıyor; resmi raporlarda hat bazlı araç sayısı yok.', source: WIKI_M11, provisional: true, extra: true },
+  ],
+  fleetByYear: [],
+  scopeNote: 'TCDD Taşımacılık faaliyet raporları M11 için araç sayısı vermiyor; yıllara göre araç grafiği bu yüzden yok.',
+  sourceLinks: [UAB_M11_OPENING],
+};
+
 export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
+  B1: {
+    heroImage: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Rolling_stock_of_Marmaray.jpg/1280px-Rolling_stock_of_Marmaray.jpg',
+      caption: 'Marmaray treni (2024)',
+      credit: 'Painjet · CC BY-SA 4.0 · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Rolling_stock_of_Marmaray.jpg',
+    },
+    overview: {
+      serviceStart: '2013-10-29',
+      serviceStartLabel: '29 Ekim 2013 (Ayrılık Çeşmesi–Kazlıçeşme); tamamı 12 Mart 2019',
+      lengthKm: 76.6,
+      lengthNote: 'Gebze–Halkalı',
+      stationCount: 43,
+      travelTime: '108 dk',
+      travelTimeNote: 'Gebze–Halkalı, tek yönde',
+      source: UAB_MARMARAY_2023,
+    },
+    vehicles: B1_VEHICLES,
+    ridership: B1_RIDERSHIP,
+  },
+  M11: {
+    heroImage: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/M11_2024.jpg/1280px-M11_2024.jpg',
+      caption: 'M11 treni (2024)',
+      credit: 'Kayra · CC BY 4.0 · Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:M11_2024.jpg',
+    },
+    overview: {
+      serviceStart: '2023-01-22',
+      serviceStartLabel: '22 Ocak 2023 (Kağıthane–İstanbul Havalimanı); Halkalı\'ya kadar 19 Haziran 2026',
+      lengthKm: 69,
+      lengthNote: 'Gayrettepe–İstanbul Havalimanı (37,5 km) ve Halkalı–İstanbul Havalimanı (31,5 km)',
+      stationCount: 16,
+      travelTime: '57 dk',
+      travelTimeNote: 'Halkalı–Gayrettepe, tek yönde',
+      source: UAB_M11_OPENING,
+    },
+    vehicles: M11_VEHICLES,
+  },
   M1A: {
     heroImage: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/M1%28IstanbulMetro%29_%281%29.jpg/1280px-M1%28IstanbulMetro%29_%281%29.jpg',

@@ -753,14 +753,14 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
   'M11': {
     id: 'm11',
     code: 'M11',
-    name: 'M11 Gayrettepe – İstanbul Havalimanı – Arnavutköy Hastane Metro Hattı',
-    shortName: 'Gayrettepe – Arnavutköy Hastane',
+    name: 'M11 Gayrettepe – İstanbul Havalimanı – Halkalı Metro Hattı',
+    shortName: 'Gayrettepe – Halkalı',
     type: 'metro',
     color: '#A1609B',
     openingDate: '22 Ocak 2023',
     openingDateFormatted: '01-2023',
-    lengthKm: 51.5,
-    stationCount: 10,
+    lengthKm: 69, // UAB, 19 Haziran 2026 (Halkalı'ya kadar)
+    stationCount: 16,
     authority: 'UAB',
     authorityFullName: 'Ulaştırma ve Altyapı Bakanlığı (TCDD Taşımacılık)',
     status: 'active',

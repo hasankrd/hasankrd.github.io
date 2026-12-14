@@ -299,9 +299,14 @@ export const OperatingLineVehicles: React.FC<{
             <Layers className="w-3.5 h-3.5 text-amber-400" />
             <span>Filo Özeti</span>
           </h3>
-          <span className="text-[10px] text-neutral-500 font-mono">{data.summaryYear} raporu</span>
+          {data.summary.length > 0 && (
+            <span className="text-[10px] text-neutral-500 font-mono">{data.summaryLabel ?? `${data.summaryYear} raporu`}</span>
+          )}
         </div>
         <div className="space-y-1.5">
+          {data.summary.length === 0 && (
+            <p className="text-[10.5px] italic text-neutral-500">Hat bazlı araç sayısı resmi kaynakta bulunamadı.</p>
+          )}
           {data.summary.map((it) => (
             <div key={it.type} className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 text-xs font-semibold text-neutral-200">
@@ -340,7 +345,7 @@ export const OperatingLineVehicles: React.FC<{
 
       {data.model3d && <Model3DSection model={data.model3d} title={title ?? 'Araç'} />}
 
-      <FleetChart data={data} colors={colors} types={types} />
+      {data.fleetByYear.length > 0 && <FleetChart data={data} colors={colors} types={types} />}
 
       <div className="text-[10px] text-neutral-500 leading-relaxed space-y-1">
         <p>{data.scopeNote}</p>
