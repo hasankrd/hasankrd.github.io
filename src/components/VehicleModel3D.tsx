@@ -26,118 +26,156 @@ export interface SchematicTrainSpec {
 const GAP = 0.9; // vagonlar arası körük/kaplin boşluğu
 const FLOOR = 1.05; // ray üstünden gövde altı
 
+/** Yan yüzde sırayla dizilen öğeler: w = pencere, D = çift kanatlı kapı. */
+const SIDE_LAYOUT = ['w', 'D', 'w', 'w', 'w', 'w', 'D', 'w', 'w', 'w', 'w', 'D', 'w'];
+
 function buildCar(spec: SchematicTrainSpec, opts: { cabFront: boolean; cabBack: boolean; pantograph: boolean }) {
   const g = new THREE.Group();
   const L = spec.carLength;
   const W = spec.width;
   const H = spec.height - FLOOR;
+  const yAt = (f: number) => FLOOR + H * f; // gövde yüksekliğine göre konum
 
-  const bodyMat = new THREE.MeshStandardMaterial({ color: spec.bodyColor, roughness: 0.45, metalness: 0.25 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: '#0d1b2a', roughness: 0.1, metalness: 0.6 });
-  const stripeMat = new THREE.MeshStandardMaterial({ color: spec.stripeColor, roughness: 0.5 });
-  const darkMat = new THREE.MeshStandardMaterial({ color: '#2a2a2a', roughness: 0.8, metalness: 0.3 });
-  const doorMat = new THREE.MeshStandardMaterial({ color: '#d4d4d4', roughness: 0.4, metalness: 0.3 });
+  const bodyMat = new THREE.MeshStandardMaterial({ color: spec.bodyColor, roughness: 0.35, metalness: 0.3 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: '#101820', roughness: 0.08, metalness: 0.7 });
+  const blueMat = new THREE.MeshStandardMaterial({ color: '#1f7fd1', roughness: 0.45, metalness: 0.2 });
+  const orangeMat = new THREE.MeshStandardMaterial({ color: '#f28c1b', roughness: 0.45, metalness: 0.15 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: '#2b2b2b', roughness: 0.85, metalness: 0.3 });
+  const frameMat = new THREE.MeshStandardMaterial({ color: '#9aa0a6', roughness: 0.35, metalness: 0.6 });
+  const lightBandMat = new THREE.MeshStandardMaterial({ color: '#dfe7e4', roughness: 0.4, metalness: 0.2 });
 
   // Gövde
-  const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, W, 4, 0.25), bodyMat);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, W, 4, 0.18), bodyMat);
   body.position.y = FLOOR + H / 2;
   g.add(body);
 
-  // Çatı ekipman kutuları
-  const roofBox = new THREE.Mesh(new RoundedBoxGeometry(L * 0.35, 0.35, W * 0.6, 2, 0.08), darkMat);
-  roofBox.position.set(opts.pantograph ? L * 0.2 : 0, FLOOR + H + 0.17, 0);
-  g.add(roofBox);
-
-  // Yan pencere bandı, şerit ve kapılar (iki yan)
-  const doorW = 1.3;
-  const doorH = H * 0.8;
-  const usable = L - 2 * (opts.cabFront || opts.cabBack ? 2.2 : 1.2);
-  for (const side of [1, -1]) {
-    const z = side * (W / 2 + 0.005);
-    const band = new THREE.Mesh(new THREE.PlaneGeometry(L * 0.92, H * 0.33), glassMat);
-    band.position.set(0, FLOOR + H * 0.66, z);
-    band.rotation.y = side === 1 ? 0 : Math.PI;
-    g.add(band);
-    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(L * 0.98, 0.22), stripeMat);
-    stripe.position.set(0, FLOOR + H * 0.36, z + side * 0.002);
-    stripe.rotation.y = band.rotation.y;
-    g.add(stripe);
-    for (let i = 0; i < spec.doorsPerSide; i++) {
-      const x = -usable / 2 + (usable * (i + 0.5)) / spec.doorsPerSide;
-      const door = new THREE.Mesh(new THREE.PlaneGeometry(doorW, doorH), doorMat);
-      door.position.set(x, FLOOR + 0.1 + doorH / 2, z + side * 0.004);
-      door.rotation.y = band.rotation.y;
-      g.add(door);
-      const split = new THREE.Mesh(new THREE.PlaneGeometry(0.04, doorH), darkMat);
-      split.position.set(x, door.position.y, z + side * 0.006);
-      split.rotation.y = band.rotation.y;
-      g.add(split);
-      const dwin = new THREE.Mesh(new THREE.PlaneGeometry(doorW * 0.8, doorH * 0.35), glassMat);
-      dwin.position.set(x, FLOOR + 0.1 + doorH * 0.72, z + side * 0.006);
-      dwin.rotation.y = band.rotation.y;
-      g.add(dwin);
-    }
+  // Çatı: klima kutuları
+  for (const rx of [-L * 0.28, L * 0.28]) {
+    const ac = new THREE.Mesh(new RoundedBoxGeometry(L * 0.2, 0.42, W * 0.72, 2, 0.06), bodyMat);
+    ac.position.set(rx, FLOOR + H + 0.2, 0);
+    g.add(ac);
   }
 
-  // Sürücü kabini uçları: ön cam ve farlar
+  // Taban altı ekipman kutuları
+  const under = new THREE.Mesh(new THREE.BoxGeometry(L * 0.38, 0.45, W * 0.75), darkMat);
+  under.position.set(0, FLOOR - 0.2, 0);
+  g.add(under);
+
+  // Yan yüzler
+  const plane = (w: number, h: number, mat: THREE.Material, x: number, y: number, side: number, off: number) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(x, y, side * (W / 2 + off));
+    m.rotation.y = side === 1 ? 0 : Math.PI;
+    g.add(m);
+  };
+  const winW = 0.95;
+  const winGap = 0.32;
+  const doorW = 1.35;
+  const items = SIDE_LAYOUT.map((t) => (t === 'D' ? doorW : winW));
+  const span = items.reduce((a, b) => a + b, 0) + winGap * (items.length - 1);
+  const k = Math.min(1, (L - 2.4) / span);
+  for (const side of [1, -1]) {
+    // Renk şeması: altta mavi, üstünde turuncu şerit, çatı hizasında ince mavi çizgi
+    plane(L - 0.2, H * 0.3, blueMat, 0, yAt(0.15), side, 0.004);
+    plane(L - 0.2, H * 0.07, orangeMat, 0, yAt(0.335), side, 0.005);
+    plane(L - 0.2, 0.07, blueMat, 0, yAt(0.95), side, 0.004);
+
+    let x = -(span * k) / 2;
+    SIDE_LAYOUT.forEach((t, i) => {
+      const w = items[i] * k;
+      const cx = x + w / 2;
+      if (t === 'w') {
+        const win = new THREE.Mesh(new RoundedBoxGeometry(w, H * 0.3, 0.02, 2, 0.08), glassMat);
+        win.position.set(cx, yAt(0.66), side * (W / 2 + 0.005));
+        g.add(win);
+      } else {
+        // Çift kanatlı kapı: çerçeve + iki uzun cam
+        plane(w, H * 0.86, frameMat, cx, yAt(0.45), side, 0.008);
+        for (const s2 of [-1, 1]) {
+          const dw = new THREE.Mesh(new RoundedBoxGeometry(w * 0.34, H * 0.5, 0.02, 2, 0.05), glassMat);
+          dw.position.set(cx + s2 * w * 0.24, yAt(0.58), side * (W / 2 + 0.012));
+          g.add(dw);
+        }
+        plane(0.03, H * 0.86, darkMat, cx, yAt(0.45), side, 0.011);
+      }
+      x += w + winGap * k;
+    });
+  }
+
+  // Sürücü kabini ön yüzü
   const addCab = (dir: 1 | -1) => {
-    const x = dir * (L / 2 + 0.005);
-    const ws = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.82, H * 0.38), glassMat);
-    ws.position.set(x, FLOOR + H * 0.68, 0);
-    ws.rotation.y = dir * (Math.PI / 2);
-    g.add(ws);
-    const st = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.95, 0.22), stripeMat);
-    st.position.set(x + dir * 0.002, FLOOR + H * 0.36, 0);
-    st.rotation.y = ws.rotation.y;
-    g.add(st);
-    for (const s of [1, -1]) {
+    const x = dir * (L / 2 + 0.004);
+    const face = (w: number, h: number, mat: THREE.Material, y: number, z = 0, d = 0) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+      m.position.set(x + dir * d, y, z);
+      m.rotation.y = dir * (Math.PI / 2);
+      g.add(m);
+    };
+    face(W * 0.62, H * 0.32, glassMat, yAt(0.62)); // büyük ön cam
+    for (const s2 of [-1, 1]) face(W * 0.1, H * 0.3, glassMat, yAt(0.62), s2 * W * 0.42); // köşe camları
+    face(W * 0.5, H * 0.09, glassMat, yAt(0.86)); // hat tabelası
+    face(W * 0.18, H * 0.05, new THREE.MeshStandardMaterial({ color: '#ff9b3d', emissive: '#ff7a00', emissiveIntensity: 0.7 }), yAt(0.86), 0, 0.002);
+    face(W * 0.94, H * 0.09, lightBandMat, yAt(0.4)); // far bandı
+    face(W * 0.96, H * 0.17, orangeMat, yAt(0.13)); // turuncu etek
+    for (const s2 of [-1, 1]) {
       const lamp = new THREE.Mesh(
-        new THREE.CircleGeometry(0.12, 16),
-        new THREE.MeshStandardMaterial({ color: '#fff7d6', emissive: '#fff2b0', emissiveIntensity: 0.6 })
+        new THREE.CircleGeometry(0.1, 16),
+        new THREE.MeshStandardMaterial({ color: '#fff7d6', emissive: '#fff2b0', emissiveIntensity: 0.8 })
       );
-      lamp.position.set(x + dir * 0.004, FLOOR + H * 0.22, s * W * 0.33);
-      lamp.rotation.y = ws.rotation.y;
+      lamp.position.set(x + dir * 0.004, yAt(0.4), s2 * W * 0.3);
+      lamp.rotation.y = dir * (Math.PI / 2);
       g.add(lamp);
+      const tail = new THREE.Mesh(
+        new THREE.CircleGeometry(0.06, 12),
+        new THREE.MeshStandardMaterial({ color: '#7a1010', emissive: '#a01010', emissiveIntensity: 0.4 })
+      );
+      tail.position.set(x + dir * 0.004, yAt(0.4), s2 * W * 0.4);
+      tail.rotation.y = lamp.rotation.y;
+      g.add(tail);
     }
+    // Kaplin
+    const coupler = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.3, 0.45), darkMat);
+    coupler.position.set(dir * (L / 2 + 0.3), FLOOR - 0.1, 0);
+    g.add(coupler);
   };
   if (opts.cabFront) addCab(1);
   if (opts.cabBack) addCab(-1);
 
   // Bojiler (2 adet, her biri 2 aks)
-  const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.12, 20);
-  for (const bx of [-L * 0.33, L * 0.33]) {
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.35, W * 0.78), darkMat);
-    frame.position.set(bx, 0.62, 0);
+  const wheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.12, 20);
+  for (const bx of [-L * 0.36, L * 0.36]) {
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.32, W * 0.8), darkMat);
+    frame.position.set(bx, 0.6, 0);
     g.add(frame);
-    for (const ax of [-0.95, 0.95]) {
-      for (const s of [1, -1]) {
+    for (const ax of [-0.85, 0.85]) {
+      for (const s2 of [1, -1]) {
         const w = new THREE.Mesh(wheelGeo, darkMat);
         w.rotation.x = Math.PI / 2;
-        w.position.set(bx + ax, 0.36, s * 0.72);
+        w.position.set(bx + ax, 0.34, s2 * 0.72);
         g.add(w);
       }
     }
   }
 
-  // Pantograf (katener beslemeli)
+  // Pantograf (tek kollu, katener beslemeli)
   if (opts.pantograph && spec.overhead) {
-    const pMat = new THREE.MeshStandardMaterial({ color: '#9ca3af', metalness: 0.7, roughness: 0.3 });
-    const baseY = FLOOR + H + 0.05;
-    const px = -L * 0.2;
-    const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6), pMat);
-    arm1.position.set(px - 0.45, baseY + 0.55, 0);
-    arm1.rotation.z = -0.95;
-    g.add(arm1);
-    const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.4), pMat);
-    arm2.position.set(px - 0.4, baseY + 1.45, 0);
-    arm2.rotation.z = 0.85;
-    g.add(arm2);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 1.7), pMat);
-    head.position.set(px - 0.95, baseY + 1.95, 0);
-    g.add(head);
-    const pbase = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.1, 1.0), darkMat);
+    const pMat = new THREE.MeshStandardMaterial({ color: '#7d848c', metalness: 0.7, roughness: 0.35 });
+    const baseY = FLOOR + H + 0.06;
+    const px = 0;
+    const pbase = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 1.1), darkMat);
     pbase.position.set(px, baseY, 0);
     g.add(pbase);
+    const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.5), pMat);
+    lower.position.set(px - 0.55, baseY + 0.5, 0);
+    lower.rotation.z = -1.0;
+    g.add(lower);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.45), pMat);
+    upper.position.set(px - 0.5, baseY + 1.42, 0);
+    upper.rotation.z = 0.9;
+    g.add(upper);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 1.6), pMat);
+    head.position.set(px - 1.08, baseY + 1.92, 0);
+    g.add(head);
   }
   return g;
 }
@@ -230,7 +268,7 @@ export const VehicleModel3D: React.FC<{ spec: SchematicTrainSpec }> = ({ spec })
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
     const dist = (r / Math.sin(Math.min(vFov, hFov) / 2)) * 0.62;
-    const dirv = new THREE.Vector3(0.45, 0.3, 0.84).normalize();
+    const dirv = new THREE.Vector3(0.78, 0.26, 0.6).normalize();
     camera.position.copy(dirv.multiplyScalar(dist)).add(new THREE.Vector3(0, spec.height / 2, 0));
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, spec.height / 2, 0);
