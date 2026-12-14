@@ -55,7 +55,26 @@ export interface FleetYear {
   note?: string;
 }
 
+export interface VehiclePhoto {
+  /** 1280 px görsel. */
+  url: string;
+  /** Küçük önizleme (640 px). */
+  thumb: string;
+  caption: string;
+  credit: string; // yazar + lisans
+  sourceUrl: string;
+}
+
+export interface VehiclePhotoGroup {
+  /** Filo özetindeki araç tipiyle aynı ad (renk eşlemesi için). */
+  type: string;
+  title: string;
+  photos: VehiclePhoto[];
+}
+
 export interface OperatingLineVehicles {
+  /** Araç tiplerine göre fotoğraflar (Wikimedia Commons, lisanslı). */
+  photos?: VehiclePhotoGroup[];
   /** Özet kartının dayandığı yıl (en güncel rapor). */
   summaryYear: number;
   /** Özet kartının sağ üstündeki etiket; yoksa "<yıl> raporu". */
@@ -534,6 +553,68 @@ const T3_VEHICLES: OperatingLineVehicles = {
 };
 
 const T4_VEHICLES: OperatingLineVehicles = {
+  photos: [
+    {
+      type: 'ROTEM',
+      title: 'Hyundai Rotem',
+      photos: [
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/T4_Topkap%C4%B1_station%2C_%C4%B0stanbul_Turkey_2023.jpg/1280px-T4_Topkap%C4%B1_station%2C_%C4%B0stanbul_Turkey_2023.jpg',
+        thumb: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/T4_Topkap%C4%B1_station%2C_%C4%B0stanbul_Turkey_2023.jpg/640px-T4_Topkap%C4%B1_station%2C_%C4%B0stanbul_Turkey_2023.jpg',
+        caption: 'Hyundai Rotem LRV34, 329 numaralı araç — Topkapı (Eylül 2023)',
+        credit: 'Zach1055 · CC BY-SA 4.0 · Wikimedia Commons',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:T4_Topkap%C4%B1_station%2C_%C4%B0stanbul_Turkey_2023.jpg',
+      },
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Hyundai_Rotem_LRV34_%40_Rami%2C_Istanbul_Turkey_2024.jpg/1280px-Hyundai_Rotem_LRV34_%40_Rami%2C_Istanbul_Turkey_2024.jpg',
+        thumb: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Hyundai_Rotem_LRV34_%40_Rami%2C_Istanbul_Turkey_2024.jpg/640px-Hyundai_Rotem_LRV34_%40_Rami%2C_Istanbul_Turkey_2024.jpg',
+        caption: 'Hyundai Rotem LRV34 dizisi Rami istasyonuna giriyor (Mayıs 2024)',
+        credit: 'Zach1055 · CC BY-SA 4.0 · Wikimedia Commons',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hyundai_Rotem_LRV34_%40_Rami%2C_Istanbul_Turkey_2024.jpg',
+      },
+      ],
+    },
+    {
+      type: 'KTA',
+      title: 'Düwag KTA',
+      photos: [
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Istanbul_T4_-_D%C3%BCwag_KTA_Tram.jpg/1280px-Istanbul_T4_-_D%C3%BCwag_KTA_Tram.jpg',
+        thumb: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Istanbul_T4_-_D%C3%BCwag_KTA_Tram.jpg/640px-Istanbul_T4_-_D%C3%BCwag_KTA_Tram.jpg',
+        caption: 'Düwag KTA, 238 numaralı araç — Topkapı (Nisan 2014)',
+        credit: 'flickr.com/photos/52086447@N00 · CC BY-SA 2.0 · Wikimedia Commons',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Istanbul_T4_-_D%C3%BCwag_KTA_Tram.jpg',
+      },
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/D%C3%BCwag_KTA_%40_Topkap%C4%B1_T4%2C_%C4%B0stanbul_Turkey_2024.jpg/1280px-D%C3%BCwag_KTA_%40_Topkap%C4%B1_T4%2C_%C4%B0stanbul_Turkey_2024.jpg',
+        thumb: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/D%C3%BCwag_KTA_%40_Topkap%C4%B1_T4%2C_%C4%B0stanbul_Turkey_2024.jpg/640px-D%C3%BCwag_KTA_%40_Topkap%C4%B1_T4%2C_%C4%B0stanbul_Turkey_2024.jpg',
+        caption: 'Düwag KTA, 227 numaralı araç — Topkapı (Mayıs 2024)',
+        credit: 'Zach1055 · CC BY-SA 4.0 · Wikimedia Commons',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:D%C3%BCwag_KTA_%40_Topkap%C4%B1_T4%2C_%C4%B0stanbul_Turkey_2024.jpg',
+      },
+      ],
+    },
+    {
+      type: 'İSTANBUL',
+      title: 'İstanbul (yerli tramvay, RTE 2014)',
+      photos: [
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/RTE_2014_%28Yerli_Tramvay%29_%40_Rami_T4%2C_Istanbul_Turkey_2024.jpg/1280px-RTE_2014_%28Yerli_Tramvay%29_%40_Rami_T4%2C_Istanbul_Turkey_2024.jpg',
+        thumb: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/RTE_2014_%28Yerli_Tramvay%29_%40_Rami_T4%2C_Istanbul_Turkey_2024.jpg/640px-RTE_2014_%28Yerli_Tramvay%29_%40_Rami_T4%2C_Istanbul_Turkey_2024.jpg',
+        caption: 'RTE 2014 yerli tramvay dizisi Rami istasyonuna giriyor (Mayıs 2024)',
+        credit: 'Zach1055 · CC BY-SA 4.0 · Wikimedia Commons',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:RTE_2014_%28Yerli_Tramvay%29_%40_Rami_T4%2C_Istanbul_Turkey_2024.jpg',
+      },
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/T4_%C4%B0stanbul_Tram.jpg/1280px-T4_%C4%B0stanbul_Tram.jpg',
+        thumb: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/T4_%C4%B0stanbul_Tram.jpg/640px-T4_%C4%B0stanbul_Tram.jpg',
+        caption: '"İstanbul" markalı yerli tramvay — Kiptaş Venezia (Ekim 2021)',
+        credit: 'Krnzysf · CC BY-SA 4.0 · Wikimedia Commons',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:T4_%C4%B0stanbul_Tram.jpg',
+      },
+      ],
+    },
+  ],
   summaryYear: 2024,
   summary: [{ type: "ROTEM", count: 34 }, { type: "KTA", count: 30 }, { type: "İSTANBUL", count: 18 }],
   unit: 'vagon',

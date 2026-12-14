@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BarChart3, Box, Cpu, X, Gauge, Layers, Ruler, ShieldCheck, Train, Users, Zap } from 'lucide-react';
-import { OperatingLineVehicles as VehiclesData, VehicleSpec } from '../data/operatingLineProfiles';
+import { BarChart3, Box, Camera, ChevronLeft, ChevronRight, Cpu, X, Gauge, Layers, Ruler, ShieldCheck, Train, Users, Zap } from 'lucide-react';
+import { OperatingLineVehicles as VehiclesData, VehiclePhotoGroup, VehicleSpec } from '../data/operatingLineProfiles';
 import { SourceLink, niceCeil } from './OperatingLineOverview';
 
 const VehicleModel3D = lazy(() => import('./VehicleModel3D'));
@@ -268,6 +268,145 @@ const FleetChart: React.FC<{ data: VehiclesData; colors: Record<string, string>;
   );
 };
 
+// --- Araç fotoğrafları (tipe göre sekmeli galeri + ortada açılan büyük görünüm) ---
+
+const PhotoGallery: React.FC<{ groups: VehiclePhotoGroup[]; colors: Record<string, string> }> = ({ groups, colors }) => {
+  const [gi, setGi] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+  const group = groups[gi];
+  const photos = group.photos;
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null);
+      if (e.key === 'ArrowRight') setOpen((i) => (i === null ? i : (i + 1) % photos.length));
+      if (e.key === 'ArrowLeft') setOpen((i) => (i === null ? i : (i - 1 + photos.length) % photos.length));
+    };
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open, photos.length]);
+
+  const cur = open !== null ? photos[open] : null;
+
+  return (
+    <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2.5">
+      <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+        <Camera className="w-3.5 h-3.5 text-sky-400" />
+        <span>Araç Fotoğrafları</span>
+      </h3>
+      {groups.length > 1 && (
+        <div className="flex flex-wrap gap-1.5">
+          {groups.map((g, i) => (
+            <button
+              key={g.type}
+              type="button"
+              onClick={() => setGi(i)}
+              className={`px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border cursor-pointer flex items-center gap-1.5 ${
+                i === gi
+                  ? 'bg-neutral-800 border-neutral-600 text-white'
+                  : 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-neutral-200'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-sm" style={{ backgroundColor: colors[g.type] ?? '#737373' }} />
+              {g.title}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="grid grid-cols-2 gap-2">
+        {photos.map((ph, i) => (
+          <button
+            key={ph.url}
+            type="button"
+            onClick={() => setOpen(i)}
+            className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 cursor-zoom-in"
+            aria-label={`Büyüt: ${ph.caption}`}
+          >
+            <img
+              src={ph.thumb}
+              alt={ph.caption}
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/85 to-transparent text-[9.5px] text-neutral-100 text-left leading-tight line-clamp-2">
+              {ph.caption}
+            </span>
+          </button>
+        ))}
+      </div>
+      <p className="text-[10px] text-neutral-500 leading-snug">
+        Fotoğraflar Wikimedia Commons'tan, yazar ve lisans bilgisiyle; büyütmek için dokunun.
+      </p>
+
+      {cur &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+            onClick={() => setOpen(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={cur.caption}
+          >
+            <div className="w-full max-w-5xl space-y-2 text-xs text-white" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: colors[group.type] ?? '#737373' }} />
+                  {group.title}
+                  <span className="text-[10px] font-mono text-neutral-400">
+                    {open! + 1}/{photos.length}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(null)}
+                  aria-label="Kapat"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg border border-neutral-700 bg-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-500 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="relative rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800 flex items-center justify-center">
+                <img src={cur.url} alt={cur.caption} className="max-h-[75vh] w-auto max-w-full object-contain" />
+                {photos.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setOpen((i) => (i === null ? i : (i - 1 + photos.length) % photos.length))}
+                      aria-label="Önceki fotoğraf"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full bg-black/60 border border-neutral-700 text-white hover:bg-black/80 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOpen((i) => (i === null ? i : (i + 1) % photos.length))}
+                      aria-label="Sonraki fotoğraf"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full bg-black/60 border border-neutral-700 text-white hover:bg-black/80 cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+              <p className="text-[11.5px] text-neutral-200">{cur.caption}</p>
+              <p className="text-[10px] text-neutral-400">
+                📷 {cur.credit} ·{' '}
+                <SourceLink label="Kaynak sayfası" url={cur.sourceUrl} />
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
+    </section>
+  );
+};
+
 // --- Araçlar sekmesi -------------------------------------------------------------
 
 export const OperatingLineVehicles: React.FC<{
@@ -329,6 +468,8 @@ export const OperatingLineVehicles: React.FC<{
         </div>
         {data.summaryNote && <p className="text-[10px] text-neutral-500 leading-snug">{data.summaryNote}</p>}
       </section>
+
+      {data.photos && data.photos.length > 0 && <PhotoGallery groups={data.photos} colors={colors} />}
 
       {/* Teknik özellikler */}
       <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2">
