@@ -19,6 +19,7 @@ const SPEC_ICONS: Record<string, React.ReactNode> = {
   'Dizi formasyonu': <Train className="w-3.5 h-3.5 text-cyan-400" />,
   'Otomasyon seviyesi': <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />,
   'Ray açıklığı': <Ruler className="w-3.5 h-3.5 text-sky-400" />,
+  'Ray profili': <Ruler className="w-3.5 h-3.5 text-neutral-400" />,
   'Pik saat kapasitesi': <Users className="w-3.5 h-3.5 text-rose-400" />,
 };
 
@@ -28,6 +29,9 @@ const SpecRow: React.FC<{ spec: VehicleSpec }> = ({ spec }) => (
       <span className="text-[10.5px] font-semibold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5 shrink-0">
         {SPEC_ICONS[spec.label] ?? <Cpu className="w-3.5 h-3.5 text-neutral-400" />}
         <span>{spec.label}</span>
+        {spec.provisional && (
+          <span className="text-[8.5px] normal-case tracking-normal px-1.5 rounded-full bg-amber-500/15 text-amber-300">geçici</span>
+        )}
         {spec.extra && (
           <span className="text-[8.5px] normal-case tracking-normal px-1.5 rounded-full bg-sky-500/15 text-sky-300">ek</span>
         )}
@@ -41,7 +45,12 @@ const SpecRow: React.FC<{ spec: VehicleSpec }> = ({ spec }) => (
     {spec.note && <p className="text-[10px] text-neutral-400 leading-snug">{spec.note}</p>}
     {spec.source && (
       <p className="text-[10px] text-neutral-500">
-        Kaynak: <SourceLink label={spec.source.label} url={spec.source.url} />
+        Kaynak:{' '}
+        {spec.source.url ? (
+          <SourceLink label={spec.source.label} url={spec.source.url} />
+        ) : (
+          <span className="text-neutral-400">{spec.source.label}</span>
+        )}
       </p>
     )}
   </div>

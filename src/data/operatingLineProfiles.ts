@@ -38,7 +38,10 @@ export interface VehicleSpec {
   /** Kaynaklı değer; yoksa panelde "resmi kaynakta bulunamadı" yazar (kaynaksız rakam yazılmaz). */
   value?: string;
   note?: string;
-  source?: ProfileSource;
+  /** url yoksa (ör. bilgisayardaki basılı bülten) kaynak düz metin gösterilir. */
+  source?: { label: string; url?: string };
+  /** Resmi olmayan, geçici kaynak (daha iyisi bulunana kadar). */
+  provisional?: boolean;
   /** Hasan'ın istediği temel alan değil, önerilen ek özellik. */
   extra?: boolean;
 }
@@ -130,22 +133,60 @@ const UIC_M1: ProfileSource = {
   label: 'Metro İstanbul (M. Demir) — Conversion of İstanbul M1 Metro Line from GoA1 to GoA4, UIC sunumu, 2022',
   url: 'https://uic.org/medias/4-conversion-istanbul-m1-metro-line-goa1-grade-automation-goa4-mehmet-demir-consultancy',
 };
+const WIKI_M1: ProfileSource = {
+  label: 'Wikipedia — M1 (Istanbul Metro) [geçici kaynak]',
+  url: 'https://en.wikipedia.org/wiki/M1_(Istanbul_Metro)',
+};
 const M1_VEHICLES: OperatingLineVehicles = {
   summaryYear: 2024,
   summary: [{ type: 'ABB', count: 105 }],
   unit: 'vagon',
   summaryNote: 'Metro İstanbul M1A hat sayfası da araç sayısını 105 veriyor.',
   specs: [
-    { label: 'Maksimum hız' },
-    { label: 'Güç / besleme' },
-    { label: 'Dizi formasyonu' },
+    {
+      label: 'Maksimum hız',
+      value: '80 km/sa',
+      note: 'Wikipedia işletme hızını 70 km/sa veriyor. İstanbul Ulaşım bülteninde hattaki gürültü ölçümleri 80 km/sa tren hızında yapılmış (Kent İçi Raylı Sistemler Bülteni, dosya 0107, PDF s.10).',
+      source: WIKI_M1,
+      provisional: true,
+    },
+    {
+      label: 'Güç / besleme',
+      value: '750 V DC, katener (havai hat)',
+      note: 'Aksaray–Havalimanı hattının simülasyon verisi: nominal gerilim 750 VDC, katener sistemi; boş/tam yük tren ağırlığı 116/186 ton.',
+      source: {
+        label: 'S. Açıkbaş (İstanbul Ulaşım), M. T. Söylemez — "Raylı Toplu Taşımada Enerji Tüketim Değerine Etki Eden Bazı Parametrelerin İncelenmesi", Kent İçi Raylı Sistemler Bülteni, dosya 0307, PDF s.10',
+      },
+    },
+    {
+      label: 'Dizi formasyonu',
+      value: "4'lü dizi",
+      note: 'Aksaray–Havalimanı hafif metro hattı "4\'lü dizi çalışan" hat olarak geçiyor.',
+      source: {
+        label: 'V. Arlı (İstanbul Ulaşım) — "Kentsel Raylı Sistemlerde Malzeme Seçiminde Önemli Hususlar", Kent İçi Raylı Sistemler Bülteni, dosya 0309, PDF s.21',
+      },
+    },
     {
       label: 'Otomasyon seviyesi',
       value: 'GoA1 (ATP, sürücülü)',
       note: 'GoA4 (sürücüsüz) dönüşüm projesi var; sunumdaki hedef: 90 sn sefer aralığı ve peron ayırıcı kapılar.',
       source: UIC_M1,
     },
-    { label: 'Ray açıklığı' },
+    {
+      label: 'Ray açıklığı',
+      value: '1.435 mm (normal hat)',
+      source: WIKI_M1,
+      provisional: true,
+    },
+    {
+      label: 'Ray profili',
+      value: 'S49',
+      note: 'Aynı makale: Aksaray–Havalimanı hattında S49 rayı bulunuyor.',
+      source: {
+        label: 'V. Arlı (İstanbul Ulaşım) — Kent İçi Raylı Sistemler Bülteni, dosya 0309, PDF s.21',
+      },
+      extra: true,
+    },
     {
       label: 'Pik saat kapasitesi',
       value: '18.000 yolcu/saat',
