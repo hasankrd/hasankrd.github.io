@@ -26,6 +26,42 @@ export interface RidershipYear {
 /** Yıllık grafikte ve başlıkta gösterilen toplam: raporun verdiği toplam, yoksa ayların toplamı. */
 export const yearTotal = (y: RidershipYear): number => y.reportedTotal ?? y.sum ?? 0;
 
+/** Araçlar sekmesi: özet filo, teknik özellikler ve yıl yıl araç sayıları. */
+export interface VehicleCount {
+  /** Raporda geçen araç tipi / üretici (ör. ABB, ROTEM). */
+  type: string;
+  count: number;
+}
+
+export interface VehicleSpec {
+  label: string;
+  /** Kaynaklı değer; yoksa panelde "resmi kaynakta bulunamadı" yazar (kaynaksız rakam yazılmaz). */
+  value?: string;
+  note?: string;
+  source?: ProfileSource;
+  /** Hasan'ın istediği temel alan değil, önerilen ek özellik. */
+  extra?: boolean;
+}
+
+export interface FleetYear {
+  year: number;
+  items: VehicleCount[];
+  source: string;
+  note?: string;
+}
+
+export interface OperatingLineVehicles {
+  /** Özet kartının dayandığı yıl (en güncel rapor). */
+  summaryYear: number;
+  summary: VehicleCount[];
+  unit: string; // ör. 'vagon'
+  summaryNote?: string;
+  specs: VehicleSpec[];
+  fleetByYear: FleetYear[]; // eskiden yeniye
+  scopeNote: string;
+  sourceLinks?: ProfileSource[];
+}
+
 export interface OperatingLineProfile {
   heroImage?: {
     url: string;
@@ -46,6 +82,7 @@ export interface OperatingLineProfile {
     headwayNote?: string;
     source: ProfileSource;
   };
+  vehicles?: OperatingLineVehicles;
   ridership?: {
     /** Verinin kapsamı / nereden geldiği. */
     scopeNote: string;
@@ -84,6 +121,62 @@ const M1_RIDERSHIP: NonNullable<OperatingLineProfile['ridership']> = {
   ],
 };
 
+// M1 araçları: yıl yıl sayılar Hasan'ın "Metro İstanbul hat bazlı aylık yolcu sayıları" tablosunun
+// "Araçlar" sekmesinden (faaliyet raporlarındaki "Hatlarda Kullanılan Araç(lar) Bilgileri" tabloları) alınmıştır.
+// Raporlar M1A ve M1B'yi tek satırda veriyor; filo iki işletme için ortaktır.
+const AR = (y: number, page: string, prefix = 'Metro İstanbul') =>
+  `${prefix} ${y} Faaliyet Raporu, PDF s.${page} — Hatlarda Kullanılan Araç(lar) Bilgileri`;
+const UIC_M1: ProfileSource = {
+  label: 'Metro İstanbul (M. Demir) — Conversion of İstanbul M1 Metro Line from GoA1 to GoA4, UIC sunumu, 2022',
+  url: 'https://uic.org/medias/4-conversion-istanbul-m1-metro-line-goa1-grade-automation-goa4-mehmet-demir-consultancy',
+};
+const M1_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: 'ABB', count: 105 }],
+  unit: 'vagon',
+  summaryNote: 'Metro İstanbul M1A hat sayfası da araç sayısını 105 veriyor.',
+  specs: [
+    { label: 'Maksimum hız' },
+    { label: 'Güç / besleme' },
+    { label: 'Dizi formasyonu' },
+    {
+      label: 'Otomasyon seviyesi',
+      value: 'GoA1 (ATP, sürücülü)',
+      note: 'GoA4 (sürücüsüz) dönüşüm projesi var; sunumdaki hedef: 90 sn sefer aralığı ve peron ayırıcı kapılar.',
+      source: UIC_M1,
+    },
+    { label: 'Ray açıklığı' },
+    {
+      label: 'Pik saat kapasitesi',
+      value: '18.000 yolcu/saat',
+      note: 'Mevcut işletme, 180 sn sefer aralığıyla.',
+      source: UIC_M1,
+      extra: true,
+    },
+  ],
+  fleetByYear: [
+    { year: 2012, items: [{ type: 'ABB', count: 92 }], source: AR(2012, '27', 'İstanbul Ulaşım'), note: 'Hat o yıl yalnızca Aksaray–Atatürk Havalimanı.' },
+    { year: 2013, items: [{ type: 'ABB', count: 98 }], source: AR(2013, '36', 'İstanbul Ulaşım'), note: 'M1B Aksaray–Kirazlı işletmesi 14 Haziran 2013\'te açıldı.' },
+    { year: 2014, items: [{ type: 'ABB', count: 105 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: 'ABB', count: 105 }], source: AR(2015, '53', 'İstanbul Ulaşım') },
+    { year: 2016, items: [{ type: 'ABB', count: 105 }], source: AR(2016, '37') },
+    { year: 2017, items: [{ type: 'ABB', count: 105 }, { type: 'ROTEM', count: 6 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: 'ABB', count: 105 }, { type: 'ROTEM', count: 6 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: 'ABB', count: 105 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: 'ABB', count: 105 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: 'ABB', count: 105 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: 'ABB', count: 105 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: 'ABB', count: 105 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: 'ABB', count: 105 }], source: AR(2024, '31') },
+  ],
+  scopeNote:
+    'Faaliyet raporları araçları M1A ve M1B için tek satırda (ortak filo) veriyor. 2017–2018\'de listelenen 6 ROTEM vagonu raporlarda yalnızca bu iki yıl geçiyor. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).',
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+    { label: 'Metro İstanbul — M1A hat sayfası', url: 'https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M1A' },
+  ],
+};
+
 export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
   M1A: {
     heroImage: {
@@ -104,6 +197,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
       headwayNote: 'pik saatte',
       source: { label: 'Metro İstanbul — M1A hat sayfası', url: 'https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M1A' },
     },
+    vehicles: M1_VEHICLES,
     ridership: M1_RIDERSHIP,
   },
   M1B: {
@@ -125,6 +219,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
       headwayNote: 'pik saatte',
       source: { label: 'Metro İstanbul — M1B hat sayfası', url: 'https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M1B' },
     },
+    vehicles: M1_VEHICLES,
     ridership: M1_RIDERSHIP,
   },
   M2: {

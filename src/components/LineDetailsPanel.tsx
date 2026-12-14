@@ -4,6 +4,7 @@ import { getOfficialMetroColor } from '../data/metroColors';
 import { getDepotsForLine } from '../data/depotsData';
 import { getOperatingLineProfile } from '../data/operatingLineProfiles';
 import { OperatingLineOverview } from './OperatingLineOverview';
+import { OperatingLineVehicles } from './OperatingLineVehicles';
 import {
   Calendar,
   CheckCircle2,
@@ -439,7 +440,14 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
           )}
 
           {/* TAB 2: VEHICLES USED (KULLANILAN ARAÇLAR) - EXPLICIT USER REQUIREMENT */}
-          {activeTab === 'vehicles' && (
+          {/* Yeni şablon: profilde araç verisi varsa Araçlar sekmesi ondan gelir */}
+          {activeTab === 'vehicles' && profile?.vehicles && (
+            <OperatingLineVehicles data={profile.vehicles} color={themeColor}>
+              {depotButton}
+            </OperatingLineVehicles>
+          )}
+
+          {activeTab === 'vehicles' && !profile?.vehicles && (
             <div className="space-y-4">
               {depotButton}
 

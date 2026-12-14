@@ -1,0 +1,266 @@
+import React, { useMemo, useState } from 'react';
+import { BarChart3, Cpu, Gauge, Layers, Ruler, ShieldCheck, Train, Users, Zap } from 'lucide-react';
+import { OperatingLineVehicles as VehiclesData, VehicleSpec } from '../data/operatingLineProfiles';
+import { SourceLink, niceCeil } from './OperatingLineOverview';
+
+const fmtInt = (v: number) => v.toLocaleString('tr-TR');
+
+/** Araç tipleri için renkler: ilk tip hat rengi, diğerleri nötr tonlar. */
+const typeColors = (types: string[], lineColor: string) => {
+  const others = ['#a3a3a3', '#f59e0b', '#38bdf8', '#a78bfa'];
+  const map: Record<string, string> = {};
+  types.forEach((t, i) => (map[t] = i === 0 ? lineColor : others[(i - 1) % others.length]));
+  return map;
+};
+
+const SPEC_ICONS: Record<string, React.ReactNode> = {
+  'Maksimum hız': <Gauge className="w-3.5 h-3.5 text-purple-400" />,
+  'Güç / besleme': <Zap className="w-3.5 h-3.5 text-amber-400" />,
+  'Dizi formasyonu': <Train className="w-3.5 h-3.5 text-cyan-400" />,
+  'Otomasyon seviyesi': <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />,
+  'Ray açıklığı': <Ruler className="w-3.5 h-3.5 text-sky-400" />,
+  'Pik saat kapasitesi': <Users className="w-3.5 h-3.5 text-rose-400" />,
+};
+
+const SpecRow: React.FC<{ spec: VehicleSpec }> = ({ spec }) => (
+  <div className="py-2.5 first:pt-0 last:pb-0 space-y-1">
+    <div className="flex items-start justify-between gap-3">
+      <span className="text-[10.5px] font-semibold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5 shrink-0">
+        {SPEC_ICONS[spec.label] ?? <Cpu className="w-3.5 h-3.5 text-neutral-400" />}
+        <span>{spec.label}</span>
+        {spec.extra && (
+          <span className="text-[8.5px] normal-case tracking-normal px-1.5 rounded-full bg-sky-500/15 text-sky-300">ek</span>
+        )}
+      </span>
+      {spec.value ? (
+        <strong className="text-xs font-bold text-white text-right">{spec.value}</strong>
+      ) : (
+        <span className="text-[10.5px] italic text-neutral-500 text-right">resmi kaynakta bulunamadı</span>
+      )}
+    </div>
+    {spec.note && <p className="text-[10px] text-neutral-400 leading-snug">{spec.note}</p>}
+    {spec.source && (
+      <p className="text-[10px] text-neutral-500">
+        Kaynak: <SourceLink label={spec.source.label} url={spec.source.url} />
+      </p>
+    )}
+  </div>
+);
+
+// --- Yıl yıl araç sayısı grafiği (araç tipine göre yığılmış) -------------------
+
+const W = 340;
+const H = 150;
+const PAD = { l: 26, r: 4, t: 8, b: 20 };
+
+const FleetChart: React.FC<{ data: VehiclesData; colors: Record<string, string>; types: string[] }> = ({
+  data,
+  colors,
+  types,
+}) => {
+  const years = data.fleetByYear;
+  const [sel, setSel] = useState(years[years.length - 1].year);
+  const [hover, setHover] = useState<number | null>(null);
+  const shownYear = hover ?? sel;
+  const shown = years.find((y) => y.year === shownYear)!;
+  const total = (y: (typeof years)[number]) => y.items.reduce((a, b) => a + b.count, 0);
+  const yMax = niceCeil(Math.max(...years.map(total)));
+
+  const plotW = W - PAD.l - PAD.r;
+  const plotH = H - PAD.t - PAD.b;
+  const slot = plotW / years.length;
+  const barW = slot * 0.62;
+  const ticks = [0, yMax / 2, yMax];
+
+  return (
+    <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2.5">
+      <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+        <BarChart3 className="w-3.5 h-3.5 text-sky-400" />
+        <span>Yıllara Göre Araç Sayısı</span>
+      </h3>
+
+      <div className="flex items-baseline justify-between gap-2 px-0.5">
+        <span className="text-[10px] uppercase tracking-wider text-neutral-400">{shown.year}</span>
+        <span className="flex items-baseline gap-2 text-right">
+          <span className="text-[10px] text-neutral-400">
+            {shown.items.map((it) => `${it.type} ${it.count}`).join(' + ')}
+          </span>
+          <span className="text-base font-black text-white font-mono">{fmtInt(total(shown))}</span>
+          <span className="text-[10px] text-neutral-400">{data.unit}</span>
+        </span>
+      </div>
+
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full h-auto select-none"
+        role="img"
+        aria-label="Yıllara göre araç sayısı grafiği"
+        onMouseLeave={() => setHover(null)}
+      >
+        {ticks.map((t) => {
+          const y = PAD.t + plotH - (t / yMax) * plotH;
+          return (
+            <g key={t}>
+              <line x1={PAD.l} x2={W - PAD.r} y1={y} y2={y} stroke="#262626" strokeWidth={1} />
+              <text x={PAD.l - 5} y={y + 3} textAnchor="end" fontSize={9} fill="#737373" fontFamily="ui-monospace, monospace">
+                {fmtInt(t)}
+              </text>
+            </g>
+          );
+        })}
+        {years.map((d, i) => {
+          const active = d.year === shownYear;
+          const selected = d.year === sel;
+          const x = PAD.l + i * slot + (slot - barW) / 2;
+          let acc = 0;
+          return (
+            <g key={d.year} onMouseEnter={() => setHover(d.year)} onClick={() => setSel(d.year)} className="cursor-pointer">
+              <title>{`${d.year}: ${d.items.map((it) => `${it.type} ${it.count}`).join(', ')} — toplam ${total(d)} ${data.unit}`}</title>
+              <rect x={PAD.l + i * slot} y={PAD.t} width={slot} height={plotH} fill="transparent" />
+              {types.map((t) => {
+                const it = d.items.find((x) => x.type === t);
+                if (!it) return null;
+                const h = (it.count / yMax) * plotH;
+                acc += h;
+                return (
+                  <rect
+                    key={t}
+                    x={x}
+                    y={PAD.t + plotH - acc}
+                    width={barW}
+                    height={Math.max(h, 1)}
+                    fill={colors[t]}
+                    opacity={active ? 1 : 0.55}
+                  />
+                );
+              })}
+              {selected && (
+                <rect
+                  x={x - 0.6}
+                  y={PAD.t + plotH - acc - 0.6}
+                  width={barW + 1.2}
+                  height={acc + 1.2}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={1.2}
+                />
+              )}
+              <text
+                x={PAD.l + i * slot + slot / 2}
+                y={H - 7}
+                textAnchor="middle"
+                fontSize={8.5}
+                fill={active ? '#e5e5e5' : '#737373'}
+                fontWeight={active ? 700 : 400}
+              >
+                {`'${String(d.year).slice(2)}`}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      {types.length > 1 && (
+        <div className="flex flex-wrap gap-3 px-0.5">
+          {types.map((t) => (
+            <span key={t} className="flex items-center gap-1.5 text-[10px] text-neutral-300">
+              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: colors[t] }} />
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <div className="text-[10px] text-neutral-500 leading-relaxed space-y-0.5 pt-1 border-t border-neutral-800">
+        <p>
+          <span className="text-neutral-400">{shown.year} kaynağı:</span> {shown.source}
+        </p>
+        {shown.note && <p>{shown.note}</p>}
+      </div>
+    </section>
+  );
+};
+
+// --- Araçlar sekmesi -------------------------------------------------------------
+
+export const OperatingLineVehicles: React.FC<{
+  data: VehiclesData;
+  color: string;
+  /** En üstte gösterilecek içerik ("Depoları Göster"). */
+  children?: React.ReactNode;
+}> = ({ data, color, children }) => {
+  // Tüm yıllarda geçen tipler, ilk görünme sırasına göre
+  const types = useMemo(() => {
+    const seen: string[] = [];
+    data.fleetByYear.forEach((y) => y.items.forEach((it) => !seen.includes(it.type) && seen.push(it.type)));
+    data.summary.forEach((it) => !seen.includes(it.type) && seen.push(it.type));
+    return seen;
+  }, [data]);
+  const colors = useMemo(() => typeColors(types, color), [types, color]);
+  const summaryTotal = data.summary.reduce((a, b) => a + b.count, 0);
+
+  return (
+    <div className="space-y-4">
+      {children}
+
+      {/* Özet: hangi araçtan kaç tane */}
+      <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+            <Layers className="w-3.5 h-3.5 text-amber-400" />
+            <span>Filo Özeti</span>
+          </h3>
+          <span className="text-[10px] text-neutral-500 font-mono">{data.summaryYear} raporu</span>
+        </div>
+        <div className="space-y-1.5">
+          {data.summary.map((it) => (
+            <div key={it.type} className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 text-xs font-semibold text-neutral-200">
+                <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: colors[it.type] }} />
+                {it.type}
+              </span>
+              <span className="text-xs font-mono text-neutral-200">
+                {fmtInt(it.count)} {data.unit}
+              </span>
+            </div>
+          ))}
+          {data.summary.length > 1 && (
+            <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-neutral-800">
+              <span className="text-[10.5px] uppercase tracking-wider text-neutral-400">Toplam</span>
+              <span className="text-sm font-black font-mono text-white">
+                {fmtInt(summaryTotal)} {data.unit}
+              </span>
+            </div>
+          )}
+        </div>
+        {data.summaryNote && <p className="text-[10px] text-neutral-500 leading-snug">{data.summaryNote}</p>}
+      </section>
+
+      {/* Teknik özellikler */}
+      <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+          <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+          <span>Teknik Özellikler</span>
+        </h3>
+        <div className="divide-y divide-neutral-800">
+          {data.specs.map((s) => (
+            <SpecRow key={s.label} spec={s} />
+          ))}
+        </div>
+      </section>
+
+      <FleetChart data={data} colors={colors} types={types} />
+
+      <div className="text-[10px] text-neutral-500 leading-relaxed space-y-1">
+        <p>{data.scopeNote}</p>
+        {data.sourceLinks && (
+          <p className="flex flex-col gap-0.5">
+            {data.sourceLinks.map((l) => (
+              <SourceLink key={l.url} label={l.label} url={l.url} />
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};

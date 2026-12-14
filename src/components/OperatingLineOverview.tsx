@@ -16,7 +16,7 @@ const yearsSince = (isoDate: string, now = new Date()) => {
   return Math.max(0, years);
 };
 
-const SourceLink: React.FC<{ label: string; url: string }> = ({ label, url }) => (
+export const SourceLink: React.FC<{ label: string; url: string }> = ({ label, url }) => (
   <a
     href={url}
     target="_blank"
@@ -51,7 +51,7 @@ const W = 340;
 const H = 150;
 const PAD = { l: 24, r: 4, t: 8, b: 20 };
 
-const niceCeil = (v: number) => {
+export const niceCeil = (v: number) => {
   if (v <= 0) return 1;
   const pow = Math.pow(10, Math.floor(Math.log10(v)));
   const n = v / pow;
