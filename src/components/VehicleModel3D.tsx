@@ -182,6 +182,8 @@ function buildCar(spec: SchematicTrainSpec, opts: { cabFront: boolean; cabBack: 
 
 function buildScene(spec: SchematicTrainSpec, cars: number) {
   const root = new THREE.Group();
+  const train = new THREE.Group();
+  root.add(train);
   const total = cars * spec.carLength + (cars - 1) * GAP;
   let x = -total / 2 + spec.carLength / 2;
   for (let i = 0; i < cars; i++) {
@@ -191,14 +193,14 @@ function buildScene(spec: SchematicTrainSpec, cars: number) {
       pantograph: spec.pantographCars.includes(i),
     });
     car.position.x = x;
-    root.add(car);
+    train.add(car);
     if (i < cars - 1) {
       const gw = new THREE.Mesh(
         new THREE.BoxGeometry(GAP, (spec.height - FLOOR) * 0.85, spec.width * 0.8),
         new THREE.MeshStandardMaterial({ color: '#1f1f1f', roughness: 0.9 })
       );
       gw.position.set(x + spec.carLength / 2 + GAP / 2, FLOOR + (spec.height - FLOOR) * 0.47, 0);
-      root.add(gw);
+      train.add(gw);
     }
     x += spec.carLength + GAP;
   }
@@ -234,10 +236,13 @@ function buildScene(spec: SchematicTrainSpec, cars: number) {
     wire.position.set(0, spec.height + 1.95, 0);
     root.add(wire);
   }
-  return { root, total };
+  return { root, train, total };
 }
 
-export const VehicleModel3D: React.FC<{ spec: SchematicTrainSpec }> = ({ spec }) => {
+export const VehicleModel3D: React.FC<{ spec: SchematicTrainSpec; heightClass?: string }> = ({
+  spec,
+  heightClass = 'h-56',
+}) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(true);
 
@@ -257,26 +262,71 @@ export const VehicleModel3D: React.FC<{ spec: SchematicTrainSpec }> = ({ spec })
     sun.position.set(20, 30, 25);
     scene.add(sun);
 
-    const { root, total } = buildScene(spec, full ? spec.cars : 1);
+    const { root, train } = buildScene(spec, full ? spec.cars : 1);
     scene.add(root);
 
-    const camera = new THREE.PerspectiveCamera(35, w / h, 0.1, 1000);
-    // Modeli çerçeveye sığdır: gövdenin sınır küresine göre mesafe (dar ekranda yatay görüş açısı belirleyici)
-    const box = new THREE.Box3().setFromObject(root);
-    const sphere = box.getBoundingSphere(new THREE.Sphere());
-    const r = Math.min(sphere.radius, (total + 4) / 2);
-    const vFov = THREE.MathUtils.degToRad(camera.fov);
-    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-    const dist = (r / Math.sin(Math.min(vFov, hFov) / 2)) * 0.62;
+    const camera = new THREE.PerspectiveCamera(24, w / h, 0.1, 2000);
+    // Kamerayı trene sığdır: trenin sınır kutusunun 8 köşesi ekranın %88'ine sığana kadar mesafeyi ayarla
+    const tbox = new THREE.Box3().setFromObject(train);
+    const center = tbox.getCenter(new THREE.Vector3());
+    const corners: THREE.Vector3[] = [];
+    for (const xx of [tbox.min.x, tbox.max.x])
+      for (const yy of [tbox.min.y, tbox.max.y])
+        for (const zz of [tbox.min.z, tbox.max.z]) corners.push(new THREE.Vector3(xx, yy, zz));
     const dirv = new THREE.Vector3(0.78, 0.26, 0.6).normalize();
-    camera.position.copy(dirv.multiplyScalar(dist)).add(new THREE.Vector3(0, spec.height / 2, 0));
+    // Hedef nokta: perspektif yüzünden kayan görüntüyü ortalamak için düzeltilir
+    const aim = center.clone();
+    const fits = (d: number) => {
+      camera.position.copy(aim).addScaledVector(dirv, d);
+      camera.lookAt(aim);
+      camera.updateMatrixWorld();
+      return corners.every((c) => {
+        const p = c.clone().project(camera);
+        return Math.abs(p.x) <= 0.88 && Math.abs(p.y) <= 0.88 && p.z < 1;
+      });
+    };
+    const search = () => {
+      let lo = 1;
+      let hi = 1200;
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        if (fits(mid)) hi = mid;
+        else lo = mid;
+      }
+      fits(hi);
+      return hi;
+    };
+    const fitDistance = () => {
+      aim.copy(center);
+      let d = search();
+      // Ekrandaki izdüşümü ortala: kutunun ekran merkezini hesapla, hedefi o kadar kaydır, tekrar sığdır
+      for (let it = 0; it < 4; it++) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const c of corners) {
+          const p = c.clone().project(camera);
+          minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+          minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+        }
+        const ndc = new THREE.Vector3((minX + maxX) / 2, (minY + maxY) / 2, 0);
+        // Ekran merkezindeki sapmayı, hedefle aynı derinlikte dünya kaydırmasına çevir
+        const depth = aim.clone().project(camera).z;
+        const off = new THREE.Vector3(ndc.x, ndc.y, depth).unproject(camera).sub(aim);
+        aim.add(off);
+        d = search();
+      }
+      return d;
+    };
+    let dist = fitDistance();
+    camera.position.copy(aim).addScaledVector(dirv, dist);
+    let userMoved = false;
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, spec.height / 2, 0);
+    controls.target.copy(aim);
     controls.enableDamping = true;
     controls.minDistance = 4;
     controls.maxDistance = dist * 3;
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.update();
+    controls.addEventListener('start', () => (userMoved = true));
 
     let raf = 0;
     const loop = () => {
@@ -292,6 +342,14 @@ export const VehicleModel3D: React.FC<{ spec: SchematicTrainSpec }> = ({ spec })
       renderer.setSize(nw, nh);
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
+      // Kullanıcı henüz kamerayı oynatmadıysa yeni boyuta göre yeniden sığdır
+      if (!userMoved) {
+        dist = fitDistance();
+        camera.position.copy(aim).addScaledVector(dirv, dist);
+        controls.maxDistance = dist * 3;
+        controls.target.copy(aim);
+        controls.update();
+      }
     });
     ro.observe(el);
 
@@ -334,7 +392,7 @@ export const VehicleModel3D: React.FC<{ spec: SchematicTrainSpec }> = ({ spec })
       </div>
       <div
         ref={mountRef}
-        className="w-full h-56 rounded-xl bg-gradient-to-b from-neutral-800/60 to-neutral-950 border border-neutral-800 overflow-hidden touch-none"
+        className={`w-full ${heightClass} rounded-xl bg-gradient-to-b from-neutral-800/60 to-neutral-950 border border-neutral-800 overflow-hidden touch-none`}
       />
       <p className="text-[10px] text-neutral-500">Sürükleyerek döndür · tekerlek / iki parmakla yakınlaştır · sağ tık ile kaydır</p>
     </div>

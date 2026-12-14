@@ -1,13 +1,28 @@
-import React, { Suspense, lazy, useMemo, useState } from 'react';
-import { BarChart3, Box, Cpu, Gauge, Layers, Ruler, ShieldCheck, Train, Users, Zap } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { BarChart3, Box, Cpu, X, Gauge, Layers, Ruler, ShieldCheck, Train, Users, Zap } from 'lucide-react';
 import { OperatingLineVehicles as VehiclesData, VehicleSpec } from '../data/operatingLineProfiles';
 import { SourceLink, niceCeil } from './OperatingLineOverview';
 
 const VehicleModel3D = lazy(() => import('./VehicleModel3D'));
 
-const Model3DSection: React.FC<{ model: NonNullable<VehiclesData['model3d']> }> = ({ model }) => {
+const Model3DSection: React.FC<{ model: NonNullable<VehiclesData['model3d']>; title: string }> = ({ model, title }) => {
   const [open, setOpen] = useState(false);
   const { note, ...spec } = model;
+
+  // Açıkken Esc ile kapanır ve arka sayfa kaymaz
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   return (
     <section className="p-3.5 rounded-2xl bg-neutral-900/80 border border-neutral-800 space-y-2.5">
       <div className="flex items-center justify-between gap-2">
@@ -16,22 +31,52 @@ const Model3DSection: React.FC<{ model: NonNullable<VehiclesData['model3d']> }> 
           <span>3D Model</span>
           <span className="text-[8.5px] normal-case tracking-normal px-1.5 rounded-full bg-violet-500/15 text-violet-300">şematik</span>
         </h3>
-        {!open && (
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border border-neutral-700 bg-neutral-950 text-neutral-200 hover:border-neutral-500 cursor-pointer"
-          >
-            Modeli aç
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold border border-neutral-700 bg-neutral-950 text-neutral-200 hover:border-neutral-500 cursor-pointer"
+        >
+          Modeli aç
+        </button>
       </div>
-      {open && (
-        <Suspense fallback={<div className="h-56 rounded-xl bg-neutral-950 border border-neutral-800 animate-pulse" />}>
-          <VehicleModel3D spec={spec} />
-        </Suspense>
-      )}
       <p className="text-[10px] text-neutral-500 leading-snug">{note}</p>
+
+      {open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${title} 3D model`}
+          >
+            <div
+              className="w-full max-w-5xl rounded-2xl bg-neutral-950 border border-neutral-800 shadow-2xl p-3 sm:p-4 space-y-2 text-xs text-white"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold flex items-center gap-2">
+                  <Box className="w-4 h-4 text-violet-400" />
+                  <span>{title} — 3D Model</span>
+                  <span className="text-[9px] font-semibold px-1.5 rounded-full bg-violet-500/15 text-violet-300">şematik</span>
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Kapat"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg border border-neutral-700 bg-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-500 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <Suspense fallback={<div className="h-[60vh] rounded-xl bg-neutral-900 border border-neutral-800 animate-pulse" />}>
+                <VehicleModel3D spec={spec} heightClass="h-[60vh] sm:h-[68vh]" />
+              </Suspense>
+              <p className="text-[10px] text-neutral-500 leading-snug">{note}</p>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
@@ -228,9 +273,11 @@ const FleetChart: React.FC<{ data: VehiclesData; colors: Record<string, string>;
 export const OperatingLineVehicles: React.FC<{
   data: VehiclesData;
   color: string;
+  /** Modal başlığı için hat adı/kodu. */
+  title?: string;
   /** En üstte gösterilecek içerik ("Depoları Göster"). */
   children?: React.ReactNode;
-}> = ({ data, color, children }) => {
+}> = ({ data, color, title, children }) => {
   // Tüm yıllarda geçen tipler, ilk görünme sırasına göre
   const types = useMemo(() => {
     const seen: string[] = [];
@@ -291,7 +338,7 @@ export const OperatingLineVehicles: React.FC<{
         </div>
       </section>
 
-      {data.model3d && <Model3DSection model={data.model3d} />}
+      {data.model3d && <Model3DSection model={data.model3d} title={title ?? 'Araç'} />}
 
       <FleetChart data={data} colors={colors} types={types} />
 

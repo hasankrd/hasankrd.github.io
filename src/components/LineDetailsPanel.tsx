@@ -442,7 +442,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
           {/* TAB 2: VEHICLES USED (KULLANILAN ARAÇLAR) - EXPLICIT USER REQUIREMENT */}
           {/* Yeni şablon: profilde araç verisi varsa Araçlar sekmesi ondan gelir */}
           {activeTab === 'vehicles' && profile?.vehicles && (
-            <OperatingLineVehicles data={profile.vehicles} color={themeColor}>
+            <OperatingLineVehicles data={profile.vehicles} color={themeColor} title={`${line.code} aracı`}>
               {depotButton}
             </OperatingLineVehicles>
           )}
