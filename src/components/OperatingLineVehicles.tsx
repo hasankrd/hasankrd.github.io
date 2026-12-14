@@ -156,7 +156,7 @@ const FleetChart: React.FC<{ data: VehiclesData; colors: Record<string, string>;
   const plotW = W - PAD.l - PAD.r;
   const plotH = H - PAD.t - PAD.b;
   const slot = plotW / years.length;
-  const barW = slot * 0.62;
+  const barW = Math.min(slot * 0.62, 18);
   const ticks = [0, yMax / 2, yMax];
 
   return (

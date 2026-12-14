@@ -243,6 +243,401 @@ const M1_VEHICLES: OperatingLineVehicles = {
   ],
 };
 
+const M2_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }],
+  unit: 'vagon',
+  summaryNote: "M2 ve M6 ortak filo (2024 raporu).",
+  specs: [
+    { label: "Maksimum hız" },
+    { label: "Güç / besleme", value: "750 V DC, üçüncü ray", source: { label: 'Wikipedia — M2 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M2_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu", value: "8'li dizi (hafta içi), 4'lü dizi (hafta sonu)", source: { label: 'Wikipedia — M2 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M2_(Istanbul_Metro)' }, provisional: true },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M2 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M2_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2012, items: [{ type: "ROTEM", count: 92 }, { type: "ALSTOM", count: 32 }], source: AR(2012, '27', 'İstanbul Ulaşım') },
+    { year: 2013, items: [{ type: "ROTEM", count: 92 }, { type: "ALSTOM", count: 32 }], source: AR(2013, '36', 'İstanbul Ulaşım') },
+    { year: 2014, items: [{ type: "ROTEM", count: 92 }, { type: "ALSTOM", count: 32 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: "ROTEM", count: 92 }, { type: "ALSTOM", count: 32 }], source: AR(2015, '53', 'İstanbul Ulaşım') },
+    { year: 2016, items: [{ type: "ROTEM", count: 92 }, { type: "ALSTOM", count: 32 }], source: AR(2016, '37') },
+    { year: 2017, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "2017'den itibaren raporlar M2 ve M6 için ortak filo veriyor; sayılar iki hattın toplamıdır. Raporlar 2017'den itibaren iki ayrı ROTEM satırı veriyor (92 ve 68); grafikte ayrı gösterildi. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const M6_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }],
+  unit: 'vagon',
+  summaryNote: "M2 ve M6 ortak filo (2024 raporu).",
+  specs: [
+    { label: "Maksimum hız", value: "80 km/sa", source: { label: 'Wikipedia — M6 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M6_(Istanbul_Metro)' }, provisional: true },
+    { label: "Güç / besleme", value: "750 V DC, üçüncü ray", source: { label: 'Wikipedia — M6 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M6_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu", value: "4'lü dizi", note: "Wikipedia: hatta genellikle iki adet 4'lü Alstom treni çalışıyor.", source: { label: 'Wikipedia — M6 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M6_(Istanbul_Metro)' }, provisional: true },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M6 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M6_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2017, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "ROTEM", count: 92 }, { type: "ROTEM (2. satır)", count: 68 }, { type: "ALSTOM", count: 32 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "2017'den itibaren raporlar M2 ve M6 için ortak filo veriyor; sayılar iki hattın toplamıdır. 2015–2016 raporlarında M6 satırı boş. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const M3_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "ALSTOM", count: 80 }],
+  unit: 'vagon',
+  summaryNote: "M3 ve M9 ortak filo (2024 raporu).",
+  specs: [
+    { label: "Maksimum hız", value: "80 km/sa", note: "Wikipedia bunu işletme hızı olarak veriyor.", source: { label: 'Wikipedia — M3 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M3_(Istanbul_Metro)' }, provisional: true },
+    { label: "Güç / besleme", value: "1.500 V DC, katener (havai hat)", source: { label: 'Wikipedia — M3 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M3_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu", value: "4'lü dizi", note: "Pik saatlerde 4'lü dizilerle çift işletme yapılıyor.", source: { label: "Metro İstanbul 2024 Faaliyet Raporu, PDF s.92 — M3 Hattı Sefer Optimizasyonu" } },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M3 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M3_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2013, items: [{ type: "ALSTOM", count: 80 }], source: AR(2013, '36', 'İstanbul Ulaşım') },
+    { year: 2014, items: [{ type: "ALSTOM", count: 80 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: "ALSTOM", count: 80 }], source: AR(2015, '53', 'İstanbul Ulaşım') },
+    { year: 2016, items: [{ type: "ALSTOM", count: 80 }], source: AR(2016, '37') },
+    { year: 2017, items: [{ type: "ALSTOM", count: 80 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "ALSTOM", count: 80 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "ALSTOM", count: 80 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "ALSTOM", count: 80 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "ALSTOM", count: 80 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "ALSTOM", count: 80 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "ALSTOM", count: 80 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "ALSTOM", count: 80 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Hat 2013'te açıldı. 2021'den itibaren raporlar M3 ve M9 için ortak filo veriyor; sayılar iki hattın toplamıdır. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const M9_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "ALSTOM", count: 80 }],
+  unit: 'vagon',
+  summaryNote: "M3 ve M9 ortak filo (2024 raporu).",
+  specs: [
+    { label: "Maksimum hız", value: "80 km/sa", note: "Wikipedia bunu işletme hızı olarak veriyor.", source: { label: 'Wikipedia — M9 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M9_(Istanbul_Metro)' }, provisional: true },
+    { label: "Güç / besleme", value: "1.500 V DC, katener (havai hat)", source: { label: 'Wikipedia — M9 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M9_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu" },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M9 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M9_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2021, items: [{ type: "ALSTOM", count: 80 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "ALSTOM", count: 80 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "ALSTOM", count: 80 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "ALSTOM", count: 80 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "2021'den itibaren raporlar M3 ve M9 için ortak filo veriyor; sayılar iki hattın toplamıdır. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const M4_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "CAF", count: 144 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız", value: "80 km/sa", source: { label: 'Wikipedia — M4 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M4_(Istanbul_Metro)' }, provisional: true },
+    { label: "Güç / besleme", value: "1.500 V DC, katener (havai hat)", source: { label: 'Wikipedia — M4 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M4_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu", value: "4'lü dizi", source: { label: 'Wikipedia — M4 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M4_(Istanbul_Metro)' }, provisional: true },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M4 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M4_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2012, items: [{ type: "CAF", count: 144 }], source: AR(2012, '27', 'İstanbul Ulaşım') },
+    { year: 2013, items: [{ type: "CAF", count: 144 }], source: AR(2013, '36', 'İstanbul Ulaşım'), note: "Raporda araç satırında 36, hat toplamında 144 yazıyor; tablonun genel toplamı 144 ile tuttuğu için 144 alındı." },
+    { year: 2014, items: [{ type: "CAF", count: 144 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: "CAF", count: 144 }], source: AR(2015, '53', 'İstanbul Ulaşım') },
+    { year: 2016, items: [{ type: "CAF", count: 144 }], source: AR(2016, '37') },
+    { year: 2017, items: [{ type: "CAF", count: 144 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "CAF", count: 144 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "CAF", count: 144 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "CAF", count: 144 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "CAF", count: 144 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "CAF", count: 144 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "CAF", count: 144 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "CAF", count: 144 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Faaliyet raporlarındaki \"Hatlarda Kullanılan Araç(lar) Bilgileri\" tablolarından. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const M5_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "MITSUBISHI", count: 150 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız", value: "90 km/sa", note: "Wikipedia bunu işletme hızı olarak veriyor.", source: { label: 'Wikipedia — M5 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M5_(Istanbul_Metro)' }, provisional: true },
+    { label: "Güç / besleme", value: "750 V DC, katener (havai hat)", source: { label: 'Wikipedia — M5 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M5_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu", value: "6'lı dizi", source: { label: 'Wikipedia — M5 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M5_(Istanbul_Metro)' }, provisional: true },
+    { label: "Otomasyon seviyesi", value: "Sürücüsüz", note: "Rapor M5'i Türkiye'nin ilk sürücüsüz metrosu olarak tanıtıyor.", source: { label: "Metro İstanbul 2017 Faaliyet Raporu, PDF s.6" } },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M5 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M5_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2017, items: [{ type: "MITSUBISHI", count: 126 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "MITSUBISHI", count: 126 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "MITSUBISHI", count: 126 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "MITSUBISHI", count: 126 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "MITSUBISHI", count: 126 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "MITSUBISHI", count: 150 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "MITSUBISHI", count: 150 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "MITSUBISHI", count: 150 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Hat 2017 sonunda açıldı. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const M7_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "ROTEM", count: 80 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız", value: "80 km/sa", note: "Wikipedia bunu işletme hızı olarak veriyor.", source: { label: 'Wikipedia — M7 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M7_(Istanbul_Metro)' }, provisional: true },
+    { label: "Güç / besleme", value: "1.500 V DC, katener (havai hat)", source: { label: 'Wikipedia — M7 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M7_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu", value: "4'lü dizi", note: "Rapor Kabataş uzatmasını da kapsayan hat için 4'lü dizili tren setlerinden söz ediyor.", source: { label: "İBB 2025 Faaliyet Raporu, PDF s.136 — Kabataş–Mecidiyeköy–Mahmutbey Metro Hattı" } },
+    { label: "Otomasyon seviyesi", value: "GoA4 (UTO, refakatsiz)", note: "Avrupa Yakası'nın ilk tam otomatik sürücüsüz metro hattı; ilk kez tam boy peron ayırıcı kapı kullanıldı.", source: { label: "İBB 2025 Faaliyet Raporu, PDF s.136 — Kabataş–Mecidiyeköy–Mahmutbey Metro Hattı" } },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M7 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M7_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2020, items: [{ type: "ROTEM", count: 80 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "ROTEM", count: 80 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "ROTEM", count: 80 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "ROTEM", count: 80 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "ROTEM", count: 80 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Hat 2020'de açıldı. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const M8_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "ROTEM", count: 40 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız", value: "80 km/sa", note: "Wikipedia bunu işletme hızı olarak veriyor.", source: { label: 'Wikipedia — M8 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M8_(Istanbul_Metro)' }, provisional: true },
+    { label: "Güç / besleme", value: "1.500 V DC, katener (havai hat)", source: { label: 'Wikipedia — M8 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M8_(Istanbul_Metro)' }, provisional: true },
+    { label: "Dizi formasyonu", value: "4'lü dizi", source: { label: 'Wikipedia — M8 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M8_(Istanbul_Metro)' }, provisional: true },
+    { label: "Otomasyon seviyesi", value: "Sürücüsüz", note: "Rapor M8'i Anadolu Yakası'nın ikinci sürücüsüz metrosu olarak tanıtıyor.", source: { label: "İBB 2025 Faaliyet Raporu, PDF s.143" } },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — M8 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M8_(Istanbul_Metro)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2022, items: [{ type: "ROTEM", count: 40 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "ROTEM", count: 40 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "ROTEM", count: 40 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Raporlarda 2022'den itibaren yer alıyor (hat 6 Ocak 2023'te açıldı). 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const T1_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız", value: "70 km/sa", source: { label: 'Wikipedia — T1 (Istanbul Tram) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/T1_(Istanbul_Tram)' }, provisional: true },
+    { label: "Güç / besleme", value: "750 V DC, havai hat", source: { label: 'Wikipedia — Istanbul Tram [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/Istanbul_Tram' }, provisional: true },
+    { label: "Dizi formasyonu", value: "Genellikle iki araç birleşik", source: { label: 'Wikipedia — T1 (Istanbul Tram) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/T1_(Istanbul_Tram)' }, provisional: true },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — T1 (Istanbul Tram) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/T1_(Istanbul_Tram)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2012, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2012, '27', 'İstanbul Ulaşım') },
+    { year: 2013, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2013, '36', 'İstanbul Ulaşım') },
+    { year: 2014, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2015, '53', 'İstanbul Ulaşım') },
+    { year: 2016, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2016, '37') },
+    { year: 2017, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "BOMBARDIER", count: 55 }, { type: "ALSTOM", count: 37 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Faaliyet raporlarındaki \"Hatlarda Kullanılan Araç(lar) Bilgileri\" tablolarından. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const T3_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "GOTHA", count: 6 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız" },
+    { label: "Güç / besleme" },
+    { label: "Dizi formasyonu" },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.000 mm (metre hat)", source: { label: 'Wikipedia — T3 (Istanbul Tram) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/T3_(Istanbul_Tram)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2012, items: [{ type: "GOTHA", count: 6 }], source: AR(2012, '27', 'İstanbul Ulaşım') },
+    { year: 2013, items: [{ type: "GOTHA", count: 6 }], source: AR(2013, '36', 'İstanbul Ulaşım'), note: "Raporda 37 yazıyor (baskı hatası); diğer yıllar ve tablonun genel toplamı 6 ile tutuyor." },
+    { year: 2014, items: [{ type: "GOTHA", count: 6 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: "GOTHA", count: 6 }], source: AR(2015, '53', 'İstanbul Ulaşım') },
+    { year: 2016, items: [{ type: "GOTHA", count: 6 }], source: AR(2016, '37') },
+    { year: 2017, items: [{ type: "GOTHA", count: 6 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "GOTHA", count: 6 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "GOTHA", count: 6 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "GOTHA", count: 6 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "GOTHA", count: 6 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "GOTHA", count: 6 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "GOTHA", count: 6 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "GOTHA", count: 6 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Faaliyet raporlarındaki \"Hatlarda Kullanılan Araç(lar) Bilgileri\" tablolarından. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const T4_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "ROTEM", count: 34 }, { type: "KTA", count: 30 }, { type: "İSTANBUL", count: 18 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız" },
+    { label: "Güç / besleme", value: "750 V DC, havai hat", source: { label: 'Wikipedia — Istanbul Tram [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/Istanbul_Tram' }, provisional: true },
+    { label: "Dizi formasyonu" },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — Istanbul Tram [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/Istanbul_Tram' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2012, items: [{ type: "KTA", count: 32 }, { type: "ROTEM", count: 34 }, { type: "ABB", count: 13 }, { type: "RTE", count: 3 }], source: AR(2012, '27', 'İstanbul Ulaşım') },
+    { year: 2013, items: [{ type: "KTA", count: 32 }, { type: "ROTEM", count: 34 }, { type: "ABB", count: 7 }, { type: "RTE", count: 3 }], source: AR(2013, '36', 'İstanbul Ulaşım') },
+    { year: 2014, items: [{ type: "KTA", count: 32 }, { type: "ROTEM", count: 34 }, { type: "RTE", count: 3 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: "KTA", count: 32 }, { type: "ROTEM", count: 34 }, { type: "RTE", count: 21 }], source: AR(2015, '53', 'İstanbul Ulaşım'), note: "Raporda RTE (2000-2009-2014) 21 araç; satırlar toplamı 87, hat toplamı 84 yazıyor." },
+    { year: 2016, items: [{ type: "KTA", count: 32 }, { type: "ROTEM", count: 34 }, { type: "İSTANBUL", count: 18 }], source: AR(2016, '37'), note: "Raporda 'ITA' olarak geçiyor (İstanbul Ulaşım'ın yerli tramvay aracı)." },
+    { year: 2017, items: [{ type: "KTA", count: 32 }, { type: "ROTEM", count: 28 }, { type: "İSTANBUL", count: 18 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "KTA", count: 32 }, { type: "ROTEM", count: 28 }, { type: "İSTANBUL", count: 18 }, { type: "RTE", count: 3 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "KTA", count: 31 }, { type: "ROTEM", count: 34 }, { type: "İSTANBUL", count: 18 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "KTA", count: 30 }, { type: "ROTEM", count: 34 }, { type: "İSTANBUL", count: 18 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "KTA", count: 30 }, { type: "ROTEM", count: 34 }, { type: "İSTANBUL", count: 18 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "KTA", count: 30 }, { type: "ROTEM", count: 34 }, { type: "İSTANBUL", count: 18 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "KTA", count: 30 }, { type: "ROTEM", count: 34 }, { type: "İSTANBUL", count: 18 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "KTA", count: 30 }, { type: "ROTEM", count: 34 }, { type: "İSTANBUL", count: 18 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Raporlarda araç tipi adları yıllara göre değişiyor: 2016'da 'ITA', sonraki yıllarda 'İSTANBUL' olarak geçen yerli tramvay aynı satır kabul edildi. RTE, İstanbul Ulaşım'ın yerli tramvay prototipleri. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const T5_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "DURMAZLAR", count: 30 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız", value: "20–45 km/sa (işletme)", source: { label: 'Wikipedia — T5 (Istanbul Tram) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/T5_(Istanbul_Tram)' }, provisional: true },
+    { label: "Güç / besleme", value: "Zeminden besleme (Alstom APS, raylar arasında üçüncü ray)", source: { label: 'Wikipedia — T5 (Istanbul Tram) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/T5_(Istanbul_Tram)' }, provisional: true },
+    { label: "Dizi formasyonu" },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — T5 (Istanbul Tram) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/T5_(Istanbul_Tram)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2021, items: [{ type: "DURMAZLAR", count: 10 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "DURMAZLAR", count: 30 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "DURMAZLAR", count: 30 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "DURMAZLAR", count: 30 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Raporlarda 2021'den itibaren yer alıyor. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const F1_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "GARAVENTA", count: 4 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız" },
+    { label: "Güç / besleme" },
+    { label: "Dizi formasyonu", value: "2 araç (toplam 4 vagon)", source: { label: 'Wikipedia — Kabataş–Taksim funicular [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/Kabataş–Taksim_funicular' }, provisional: true },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — Kabataş–Taksim funicular [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/Kabataş–Taksim_funicular' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2012, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2012, '27', 'İstanbul Ulaşım') },
+    { year: 2013, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2013, '36', 'İstanbul Ulaşım') },
+    { year: 2014, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2014, '45', 'İstanbul Ulaşım') },
+    { year: 2015, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2015, '53', 'İstanbul Ulaşım') },
+    { year: 2016, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2016, '37') },
+    { year: 2017, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2017, '35') },
+    { year: 2018, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2018, '39') },
+    { year: 2019, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2019, '22') },
+    { year: 2020, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2020, '48') },
+    { year: 2021, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2021, '31') },
+    { year: 2022, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "GARAVENTA", count: 4 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Faaliyet raporlarındaki \"Hatlarda Kullanılan Araç(lar) Bilgileri\" tablolarından. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
+const F4_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2024,
+  summary: [{ type: "GARAVENTA", count: 2 }],
+  unit: 'vagon',
+  specs: [
+    { label: "Maksimum hız" },
+    { label: "Güç / besleme" },
+    { label: "Dizi formasyonu" },
+    { label: "Otomasyon seviyesi" },
+    { label: "Ray açıklığı", value: "1.435 mm (normal hat)", source: { label: 'Wikipedia — F4 (Istanbul funicular) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/F4_(Istanbul_funicular)' }, provisional: true },
+  ],
+  fleetByYear: [
+    { year: 2022, items: [{ type: "GARAVENTA", count: 2 }], source: AR(2022, '33') },
+    { year: 2023, items: [{ type: "GARAVENTA", count: 2 }], source: AR(2023, '32') },
+    { year: 2024, items: [{ type: "GARAVENTA", count: 2 }], source: AR(2024, '31') },
+  ],
+  scopeNote: "Raporlarda 2022'den itibaren yer alıyor. 2025 için hat bazlı araç tablosu yok (İBB 2025 Faaliyet Raporu).",
+  sourceLinks: [
+    { label: 'Metro İstanbul — Faaliyet Raporları', url: 'https://www.metro.istanbul/icerik/faaliyet_raporlari' },
+  ],
+};
+
 export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
   M1A: {
     heroImage: {
@@ -289,6 +684,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     ridership: M1_RIDERSHIP,
   },
   M2: {
+    vehicles: M2_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/GoldenHornMetroBridge_02.JPG/1280px-GoldenHornMetroBridge_02.JPG", caption: "Haliç Metro Köprüsü üzerindeki Haliç istasyonu (2014)", credit: "CeeGee · CC BY-SA 3.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:GoldenHornMetroBridge_02.JPG" },
     overview: { serviceStart: "2000-09-16", serviceStartLabel: "16 Eylül 2000 (1. etap Taksim–Levent)", lengthKm: 23.49, stationCount: 16, travelTime: "32 dk", travelTimeNote: "tek yönde", headway: "3 dk 55 sn", headwayNote: "Yenikapı–Hacıosman arası", source: { label: "Metro İstanbul — M2 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M2" } },
     ridership: {
@@ -311,6 +707,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   M3: {
+    vehicles: M3_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/M3-Kayasehir-Peron.jpg/1280px-M3-Kayasehir-Peron.jpg", caption: "Kayaşehir Merkez istasyonunda M3 treni (2023)", credit: "Krnzysf · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:M3-Kayasehir-Peron.jpg" },
     overview: { serviceStart: "2013-06-14", serviceStartLabel: "14 Haziran 2013 (1. etap Kirazlı–Başakşehir Metrokent)", lengthKm: 26.7, stationCount: 20, travelTime: "44 dk", travelTimeNote: "tek yönde", headway: "7 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — M3 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M3" } },
     ridership: {
@@ -332,6 +729,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   M4: {
+    vehicles: M4_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/M4-Pendik.jpg/1280px-M4-Pendik.jpg", caption: "Pendik istasyonunda Kadıköy yönüne giden M4 treni (2021)", credit: "Krnzysf · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:M4-Pendik.jpg" },
     overview: { serviceStart: "2012-08-17", serviceStartLabel: "17 Ağustos 2012 (1. etap Kadıköy–Kartal)", lengthKm: 33.5, stationCount: 23, travelTime: "52 dk", travelTimeNote: "tek yönde", headway: "5 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — M4 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M4" } },
     ridership: {
@@ -354,6 +752,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   M5: {
+    vehicles: M5_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/%C3%9Cmraniye_metro.jpg/1280px-%C3%9Cmraniye_metro.jpg", caption: "Ümraniye metro istasyonu (2019)", credit: "Btian P. Dorsam · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:%C3%9Cmraniye_metro.jpg" },
     overview: { serviceStart: "2017-12-15", serviceStartLabel: "15 Aralık 2017 (1. etap Üsküdar–Yamanevler)", lengthKm: 30.9, stationCount: 24, travelTime: "50 dk", travelTimeNote: "tek yönde", headway: "5 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — M5 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M5" } },
     ridership: {
@@ -371,6 +770,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   M6: {
+    vehicles: M6_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/M6_train_at_Bo%C4%9Fazi%C3%A7i_University.jpg/1280px-M6_train_at_Bo%C4%9Fazi%C3%A7i_University.jpg", caption: "Boğaziçi Ü.–Hisarüstü istasyonunda M6 treni (2022)", credit: "Kurmanbek · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:M6_train_at_Bo%C4%9Fazi%C3%A7i_University.jpg" },
     overview: { serviceStart: "2015-04-19", serviceStartLabel: "19 Nisan 2015", lengthKm: 3.3, stationCount: 4, travelTime: "7 dk", travelTimeNote: "tek yönde", headway: "5 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — M6 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M6" } },
     ridership: {
@@ -390,6 +790,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   M7: {
+    vehicles: M7_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/M7_Ka%C4%9F%C4%B1thane_Station.jpeg/1280px-M7_Ka%C4%9F%C4%B1thane_Station.jpeg", caption: "Kağıthane istasyonuna giren M7 treni", credit: "Krnzysf · CC BY 2.5 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:M7_Ka%C4%9F%C4%B1thane_Station.jpeg" },
     overview: { serviceStart: "2020-10-28", serviceStartLabel: "28 Ekim 2020 (1. etap Mecidiyeköy–Mahmutbey)", lengthKm: 20, stationCount: 17, travelTime: "36 dk", travelTimeNote: "tek yönde", headway: "4 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — M7 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M7" } },
     ridership: {
@@ -404,6 +805,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   M8: {
+    vehicles: M8_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/M8_Metro_Line.jpg/1280px-M8_Metro_Line.jpg", caption: "M8 metro hattı (2023)", credit: "Alikam1896 · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:M8_Metro_Line.jpg" },
     overview: { serviceStart: "2023-01-06", serviceStartLabel: "6 Ocak 2023", lengthKm: 14.27, stationCount: 13, travelTime: "26 dk", travelTimeNote: "tek yönde", headway: "7 dk", source: { label: "Metro İstanbul — M8 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M8" } },
     ridership: {
@@ -415,6 +817,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   M9: {
+    vehicles: M9_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/M9-Olimpiyat.jpg/1280px-M9-Olimpiyat.jpg", caption: "Olimpiyat istasyonunda Bahariye yönüne giden M9 treni", credit: "Krnzysf · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:M9-Olimpiyat.jpg" },
     overview: { serviceStart: "2021-05-29", serviceStartLabel: "29 Mayıs 2021 (1. etap Bahariye–Olimpiyat)", lengthKm: 17.2, stationCount: 14, travelTime: "26 dk", travelTimeNote: "tek yönde", headway: "9 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — M9 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M9" } },
     ridership: {
@@ -428,6 +831,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   T1: {
+    vehicles: T1_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Istanbul_T1_line_Alstom_Citadis_tram.jpg/1280px-Istanbul_T1_line_Alstom_Citadis_tram.jpg", caption: "T1 hattında Alstom Citadis tramvayı (2012)", credit: "Sefjo · CC BY-SA 3.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Istanbul_T1_line_Alstom_Citadis_tram.jpg" },
     overview: { serviceStart: "1992-06-13", serviceStartLabel: "13 Haziran 1992 (Aksaray–Beyazıt)", lengthKm: 19.3, stationCount: 31, travelTime: "65 dk", travelTimeNote: "tek yönde", headway: "2 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — T1 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T1" } },
     ridership: {
@@ -450,6 +854,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   T3: {
+    vehicles: T3_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/8/86/Kadik%C3%B6ymodadtrassenbahn.jpg", caption: "T3 Kadıköy–Moda hattında 202 numaralı tramvay (2005)", credit: "Acp · CC BY-SA 3.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Kadik%C3%B6ymodadtrassenbahn.jpg" },
     overview: { serviceStart: "2003-11-01", serviceStartLabel: "1 Kasım 2003", lengthKm: 2.6, stationCount: 11, travelTime: "20 dk", travelTimeNote: "ring hattı", headway: "10 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — T3 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T3" } },
     ridership: {
@@ -472,6 +877,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   T4: {
+    vehicles: T4_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/T4_%C4%B0stanbul_Tram.jpg/1280px-T4_%C4%B0stanbul_Tram.jpg", caption: "Kiptaş-Venezia'dan Topkapı yönüne giden T4 tramvayı (2021)", credit: "Krnzysf · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:T4_%C4%B0stanbul_Tram.jpg" },
     overview: { serviceStart: "2007-09-17", serviceStartLabel: "17 Eylül 2007 (1. etap Şehitlik–Mescid-i Selam)", lengthKm: 15.3, stationCount: 22, travelTime: "45 dk", travelTimeNote: "tek yönde", headway: "3 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — T4 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T4" } },
     ridership: {
@@ -494,6 +900,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   T5: {
+    vehicles: T5_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Hali%C3%A7_tram.jpg/1280px-Hali%C3%A7_tram.jpg", caption: "Haliç kıyısında T5 tramvayı (2024)", credit: "Ail Subway · CC BY-SA 4.0 · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Hali%C3%A7_tram.jpg" },
     overview: { serviceStart: "2021-01-01", serviceStartLabel: "1 Ocak 2021 (1. etap Cibali–Alibeyköy)", lengthKm: 10.1, stationCount: 14, travelTime: "32 dk", headway: "5 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — T5 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=T5" } },
     ridership: {
@@ -507,6 +914,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   F1: {
+    vehicles: F1_VEHICLES,
     heroImage: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Istanbul_asv2020-02_img73_Taksim_F1_station.jpg/1280px-Istanbul_asv2020-02_img73_Taksim_F1_station.jpg", caption: "F1 füniküler hattının Taksim istasyonu (2020)", credit: "A.Savin · FAL · Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Istanbul_asv2020-02_img73_Taksim_F1_station.jpg" },
     overview: { serviceStart: "2006-06-29", serviceStartLabel: "29 Haziran 2006", lengthKm: 0.64, stationCount: 2, travelTime: "2,5 dk", travelTimeNote: "tek yönde", headway: "5 dk", headwayNote: "pik saatte", source: { label: "Metro İstanbul — F1 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=F1" } },
     ridership: {
@@ -529,6 +937,7 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
     },
   },
   F4: {
+    vehicles: F4_VEHICLES,
     overview: { serviceStart: "2022-10-28", serviceStartLabel: "28 Ekim 2022", lengthKm: 0.8, stationCount: 2, travelTime: "2,5 dk", source: { label: "Metro İstanbul — F4 hat sayfası", url: "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=F4" } },
     ridership: {
       scopeNote: "Rakamlar Metro İstanbul (2012–2014: İstanbul Ulaşım A.Ş.) yıllık faaliyet raporlarındaki hat bazlı yolcu tablolarından alınmıştır; her yılın rapor ve sayfası grafiğin altında yazar.",
