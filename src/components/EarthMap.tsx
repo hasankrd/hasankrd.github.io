@@ -7,7 +7,14 @@ import { getOfficialMetroColor } from '../data/metroColors';
 import { FutureProjectLine } from '../data/futureProjectsData';
 import { LineDetail, getLineDetail } from '../data/linesData';
 import { getDepotsForLine } from '../data/depotsData';
-import { DISTRICT_CLASSES, DISTRICT_POPULATION_SOURCE, getDistrictColor } from '../data/districtClasses';
+import {
+  DISTRICT_CLASSES,
+  DISTRICT_POPULATION_SOURCE,
+  NEIGHBORHOOD_CLASSES,
+  NO_POPULATION_COLOR,
+  getDistrictColor,
+  getNeighborhoodColor,
+} from '../data/districtClasses';
 
 interface EarthMapProps {
   layers: KmlLayerItem[];
@@ -142,6 +149,10 @@ const TURKEY_BOUNDS: L.LatLngBoundsExpression = [
 // Istanbul Coordinates (centered on M1 Emniyet - Kocatepe corridor)
 const ISTANBUL_CENTER: L.LatLngExpression = [41.033, 28.918];
 const ISTANBUL_DEFAULT_ZOOM = 13;
+/** Mahalle adları bu yakınlaştırmadan itibaren yazılır. */
+const NEIGHBORHOOD_LABEL_ZOOM = 13;
+/** Bu yakınlaştırmadan itibaren mahalle nüfusları da yazılır; ilçe adları gizlenir. */
+const NEIGHBORHOOD_POPULATION_ZOOM = 14;
 const TURKEY_MIN_ZOOM = 6; // Strict min zoom to never allow zooming out of Türkiye
 
 export const EarthMap: React.FC<EarthMapProps> = ({
@@ -987,6 +998,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   }, [depotLineCode]);
 
   // İlçeler: hatların altında, nüfusa göre renkli. Sınır verisi ilk açılışta yüklenir.
+  const districtPolygonsRef = useRef<L.Polygon[]>([]);
   const [districtsFailed, setDistrictsFailed] = useState<boolean>(false);
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -1008,7 +1020,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
         }
         const renderer = L.svg({ pane: 'districtPane', padding: 0.5 });
         ISTANBUL_DISTRICTS.forEach((d) => {
-          L.polygon(d.rings, {
+          const polygon = L.polygon(d.rings, {
             pane: 'districtPane',
             renderer,
             interactive: false,
@@ -1018,6 +1030,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
             fillColor: getDistrictColor(d.population),
             fillOpacity: 0.8,
           }).addTo(group);
+          districtPolygonsRef.current.push(polygon);
           L.marker([d.label[1], d.label[0]], {
             pane: 'districtLabelPane',
             interactive: false,
@@ -1037,9 +1050,134 @@ export const EarthMap: React.FC<EarthMapProps> = ({
 
     return () => {
       cancelled = true;
+      districtPolygonsRef.current = [];
       group.remove();
     };
   }, [showDistricts]);
+
+  // Mahalleler: ilçe katmanı açıkken lejanttaki düğmeyle, ilçe dolgusunun yerine çizilir (ilçe sınırları kalır).
+  const [showNeighborhoods, setShowNeighborhoods] = useState<boolean>(false);
+  const [neighborhoodStatus, setNeighborhoodStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
+  useEffect(() => {
+    if (!showDistricts) setShowNeighborhoods(false);
+  }, [showDistricts]);
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !showDistricts || !showNeighborhoods) return;
+    let cancelled = false;
+    let updateLabels: (() => void) | null = null;
+    const group = L.layerGroup();
+    const labels = L.layerGroup();
+    setNeighborhoodStatus('loading');
+
+    import('../data/neighborhoodsData')
+      .then(({ ISTANBUL_NEIGHBORHOODS }) => {
+        if (cancelled) return;
+        setNeighborhoodStatus('idle');
+        if (!map.getPane('neighborhoodPane')) {
+          const pane = map.createPane('neighborhoodPane');
+          pane.style.zIndex = '345'; // ilçe sınırlarının hemen altında
+          pane.style.pointerEvents = 'none';
+        }
+        const renderer = L.canvas({ pane: 'neighborhoodPane', padding: 0.3 });
+        ISTANBUL_NEIGHBORHOODS.forEach((n) => {
+          L.polygon(n.rings, {
+            pane: 'neighborhoodPane',
+            renderer,
+            interactive: false,
+            color: '#475569',
+            weight: 0.8,
+            opacity: 0.9,
+            fillColor: getNeighborhoodColor(n.population),
+            fillOpacity: 0.8,
+          }).addTo(group);
+        });
+        group.addTo(map);
+        labels.addTo(map);
+
+        if (!map.getPane('neighborhoodLabelPane')) {
+          const pane = map.createPane('neighborhoodLabelPane');
+          pane.style.zIndex = '590'; // istasyonların hemen altında
+          pane.style.pointerEvents = 'none';
+        }
+
+        // Yalnızca ekrandaki mahallelerin adı yazılır; istasyon adlarına, ilçe adlarına veya birbirine
+        // binen adlar biraz kaydırılır, yine sığmıyorsa yakınlaştırılana kadar atlanır.
+        const drawLabels = () => {
+          labels.clearLayers();
+          if (cancelled || map.getZoom() < NEIGHBORHOOD_LABEL_ZOOM) return;
+          const withPopulation = map.getZoom() >= NEIGHBORHOOD_POPULATION_ZOOM;
+          const origin = map.getContainer().getBoundingClientRect();
+          const taken: [number, number, number, number][] = [];
+          // İstasyon adları %120 ölçekten (13,2) itibaren, öncesinde yalnızca seçili istasyonda görünür
+          const pills =
+            map.getZoom() >= 13.2 ? '.station-label-pill' : '.station-marker-container.is-active .station-label-pill';
+          map
+            .getContainer()
+            .querySelectorAll(`${pills}, .district-label:not(.neighborhood-label) > div`)
+            .forEach((el) => {
+              const b = el.getBoundingClientRect();
+              if (b.width > 0) {
+                taken.push([b.left - origin.left, b.top - origin.top, b.right - origin.left, b.bottom - origin.top]);
+              }
+            });
+          const view = map.getBounds().pad(0.05);
+          ISTANBUL_NEIGHBORHOODS.forEach((n) => {
+            const at: L.LatLngTuple = [n.label[1], n.label[0]];
+            if (!view.contains(at)) return;
+            const showCount = withPopulation && n.population !== null;
+            const p = map.latLngToContainerPoint(at);
+            const halfW = n.name.length * (withPopulation ? 3.3 : 2.9) + 3;
+            const halfH = showCount ? 14 : 8;
+            const shift = [0, -20, 20].find((dy) => {
+              const box = [p.x - halfW, p.y + dy - halfH, p.x + halfW, p.y + dy + halfH];
+              return !taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]);
+            });
+            if (shift === undefined) return;
+            taken.push([p.x - halfW, p.y + shift - halfH, p.x + halfW, p.y + shift + halfH]);
+            L.marker(at, {
+              pane: 'neighborhoodLabelPane',
+              interactive: false,
+              keyboard: false,
+              icon: L.divIcon({
+                className: `district-label neighborhood-label${withPopulation ? '' : ' neighborhood-label-small'}`,
+                html: `<div style="margin-top:${shift}px"><b>${n.name}</b>${
+                  showCount ? `<span>${n.population!.toLocaleString('tr-TR')}</span>` : ''
+                }</div>`,
+                iconSize: [0, 0],
+              }),
+            }).addTo(labels);
+          });
+        };
+        // İstasyon adlarının görünürlüğü yakınlaştırmadan hemen sonra değiştiği için kısa bir gecikmeyle çizilir
+        let timer = 0;
+        updateLabels = () => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(drawLabels, 120);
+        };
+        updateLabels();
+        map.on('moveend', updateLabels);
+      })
+      .catch(() => {
+        if (!cancelled) setNeighborhoodStatus('failed');
+      });
+
+    return () => {
+      cancelled = true;
+      setNeighborhoodStatus('idle');
+      if (updateLabels) map.off('moveend', updateLabels);
+      group.remove();
+      labels.remove();
+    };
+  }, [showDistricts, showNeighborhoods]);
+
+  // Mahalleler açıkken ilçelerin dolgusu kaldırılır, yalnızca kalın sınırı kalır
+  useEffect(() => {
+    const on = showNeighborhoods && neighborhoodStatus === 'idle';
+    districtPolygonsRef.current.forEach((p) =>
+      p.setStyle(on ? { fillOpacity: 0, weight: 2.4, color: '#0f172a' } : { fillOpacity: 0.8, weight: 1.2, color: '#1e293b' })
+    );
+  }, [showNeighborhoods, neighborhoodStatus]);
 
   // İlçe adları açıkken uydu haritasının kendi yer adları gizlenir (çift yazı olmasın)
   useEffect(() => {
@@ -1063,7 +1201,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           is3DView ? 'scale-105 [transform:perspective(1200px)_rotateX(25deg)] origin-bottom' : ''
         } ${isZoomVeryFar ? 'zoom-very-far' : ''} ${isZoomGte120 ? 'zoom-gte-120' : 'zoom-lt-120'} ${
           currentZoom < 10 ? 'district-labels-hidden' : currentZoom < 12 ? 'district-labels-small' : ''
-        }`}
+        } ${showNeighborhoods ? (currentZoom >= NEIGHBORHOOD_POPULATION_ZOOM ? 'neighborhoods-near' : 'neighborhoods-far') : ''}`}
       >
         <div ref={mapContainerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
       </div>
@@ -1196,10 +1334,11 @@ export const EarthMap: React.FC<EarthMapProps> = ({
         <div
           className={`absolute ${
             selectedConstructionLine ? 'top-[7.75rem] sm:top-28' : 'top-[5.5rem] sm:top-16'
-          } left-2.5 sm:left-4 z-[400] w-[148px] sm:w-[176px] bg-neutral-950/90 backdrop-blur-md rounded-xl p-2 sm:p-2.5 border border-neutral-800 shadow-xl pointer-events-auto`}
+          } left-2.5 sm:left-4 z-[400] ${showNeighborhoods ? 'w-[204px]' : 'w-[148px]'} sm:w-[176px] pointer-events-auto`}
         >
+        <div className="bg-neutral-950/90 backdrop-blur-md rounded-xl p-2 sm:p-2.5 border border-neutral-800 shadow-xl">
           <div className="flex items-center justify-between gap-1">
-            <span className="text-[11px] sm:text-xs font-bold text-white">İlçe nüfusu</span>
+            <span className="text-[11px] sm:text-xs font-bold text-white">{showNeighborhoods ? 'Mahalle nüfusu' : 'İlçe nüfusu'}</span>
             <button
               type="button"
               onClick={onHideDistricts}
@@ -1213,13 +1352,21 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           {districtsFailed ? (
             <p className="mt-1 text-[10.5px] text-amber-300">İlçe verisi yüklenemedi. Kapatıp yeniden açmayı deneyin.</p>
           ) : (
-            <ul className="mt-1 space-y-0.5">
-              {DISTRICT_CLASSES.map((c) => (
+            <ul
+              className={`mt-1 ${showNeighborhoods ? 'grid grid-cols-2 gap-x-2 gap-y-0.5 sm:block sm:space-y-0.5' : 'space-y-0.5'}`}
+            >
+              {(showNeighborhoods ? NEIGHBORHOOD_CLASSES : DISTRICT_CLASSES).map((c) => (
                 <li key={c.color} className="flex items-center gap-2 text-[10.5px] sm:text-[11px] text-neutral-300">
                   <span className="w-4 h-3 rounded-sm border border-neutral-600 shrink-0" style={{ backgroundColor: c.color }} />
                   <span>{c.label}</span>
                 </li>
               ))}
+              {showNeighborhoods && (
+                <li className="col-span-2 flex items-center gap-2 text-[10.5px] sm:text-[11px] text-neutral-300">
+                  <span className="w-4 h-3 rounded-sm border border-neutral-600 shrink-0" style={{ backgroundColor: NO_POPULATION_COLOR }} />
+                  <span>Sanayi / serbest bölge</span>
+                </li>
+              )}
             </ul>
           )}
           <a
@@ -1230,6 +1377,37 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           >
             Kaynak: {DISTRICT_POPULATION_SOURCE.label}
           </a>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowNeighborhoods((v) => !v)}
+          aria-pressed={showNeighborhoods}
+          title="İstanbul'un mahallelerini nüfusa göre renklendirilmiş olarak haritada göster / gizle"
+          className={`mt-1.5 w-full flex items-center justify-center gap-1.5 px-2 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold border shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer ${
+            showNeighborhoods
+              ? 'bg-sky-600 text-white border-sky-400'
+              : 'bg-neutral-950/90 hover:bg-neutral-800 text-sky-300 hover:text-sky-200 border-sky-500/40'
+          }`}
+        >
+          <MapIcon className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            {showNeighborhoods && neighborhoodStatus === 'loading'
+              ? 'Yükleniyor…'
+              : showNeighborhoods
+              ? 'Mahalleleri Gizle'
+              : 'Mahalleleri Göster'}
+          </span>
+        </button>
+        {neighborhoodStatus === 'failed' && (
+          <p className="mt-1 px-2 py-1 rounded-lg bg-neutral-950/90 text-[10.5px] text-amber-300">
+            Mahalle verisi yüklenemedi. Kapatıp yeniden açmayı deneyin.
+          </p>
+        )}
+        {showNeighborhoods && neighborhoodStatus === 'idle' && currentZoom < NEIGHBORHOOD_LABEL_ZOOM && (
+          <p className="mt-1 px-2 py-1 rounded-lg bg-neutral-950/90 text-[10px] text-neutral-300">
+            Mahalle adları için yakınlaştırın
+          </p>
+        )}
         </div>
       )}
 

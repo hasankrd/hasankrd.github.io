@@ -274,3 +274,22 @@ input[type="range"]::-moz-range-thumb {
 .district-labels-hidden .district-label {
   display: none;
 }
+
+/* Mahalle katmanı: uzakta yalnızca ilçe adı, yakında yalnızca mahalle adı ve nüfusu */
+.neighborhood-label > div {
+  font-size: 11px;
+}
+.neighborhood-label-small > div {
+  font-size: 9.5px;
+}
+.neighborhood-label b {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.neighborhood-label span {
+  font-size: 10px;
+}
+.neighborhoods-far .district-label span,
+.neighborhoods-near .district-label:not(.neighborhood-label) {
+  display: none;
+}
