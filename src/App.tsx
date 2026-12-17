@@ -11,6 +11,9 @@ import { ConstructionLineDetailsPanel } from './components/ConstructionLineDetai
 import { UNDER_CONSTRUCTION_LINES, PLANNED_PROJECT_LINES, FutureProjectLine } from './data/futureProjectsData';
 import { LineDetail, getLineDetail } from './data/linesData';
 import { getLayerOperator } from './utils/lineStats';
+import { AddressFinder } from './components/AddressFinder';
+import { AddressResult } from './utils/geocode';
+import { NearbyLine, findNearbyLines } from './utils/nearbyLines';
 import { ChevronUp } from 'lucide-react';
 
 export type OperatorFilter = 'all' | 'İBB' | 'UAB';
@@ -71,6 +74,26 @@ export default function App() {
   // Zaman çizelgesindeki "İlçeler" düğmesi: ilçeleri nüfusa göre renklendirilmiş olarak haritada gösterir
   const [showDistricts, setShowDistricts] = useState<boolean>(false);
 
+  // "Adres Ara": girilen adrese odaklanır ve yakındaki işletmedeki / inşa halindeki / proje hatlarını listeler
+  const [isAddressOpen, setIsAddressOpen] = useState<boolean>(false);
+  const [address, setAddress] = useState<AddressResult | null>(null);
+  const [addressRadiusKm, setAddressRadiusKm] = useState<number>(2);
+  const [addressFocusKey, setAddressFocusKey] = useState<number>(0);
+  const nearbyLines = useMemo(() => (address ? findNearbyLines(address.position, layers) : null), [address, layers]);
+  const nearbyFutureLines = useMemo(
+    () =>
+      nearbyLines
+        ? [...nearbyLines.construction, ...nearbyLines.project].flatMap((l) =>
+            l.futureLine && l.distanceKm <= addressRadiusKm ? [l.futureLine] : []
+          )
+        : [],
+    [nearbyLines, addressRadiusKm]
+  );
+  const closeAddress = () => {
+    setIsAddressOpen(false);
+    setAddress(null);
+  };
+
   // Yearly statistics popup modal state (displayed directly on map)
   const [isYearlyStatsOpen, setIsYearlyStatsOpen] = useState<boolean>(false);
 
@@ -122,6 +145,37 @@ export default function App() {
     if (line) {
       setSelectedFeature(null);
       setSelectedLayer(null);
+    }
+  };
+
+  const handleSelectAddress = (result: AddressResult) => {
+    setAddress(result);
+    setAddressFocusKey((k) => k + 1);
+    // Listelenen işletmedeki hatların hepsi haritada görünsün: bugünün tarihi ve tüm işletmeciler
+    const now = new Date();
+    setCurrentDate({ year: now.getFullYear(), month: now.getMonth() + 1 });
+    setFilterMode('cumulative');
+    setOperatorFilter('all');
+    setSelectedConstructionLine(null);
+    setIsConstructionDetailsOpen(false);
+    handleSelectLine(null);
+    setSelectedFeature(null);
+    setSelectedLayer(null);
+  };
+
+  const handleSelectFutureLine = (line: FutureProjectLine) => {
+    setListMode(line.category);
+    setSelectedConstructionLine(line);
+    openConstructionDetails();
+  };
+
+  const handleSelectNearbyLine = (line: NearbyLine) => {
+    if (line.futureLine) {
+      handleSelectFutureLine(line.futureLine);
+    } else if (line.operatingLine) {
+      setSelectedConstructionLine(null);
+      setIsConstructionDetailsOpen(false);
+      handleSelectLine(line.operatingLine);
     }
   };
 
@@ -221,7 +275,29 @@ export default function App() {
             depotLineCode={showDepots && selectedLine ? selectedLine.code : null}
             showDistricts={showDistricts}
             onHideDistricts={() => setShowDistricts(false)}
+            address={address}
+            addressRadiusKm={addressRadiusKm}
+            addressFocusKey={addressFocusKey}
+            nearbyFutureLines={nearbyFutureLines}
+            onSelectFutureLine={handleSelectFutureLine}
+            isAddressPanelOpen={isAddressOpen}
           />
+
+          {isAddressOpen && (
+            <AddressFinder
+              address={address}
+              nearby={nearbyLines}
+              radiusKm={addressRadiusKm}
+              onChangeRadius={(km) => {
+                setAddressRadiusKm(km);
+                setAddressFocusKey((k) => k + 1);
+              }}
+              onSelectAddress={handleSelectAddress}
+              onRefocus={() => setAddressFocusKey((k) => k + 1)}
+              onSelectLine={handleSelectNearbyLine}
+              onClose={closeAddress}
+            />
+          )}
 
           {/* Right-Side Station Details Pop-up / Drawer */}
           <StationDetailsPanel
@@ -322,6 +398,8 @@ export default function App() {
         onHide={() => setTimelineHidden(true)}
         showDistricts={showDistricts}
         onToggleDistricts={() => setShowDistricts((v) => !v)}
+        isAddressOpen={isAddressOpen}
+        onToggleAddress={() => (isAddressOpen ? closeAddress() : setIsAddressOpen(true))}
       />
       )}
     </div>

@@ -7,6 +7,7 @@ import { getOfficialMetroColor } from '../data/metroColors';
 import { FutureProjectLine } from '../data/futureProjectsData';
 import { LineDetail, getLineDetail } from '../data/linesData';
 import { getDepotsForLine } from '../data/depotsData';
+import { AddressResult } from '../utils/geocode';
 import {
   DISTRICT_CLASSES,
   DISTRICT_POPULATION_SOURCE,
@@ -39,6 +40,14 @@ interface EarthMapProps {
   /** İlçeleri nüfusa göre renklendirilmiş olarak göster */
   showDistricts?: boolean;
   onHideDistricts?: () => void;
+  /** Aranan adres: işaret, yakınlık çemberi ve çevredeki inşaat/proje hatları çizilir */
+  address?: AddressResult | null;
+  addressRadiusKm?: number;
+  /** Arttıkça harita yeniden adrese odaklanır */
+  addressFocusKey?: number;
+  nearbyFutureLines?: FutureProjectLine[];
+  onSelectFutureLine?: (line: FutureProjectLine) => void;
+  isAddressPanelOpen?: boolean;
 }
 
 // Wayback releases per year from official Esri Wayback archive
@@ -149,6 +158,7 @@ const TURKEY_BOUNDS: L.LatLngBoundsExpression = [
 // Istanbul Coordinates (centered on M1 Emniyet - Kocatepe corridor)
 const ISTANBUL_CENTER: L.LatLngExpression = [41.033, 28.918];
 const ISTANBUL_DEFAULT_ZOOM = 13;
+const NO_LINES: FutureProjectLine[] = [];
 /** Mahalle adları bu yakınlaştırmadan itibaren yazılır. */
 const NEIGHBORHOOD_LABEL_ZOOM = 13;
 /** Bu yakınlaştırmadan itibaren mahalle nüfusları da yazılır; ilçe adları gizlenir. */
@@ -176,6 +186,12 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   depotLineCode,
   showDistricts = false,
   onHideDistricts,
+  address = null,
+  addressRadiusKm = 2,
+  addressFocusKey = 0,
+  nearbyFutureLines = NO_LINES,
+  onSelectFutureLine,
+  isAddressPanelOpen = false,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -191,6 +207,11 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   useEffect(() => {
     onUnselectRef.current = onUnselect;
   }, [onUnselect]);
+
+  const onSelectFutureLineRef = useRef(onSelectFutureLine);
+  useEffect(() => {
+    onSelectFutureLineRef.current = onSelectFutureLine;
+  }, [onSelectFutureLine]);
 
   const [is3DView, setIs3DView] = useState<boolean>(false);
   const [currentZoom, setCurrentZoom] = useState<number>(ISTANBUL_DEFAULT_ZOOM);
@@ -1184,6 +1205,113 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     overlayLabelsLayerRef.current?.setOpacity(showDistricts ? 0 : 0.85);
   }, [showDistricts, baseMapStyle, satelliteEra]);
 
+  // Aranan adres: işaret + yakınlık çemberi
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !address) return;
+    const [lng, lat] = address.position;
+    const circle = L.circle([lat, lng], {
+      pane: 'depotPane',
+      radius: addressRadiusKm * 1000,
+      interactive: false,
+      color: '#a78bfa',
+      weight: 2,
+      dashArray: '4 6',
+      fillColor: '#8b5cf6',
+      fillOpacity: 0.07,
+    }).addTo(map);
+    const marker = L.marker([lat, lng], {
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: 2000,
+      icon: L.divIcon({
+        className: 'address-divicon',
+        html: `<svg width="34" height="42" viewBox="0 0 34 42" xmlns="http://www.w3.org/2000/svg"><path d="M17 1C8.2 1 1 8.1 1 16.9 1 28.6 17 41 17 41s16-12.4 16-24.1C33 8.1 25.8 1 17 1z" fill="#7c3aed" stroke="#fff" stroke-width="2"/><circle cx="17" cy="17" r="6" fill="#fff"/></svg>`,
+        iconSize: [34, 42],
+        iconAnchor: [17, 41],
+      }),
+    }).addTo(map);
+    return () => {
+      circle.remove();
+      marker.remove();
+    };
+  }, [address, addressRadiusKm]);
+
+  // Adrese odaklan: çember, adres panelinin örtmediği alana sığdırılır
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !address || !addressFocusKey) return;
+    const timer = window.setTimeout(() => {
+      map.invalidateSize();
+      const [lng, lat] = address.position;
+      const size = map.getSize();
+      const isMobile = window.innerWidth < 640;
+      map.fitBounds(L.latLng(lat, lng).toBounds(addressRadiusKm * 2000), {
+        paddingTopLeft: isMobile ? [12, 48 + Math.min(size.y * 0.58, 340)] : [Math.min(352, size.x * 0.45), 72],
+        paddingBottomRight: isMobile ? [12, 8] : [72, 16],
+        maxZoom: 16,
+        animate: true,
+        duration: 1.0,
+      });
+    }, 60);
+    return () => window.clearTimeout(timer);
+    // Yalnızca istek üzerine (addressFocusKey) odaklanır
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addressFocusKey]);
+
+  // Adresin çevresindeki inşaat (uzun kesik) ve proje (noktalı) hatları
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || nearbyFutureLines.length === 0) return;
+    const group = L.layerGroup();
+    nearbyFutureLines.forEach((line) => {
+      if (line.id === selectedConstructionLine?.id || line.coordinates.length === 0) return;
+      const path = line.coordinates.map(([x, y]) => [y, x] as L.LatLngTuple);
+      const open = (e: L.LeafletMouseEvent) => {
+        lastFeatureClickTimeRef.current = Date.now();
+        L.DomEvent.stopPropagation(e);
+        onSelectFutureLineRef.current?.(line);
+      };
+      const isProject = line.category === 'project';
+      L.polyline(path, { pane: 'constructionPane', color: '#0a0a0a', weight: 9, opacity: 0.7, interactive: false }).addTo(group);
+      L.polyline(path, {
+        pane: 'constructionPane',
+        color: line.color,
+        weight: 5,
+        dashArray: isProject ? '1 9' : '12 7',
+        lineCap: isProject ? 'round' : 'butt',
+        className: 'nearby-future-line',
+      })
+        .on('click', open)
+        .addTo(group);
+      L.polyline(path, { pane: 'constructionPane', color: 'transparent', weight: 22, opacity: 0.001 })
+        .bindTooltip(
+          `${line.code} ${line.shortName} · ${isProject ? 'Proje aşamasında' : 'İnşa halinde'}`,
+          { sticky: true }
+        )
+        .on('click', open)
+        .addTo(group);
+      line.stations.forEach((s) => {
+        if (!s.coordinates) return;
+        L.circleMarker([s.coordinates[1], s.coordinates[0]], {
+          pane: 'constructionPane',
+          radius: 5,
+          color: line.color,
+          weight: 2.5,
+          fillColor: '#0a0a0a',
+          fillOpacity: 1,
+        })
+          .bindTooltip(`${s.name} (${line.code})`)
+          .on('click', open)
+          .addTo(group);
+      });
+    });
+    group.addTo(map);
+    return () => {
+      group.remove();
+    };
+  }, [nearbyFutureLines, selectedConstructionLine]);
+
   // Zoom controls
   const handleZoomIn = () => mapInstanceRef.current?.zoomIn();
   const handleZoomOut = () => mapInstanceRef.current?.zoomOut();
@@ -1334,7 +1462,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
         <div
           className={`absolute ${
             selectedConstructionLine ? 'top-[7.75rem] sm:top-28' : 'top-[5.5rem] sm:top-16'
-          } left-2.5 sm:left-4 z-[400] ${showNeighborhoods ? 'w-[204px]' : 'w-[148px]'} sm:w-[176px] pointer-events-auto`}
+          } left-2.5 ${isAddressPanelOpen ? 'max-sm:hidden sm:left-[352px]' : 'sm:left-4'} z-[400] ${showNeighborhoods ? 'w-[204px]' : 'w-[148px]'} sm:w-[176px] pointer-events-auto`}
         >
         <div className="bg-neutral-950/90 backdrop-blur-md rounded-xl p-2 sm:p-2.5 border border-neutral-800 shadow-xl">
           <div className="flex items-center justify-between gap-1">

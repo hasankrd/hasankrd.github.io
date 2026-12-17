@@ -21,6 +21,7 @@ import {
   HardHat,
   Landmark,
   Map as MapIcon,
+  MapPin,
   Route,
   Pause,
   Play,
@@ -48,6 +49,8 @@ interface TimelineSliderProps {
   onHide?: () => void; // Zaman çizelgesi panelini tamamen gizler
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
   onToggleDistricts?: () => void;
+  isAddressOpen?: boolean; // Adres arama paneli açık mı
+  onToggleAddress?: () => void;
 }
 
 export const TimelineSlider: React.FC<TimelineSliderProps> = ({
@@ -66,6 +69,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onHide,
   showDistricts = false,
   onToggleDistricts,
+  isAddressOpen = false,
+  onToggleAddress,
 }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playSpeed, setPlaySpeed] = useState<number>(1000); // ms per month
@@ -346,16 +351,35 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           onClick={onToggleDistricts}
           title="İstanbul'un ilçelerini nüfusa göre renklendirilmiş olarak haritada göster / gizle"
           aria-pressed={showDistricts}
-          className={`hidden sm:flex absolute left-[86px] top-0 bottom-0 w-[68px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-[86px] top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             showDistricts
               ? 'bg-sky-600 text-white font-bold border-sky-400 shadow-sky-500/25 ring-2 ring-sky-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-sky-300 hover:text-sky-200 border-sky-500/30 hover:border-sky-500/60'
           }`}
         >
-          <MapIcon className="w-5 h-5 shrink-0" />
+          <MapIcon className="w-4 h-4 shrink-0" />
           <span>İlçeleri</span>
           <span className={`text-[9px] font-bold uppercase tracking-wider ${showDistricts ? 'text-white/90' : 'text-sky-400/80'}`}>
             {showDistricts ? 'Gizle' : 'Göster'}
+          </span>
+        </button>
+
+        {/* Adres Ara (desktop): İlçeler düğmesinin altında */}
+        <button
+          type="button"
+          onClick={onToggleAddress}
+          title="Adresinizi girin; yakınındaki işletmedeki, inşa halindeki ve proje aşamasındaki hatları görün"
+          aria-pressed={isAddressOpen}
+          className={`hidden sm:flex absolute left-[86px] bottom-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+            isAddressOpen
+              ? 'bg-violet-600 text-white font-bold border-violet-400 shadow-violet-500/25 ring-2 ring-violet-400/40'
+              : 'bg-neutral-800/90 hover:bg-neutral-700 text-violet-300 hover:text-violet-200 border-violet-500/30 hover:border-violet-500/60'
+          }`}
+        >
+          <MapPin className="w-4 h-4 shrink-0" />
+          <span>Adrese Yakın</span>
+          <span className={`text-[9px] font-bold uppercase tracking-wider ${isAddressOpen ? 'text-white/90' : 'text-violet-400/80'}`}>
+            {isAddressOpen ? 'Kapat' : 'Hatlar'}
           </span>
         </button>
 
@@ -709,6 +733,21 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 <MapIcon className="w-3.5 h-3.5 shrink-0" />
                 <span>İlçeler</span>
               </button>
+              {/* Adres Ara (mobile) */}
+              <button
+                type="button"
+                onClick={onToggleAddress}
+                title="Adresinizi girin; yakınındaki işletmedeki, inşa halindeki ve proje aşamasındaki hatları görün"
+                aria-pressed={isAddressOpen}
+                className={`flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] ${
+                  isAddressOpen
+                    ? 'bg-violet-600 text-white font-bold border-violet-400 ring-2 ring-violet-400/40'
+                    : 'bg-neutral-800/90 text-violet-300 border-violet-500/30'
+                }`}
+              >
+                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                <span>Adres</span>
+              </button>
             {/* Belediye Başkanlarını Göster (left of the rail) */}
               <button
                 type="button"
@@ -725,7 +764,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 }`}
               >
                 <Landmark className="w-3.5 h-3.5 shrink-0" />
-                <span>Belediye Başkanları</span>
+                <span>Başkanlar</span>
               </button>
             </div>
 
