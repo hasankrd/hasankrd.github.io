@@ -177,3 +177,58 @@ export async function searchAddress(input: string, signal: AbortSignal): Promise
   }
   return { results: [], note: null };
 }
+
+export class LocationError extends Error {}
+
+/**
+ * Cihazın konumu (tarayıcı izin ister). Konum hiçbir servise gönderilmez;
+ * yakındaki hatlar tarayıcıda hesaplanır.
+ */
+export function locateDevice(): Promise<AddressSearch> {
+  return new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) {
+      reject(new LocationError('Tarayıcınız konum özelliğini desteklemiyor. Adresinizi yazabilirsiniz.'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const { longitude, latitude, accuracy } = coords;
+        const [west, north, east, south] = ISTANBUL_VIEWBOX.split(',').map(Number);
+        if (longitude < west || longitude > east || latitude < south || latitude > north) {
+          reject(new LocationError('Konumunuz İstanbul dışında görünüyor. İstanbul içinden bir adres yazabilirsiniz.'));
+          return;
+        }
+        const margin =
+          accuracy < 1000
+            ? `${Math.max(5, Math.round(accuracy / 5) * 5)} m`
+            : `${(accuracy / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} km`;
+        resolve({
+          results: [
+            {
+              id: `device-${Date.now()}`,
+              label: 'Konumunuz',
+              detail: `Yaklaşık ${margin} hata payıyla`,
+              position: [longitude, latitude],
+              precision: accuracy <= 100 ? 'point' : accuracy <= 500 ? 'street' : 'area',
+            },
+          ],
+          note:
+            accuracy > 500
+              ? 'Cihazınız konumu kabaca verdi; mesafeler yanıltıcı olabilir. Daha doğru sonuç için adresinizi yazın.'
+              : null,
+        });
+      },
+      (error) =>
+        reject(
+          new LocationError(
+            error.code === error.PERMISSION_DENIED
+              ? 'Konum izni verilmedi. Tarayıcı ayarlarından bu siteye izin verebilir veya adresinizi yazabilirsiniz.'
+              : error.code === error.TIMEOUT
+              ? 'Konum zamanında alınamadı. Yeniden deneyin veya adresinizi yazın.'
+              : 'Konum alınamadı. Cihazınızda konum servisinin açık olduğundan emin olun veya adresinizi yazın.'
+          )
+        ),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+    );
+  });
+}

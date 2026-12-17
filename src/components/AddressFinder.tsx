@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { HardHat, DraftingCompass, Loader2, LocateFixed, MapPin, Search, Train, X } from 'lucide-react';
-import { AddressResult, searchAddress } from '../utils/geocode';
+import { HardHat, DraftingCompass, Loader2, LocateFixed, MapPin, Navigation, Search, Train, X } from 'lucide-react';
+import { AddressResult, AddressSearch, LocationError, locateDevice, searchAddress } from '../utils/geocode';
 import { NearbyLine, NearbyLines, formatDistance } from '../utils/nearbyLines';
 
 export const ADDRESS_RADIUS_OPTIONS = [1, 2, 5];
@@ -33,31 +33,44 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
   onClose,
 }) => {
   const [text, setText] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'empty' | 'failed'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'locating' | 'empty' | 'failed'>('idle');
+  const [errorText, setErrorText] = useState('');
   const [results, setResults] = useState<AddressResult[]>([]);
   const [note, setNote] = useState<string | null>(null);
   const requestRef = useRef<AbortController | null>(null);
   useEffect(() => () => requestRef.current?.abort(), []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (text.trim().length < 3) return;
+  // Adres araması ile konum alma aynı akışı kullanır; yenisi başlayınca öncekinin sonucu yok sayılır
+  const run = async (kind: 'loading' | 'locating', find: (signal: AbortSignal) => Promise<AddressSearch>) => {
     requestRef.current?.abort();
     const request = new AbortController();
     requestRef.current = request;
-    setStatus('loading');
+    setStatus(kind);
     setNote(null);
     setResults([]);
     try {
-      const found = await searchAddress(text, request.signal);
+      const found = await find(request.signal);
       if (request.signal.aborted) return;
       setResults(found.results);
       setNote(found.note);
       setStatus(found.results.length > 0 ? 'idle' : 'empty');
       if (found.results.length > 0) onSelectAddress(found.results[0]);
-    } catch {
-      if (!request.signal.aborted) setStatus('failed');
+    } catch (error) {
+      if (request.signal.aborted) return;
+      setErrorText(
+        error instanceof LocationError ? error.message : 'Adres servisine ulaşılamadı. Biraz sonra yeniden deneyin.'
+      );
+      setStatus('failed');
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (text.trim().length >= 3) run('loading', (signal) => searchAddress(text, signal));
+  };
+  const handleLocate = () => {
+    setText('');
+    run('locating', () => locateDevice());
   };
 
   const others = results.filter((r) => r.id !== address?.id);
@@ -115,7 +128,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            autoFocus
+            autoFocus={window.innerWidth >= 640} // telefonda klavye kendiliğinden açılmasın
             autoComplete="street-address"
             enterKeyHint="search"
             aria-label="Adres"
@@ -130,7 +143,28 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
             {status === 'loading' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
             Ara
           </button>
+          {showResults && (
+            <button
+              type="button"
+              onClick={handleLocate}
+              title="Konumumu kullan"
+              aria-label="Konumumu kullan"
+              className="sm:hidden shrink-0 p-2 rounded-lg bg-neutral-900 border border-violet-500/40 text-violet-200 cursor-pointer"
+            >
+              <Navigation className="w-4 h-4" />
+            </button>
+          )}
         </form>
+        <button
+          type="button"
+          onClick={handleLocate}
+          disabled={status === 'locating'}
+          title="Cihazınızın konumunu kullanarak yakındaki hatları göster"
+          className={`mt-1.5 w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-violet-500/40 text-xs font-semibold text-violet-200 cursor-pointer disabled:cursor-default ${showResults ? 'max-sm:hidden' : ''}`}
+        >
+          {status === 'locating' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Navigation className="w-3.5 h-3.5" />}
+          {status === 'locating' ? 'Konum alınıyor…' : 'Konumumu kullan'}
+        </button>
       </div>
 
       <div className="min-h-0 overflow-y-auto px-2.5 pb-2.5">
@@ -140,7 +174,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
           </p>
         )}
         {status === 'failed' && (
-          <p className="text-[11px] text-amber-300">Adres servisine ulaşılamadı. Biraz sonra yeniden deneyin.</p>
+          <p className="text-[11px] text-amber-300">{errorText}</p>
         )}
 
         {showResults && (
@@ -237,7 +271,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
         )}
 
         <p className="mt-1 text-[10px] text-neutral-500">
-          Yazdığınız adres aramak için OpenStreetMap'e gönderilir. Adres verisi:{' '}
+          Yazdığınız adres aramak için OpenStreetMap'e gönderilir; cihaz konumunuz bu aramaya gönderilmez. Adres verisi:{' '}
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
