@@ -20,6 +20,7 @@ import {
   DraftingCompass,
   HardHat,
   Landmark,
+  Map as MapIcon,
   Route,
   Pause,
   Play,
@@ -45,6 +46,8 @@ interface TimelineSliderProps {
   onToggleProjects?: () => void;
   onOpenYearlyStats?: () => void;
   onHide?: () => void; // Zaman çizelgesi panelini tamamen gizler
+  showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
+  onToggleDistricts?: () => void;
 }
 
 export const TimelineSlider: React.FC<TimelineSliderProps> = ({
@@ -61,6 +64,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onToggleProjects,
   onOpenYearlyStats,
   onHide,
+  showDistricts = false,
+  onToggleDistricts,
 }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playSpeed, setPlaySpeed] = useState<number>(1000); // ms per month
@@ -293,11 +298,11 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           <span>Gizle</span>
         </button>
       )}
-      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[184px]">
+      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[244px]">
         {/* Hat seçici (desktop): left of the mayors button */}
         <label
           title="Seçtiğiniz hattın açılış ve uzatma tarihlerini tarih çizgisinde gösterir"
-          className={`hidden sm:flex absolute left-0 top-0 bottom-0 w-[88px] flex-col items-center justify-center gap-1.5 px-1.5 rounded-xl border transition-all shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-0 top-0 bottom-0 w-[80px] flex-col items-center justify-center gap-1.5 px-1.5 rounded-xl border transition-all shadow-sm cursor-pointer ${
             selectedLine
               ? 'bg-neutral-950 border-2'
               : 'bg-neutral-800/90 hover:bg-neutral-700 border-emerald-500/30 hover:border-emerald-500/60'
@@ -335,6 +340,25 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           </select>
         </label>
 
+        {/* İlçeler toggle (desktop): hat seçici ile belediye başkanları arasında */}
+        <button
+          type="button"
+          onClick={onToggleDistricts}
+          title="İstanbul'un ilçelerini nüfusa göre renklendirilmiş olarak haritada göster / gizle"
+          aria-pressed={showDistricts}
+          className={`hidden sm:flex absolute left-[86px] top-0 bottom-0 w-[68px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+            showDistricts
+              ? 'bg-sky-600 text-white font-bold border-sky-400 shadow-sky-500/25 ring-2 ring-sky-400/40'
+              : 'bg-neutral-800/90 hover:bg-neutral-700 text-sky-300 hover:text-sky-200 border-sky-500/30 hover:border-sky-500/60'
+          }`}
+        >
+          <MapIcon className="w-5 h-5 shrink-0" />
+          <span>İlçeleri</span>
+          <span className={`text-[9px] font-bold uppercase tracking-wider ${showDistricts ? 'text-white/90' : 'text-sky-400/80'}`}>
+            {showDistricts ? 'Gizle' : 'Göster'}
+          </span>
+        </button>
+
         {/* Belediye Başkanları toggle (desktop) */}
         <button
           type="button"
@@ -344,7 +368,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         }}
           title="İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster / gizle"
           aria-pressed={showMayors}
-          className={`hidden sm:flex absolute left-[96px] top-0 bottom-0 w-[76px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-[160px] top-0 bottom-0 w-[74px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             showMayors
               ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
@@ -435,7 +459,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         {/* Full View (Always shown on desktop, hidden on mobile if collapsed) */}
         <div className={`flex flex-col gap-2 sm:gap-3 short:gap-1 ${isMobileCollapsed ? 'hidden sm:flex short:hidden' : 'flex'}`}>
           {/* Top Section: Date Badge, Playback Controls, Filter Mode, and Stats */}
-          <div className="flex flex-col lg:flex-row lg:items-center short:flex-row short:items-center justify-between gap-2 sm:gap-3">
+          <div className="flex flex-col xl:flex-row xl:items-center short:flex-row short:items-center justify-between gap-2 sm:gap-3">
             {/* Row 1: Date Badge, Jump to Today, and Playback */}
             <div className="flex items-center justify-between gap-1.5 sm:gap-2">
               {/* Active Date Badge & Today Button */}
@@ -557,7 +581,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             </div>
 
             {/* Right Controls: Yıllık İstatistik, Filter Mode Tabs, and Km Stats Breakdown */}
-            <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center justify-between sm:justify-end sm:max-xl:flex-wrap gap-1.5 sm:gap-2 shrink-0">
               {/* Yıllık İstatistik Button (Desktop) */}
               <button
                 type="button"
@@ -566,7 +590,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="short:hidden">Yıllık İstatistik</span>
+                <span className="short:hidden sm:max-[1340px]:hidden">Yıllık İstatistik</span>
               </button>
 
               {/* Filter Mode Selector with Km Display under each tab */}
@@ -669,6 +693,22 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
+              {/* İlçeler (mobile) */}
+              <button
+                type="button"
+                onClick={onToggleDistricts}
+                title="İstanbul'un ilçelerini nüfusa göre renklendirilmiş olarak haritada göster / gizle"
+                aria-pressed={showDistricts}
+                aria-label={showDistricts ? 'İlçeleri gizle' : 'İlçeleri göster'}
+                className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] ${
+                  showDistricts
+                    ? 'bg-sky-600 text-white font-bold border-sky-400 ring-2 ring-sky-400/40'
+                    : 'bg-neutral-800/90 text-sky-300 border-sky-500/30'
+                }`}
+              >
+                <MapIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>İlçeler</span>
+              </button>
             {/* Belediye Başkanlarını Göster (left of the rail) */}
               <button
                 type="button"
@@ -685,7 +725,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 }`}
               >
                 <Landmark className="w-3.5 h-3.5 shrink-0" />
-                <span>{showMayors ? 'Belediye Başkanlarını Gizle' : 'Belediye Başkanlarını Göster'}</span>
+                <span>Belediye Başkanları</span>
               </button>
             </div>
 

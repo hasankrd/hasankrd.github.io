@@ -7,6 +7,7 @@ import { getOfficialMetroColor } from '../data/metroColors';
 import { FutureProjectLine } from '../data/futureProjectsData';
 import { LineDetail, getLineDetail } from '../data/linesData';
 import { getDepotsForLine } from '../data/depotsData';
+import { DISTRICT_CLASSES, DISTRICT_POPULATION_SOURCE, getDistrictColor } from '../data/districtClasses';
 
 interface EarthMapProps {
   layers: KmlLayerItem[];
@@ -28,6 +29,9 @@ interface EarthMapProps {
   onChangeOperatorFilter?: (filter: 'all' | 'İBB' | 'UAB') => void;
   /** Depoları gösterilecek işletmedeki hattın kodu; null ise depo katmanı boş kalır. */
   depotLineCode?: string | null;
+  /** İlçeleri nüfusa göre renklendirilmiş olarak göster */
+  showDistricts?: boolean;
+  onHideDistricts?: () => void;
 }
 
 // Wayback releases per year from official Esri Wayback archive
@@ -159,6 +163,8 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   selectedLine,
   onSelectLine,
   depotLineCode,
+  showDistricts = false,
+  onHideDistricts,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -980,6 +986,66 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     }
   }, [depotLineCode]);
 
+  // İlçeler: hatların altında, nüfusa göre renkli. Sınır verisi ilk açılışta yüklenir.
+  const [districtsFailed, setDistrictsFailed] = useState<boolean>(false);
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !showDistricts) return;
+    let cancelled = false;
+    const group = L.layerGroup();
+    setDistrictsFailed(false);
+
+    import('../data/districtsData')
+      .then(({ ISTANBUL_DISTRICTS }) => {
+        if (cancelled) return;
+        if (!map.getPane('districtPane')) {
+          const fillPane = map.createPane('districtPane');
+          fillPane.style.zIndex = '350';
+          fillPane.style.pointerEvents = 'none';
+          const labelPane = map.createPane('districtLabelPane');
+          labelPane.style.zIndex = '610';
+          labelPane.style.pointerEvents = 'none';
+        }
+        const renderer = L.svg({ pane: 'districtPane', padding: 0.5 });
+        ISTANBUL_DISTRICTS.forEach((d) => {
+          L.polygon(d.rings, {
+            pane: 'districtPane',
+            renderer,
+            interactive: false,
+            color: '#1e293b',
+            weight: 1.2,
+            opacity: 0.9,
+            fillColor: getDistrictColor(d.population),
+            fillOpacity: 0.8,
+          }).addTo(group);
+          L.marker([d.label[1], d.label[0]], {
+            pane: 'districtLabelPane',
+            interactive: false,
+            keyboard: false,
+            icon: L.divIcon({
+              className: 'district-label',
+              html: `<div><b>${d.name.toLocaleUpperCase('tr-TR')}</b><span>${d.population.toLocaleString('tr-TR')}</span></div>`,
+              iconSize: [0, 0],
+            }),
+          }).addTo(group);
+        });
+        group.addTo(map);
+      })
+      .catch(() => {
+        if (!cancelled) setDistrictsFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+      group.remove();
+    };
+  }, [showDistricts]);
+
+  // İlçe adları açıkken uydu haritasının kendi yer adları gizlenir (çift yazı olmasın)
+  useEffect(() => {
+    overlayLabelsLayerRef.current?.setOpacity(showDistricts ? 0 : 0.85);
+  }, [showDistricts, baseMapStyle, satelliteEra]);
+
   // Zoom controls
   const handleZoomIn = () => mapInstanceRef.current?.zoomIn();
   const handleZoomOut = () => mapInstanceRef.current?.zoomOut();
@@ -995,7 +1061,9 @@ export const EarthMap: React.FC<EarthMapProps> = ({
       <div
         className={`w-full h-full transition-transform duration-700 ease-out ${
           is3DView ? 'scale-105 [transform:perspective(1200px)_rotateX(25deg)] origin-bottom' : ''
-        } ${isZoomVeryFar ? 'zoom-very-far' : ''} ${isZoomGte120 ? 'zoom-gte-120' : 'zoom-lt-120'}`}
+        } ${isZoomVeryFar ? 'zoom-very-far' : ''} ${isZoomGte120 ? 'zoom-gte-120' : 'zoom-lt-120'} ${
+          currentZoom < 10 ? 'district-labels-hidden' : currentZoom < 12 ? 'district-labels-small' : ''
+        }`}
       >
         <div ref={mapContainerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
       </div>
@@ -1120,6 +1188,48 @@ export const EarthMap: React.FC<EarthMapProps> = ({
               </button>
             );
           })}
+        </div>
+      )}
+
+      {/* İlçe katmanı lejantı */}
+      {showDistricts && (
+        <div
+          className={`absolute ${
+            selectedConstructionLine ? 'top-[7.75rem] sm:top-28' : 'top-[5.5rem] sm:top-16'
+          } left-2.5 sm:left-4 z-[400] w-[148px] sm:w-[176px] bg-neutral-950/90 backdrop-blur-md rounded-xl p-2 sm:p-2.5 border border-neutral-800 shadow-xl pointer-events-auto`}
+        >
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[11px] sm:text-xs font-bold text-white">İlçe nüfusu</span>
+            <button
+              type="button"
+              onClick={onHideDistricts}
+              title="İlçeleri gizle"
+              aria-label="İlçeleri gizle"
+              className="p-0.5 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          {districtsFailed ? (
+            <p className="mt-1 text-[10.5px] text-amber-300">İlçe verisi yüklenemedi. Kapatıp yeniden açmayı deneyin.</p>
+          ) : (
+            <ul className="mt-1 space-y-0.5">
+              {DISTRICT_CLASSES.map((c) => (
+                <li key={c.color} className="flex items-center gap-2 text-[10.5px] sm:text-[11px] text-neutral-300">
+                  <span className="w-4 h-3 rounded-sm border border-neutral-600 shrink-0" style={{ backgroundColor: c.color }} />
+                  <span>{c.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <a
+            href={DISTRICT_POPULATION_SOURCE.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1.5 block text-[9.5px] leading-tight text-sky-300 hover:underline"
+          >
+            Kaynak: {DISTRICT_POPULATION_SOURCE.label}
+          </a>
         </div>
       )}
 

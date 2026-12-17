@@ -68,6 +68,9 @@ export default function App() {
     }
   };
 
+  // Zaman çizelgesindeki "İlçeler" düğmesi: ilçeleri nüfusa göre renklendirilmiş olarak haritada gösterir
+  const [showDistricts, setShowDistricts] = useState<boolean>(false);
+
   // Yearly statistics popup modal state (displayed directly on map)
   const [isYearlyStatsOpen, setIsYearlyStatsOpen] = useState<boolean>(false);
 
@@ -216,6 +219,8 @@ export default function App() {
             selectedLine={selectedLine}
             onSelectLine={handleSelectLine}
             depotLineCode={showDepots && selectedLine ? selectedLine.code : null}
+            showDistricts={showDistricts}
+            onHideDistricts={() => setShowDistricts(false)}
           />
 
           {/* Right-Side Station Details Pop-up / Drawer */}
@@ -315,6 +320,8 @@ export default function App() {
         onToggleProjects={handleToggleProjects}
         onOpenYearlyStats={() => setIsYearlyStatsOpen(true)}
         onHide={() => setTimelineHidden(true)}
+        showDistricts={showDistricts}
+        onToggleDistricts={() => setShowDistricts((v) => !v)}
       />
       )}
     </div>
