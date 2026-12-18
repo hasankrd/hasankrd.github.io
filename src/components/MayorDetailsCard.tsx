@@ -188,24 +188,10 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
                             </span>
                           )}
                           {e.note && <span className="block text-[10.5px] text-neutral-400">{e.note}</span>}
-                          <span className="block text-[10px] text-neutral-500">
-                            {e.source.url ? (
-                              <a
-                                href={e.source.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-sky-300 hover:underline"
-                              >
-                                {e.source.label}
-                              </a>
-                            ) : (
-                              e.source.label
-                            )}
-                          </span>
                           <button
                             type="button"
                             onClick={() => onShowOnTimeline?.(e)}
-                            className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/25 border border-emerald-500/40 text-[10px] font-semibold text-emerald-300 cursor-pointer"
+                            className="mt-1 flex w-fit items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/25 border border-emerald-500/40 text-[10px] font-semibold text-emerald-300 cursor-pointer"
                           >
                             <Route className="w-3 h-3" />
                             Zaman çizgisinde göster
