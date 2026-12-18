@@ -1,0 +1,165 @@
+import React, { useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { HardHat, RotateCcw, TrainFront, X } from 'lucide-react';
+import { MayorTerm, formatMayorDay } from '../data/mayorsData';
+import { MayorLineEvent, MayorLineEventKind, SECTIONS_WITHOUT_START_DATE, getMayorLineEvents } from '../data/mayorLineEvents';
+import { getOfficialMetroColor } from '../data/metroColors';
+
+interface MayorDetailsCardProps {
+  mayor: MayorTerm;
+  onClose: () => void;
+  /** Satıra tıklanınca hattın detay panelini açar */
+  onSelectLine?: (event: MayorLineEvent) => void;
+}
+
+const SECTIONS = [
+  { kind: 'construction', title: 'İnşaatı başlayan', Icon: HardHat, color: 'text-amber-300' },
+  { kind: 'restart', title: 'Duran inşaatı yeniden başlayan', Icon: RotateCcw, color: 'text-sky-300' },
+  { kind: 'opening', title: 'Açılan', Icon: TrainFront, color: 'text-emerald-300' },
+] as const;
+
+export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClose, onSelectLine }) => {
+  const sectionRefs = useRef<Partial<Record<MayorLineEventKind, HTMLElement | null>>>({});
+  const events = useMemo(() => getMayorLineEvents(mayor.id), [mayor.id]);
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${mayor.name} dönemi`}
+        data-mayor-card
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-[min(460px,94vw)] max-h-[85vh] flex flex-col rounded-2xl bg-neutral-950/98 border border-neutral-700 shadow-2xl text-left select-text"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-2 right-2 p-1.5 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer"
+          title="Kapat (Esc)"
+          aria-label="Kapat"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
+
+        <div className="shrink-0 p-4 pb-3 border-b border-neutral-800">
+          <div className="flex items-center gap-2 pr-6">
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: mayor.color }} />
+            <span className="text-sm font-bold text-white">{mayor.name}</span>
+          </div>
+          <div className="mt-1 text-[11px] text-neutral-300">
+            {mayor.partyFull}
+            {mayor.role ? ` · ${mayor.role}` : ''}
+          </div>
+          <div className="mt-1 text-[11px] font-mono text-cyan-300">
+            {formatMayorDay(mayor.start)} – {mayor.end ? formatMayorDay(mayor.end) : 'Görevde'}
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {SECTIONS.map(({ kind, title, Icon, color }) =>
+              kind === 'restart' && events[kind].length === 0 ? null : (
+                <button
+                  key={kind}
+                  type="button"
+                  onClick={() => sectionRefs.current[kind]?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  title={`${title}: listeye git`}
+                  className={`flex items-center gap-1 px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-[10.5px] font-semibold cursor-pointer ${color}`}
+                >
+                  <Icon className="w-3 h-3" />
+                  {kind === 'restart' ? 'Yeniden başlayan' : title}
+                  <span className="font-mono font-bold text-white">{events[kind].length}</span>
+                </button>
+              )
+            )}
+          </div>
+        </div>
+
+        <div className="min-h-0 overflow-y-auto p-4 pt-3 space-y-3">
+          {SECTIONS.map(({ kind, title, Icon, color }) => {
+            const list = events[kind];
+            if (kind === 'restart' && list.length === 0) return null;
+            return (
+              <section
+                key={kind}
+                data-kind={kind}
+                ref={(el) => {
+                  sectionRefs.current[kind] = el;
+                }}
+              >
+                <h3 className={`flex items-center gap-1.5 text-xs font-bold ${color}`}>
+                  <Icon className="w-3.5 h-3.5" />
+                  {title}
+                  <span className="font-semibold text-neutral-500">({list.length})</span>
+                </h3>
+                {list.length === 0 ? (
+                  <p className="mt-1 text-[11px] text-neutral-400">Bu dönemde kayıt yok.</p>
+                ) : (
+                  <ul className="mt-1 divide-y divide-neutral-800/70">
+                    {list.map((e) => (
+                      <li key={`${e.code}-${e.section}`} className="flex items-start gap-2 py-1.5">
+                        <span
+                          className="mt-0.5 shrink-0 min-w-[36px] px-1 py-0.5 rounded-md text-[10px] font-extrabold text-white text-center"
+                          style={{
+                            backgroundColor: getOfficialMetroColor(e.code) ?? '#52525b',
+                            textShadow: '0 0 2px rgba(0,0,0,0.8)',
+                          }}
+                        >
+                          {e.code}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <button
+                            type="button"
+                            onClick={() => onSelectLine?.(e)}
+                            title="Hattın detaylarını aç"
+                            className="text-left text-[11.5px] font-semibold text-neutral-100 hover:text-white hover:underline cursor-pointer"
+                          >
+                            {e.section}
+                          </button>
+                          {e.builder === 'UAB' && (
+                            <span
+                              title="Ulaştırma ve Altyapı Bakanlığı yaptı"
+                              className="ml-1.5 px-1 py-px rounded bg-sky-500/20 border border-sky-500/40 text-[9px] font-bold text-sky-300"
+                            >
+                              UAB
+                            </span>
+                          )}
+                          {e.note && <span className="block text-[10.5px] text-neutral-400">{e.note}</span>}
+                          <span className="block text-[10px] text-neutral-500">
+                            {e.source.url ? (
+                              <a
+                                href={e.source.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-sky-300 hover:underline"
+                              >
+                                {e.source.label}
+                              </a>
+                            ) : (
+                              e.source.label
+                            )}
+                          </span>
+                        </div>
+                        <span className="mt-0.5 shrink-0 text-[10.5px] font-mono text-cyan-300 text-right">
+                          {e.dateText ?? formatMayorDay(e.date)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
+
+          <p className="pt-2 border-t border-neutral-800 text-[10px] leading-relaxed text-neutral-500">
+            Liste olayın tarihine göredir; bir hattın inşaatı bir dönemde başlayıp başka bir dönemde açılmış olabilir.
+            “UAB” etiketli kesimleri belediye değil, Ulaştırma ve Altyapı Bakanlığı yaptı. İnşaat başlangıcı için
+            doğrulanabilir tarih bulunamayanlar: {SECTIONS_WITHOUT_START_DATE}.
+          </p>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+};

@@ -11,6 +11,7 @@ import { ConstructionLineDetailsPanel } from './components/ConstructionLineDetai
 import { UNDER_CONSTRUCTION_LINES, PLANNED_PROJECT_LINES, FutureProjectLine } from './data/futureProjectsData';
 import { LineDetail, getLineDetail } from './data/linesData';
 import { getLayerOperator } from './utils/lineStats';
+import { MayorLineEvent } from './data/mayorLineEvents';
 import { AddressFinder } from './components/AddressFinder';
 import { AddressResult } from './utils/geocode';
 import { NearbyLine, findNearbyLines } from './utils/nearbyLines';
@@ -167,6 +168,19 @@ export default function App() {
     setListMode(line.category);
     setSelectedConstructionLine(line);
     openConstructionDetails();
+  };
+
+  const handleSelectMayorLine = (event: MayorLineEvent) => {
+    const future = event.futureLineId && UNDER_CONSTRUCTION_LINES.find((l) => l.id === event.futureLineId);
+    if (future) {
+      handleSelectFutureLine(future);
+      return;
+    }
+    const line = getLineDetail(event.code);
+    if (!line) return;
+    setSelectedConstructionLine(null);
+    setIsConstructionDetailsOpen(false);
+    handleSelectLine(line);
   };
 
   const handleSelectNearbyLine = (line: NearbyLine) => {
@@ -400,6 +414,7 @@ export default function App() {
         onToggleDistricts={() => setShowDistricts((v) => !v)}
         isAddressOpen={isAddressOpen}
         onToggleAddress={() => (isAddressOpen ? closeAddress() : setIsAddressOpen(true))}
+        onSelectMayorLine={handleSelectMayorLine}
       />
       )}
     </div>

@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import {
   MONTH_NAMES_FULL,
@@ -30,6 +29,8 @@ import {
   X,
 } from 'lucide-react';
 import { ISTANBUL_LINES_DATA, LineMilestone, LineMilestoneKind } from '../data/linesData';
+import { MayorDetailsCard } from './MayorDetailsCard';
+import { MayorLineEvent } from '../data/mayorLineEvents';
 import { ISTANBUL_MAYORS, formatMayorDay, mayorDayToIndex } from '../data/mayorsData';
 import { calculateNetworkStats } from '../utils/lineStats';
 
@@ -51,6 +52,7 @@ interface TimelineSliderProps {
   onToggleDistricts?: () => void;
   isAddressOpen?: boolean; // Adres arama paneli açık mı
   onToggleAddress?: () => void;
+  onSelectMayorLine?: (event: MayorLineEvent) => void; // Belediye başkanı kartında bir hatta tıklanınca
 }
 
 export const TimelineSlider: React.FC<TimelineSliderProps> = ({
@@ -71,6 +73,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onToggleDistricts,
   isAddressOpen = false,
   onToggleAddress,
+  onSelectMayorLine,
 }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playSpeed, setPlaySpeed] = useState<number>(1000); // ms per month
@@ -771,33 +774,16 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             {/* Continuous Range Track & Year Markers */}
             <div className="relative flex-1 min-w-0 pt-0.5 pb-1 px-3 sm:px-0">
               {/* Selected mayor info card */}
-                  {selectedMayor &&
-                    createPortal(
-                    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]" onClick={() => setSelectedMayorId(null)}>
-                    <div onClick={(e) => e.stopPropagation()} className="relative w-[min(360px,92vw)] max-h-[80vh] overflow-y-auto rounded-2xl bg-neutral-950/98 border border-neutral-700 shadow-2xl p-4 text-left select-text">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedMayorId(null)}
-                        className="absolute top-2 right-2 p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer"
-                        title="Kapat (Esc)"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                      <div className="flex items-center gap-2 pr-6">
-                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: selectedMayor.color }} />
-                        <span className="text-sm font-bold text-white">{selectedMayor.name}</span>
-                      </div>
-                      <div className="mt-1 text-[11px] text-neutral-300">
-                        {selectedMayor.partyFull}
-                        {selectedMayor.role ? ` · ${selectedMayor.role}` : ''}
-                      </div>
-                      <div className="mt-1 text-[11px] font-mono text-cyan-300">
-                        {formatMayorDay(selectedMayor.start)} – {selectedMayor.end ? formatMayorDay(selectedMayor.end) : 'Görevde'}
-                      </div>
-                    </div>
-                    </div>,
-                    document.body
-                  )}
+              {selectedMayor && (
+                <MayorDetailsCard
+                  mayor={selectedMayor}
+                  onClose={() => setSelectedMayorId(null)}
+                  onSelectLine={(event) => {
+                    setSelectedMayorId(null);
+                    onSelectMayorLine?.(event);
+                  }}
+                />
+              )}
 
               {/* Mayors band above the rail */}
               {/* Space is always reserved so the panel height does not change when toggled */}
