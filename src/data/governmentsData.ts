@@ -63,7 +63,7 @@ export interface RulingPeriod {
   parties: string;
   /** "Doğru Yol Partisi, Sosyaldemokrat Halkçı Parti" */
   partyNames: string;
-  type: 'Tek parti' | 'Koalisyon' | 'Azınlık hükümeti';
+  type: '' | 'Koalisyon' | 'Azınlık hükümeti';
   heads: string[];
   /** Başkanın görev süresiyle kesişen aralık */
   start: MayorDay;
@@ -83,7 +83,7 @@ export function getRulingPeriods(term: MayorTerm): RulingPeriod[] {
     const start = from < termStart ? term.start : gov.start;
     const end = to > termEnd || !next ? term.end : next;
     const parties = gov.parties.join(' – ');
-    const type = gov.minority ? 'Azınlık hükümeti' : gov.parties.length > 1 ? 'Koalisyon' : 'Tek parti';
+    const type = gov.minority ? 'Azınlık hükümeti' : gov.parties.length > 1 ? 'Koalisyon' : '';
     const last = periods[periods.length - 1];
     if (last && last.parties === parties && last.type === type) {
       last.end = end;

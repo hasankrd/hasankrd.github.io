@@ -106,7 +106,7 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                     <span className="text-[11.5px] font-semibold text-neutral-100">
                       {p.parties}
-                      <span className="ml-1.5 text-[10px] font-medium text-neutral-400">{p.type}</span>
+                      {p.type && <span className="ml-1.5 text-[10px] font-medium text-neutral-400">{p.type}</span>}
                     </span>
                     {ruling.length > 1 && (
                       <span className="text-[10px] font-mono text-cyan-300">
