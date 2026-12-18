@@ -17,7 +17,7 @@ import { AddressResult } from './utils/geocode';
 import { NearbyLine, findNearbyLines } from './utils/nearbyLines';
 import { ChevronUp } from 'lucide-react';
 
-export type OperatorFilter = 'all' | 'İBB' | 'UAB';
+export type OperatorFilter = 'all' | 'İBB' | 'İETT' | 'UAB';
 
 export default function App() {
   // Layers state containing Istanbul and Türkiye historical time series
@@ -35,7 +35,7 @@ export default function App() {
   // Base map imagery style: 'hybrid' (satellite with district borders & labels), 'satellite', or 'night'
   const [baseMapStyle, setBaseMapStyle] = useState<BaseMapStyle>('hybrid');
 
-  // Ana sayfa işletmeci filtresi: tüm hatlar, yalnız İBB ya da yalnız UAB işletmesindeki hatlar
+  // Ana sayfa işletmeci filtresi: tüm hatlar, yalnız İBB, yalnız İETT ya da yalnız UAB işletmesindeki hatlar
   const [operatorFilter, setOperatorFilter] = useState<OperatorFilter>('all');
   const visibleLayers = useMemo(
     () => (operatorFilter === 'all' ? layers : layers.filter((l) => getLayerOperator(l) === operatorFilter)),

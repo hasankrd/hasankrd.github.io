@@ -1,7 +1,7 @@
 import { DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import { isLayerActiveAtDate } from './dateUtils';
 
-export type LineAuthority = 'UAB' | 'Metro İstanbul';
+export type LineAuthority = 'UAB' | 'Metro İstanbul' | 'İETT';
 
 /**
  * Calculates geographical length of a coordinate path using the Haversine formula
@@ -51,8 +51,21 @@ export function getLayerLengthKm(layer: KmlLayerItem): number {
 }
 
 /**
+ * İETT'nin işlettiği raylı hatlar: F2 Tarihi Tünel ve T2 Taksim–Tünel Nostaljik Tramvayı.
+ * 2006–2011 arasındaki T2 Zeytinburnu–Bağcılar hattı yalnızca aynı kodu taşır, İETT hattı değildir;
+ * bu yüzden hat koduna değil katman kimliğine bakılır.
+ * Kaynak: https://www.metro.istanbul/haber/detay/istanbulun-rayli-sistem-hatlari,
+ *   İETT 2026 Performans Programı (T2 1.640 m, F2 573 m):
+ *   https://iett.istanbul/BBImages/Slider/Image/2026-performans-programi-18433.pdf
+ */
+function isIettLayer(layer: KmlLayerItem): boolean {
+  const id = layer.id.toLowerCase();
+  return id.startsWith('rail-f2-') || id.startsWith('rail-t2-taksim');
+}
+
+/**
  * Determines whether the line was built by UAB (T.C. Ulaştırma ve Altyapı Bakanlığı / TCDD)
- * or by Metro İstanbul (İBB - İstanbul Büyükşehir Belediyesi).
+ * or by Metro İstanbul (İBB - İstanbul Büyükşehir Belediyesi). İETT lines (F2, T2) are listed separately.
  */
 export function getLayerAuthority(layer: KmlLayerItem): LineAuthority {
   const id = layer.id.toLowerCase();
@@ -72,10 +85,12 @@ export function getLayerAuthority(layer: KmlLayerItem): LineAuthority {
     return 'UAB';
   }
 
+  if (isIettLayer(layer)) return 'İETT';
+
   return 'Metro İstanbul';
 }
 
-export type LineOperator = 'İBB' | 'UAB';
+export type LineOperator = 'İBB' | 'İETT' | 'UAB';
 
 /**
  * Hattı İŞLETEN kurum (yapan kurumdan farklı olabilir: ör. M3 ve M4'ün UAB'nin yaptığı
@@ -83,7 +98,8 @@ export type LineOperator = 'İBB' | 'UAB';
  * - UAB: Marmaray (B1) ve M11 — TCDD Taşımacılık işletir.
  *   Kaynak: https://en.wikipedia.org/wiki/Istanbul_Metro (M11 dışındaki metro hatlarını Metro İstanbul işletir),
  *   https://www.railwaygazette.com/metro/automated-metro-to-istanbul-airport-opens/63425.article
- * - İBB: diğer tüm hatlar (Metro İstanbul; F2 ve T2 İETT).
+ * - İETT: F2 Tarihi Tünel ve T2 Taksim–Tünel Nostaljik Tramvayı.
+ * - İBB: diğer tüm hatlar (Metro İstanbul).
  */
 export function getLayerOperator(layer: KmlLayerItem): LineOperator {
   const id = layer.id.toLowerCase();
@@ -98,6 +114,7 @@ export function getLayerOperator(layer: KmlLayerItem): LineOperator {
   ) {
     return 'UAB';
   }
+  if (isIettLayer(layer)) return 'İETT';
   return 'İBB';
 }
 
@@ -105,6 +122,7 @@ export interface NetworkStats {
   totalKm: number;
   uabKm: number;
   metroIstanbulKm: number;
+  iettKm: number;
   activeLayersCount: number;
 }
 
@@ -120,21 +138,25 @@ export function calculateNetworkStats(
 
   let uabKm = 0;
   let metroIstanbulKm = 0;
+  let iettKm = 0;
 
   for (const layer of activeLayers) {
     const km = getLayerLengthKm(layer);
     const authority = getLayerAuthority(layer);
     if (authority === 'UAB') {
       uabKm += km;
+    } else if (authority === 'İETT') {
+      iettKm += km;
     } else {
       metroIstanbulKm += km;
     }
   }
 
   return {
-    totalKm: uabKm + metroIstanbulKm,
+    totalKm: uabKm + metroIstanbulKm + iettKm,
     uabKm,
     metroIstanbulKm,
+    iettKm,
     activeLayersCount: activeLayers.length,
   };
 }
@@ -169,10 +191,12 @@ export interface YearStatRecord {
   newKm: number;
   newMetroIstanbulKm: number;
   newUabKm: number;
+  newIettKm: number;
   newStationsCount: number;
   cumulativeTotalKm: number;
   cumulativeMetroIstanbulKm: number;
   cumulativeUabKm: number;
+  cumulativeIettKm: number;
   cumulativeStationsCount: number;
   sections: YearlySectionItem[];
 }
@@ -199,6 +223,7 @@ export function calculateYearlyStats(layers: KmlLayerItem[]): YearStatRecord[] {
     let newKm = 0;
     let newMetroIstanbulKm = 0;
     let newUabKm = 0;
+    let newIettKm = 0;
     let newStationsCount = 0;
 
     const sectionItems: YearlySectionItem[] = sectionsInYear.map((l) => {
@@ -210,6 +235,8 @@ export function calculateYearlyStats(layers: KmlLayerItem[]): YearStatRecord[] {
       newStationsCount += stationsCount;
       if (authority === 'UAB') {
         newUabKm += lengthKm;
+      } else if (authority === 'İETT') {
+        newIettKm += lengthKm;
       } else {
         newMetroIstanbulKm += lengthKm;
       }
@@ -234,6 +261,7 @@ export function calculateYearlyStats(layers: KmlLayerItem[]): YearStatRecord[] {
     let cumulativeTotalKm = 0;
     let cumulativeMetroIstanbulKm = 0;
     let cumulativeUabKm = 0;
+    let cumulativeIettKm = 0;
     let cumulativeStationsCount = 0;
 
     for (const l of activeAtYearEnd) {
@@ -243,6 +271,8 @@ export function calculateYearlyStats(layers: KmlLayerItem[]): YearStatRecord[] {
       cumulativeStationsCount += getLayerStationCount(l);
       if (auth === 'UAB') {
         cumulativeUabKm += km;
+      } else if (auth === 'İETT') {
+        cumulativeIettKm += km;
       } else {
         cumulativeMetroIstanbulKm += km;
       }
@@ -253,10 +283,12 @@ export function calculateYearlyStats(layers: KmlLayerItem[]): YearStatRecord[] {
       newKm,
       newMetroIstanbulKm,
       newUabKm,
+      newIettKm,
       newStationsCount,
       cumulativeTotalKm,
       cumulativeMetroIstanbulKm,
       cumulativeUabKm,
+      cumulativeIettKm,
       cumulativeStationsCount,
       sections: sectionItems,
     });

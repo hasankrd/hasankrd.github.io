@@ -36,7 +36,7 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
   currentDate,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterAuthority, setFilterAuthority] = useState<'all' | 'Metro İstanbul' | 'UAB'>('all');
+  const [filterAuthority, setFilterAuthority] = useState<'all' | 'Metro İstanbul' | 'İETT' | 'UAB'>('all');
   const [activeTab, setActiveTab] = useState<'list' | 'chart'>('list');
 
   const yearlyRecords = useMemo(() => calculateYearlyStats(layers), [layers]);
@@ -45,6 +45,7 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
   const latestRecord = yearlyRecords[yearlyRecords.length - 1];
   const totalNetworkKm = latestRecord?.cumulativeTotalKm || 0;
   const totalMetroKm = latestRecord?.cumulativeMetroIstanbulKm || 0;
+  const totalIettKm = latestRecord?.cumulativeIettKm || 0;
   const totalUabKm = latestRecord?.cumulativeUabKm || 0;
 
   // Filtered records
@@ -98,7 +99,7 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                 </span>
               </h2>
               <p className="text-[11px] sm:text-xs text-neutral-400 mt-0.5 short:hidden">
-                Yıl yıl açılan hat uzunlukları ve Metro İstanbul (İBB) vs UAB yapım dağılımı
+                Yıl yıl açılan hat uzunlukları ve Metro İstanbul (İBB), İETT ve UAB dağılımı
               </p>
             </div>
           </div>
@@ -114,7 +115,7 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
         </div>
 
         {/* Top KPI Cards Banner */}
-        <div className="px-5 py-3 bg-neutral-950/60 border-b border-neutral-800 short:hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 shrink-0">
+        <div className="px-5 py-3 bg-neutral-950/60 border-b border-neutral-800 short:hidden grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 shrink-0">
           {/* Toplam Ağ */}
           <div className="bg-neutral-900/90 border border-neutral-800 rounded-xl p-2.5">
             <div className="text-[11px] text-neutral-400 flex items-center gap-1.5 font-medium">
@@ -142,6 +143,23 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
               <span className="text-xs text-emerald-300 font-semibold">km</span>
               <span className="text-[10px] text-neutral-400 ml-auto font-mono">
                 %{((totalMetroKm / totalNetworkKm) * 100).toFixed(1)}
+              </span>
+            </div>
+          </div>
+
+          {/* İETT (F2, T2) */}
+          <div className="bg-neutral-900/90 border border-neutral-800 rounded-xl p-2.5">
+            <div className="text-[11px] text-neutral-400 flex items-center gap-1.5 font-medium">
+              <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span>İETT (F2, T2)</span>
+            </div>
+            <div className="mt-1 flex items-baseline gap-1.5">
+              <span className="text-lg sm:text-xl font-bold font-mono text-rose-400">
+                {totalIettKm.toFixed(1)}
+              </span>
+              <span className="text-xs text-rose-300 font-semibold">km</span>
+              <span className="text-[10px] text-neutral-400 ml-auto font-mono">
+                %{((totalIettKm / totalNetworkKm) * 100).toFixed(1)}
               </span>
             </div>
           </div>
@@ -230,6 +248,18 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
               </button>
               <button
                 type="button"
+                onClick={() => setFilterAuthority('İETT')}
+                className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
+                  filterAuthority === 'İETT'
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-semibold'
+                    : 'text-neutral-400 hover:text-neutral-200'
+                }`}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                <span>İETT</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setFilterAuthority('UAB')}
                 className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
                   filterAuthority === 'UAB'
@@ -283,6 +313,8 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                 const isCurrentYearActive = currentDate.year === record.year;
                 const metroPercent =
                   record.newKm > 0 ? (record.newMetroIstanbulKm / record.newKm) * 100 : 0;
+                const iettPercent =
+                  record.newKm > 0 ? (record.newIettKm / record.newKm) * 100 : 0;
                 const uabPercent =
                   record.newKm > 0 ? (record.newUabKm / record.newKm) * 100 : 0;
 
@@ -348,6 +380,25 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                                 </span>
                               )}
                             </span>
+                            {record.cumulativeIettKm > 0 && (
+                              <>
+                            <span className="text-neutral-600">/</span>
+                            <span
+                              className="flex items-center gap-1"
+                              title="İETT yıl sonu kümülatif"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                              <span className="text-rose-400 font-semibold">
+                                İETT {record.cumulativeIettKm.toFixed(1)} km
+                              </span>
+                              {record.cumulativeTotalKm > 0 && (
+                                <span className="text-neutral-500">
+                                  (%{((record.cumulativeIettKm / record.cumulativeTotalKm) * 100).toFixed(0)})
+                                </span>
+                              )}
+                            </span>
+                              </>
+                            )}
                             <span className="text-neutral-600">/</span>
                             <span
                               className="flex items-center gap-1"
@@ -400,6 +451,24 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                         </div>
                       </div>
 
+                      {/* İETT Portion (yalnızca İETT hattı açılan yıllarda) */}
+                      {record.newIettKm > 0 && (
+                      <div className="flex items-center justify-between p-2 rounded-xl bg-neutral-900/70 border border-neutral-800/80">
+                        <div className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                          <span className="text-neutral-300 font-medium">İETT:</span>
+                        </div>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="font-bold text-rose-400 font-mono">
+                            {record.newIettKm.toFixed(1)} km
+                          </span>
+                          <span className="text-[10px] text-neutral-400 font-mono">
+                            (%{iettPercent.toFixed(0)})
+                          </span>
+                        </div>
+                      </div>
+                      )}
+
                       {/* UAB Portion */}
                       <div className="flex items-center justify-between p-2 rounded-xl bg-neutral-900/70 border border-neutral-800/80">
                         <div className="flex items-center gap-2">
@@ -425,6 +494,13 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                             style={{ width: `${metroPercent}%` }}
                             className="h-full bg-emerald-400 transition-all"
                             title={`Metro İstanbul: ${record.newMetroIstanbulKm.toFixed(1)} km`}
+                          />
+                        )}
+                        {record.newIettKm > 0 && (
+                          <div
+                            style={{ width: `${iettPercent}%` }}
+                            className="h-full bg-rose-400 transition-all"
+                            title={`İETT: ${record.newIettKm.toFixed(1)} km`}
                           />
                         )}
                         {record.newUabKm > 0 && (
@@ -463,6 +539,8 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                                 className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
                                   sec.authority === 'UAB'
                                     ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                                    : sec.authority === 'İETT'
+                                    ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
                                     : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                                 }`}
                               >
@@ -493,6 +571,10 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                     <span>Metro İstanbul (İBB)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span>İETT (F2, T2)</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
                     <span>UAB (Bakanlık / TCDD)</span>
                   </div>
@@ -504,6 +586,8 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                   const barWidthPercent = (record.newKm / maxYearKm) * 100;
                   const metroPortion =
                     record.newKm > 0 ? (record.newMetroIstanbulKm / record.newKm) * 100 : 0;
+                  const iettPortion =
+                    record.newKm > 0 ? (record.newIettKm / record.newKm) * 100 : 0;
                   const uabPortion =
                     record.newKm > 0 ? (record.newUabKm / record.newKm) * 100 : 0;
 
@@ -527,6 +611,14 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                             <span className="text-emerald-400 font-semibold">
                               İBB: {record.newMetroIstanbulKm.toFixed(1)} km
                             </span>
+                            {record.newIettKm > 0 && (
+                              <>
+                            <span className="text-neutral-600">/</span>
+                            <span className="text-rose-400 font-semibold">
+                              İETT: {record.newIettKm.toFixed(1)} km
+                            </span>
+                              </>
+                            )}
                             <span className="text-neutral-600">/</span>
                             <span className="text-sky-400 font-semibold">
                               UAB: {record.newUabKm.toFixed(1)} km
@@ -561,6 +653,13 @@ export const YearlyStatsModal: React.FC<YearlyStatsModalProps> = ({
                               style={{ width: `${metroPortion}%` }}
                               className="h-full bg-emerald-400"
                               title={`Metro İstanbul: ${record.newMetroIstanbulKm.toFixed(1)} km`}
+                            />
+                          )}
+                          {record.newIettKm > 0 && (
+                            <div
+                              style={{ width: `${iettPortion}%` }}
+                              className="h-full bg-rose-400"
+                              title={`İETT: ${record.newIettKm.toFixed(1)} km`}
                             />
                           )}
                           {record.newUabKm > 0 && (

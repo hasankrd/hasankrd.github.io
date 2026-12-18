@@ -46,7 +46,7 @@ export interface LineDetail {
   openingDateFormatted: string; // e.g. "09-1989"
   lengthKm: number; // e.g. 26.8
   stationCount: number; // e.g. 18
-  authority: 'İBB' | 'UAB';
+  authority: 'İBB' | 'İETT' | 'UAB';
   authorityFullName: string;
   status: 'active' | 'construction' | 'planned';
   vehiclesUsed: LineVehicleInfo;
@@ -1250,7 +1250,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
     openingDateFormatted: '01-1875',
     lengthKm: 0.57,
     stationCount: 2,
-    authority: 'İBB',
+    authority: 'İETT',
     authorityFullName: 'İETT (İstanbul Elektrik Tramvay ve Tünel İşletmeleri)',
     status: 'active',
     imageUrl: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?w=1000&auto=format&fit=crop&q=80',
@@ -1406,7 +1406,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
     openingDateFormatted: '12-1990',
     lengthKm: 1.6,
     stationCount: 5,
-    authority: 'İBB',
+    authority: 'İETT',
     authorityFullName: 'İETT (İstanbul Elektrik Tramvay ve Tünel İşletmeleri)',
     status: 'active',
     imageUrl: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?w=1000&auto=format&fit=crop&q=80',

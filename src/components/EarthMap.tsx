@@ -33,8 +33,8 @@ interface EarthMapProps {
   onOpenConstructionList?: () => void;
   selectedLine?: LineDetail | null;
   onSelectLine?: (line: LineDetail | null) => void;
-  operatorFilter?: 'all' | 'İBB' | 'UAB';
-  onChangeOperatorFilter?: (filter: 'all' | 'İBB' | 'UAB') => void;
+  operatorFilter?: 'all' | 'İBB' | 'İETT' | 'UAB';
+  onChangeOperatorFilter?: (filter: 'all' | 'İBB' | 'İETT' | 'UAB') => void;
   /** Depoları gösterilecek işletmedeki hattın kodu; null ise depo katmanı boş kalır. */
   depotLineCode?: string | null;
   /** İlçeleri nüfusa göre renklendirilmiş olarak göster */
@@ -1421,7 +1421,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
         </div>
       )}
 
-      {/* Top Left: İşletmeci filtresi (Tümü / İBB / UAB) */}
+      {/* Top Left: İşletmeci filtresi (Tümü / İBB / İETT / UAB) */}
       {onChangeOperatorFilter && (
         <div
           className={`absolute ${selectedConstructionLine ? 'top-[5.25rem] sm:top-16' : 'top-12 sm:top-4'} left-2.5 sm:left-4 z-[400] flex items-center bg-neutral-950/90 backdrop-blur-md rounded-xl p-0.5 border border-neutral-800 shadow-xl pointer-events-auto transition-all`}
@@ -1429,13 +1429,16 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           <span className="hidden sm:inline px-2 text-[11px] text-neutral-400 font-medium">İşletmeci:</span>
           {([
             { key: 'all', label: 'Tümü', dot: '', title: 'Tüm hatları göster' },
-            { key: 'İBB', label: 'İBB', dot: 'bg-emerald-400', title: 'Yalnızca İBB (Metro İstanbul / İETT) işletmesindeki hatlar' },
+            { key: 'İBB', label: 'İBB', dot: 'bg-emerald-400', title: 'Yalnızca İBB (Metro İstanbul) işletmesindeki hatlar' },
+            { key: 'İETT', label: 'İETT', dot: 'bg-rose-400', title: 'Yalnızca İETT işletmesindeki hatlar: F2 Tarihi Tünel, T2 Taksim–Tünel Nostaljik Tramvayı' },
             { key: 'UAB', label: 'UAB', dot: 'bg-sky-400', title: 'Yalnızca UAB (TCDD Taşımacılık) işletmesindeki hatlar: Marmaray, M11' },
           ] as const).map((opt) => {
             const active = operatorFilter === opt.key;
             const activeCls =
               opt.key === 'İBB'
                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                : opt.key === 'İETT'
+                ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                 : opt.key === 'UAB'
                 ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
                 : 'bg-cyan-500 text-neutral-950 border-cyan-400';

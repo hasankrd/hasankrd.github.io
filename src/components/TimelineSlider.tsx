@@ -636,7 +636,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="short:hidden sm:max-[1340px]:hidden">Yıllık İstatistik</span>
+                <span className="short:hidden sm:max-[1420px]:hidden">Yıllık İstatistik</span>
               </button>
 
               {/* Filter Mode Selector with Km Display under each tab */}
@@ -682,20 +682,29 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 </button>
               </div>
 
-              {/* Total Km and Builder Breakdown (Metro İstanbul vs UAB) */}
-              <div className="flex short:hidden items-center gap-1 sm:gap-2 text-[8.5px] sm:text-[11px] px-2 py-1 sm:py-1.5 rounded-lg bg-neutral-950/80 border border-neutral-800 shadow-sm whitespace-nowrap">
-                <div className="flex items-center gap-1 text-neutral-300">
+              {/* Total Km and Builder Breakdown (Metro İstanbul / İETT / UAB) */}
+              <div className="flex short:hidden items-center gap-0.5 sm:gap-2 text-[8.5px] sm:text-[11px] px-1 sm:px-2 py-1 sm:py-1.5 rounded-lg bg-neutral-950/80 border border-neutral-800 shadow-sm whitespace-nowrap">
+                {/* Toplam, yandaki seçili sekmede zaten yazdığı için dar ekranlarda gizlenir */}
+                <div className="flex max-[1500px]:hidden items-center gap-1 text-neutral-300">
                   <span className="text-neutral-400 hidden xs:inline">
                     {filterMode === 'cumulative' ? 'Top:' : 'Açılan:'}
                   </span>
                   <span className="font-bold text-white font-mono">{activeStats.totalKm.toFixed(1)} km</span>
                 </div>
-                <span className="text-neutral-700">|</span>
+                <span className="max-[1500px]:hidden text-neutral-700">|</span>
                 <div className="flex items-center gap-1" title="Metro İstanbul (İBB) hat uzunluğu">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                   <span className="text-neutral-400">İBB:</span>
                   <span className="font-bold text-emerald-400 font-mono">
                     {activeStats.metroIstanbulKm.toFixed(1)}
+                  </span>
+                </div>
+                <span className="text-neutral-700">|</span>
+                <div className="flex items-center gap-1" title="İETT (F2, T2) hat uzunluğu">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0"></span>
+                  <span className="text-neutral-400">İETT:</span>
+                  <span className="font-bold text-rose-400 font-mono">
+                    {activeStats.iettKm.toFixed(1)}
                   </span>
                 </div>
                 <span className="text-neutral-700">|</span>
