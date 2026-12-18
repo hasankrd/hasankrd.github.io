@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { HardHat, Landmark, RotateCcw, TrainFront, X } from 'lucide-react';
+import { HardHat, Landmark, RotateCcw, Route, TrainFront, X } from 'lucide-react';
 import { MayorTerm, formatMayorDay } from '../data/mayorsData';
 import { MayorLineEvent, MayorLineEventKind, SECTIONS_WITHOUT_START_DATE, getMayorLineEvents } from '../data/mayorLineEvents';
 import { GOVERNMENT_SOURCES, getRulingPeriods } from '../data/governmentsData';
@@ -11,6 +11,8 @@ interface MayorDetailsCardProps {
   onClose: () => void;
   /** Satıra tıklanınca hattın detay panelini açar */
   onSelectLine?: (event: MayorLineEvent) => void;
+  /** Hattı zaman çizgisindeki "Hat Seç" ile gösterir */
+  onShowOnTimeline?: (event: MayorLineEvent) => void;
 }
 
 const formatKm = (km: number) =>
@@ -30,7 +32,7 @@ const SECTIONS = [
   { kind: 'opening', title: 'Açılan', Icon: TrainFront, color: 'text-emerald-300' },
 ] as const;
 
-export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClose, onSelectLine }) => {
+export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClose, onSelectLine, onShowOnTimeline }) => {
   const sectionRefs = useRef<Partial<Record<MayorLineEventKind, HTMLElement | null>>>({});
   const ruling = useMemo(() => getRulingPeriods(mayor), [mayor]);
   const events = useMemo(() => getMayorLineEvents(mayor.id), [mayor.id]);
@@ -200,6 +202,14 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
                               e.source.label
                             )}
                           </span>
+                          <button
+                            type="button"
+                            onClick={() => onShowOnTimeline?.(e)}
+                            className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/25 border border-emerald-500/40 text-[10px] font-semibold text-emerald-300 cursor-pointer"
+                          >
+                            <Route className="w-3 h-3" />
+                            Zaman çizgisinde göster
+                          </button>
                         </div>
                         <span className="mt-0.5 shrink-0 text-[10.5px] font-mono text-cyan-300 text-right">
                           {e.dateText ?? formatMayorDay(e.date)}

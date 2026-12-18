@@ -269,7 +269,7 @@ export const M2_STATIONS_DATA: Record<string, StationDetail> = {
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Atat%C3%BCrk_Oto_Sanayi_Metro_%C4%B0stasyonu_M2.jpg?width=1000',
     imageCaption: 'Atatürk Oto Sanayi M2 Metro İstasyonu',
     description: 'Büyükdere Caddesi üzerinde Atatürk Oto Sanayi Sitesi ve Maslak kuzey aksına hizmet sunan, 2009–2010 dönemi kuzey geçici terminal istasyonudur.',
-    historicalContext: '30 Ocak 2009 tarihinde açılmıştır. Eylül 2010’da Darüşşafaka ve Mayıs 2011’de Hacıosman açılana kadar M2 hattının kuzey uç noktası olmuştur.',
+    historicalContext: '30 Ocak 2009 tarihinde açılmıştır. Eylül 2010’da Darüşşafaka ve Temmuz 2011’de Hacıosman açılana kadar M2 hattının kuzey uç noktası olmuştur.',
     features: ['Atatürk Oto Sanayi Sitesi Çıkışı', 'Park Et Devam Et (P+R) Otoparkı', 'Maslak İş Merkezleri Erişimi'],
     interchanges: []
   },
@@ -288,7 +288,7 @@ export const M2_STATIONS_DATA: Record<string, StationDetail> = {
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dar%C3%BC%C5%9F%C5%9Fafaka_Metro_%C4%B0stasyonu_M2.jpg?width=1000',
     imageCaption: 'Darüşşafaka M2 Metro İstasyonu yeraltı peron holü',
     description: 'Büyükdere Caddesi altında yer alan, tarihi Darüşşafaka Eğitim Kurumları, Acıbadem Maslak Hastanesi ve Boğaz köyleri (Yeniköy, Tarabya) bağlantı aksına hizmet veren derin metro istasyonudur.',
-    historicalContext: '2 Eylül 2010 tarihinde Atatürk Oto Sanayi–Darüşşafaka uzatmasıyla hizmete açılmıştır. Mayıs 2011’de Hacıosman açılana kadar yaklaşık 9 ay boyunca M2 hattının kuzey terminali olarak hizmet vermiştir.',
+    historicalContext: '2 Eylül 2010 tarihinde Atatürk Oto Sanayi–Darüşşafaka uzatmasıyla hizmete açılmıştır. Temmuz 2011’de Hacıosman açılana kadar yaklaşık 10 ay boyunca M2 hattının kuzey terminali olarak hizmet vermiştir.',
     features: ['Darüşşafaka Eğitim Kurumları Çıkışı', 'Acıbadem Maslak Hastanesi Erişimi', 'Yeniköy & Tarabya Otobüs Hatları Entegrasyonu', 'Derin Delme Tünel İstasyonu'],
     interchanges: []
   },

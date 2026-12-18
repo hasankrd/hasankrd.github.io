@@ -28,7 +28,7 @@ import {
   SkipForward,
   X,
 } from 'lucide-react';
-import { ISTANBUL_LINES_DATA, LineMilestone, LineMilestoneKind } from '../data/linesData';
+import { TIMELINE_LINES, timelineCodeOf, timelineKindOf } from '../data/timelineLines';
 import { MayorDetailsCard } from './MayorDetailsCard';
 import { MayorLineEvent } from '../data/mayorLineEvents';
 import { ISTANBUL_MAYORS, formatMayorDay, mayorDayToIndex } from '../data/mayorsData';
@@ -154,35 +154,42 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
     });
   }, [layers, minIndex, totalMonths]);
 
-  // Lines that can be followed on the timeline (in service lines only)
-  const selectableLines = useMemo(
-    () =>
-      Object.values(ISTANBUL_LINES_DATA)
-        .filter((l) => l.status === 'active')
-        .sort((a, b) => a.code.localeCompare(b.code, 'tr', { numeric: true })),
-    []
-  );
-
-  const selectedLine = selectedLineCode ? ISTANBUL_LINES_DATA[selectedLineCode] ?? null : null;
+  const selectedLine = TIMELINE_LINES.find((l) => l.code === selectedLineCode) ?? null;
 
   // Selected line's events on the rail
   const lineEvents = useMemo(() => {
-    if (!selectedLine) return [] as { m: LineMilestone; idx: number; percent: number; beforeRange: boolean; kind: LineMilestoneKind }[];
     const span = totalMonths - 1;
-    return [...selectedLine.milestones]
-      .sort((a, b) => a.year * 12 + a.month - (b.year * 12 + b.month))
-      .map((m) => {
-        const idx = dateToMonthIndex({ year: m.year, month: m.month });
-        const raw = ((idx - minIndex) / span) * 100;
-        return {
-          m,
-          idx,
-          percent: Math.min(100, Math.max(0, raw)),
-          beforeRange: raw < 0,
-          kind: m.kind ?? 'opening',
-        };
-      });
+    return (selectedLine?.events ?? []).map(({ m, kind }) => {
+      const idx = dateToMonthIndex({ year: m.year, month: m.month });
+      const raw = ((idx - minIndex) / span) * 100;
+      return { m, kind, idx, percent: Math.min(100, Math.max(0, raw)), beforeRange: raw < 0 };
+    });
   }, [selectedLine, minIndex, totalMonths]);
+
+  // Bilgi kutusu açık tutulan olay ("Zaman çizgisinde göster" ya da işarete dokununca)
+  const [pinnedEvent, setPinnedEvent] = useState<number | null>(null);
+  // Tarih olaydan uzaklaşınca kutu kapanır
+  const pinned = lineEvents[pinnedEvent ?? -1];
+  const openPin = pinned && (pinned.beforeRange || pinned.idx === currentIdx) ? pinnedEvent : null;
+  const selectLine = (code: string) => {
+    setSelectedLineCode(code);
+    setPinnedEvent(null);
+  };
+  const handleShowOnTimeline = (event: MayorLineEvent) => {
+    const line = TIMELINE_LINES.find((l) => l.code === timelineCodeOf(event));
+    if (!line) return;
+    const index = line.events.findIndex(
+      (e) => e.kind === timelineKindOf(event) && e.m.year === event.date.year && e.m.month === event.date.month
+    );
+    setSelectedMayorId(null);
+    setIsPlaying(false);
+    setIsMobileCollapsed(false);
+    setSelectedLineCode(line.code);
+    setPinnedEvent(index >= 0 ? index : null);
+    // 1989'dan önceki olaylarda çizgi ve harita tarihi değişmez
+    const date = { year: event.date.year, month: event.date.month };
+    if (dateToMonthIndex(date) >= minIndex) onChangeDate(date);
+  };
 
   // Shaded period on the rail: first event → today
   const lineSpan = useMemo(() => {
@@ -196,9 +203,12 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   const constructionSpan = useMemo(() => {
     const start = lineEvents.find((e) => e.kind === 'construction-start');
     const firstOpening = lineEvents.find((e) => e.kind === 'opening');
-    if (!start || !firstOpening || firstOpening.percent <= start.percent) return null;
-    return { left: start.percent, width: firstOpening.percent - start.percent };
-  }, [lineEvents]);
+    if (!start) return null;
+    // Henüz açılmamış hatta inşaat dönemi bugüne kadar sürer
+    const end = firstOpening?.percent ?? ((dateToMonthIndex(today) - minIndex) / (totalMonths - 1)) * 100;
+    if (end <= start.percent) return null;
+    return { left: start.percent, width: end - start.percent };
+  }, [lineEvents, today, minIndex, totalMonths]);
 
   // Mayor segments drawn above the timeline rail (same scale as the slider)
   const mayorSegments = useMemo(() => {
@@ -323,7 +333,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                setSelectedLineCode('');
+                selectLine('');
               }}
               title="Hat seçimini temizle"
               aria-label="Hat seçimini temizle"
@@ -336,15 +346,24 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           <span className="text-[10.5px] font-semibold leading-tight text-center text-emerald-200">Hat Seç</span>
           <select
             value={selectedLineCode}
-            onChange={(e) => setSelectedLineCode(e.target.value)}
+            onChange={(e) => selectLine(e.target.value)}
             className="w-full rounded-md bg-neutral-900 border border-neutral-700 text-[11px] font-bold text-white px-1 py-0.5 cursor-pointer focus:outline-none focus:border-emerald-400"
           >
             <option value="">Yok</option>
-            {selectableLines.map((l) => (
-              <option key={l.code} value={l.code}>
-                {l.code}
-              </option>
-            ))}
+            <optgroup label="İşletmede">
+              {TIMELINE_LINES.filter((l) => l.status === 'active').map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.code}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="İnşaatta">
+              {TIMELINE_LINES.filter((l) => l.status === 'construction').map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.code}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
 
@@ -697,22 +716,31 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             <div className="sm:hidden flex items-center gap-1.5">
               <select
                 value={selectedLineCode}
-                onChange={(e) => setSelectedLineCode(e.target.value)}
+                onChange={(e) => selectLine(e.target.value)}
                 title="Hat seç"
-                className="rounded-xl bg-neutral-800/90 border text-[11px] font-bold text-white px-2 py-1.5 min-h-[32px] cursor-pointer focus:outline-none"
+                className="w-[68px] shrink-0 rounded-xl bg-neutral-800/90 border text-[11px] font-bold text-white px-1.5 py-1.5 min-h-[32px] cursor-pointer focus:outline-none"
                 style={{ borderColor: selectedLine?.color ?? 'rgba(16,185,129,0.35)' }}
               >
                 <option value="">Hat seç</option>
-                {selectableLines.map((l) => (
-                  <option key={l.code} value={l.code}>
-                    {l.code}
-                  </option>
-                ))}
+                <optgroup label="İşletmede">
+                  {TIMELINE_LINES.filter((l) => l.status === 'active').map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.code}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="İnşaatta">
+                  {TIMELINE_LINES.filter((l) => l.status === 'construction').map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.code}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
               {selectedLine && (
                 <button
                   type="button"
-                  onClick={() => setSelectedLineCode('')}
+                  onClick={() => selectLine('')}
                   title="Hat seçimini temizle"
                   aria-label="Hat seçimini temizle"
                   className="p-1.5 rounded-lg bg-neutral-800/90 border border-neutral-700 text-neutral-400 hover:text-white cursor-pointer min-h-[32px]"
@@ -778,6 +806,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 <MayorDetailsCard
                   mayor={selectedMayor}
                   onClose={() => setSelectedMayorId(null)}
+                  onShowOnTimeline={handleShowOnTimeline}
                   onSelectLine={(event) => {
                     setSelectedMayorId(null);
                     onSelectMayorLine?.(event);
@@ -889,6 +918,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                       const kindLabel =
                         ev.kind === 'construction-start'
                           ? 'İnşaat başlangıcı'
+                          : ev.kind === 'restart'
+                          ? 'İnşaat yeniden başladı'
                           : ev.kind === 'other'
                           ? 'Gelişme'
                           : isFirst
@@ -900,7 +931,10 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                           key={`${ev.m.date}-${i}`}
                           style={{ left: `${ev.percent}%` }}
                           className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center group pointer-events-auto cursor-pointer"
-                          onClick={() => !ev.beforeRange && onChangeDate({ year: ev.m.year, month: ev.m.month })}
+                          onClick={() => {
+                            setPinnedEvent(openPin === i ? null : i);
+                            if (!ev.beforeRange) onChangeDate({ year: ev.m.year, month: ev.m.month });
+                          }}
                         >
                           <span
                             style={{ backgroundColor: isOpening ? selectedLine.color : '#0a0a0a', borderColor: selectedLine.color }}
@@ -909,20 +943,38 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                             } ${ev.idx === currentIdx ? 'ring-2 ring-white' : ''}`}
                           />
                           <div
-                            className={`absolute bottom-6 hidden group-hover:flex flex-col gap-0.5 w-[230px] px-2.5 py-2 rounded-lg bg-neutral-950 border text-left shadow-2xl z-50 ${
-                              ev.percent < 15 ? 'left-0' : ev.percent > 85 ? 'right-0' : 'left-1/2 -translate-x-1/2'
-                            }`}
-                            style={{ borderColor: selectedLine.color }}
+                            data-line-event-info={openPin === i ? 'pinned' : undefined}
+                            className={`absolute bottom-6 ${
+                              openPin === i ? 'flex' : openPin === null ? 'hidden group-hover:flex pointer-events-none' : 'hidden'
+                            } flex-col gap-0.5 w-[230px] px-2.5 py-2 rounded-lg bg-neutral-950 border text-left shadow-2xl z-50`}
+                            // Kutu (230px) çizginin iki ucundan da taşmaz
+                            style={{ borderColor: selectedLine.color, left: `${-2.3 * ev.percent}px` }}
                           >
-                            <span className="text-[10px] uppercase tracking-wider font-semibold" style={{ color: selectedLine.color }}>
+                            {openPin === i && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setPinnedEvent(null);
+                                }}
+                                title="Bilgiyi kapat"
+                                aria-label="Bilgiyi kapat"
+                                className="absolute top-0.5 right-0.5 p-1.5 rounded-md text-neutral-400 hover:text-white cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                            <span className="pr-5 text-[10px] uppercase tracking-wider font-semibold" style={{ color: selectedLine.color }}>
                               {selectedLine.code} · {kindLabel}
                             </span>
                             <span className="text-[11px] font-bold text-white">{ev.m.title}</span>
                             <span className="text-[10.5px] font-mono text-cyan-300">
                               {ev.m.date}
-                              {ev.m.lengthKm ? ` · ${ev.m.lengthKm} km` : ''}
+                              {ev.m.lengthKm ? ` · ${ev.m.lengthKm.toLocaleString('tr-TR')} km` : ''}
                             </span>
-                            <span className="text-[10.5px] text-neutral-300 leading-snug">{ev.m.description}</span>
+                            {ev.m.description && (
+                              <span className="text-[10.5px] text-neutral-300 leading-snug">{ev.m.description}</span>
+                            )}
                             {ev.beforeRange && (
                               <span className="text-[10px] text-amber-300">Tarih çizgisinin başlangıcından (1989) önce</span>
                             )}

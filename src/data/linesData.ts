@@ -264,7 +264,7 @@ export const ISTANBUL_LINES_DATA: Record<string, LineDetail> = {
       { date: '16 Eylül 2000', year: 2000, month: 9, title: 'Taksim – 4. Levent Açılışı', description: 'Hattın ilk etabı 6 istasyonla Taksim ile 4. Levent arasında hizmete açıldı.', lengthKm: 8.5 },
       { date: '30 Ocak 2009', year: 2009, month: 1, title: 'Şişhane ve Atatürk Oto Sanayi', description: 'Kuzeyde Atatürk Oto Sanayi, güneyde Şişhane istasyonları açıldı.', lengthKm: 5.6 },
       { date: '11 Kasım 2010', year: 2010, month: 11, title: 'Seyrantepe Şubesi', description: 'Sanayi Mahallesi – Seyrantepe şube hattı hizmete girdi.', lengthKm: 1.5 },
-      { date: '22 Mayıs 2011', year: 2011, month: 5, title: 'Hacıosman Açılışı', description: 'Hat Sarıyer Hacıosman terminaline ulaştı.', lengthKm: 1.3 },
+      { date: '9 Temmuz 2011', year: 2011, month: 7, title: 'Hacıosman Açılışı', description: 'Hat Sarıyer Hacıosman terminaline ulaştı.', lengthKm: 1.3, sourceUrl: 'https://metro.istanbul/en/Home/Tarihce' },
       { date: '15 Şubat 2014', year: 2014, month: 2, title: 'Haliç Metro Köprüsü & Yenikapı', description: 'Haliç Köprüsü üzerinden geçerek Vezneciler ve Yenikapı Aktarma Merkezine bağlandı.', lengthKm: 3.5 },
     ],
     description:
