@@ -1,8 +1,9 @@
 import React, { useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { HardHat, RotateCcw, TrainFront, X } from 'lucide-react';
+import { HardHat, Landmark, RotateCcw, TrainFront, X } from 'lucide-react';
 import { MayorTerm, formatMayorDay } from '../data/mayorsData';
 import { MayorLineEvent, MayorLineEventKind, SECTIONS_WITHOUT_START_DATE, getMayorLineEvents } from '../data/mayorLineEvents';
+import { GOVERNMENT_SOURCES, getRulingPeriods } from '../data/governmentsData';
 import { getOfficialMetroColor } from '../data/metroColors';
 
 interface MayorDetailsCardProps {
@@ -10,6 +11,17 @@ interface MayorDetailsCardProps {
   onClose: () => void;
   /** Satıra tıklanınca hattın detay panelini açar */
   onSelectLine?: (event: MayorLineEvent) => void;
+}
+
+const formatKm = (km: number) =>
+  `${km.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`;
+
+/** Listenin toplam uzunluğu; Bakanlığın yaptıkları varsa belediyeninkinden ayrı da yazılır */
+function kmSummary(list: MayorLineEvent[]) {
+  const sum = (events: MayorLineEvent[]) => events.reduce((total, e) => total + (e.km ?? 0), 0);
+  const uab = sum(list.filter((e) => e.builder === 'UAB'));
+  const total = sum(list);
+  return { total, uab, other: total - uab };
 }
 
 const SECTIONS = [
@@ -20,6 +32,7 @@ const SECTIONS = [
 
 export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClose, onSelectLine }) => {
   const sectionRefs = useRef<Partial<Record<MayorLineEventKind, HTMLElement | null>>>({});
+  const ruling = useMemo(() => getRulingPeriods(mayor), [mayor]);
   const events = useMemo(() => getMayorLineEvents(mayor.id), [mayor.id]);
 
   return createPortal(
@@ -70,6 +83,9 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
                   <Icon className="w-3 h-3" />
                   {kind === 'restart' ? 'Yeniden başlayan' : title}
                   <span className="font-mono font-bold text-white">{events[kind].length}</span>
+                  {events[kind].length > 0 && (
+                    <span className="font-mono text-neutral-300">· {formatKm(kmSummary(events[kind]).total)}</span>
+                  )}
                 </button>
               )
             )}
@@ -77,8 +93,46 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
         </div>
 
         <div className="min-h-0 overflow-y-auto p-4 pt-3 space-y-3">
+          <section data-kind="ruling">
+            <h3 className="flex items-center gap-1.5 text-xs font-bold text-violet-300">
+              <Landmark className="w-3.5 h-3.5" />
+              Ülkede iktidar
+            </h3>
+            <ul className="mt-1 divide-y divide-neutral-800/70">
+              {ruling.map((p) => (
+                <li key={`${p.parties}-${p.start.year}-${p.start.month}`} className="py-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                    <span className="text-[11.5px] font-semibold text-neutral-100">
+                      {p.parties}
+                      <span className="ml-1.5 text-[10px] font-medium text-neutral-400">{p.type}</span>
+                    </span>
+                    {ruling.length > 1 && (
+                      <span className="text-[10px] font-mono text-cyan-300">
+                        {formatMayorDay(p.start)} – {p.end ? formatMayorDay(p.end) : 'bugün'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[10.5px] text-neutral-400">{p.partyNames}</div>
+                  <div className="text-[10.5px] text-neutral-400">
+                    Hükümet başkanı: {p.heads.join(', ')}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[10px] text-neutral-500">
+              {GOVERNMENT_SOURCES.map((src, i) => (
+                <React.Fragment key={src.url}>
+                  {i > 0 && ' · '}
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-300 hover:underline">
+                    {src.label}
+                  </a>
+                </React.Fragment>
+              ))}
+            </p>
+          </section>
           {SECTIONS.map(({ kind, title, Icon, color }) => {
             const list = events[kind];
+            const km = kmSummary(list);
             if (kind === 'restart' && list.length === 0) return null;
             return (
               <section
@@ -93,6 +147,12 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
                   {title}
                   <span className="font-semibold text-neutral-500">({list.length})</span>
                 </h3>
+                {list.length > 0 && (
+                  <p className="mt-0.5 text-[10.5px] text-neutral-300">
+                    Toplam <b className="text-white">{formatKm(km.total)}</b>
+                    {km.uab > 0 && (km.other > 0 ? ` (İBB ${formatKm(km.other)} · UAB ${formatKm(km.uab)})` : ' (UAB)')}
+                  </p>
+                )}
                 {list.length === 0 ? (
                   <p className="mt-1 text-[11px] text-neutral-400">Bu dönemde kayıt yok.</p>
                 ) : (
@@ -143,6 +203,7 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
                         </div>
                         <span className="mt-0.5 shrink-0 text-[10.5px] font-mono text-cyan-300 text-right">
                           {e.dateText ?? formatMayorDay(e.date)}
+                          <span className="block font-bold text-white">{e.km === null ? 'istasyon' : formatKm(e.km)}</span>
                         </span>
                       </li>
                     ))}
@@ -155,7 +216,9 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
           <p className="pt-2 border-t border-neutral-800 text-[10px] leading-relaxed text-neutral-500">
             Liste olayın tarihine göredir; bir hattın inşaatı bir dönemde başlayıp başka bir dönemde açılmış olabilir.
             “UAB” etiketli kesimleri belediye değil, Ulaştırma ve Altyapı Bakanlığı yaptı. İnşaat başlangıcı için
-            doğrulanabilir tarih bulunamayanlar: {SECTIONS_WITHOUT_START_DATE}.
+            doğrulanabilir tarih bulunamayanlar: {SECTIONS_WITHOUT_START_DATE}. Uzunluklar haritadaki güzergâhtan
+            ölçüldü, resmî değerlerden biraz farklı olabilir; inşaatı süren veya başlarken kapsamı daha geniş olan hatlarda
+            planlanan uzunluk yazılıdır.
           </p>
         </div>
       </div>
