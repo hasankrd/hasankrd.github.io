@@ -96,7 +96,9 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
 
   // Look up curated station details (supports F3, F2, M11, Marmaray, M1, M2, M3, M4, M5, M6, M7, M8, M9, T1, T2, T3, T4, T5, T6, F1, and F4 lines)
   const stationDetail: StationDetail | null = isPoint
-    ? isF3
+    ? isM12
+      ? null // M12 için ayrı istasyon kartı verisi henüz yok; "M1" eşleşmesine düşmesin
+      : isF3
       ? getF3StationDetail(rawName) || getM2StationDetail(rawName)
       : isF2
       ? getF2StationDetail(rawName) || getT1StationDetail(rawName) || getT2StationDetail(rawName)
@@ -322,7 +324,7 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
               <span>İstasyon Yapısı</span>
             </span>
             <span className="text-xs font-bold text-white mt-1">
-              {stationDetail?.structureType || (isPoint ? 'Hemzemin' : 'Demiryolu Hattı')}
+              {stationDetail?.structureType || (isPoint ? (isM12 ? 'Yeraltı' : 'Hemzemin') : 'Demiryolu Hattı')}
             </span>
           </div>
 

@@ -195,7 +195,12 @@ export default function App() {
 
   const handleSelectStationFromLine = (stationName: string) => {
     const cleanTarget = stationName.trim().toLowerCase();
-    for (const l of layers) {
+    // Aynı ya da benzer adlı istasyonlarda (ör. M5/M12 Çarşı) önce seçili hattın katmanlarına bakılır
+    const code = selectedLine?.code;
+    const isOwn = (l: KmlLayerItem) =>
+      l.geoJson?.features?.some((f) => f.geometry?.type === 'Point' && f.properties?.lineCode === code) ?? false;
+    const ordered = code ? [...layers.filter(isOwn), ...layers.filter((l) => !isOwn(l))] : layers;
+    for (const l of ordered) {
       if (!l.geoJson?.features) continue;
       for (const feat of l.geoJson.features) {
         if (feat.geometry?.type === 'Point') {

@@ -183,8 +183,8 @@ export const M5_STATIONS_DATA: Record<string, StationDetail> = {
     openedDateFormatted: '12-2017',
     imageUrl: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000&auto=format&fit=crop&q=80',
     imageCaption: 'Ümraniye Çarşı Meydanı altındaki M5 peronları',
-    description: 'Ümraniye Çarşısı’nın tam merkezinde yer alır. Yayalaştırılmış tarihi Alemdağ Caddesi alışveriş aksına ve inşa halindeki M12 60. Yıl Parkı - Kâzım Karabekir metro hattına ev sahipliği yapar.',
-    historicalContext: '15 Aralık 2017 tarihinde açılmıştır.',
+    description: 'Ümraniye Çarşısı’nın tam merkezinde yer alır. Yayalaştırılmış tarihi Alemdağ Caddesi alışveriş aksına ve M12 60. Yıl Parkı - Kâzım Karabekir metro hattına ev sahipliği yapar.',
+    historicalContext: '15 Aralık 2017 tarihinde açılmıştır. 19 Aralık 2026’da M12 hattı eklenmiştir.',
     features: ['Ümraniye Çarşı Meydan Çıkışı', 'Alemdağ Caddesi Yaya Bölgesi', 'M12 Metro Hattı Ortak İstasyon Yapısı', 'PAKS Peron Kapıları'],
     interchanges: [
       {

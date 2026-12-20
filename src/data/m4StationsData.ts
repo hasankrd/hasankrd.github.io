@@ -158,7 +158,7 @@ export const M4_STATIONS_DATA: Record<string, StationDetail> = {
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yenisahra_Metro_%C4%B0stasyonu_M4.jpg?width=1000',
     imageCaption: 'Yenisahra M4 Metro İstasyonu peronları',
     description: 'Ataşehir ve Kadıköy sınırında yer alan, Palladium AVM, Optimum AVM ve çevresindeki finans/ofis alanlarına hizmet veren derin istasyondur.',
-    historicalContext: '17 Ağustos 2012’de açılmıştır. İleride açılacak M12 Göztepe–Ümraniye metrosuna aktarma sağlayacak şekilde tasarlanmıştır.',
+    historicalContext: '17 Ağustos 2012’de açılmıştır. 19 Aralık 2026’da açılan M12 Göztepe–Ümraniye metrosuna aktarma sağlar.',
     features: ['Optimum ve Palladium AVM Erişimi', 'Ataşehir Otobüs ve Minibüs Hatları', 'Geniş Yeraltı Bilet Holü'],
     interchanges: []
   },

@@ -407,7 +407,7 @@ export const OperatingLineOverview: React.FC<{
           icon={<CalendarClock className="w-3.5 h-3.5 text-cyan-400" />}
           label="Hizmette"
           className="col-span-2"
-          value={`${years} yıl`}
+          value={years > 0 ? `${years} yıl` : 'Yeni açıldı'}
           sub={o.serviceStartLabel}
         />
         <Kpi
@@ -416,7 +416,7 @@ export const OperatingLineOverview: React.FC<{
           value={`${o.lengthKm.toLocaleString('tr-TR')} km`}
           sub={o.lengthNote}
         />
-        <Kpi icon={<Layers className="w-3.5 h-3.5 text-amber-400" />} label="İstasyon" value={`${o.stationCount}`} />
+        <Kpi icon={<Layers className="w-3.5 h-3.5 text-amber-400" />} label="İstasyon" value={`${o.stationCount}`} sub={o.stationNote} />
         <Kpi
           icon={<Timer className="w-3.5 h-3.5 text-purple-400" />}
           label="Sefer süresi"

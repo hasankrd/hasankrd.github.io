@@ -14732,7 +14732,7 @@ export const INITIAL_SAMPLE_LAYERS: KmlLayerItem[] = [
           "type": "Feature",
           "properties": {
             "name": "Çarşı Station",
-            "description": "M5 Metro İstasyonu (15 Aralık 2017). Ümraniye Çarşı ve gelecekteki M12 aktarması.",
+            "description": "M5 Metro İstasyonu (15 Aralık 2017). Ümraniye Çarşı ve M12 aktarması.",
             "style": {
               "color": "#683166",
               "width": 3,
@@ -29932,5 +29932,381 @@ export const INITIAL_SAMPLE_LAYERS: KmlLayerItem[] = [
               }
           ]
       }
+  },
+  {
+    "id": "rail-m12-goztepe-umraniye-2026-12",
+    "name": "M12: 60. Yıl Parkı - Kazım Karabekir (Opening: 12-2026)",
+    "date": {
+      "year": 2026,
+      "month": 12
+    },
+    "fileName": "m12-goztepe-umraniye-2026-12.kml",
+    "color": "#CAD300",
+    "visible": true,
+    "isSample": true,
+    "category": "M12 Metro",
+    "description": "M12 Ümraniye – Ataşehir – Göztepe Sürücüsüz Metro Hattı. Marmaray (Göztepe), M4 (Yenisahra) ve M5 (Çarşı) aktarmalı. Açılış: 19 Aralık 2026, 9 istasyonla; Atakent ve SBÜ Hastanesi'nin 2027'nin ilk yarısında açılması planlanıyor.",
+    "placemarksCount": 10,
+    "bounds": [
+      [
+        40.969222,
+        29.056411
+      ],
+      [
+        41.042764,
+        29.115768
+      ]
+    ],
+    "uploadedAt": "2026-12-19T09:00:00.000Z",
+    "geoJson": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "M12 60. Yıl Parkı - Kazım Karabekir Metro Hattı Ray Güzergahı",
+            "description": "M12 Ümraniye – Ataşehir – Göztepe sürücüsüz metro hattı. Açılış: 19 Aralık 2026 (9 istasyon). Atakent ve SBÜ Hastanesi istasyonlarının 2027'nin ilk yarısında açılması planlanıyor.",
+            "style": {
+              "color": "#CAD300",
+              "width": 4.5,
+              "opacity": 0.95
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                29.056411,
+                40.969222
+              ],
+              [
+                29.06116,
+                40.973686
+              ],
+              [
+                29.066631,
+                40.978708
+              ],
+              [
+                29.069364,
+                40.980406
+              ],
+              [
+                29.072305,
+                40.981053
+              ],
+              [
+                29.076983,
+                40.980106
+              ],
+              [
+                29.081773,
+                40.979552
+              ],
+              [
+                29.08555,
+                40.979756
+              ],
+              [
+                29.088689,
+                40.981287
+              ],
+              [
+                29.090566,
+                40.983195
+              ],
+              [
+                29.092067,
+                40.984911
+              ],
+              [
+                29.095677,
+                40.986796
+              ],
+              [
+                29.100195,
+                40.988686
+              ],
+              [
+                29.104192,
+                40.990769
+              ],
+              [
+                29.108422,
+                40.994533
+              ],
+              [
+                29.111179,
+                40.998016
+              ],
+              [
+                29.113947,
+                41.001619
+              ],
+              [
+                29.115582,
+                41.003906
+              ],
+              [
+                29.115768,
+                41.00592
+              ],
+              [
+                29.114535,
+                41.00759
+              ],
+              [
+                29.112633,
+                41.008625
+              ],
+              [
+                29.110629,
+                41.011511
+              ],
+              [
+                29.107511,
+                41.014297
+              ],
+              [
+                29.104405,
+                41.015683
+              ],
+              [
+                29.101681,
+                41.01595
+              ],
+              [
+                29.098071,
+                41.016747
+              ],
+              [
+                29.096248,
+                41.019262
+              ],
+              [
+                29.096038,
+                41.022713
+              ],
+              [
+                29.096167,
+                41.025169
+              ],
+              [
+                29.096917,
+                41.027017
+              ],
+              [
+                29.097593,
+                41.028729
+              ],
+              [
+                29.099578,
+                41.030037
+              ],
+              [
+                29.1011,
+                41.030681
+              ],
+              [
+                29.103715,
+                41.032705
+              ],
+              [
+                29.104872,
+                41.034977
+              ],
+              [
+                29.104066,
+                41.037335
+              ],
+              [
+                29.101787,
+                41.039756
+              ],
+              [
+                29.100065,
+                41.041409
+              ],
+              [
+                29.098814,
+                41.042764
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "60. Yıl Parkı Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026).",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.056411,
+              40.969222
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Tütüncü Mehmet Efendi Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026). Marmaray (Göztepe) aktarması.",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.066631,
+              40.978708
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Sahrayıcedit Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026).",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.076983,
+              40.980106
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Yenisahra Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026). M4 aktarması.",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.092067,
+              40.984911
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Ataşehir Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026).",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.104192,
+              40.990769
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Finans Merkezi Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026).",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.113947,
+              41.001619
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Site Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026).",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.112633,
+              41.008625
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Çarşı Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026). M5 aktarması.",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.096917,
+              41.027017
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "name": "Kazım Karabekir Station (M12)",
+            "description": "M12 Metro İstasyonu (19 Aralık 2026).",
+            "style": {
+              "color": "#CAD300",
+              "fill": "#CAD300"
+            },
+            "lineCode": "M12"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              29.098814,
+              41.042764
+            ]
+          }
+        }
+      ]
+    }
   }
 ];

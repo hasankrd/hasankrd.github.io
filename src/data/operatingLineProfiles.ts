@@ -115,6 +115,7 @@ export interface OperatingLineProfile {
     lengthKm: number;
     lengthNote?: string;
     stationCount: number;
+    stationNote?: string;
     travelTime: string;
     travelTimeNote?: string;
     headway?: string;
@@ -802,6 +803,30 @@ const M11_VEHICLES: OperatingLineVehicles = {
   sourceLinks: [UAB_M11_OPENING],
 };
 
+// M12 (açılış 19 Aralık 2026): faaliyet raporlarında henüz yok; metro.istanbul hat sayfası eklenince resmi kaynakla değiştirilecek.
+const M12_VEHICLES: OperatingLineVehicles = {
+  summaryYear: 2026,
+  summaryLabel: 'Aralık 2026',
+  summary: [{ type: 'ROTEM', count: 40 }],
+  unit: 'vagon',
+  summaryNote: "10 dizi. Hyundai Eurotem'in Sakarya fabrikasında üretildi.",
+  specs: [
+    { label: 'Maksimum hız' },
+    { label: 'Güç / besleme', value: '1.500 V DC, katener (havai hat)', source: { label: 'Wikipedia — M12 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M12_(Istanbul_Metro)' }, provisional: true },
+    { label: 'Dizi formasyonu', value: "4'lü dizi", source: { label: 'Milli Gazete (İBB açıklaması)', url: "https://www.milligazete.com.tr/m12-umraniye-atasehir-goztepe-metro-duraklari-m12-metro-duraklari-hangileri" } },
+    { label: 'Otomasyon seviyesi', value: 'Sürücüsüz', source: { label: 'Milli Gazete (İBB açıklaması)', url: "https://www.milligazete.com.tr/m12-umraniye-atasehir-goztepe-metro-duraklari-m12-metro-duraklari-hangileri" } },
+    { label: 'Ray açıklığı', value: '1.435 mm (normal hat)', source: { label: 'Wikipedia — M12 (Istanbul Metro) [geçici kaynak]', url: 'https://en.wikipedia.org/wiki/M12_(Istanbul_Metro)' }, provisional: true },
+    { label: 'Kapasite', value: 'Saatte tek yönde 44 bin yolcu', source: { label: 'Milli Gazete (İBB açıklaması)', url: "https://www.milligazete.com.tr/m12-umraniye-atasehir-goztepe-metro-duraklari-m12-metro-duraklari-hangileri" }, extra: true },
+    { label: 'Sefer aralığı (planlanan)', value: 'Pik saatte 5 dk', note: 'Açılış öncesi haber; işletmedeki sefer sıklığı henüz açıklanmadı.', source: { label: 'Nefes', url: 'https://www.nefes.com.tr/istanbula-144-yeni-metro-araci-3311' }, provisional: true, extra: true },
+  ],
+  fleetByYear: [],
+  scopeNote: "Hat 19 Aralık 2026'da açıldığı için faaliyet raporlarında henüz araç ve yolcu verisi yok.",
+  sourceLinks: [
+    { label: 'Milli Gazete (İBB açıklaması)', url: "https://www.milligazete.com.tr/m12-umraniye-atasehir-goztepe-metro-duraklari-m12-metro-duraklari-hangileri" },
+    { label: 'Pelin Alpkökin (X) — 40 aracın üretimi', url: 'https://x.com/alpkokin_pelin/status/1979389034884374836' },
+  ],
+};
+
 export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
   B1: {
     heroImage: {
@@ -1017,6 +1042,19 @@ export const OPERATING_LINE_PROFILES: Record<string, OperatingLineProfile> = {
         { year: 2024, months: [1651261, 1736023, 1907075, 1869289, 2158721, 1740020, 1740886, 1612136, 1822544, 2289272, 2182689, 2320460], sum: 23030376, reportedTotal: 23030376, source: "Metro İstanbul 2024 Faaliyet Raporu, PDF s.34–35" },
         { year: 2023, months: [885182, 909285, 1162089, 1128545, 1318955, 1225724, 1192803, 1161220, 1403351, 1796012, 1694112, 1839093], sum: 15716371, reportedTotal: 15716371, source: "Metro İstanbul 2023 Faaliyet Raporu, PDF s.35–36" },
       ],
+    },
+  },
+  M12: {
+    vehicles: M12_VEHICLES,
+    overview: {
+      serviceStart: '2026-12-19',
+      serviceStartLabel: '19 Aralık 2026',
+      lengthKm: 13,
+      stationCount: 9,
+      stationNote: "11 istasyonun 9'u açık; Atakent ve SBÜ Hastanesi 2027'nin ilk yarısında (plan)",
+      travelTime: '21 dk',
+      travelTimeNote: 'tek yönde',
+      source: { label: 'Haberler.com (Metro İstanbul ve İBB bilgileri)', url: 'https://www.haberler.com/haber/m12-metro-duraklari-ve-guzergahi-m12-metro-hatti-20541746-haberi/' },
     },
   },
   M9: {

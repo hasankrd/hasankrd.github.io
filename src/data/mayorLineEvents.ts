@@ -128,7 +128,7 @@ export const MAYOR_LINE_EVENTS: MayorLineEvent[] = [
     note: 'Yapımı sonradan UAB devraldı',
   }),
   construction(['m5-cekmekoy-samandira-2024-03', 'm5-samandira-sultanbeyli-2026-05'], d(2017, 4, 28), 'M5', 'Çekmeköy – Sultanbeyli', DOGRULA),
-  construction(12.4, d(2017, 4, 28), 'M12', 'Göztepe – Ümraniye', DOGRULA, { futureLineId: 'const-m12-goztepe-umraniye' }),
+  construction(['m12-goztepe-umraniye-2026-12'], d(2017, 4, 28), 'M12', 'Göztepe – Ümraniye', DOGRULA),
   construction(6.3, d(2017, 4, 28), 'M13', 'Yenidoğan – Emek', ARSIV, { futureLineId: 'const-m13-yenidogan-emek' }),
   construction(9.7, d(2017, 4, 28), 'M1B', 'Kirazlı – Halkalı', ARSIV, { futureLineId: 'const-m1b-kirazli-halkali-universite' }),
   construction(11.9, d(2017, 4, 20), 'M10', 'Kaynarca – Pendik – Tuzla', ARSIV, { dateText: 'Nisan 2017', futureLineId: 'const-m10-pendik-fevzi-cakmak' }),
@@ -171,7 +171,7 @@ export const MAYOR_LINE_EVENTS: MayorLineEvent[] = [
     label: 'bianet (İBB açıklaması)',
     url: 'https://bianet.org/haber/imamoglu-iett-hatlari-ekspres-olacak-216319',
   }),
-  restart(12.4, d(2019, 9, 20), '20 Eylül 2019', 'M12', 'Göztepe – Ümraniye', DOGRULA, 'const-m12-goztepe-umraniye'),
+  restart(['m12-goztepe-umraniye-2026-12'], d(2019, 9, 20), '20 Eylül 2019', 'M12', 'Göztepe – Ümraniye', DOGRULA),
   restart(['m5-cekmekoy-samandira-2024-03', 'm5-samandira-sultanbeyli-2026-05'], d(2019, 12, 1), 'Aralık 2019', 'M5', 'Çekmeköy – Sultanbeyli', ARSIV),
   restart(4.1, d(2020, 6, 1), '2020', 'M10', 'Pendik – Fevzi Çakmak', ARSIV, 'const-m10-pendik-fevzi-cakmak'),
   restart(6.2, d(2021, 2, 15), 'Şubat 2021', 'M1B', 'Kirazlı – Halkalı', ARSIV, 'const-m1b-kirazli-halkali-universite'),
@@ -248,6 +248,10 @@ export const MAYOR_LINE_EVENTS: MayorLineEvent[] = [
     dateText: 'Haziran 2026',
     builder: 'UAB',
     source: M11_WIKI,
+  }),
+  opening(['m12-goztepe-umraniye-2026-12'], d(2026, 12, 19), 'M12', 'Göztepe – Ümraniye', {
+    note: 'Atakent ve SBÜ Hastanesi istasyonları henüz açılmadı',
+    source: { label: 'Haberler.com', url: 'https://www.haberler.com/haber/m12-metro-duraklari-ve-guzergahi-m12-metro-hatti-20541746-haberi/' },
   }),
 ];
 

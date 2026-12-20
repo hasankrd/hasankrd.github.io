@@ -3,7 +3,7 @@ import { LineDetail, LineStationItem, LineMilestone } from '../data/linesData';
 import { getOfficialMetroColor } from '../data/metroColors';
 import { getDepotsForLine } from '../data/depotsData';
 import { getOperatingLineProfile } from '../data/operatingLineProfiles';
-import { OperatingLineOverview } from './OperatingLineOverview';
+import { OperatingLineOverview, SourceLink } from './OperatingLineOverview';
 import { OperatingLineVehicles } from './OperatingLineVehicles';
 import {
   Calendar,
@@ -107,7 +107,7 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
   );
 
   const handleStationClick = (station: LineStationItem) => {
-    if (onSelectStation) {
+    if (onSelectStation && !station.closedNote) {
       onSelectStation(station.name);
     }
   };
@@ -611,6 +611,9 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
                             <span className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors truncate block">
                               {st.name}
                             </span>
+                            {st.closedNote && (
+                              <span className="text-[10px] text-amber-300 block">{st.closedNote}</span>
+                            )}
                             {st.district && (
                               <span className="text-[10px] text-neutral-400 truncate block">
                                 {st.district}
@@ -696,6 +699,15 @@ export const LineDetailsPanel: React.FC<LineDetailsPanelProps> = ({
                       <p className="text-[11px] text-neutral-300 leading-relaxed">
                         {ms.description}
                       </p>
+
+                      {ms.sources && ms.sources.length > 0 && (
+                        <p className="text-[10px] text-neutral-500 flex flex-wrap gap-x-2">
+                          <span>Kaynak:</span>
+                          {ms.sources.map((src) => (
+                            <SourceLink key={src.url} label={src.label} url={src.url} />
+                          ))}
+                        </p>
+                      )}
 
                       {ms.lengthKm && (
                         <div className="pt-1 text-[10px] text-emerald-400 font-mono font-semibold">
