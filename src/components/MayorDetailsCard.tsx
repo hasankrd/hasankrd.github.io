@@ -37,6 +37,9 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, hideR
   const sectionRefs = useRef<Partial<Record<MayorLineEventKind, HTMLElement | null>>>({});
   const ruling = useMemo(() => getRulingPeriods(mayor), [mayor]);
   const events = useMemo(() => getMayorLineEvents(mayor.id), [mayor.id]);
+  // Hükümet listesi 1983'ten başlar; hat kayıtları da eski dönemleri kapsamaz
+  const beforeData = mayor.start.year < 1984;
+  if (beforeData && Object.values(events).every((list) => list.length === 0)) hideRail = true;
 
   return createPortal(
     <div
@@ -96,6 +99,9 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, hideR
         </div>
 
         <div className="min-h-0 overflow-y-auto p-4 pt-3 space-y-3">
+          {beforeData ? (
+            <p className="text-[11px] text-neutral-400">Bu dönem için ülke iktidarı bilgisi henüz eklenmedi.</p>
+          ) : (
           <section data-kind="ruling">
             <h3 className="flex items-center gap-1.5 text-xs font-bold text-violet-300">
               <Landmark className="w-3.5 h-3.5" />
@@ -133,6 +139,18 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, hideR
               ))}
             </p>
           </section>
+          )}
+          <p className="text-[10px] text-neutral-500">
+            Görev tarihleri:{' '}
+            {mayor.sources.map((src, i) => (
+              <React.Fragment key={src.url}>
+                {i > 0 && ' · '}
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-300 hover:underline">
+                  {src.label}
+                </a>
+              </React.Fragment>
+            ))}
+          </p>
           {!hideRail && SECTIONS.map(({ kind, title, Icon, color }) => {
             const list = events[kind];
             const km = kmSummary(list);

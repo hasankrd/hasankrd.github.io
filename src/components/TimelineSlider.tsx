@@ -34,7 +34,7 @@ import {
 import { TIMELINE_LINES, timelineCodeOf, timelineKindOf } from '../data/timelineLines';
 import { MayorDetailsCard } from './MayorDetailsCard';
 import { MayorLineEvent } from '../data/mayorLineEvents';
-import { ISTANBUL_MAYORS, formatMayorDay, mayorDayToIndex } from '../data/mayorsData';
+import { ISTANBUL_MAYORS, FIRST_MAYOR_YEAR, formatMayorDay, mayorDayToIndex } from '../data/mayorsData';
 import { calculateNetworkStats } from '../utils/lineStats';
 
 interface TimelineSliderProps {
@@ -106,7 +106,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
     return { year: d.getFullYear(), month: d.getMonth() + 1 };
   }, []);
 
-  const effectiveMinYear = Math.min(minYear, today.year);
+  // Başkanlar açıkken çizelge ilk başkana kadar geri gider
+  const effectiveMinYear = Math.min(minYear, today.year, showMayors ? FIRST_MAYOR_YEAR : minYear);
   const effectiveMaxYear = Math.max(maxYear, today.year);
 
   const minIndex = useMemo(() => dateToMonthIndex({ year: effectiveMinYear, month: 1 }), [effectiveMinYear]);
@@ -277,6 +278,11 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
     setSelectedLineCode('');
     setPinnedEvent(null);
   }, [isIettMode]);
+
+  // Çizelge kısalınca (başkanlar gizlenince) tarih en baştaki yıla çekilir
+  useEffect(() => {
+    if (currentIdx < minIndex) onChangeDate(monthIndexToDate(minIndex));
+  }, [currentIdx, minIndex, onChangeDate]);
 
   // Playback loop
   useEffect(() => {

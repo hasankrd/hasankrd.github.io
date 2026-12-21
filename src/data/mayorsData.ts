@@ -1,6 +1,6 @@
-// İstanbul Büyükşehir Belediye Başkanları (1984 – bugün)
+// İstanbul belediye başkanları (1923 – bugün; 1984'ten itibaren Büyükşehir)
 // Her kaydın görev tarihleri, yanındaki kaynak bağlantısından doğrulanmıştır.
-// Zaman çizelgesi 1989'dan başladığı için Bedrettin Dalan dönemi yalnızca 1989'un ilk aylarında görünür.
+// Başkanlar açıkken zaman çizelgesi 1923'e kadar uzar.
 
 export interface MayorDay {
   year: number;
@@ -35,7 +35,76 @@ const BIYOGRAFILER: MayorSource = {
   url: 'https://www.biyografiler.com/bilgi/istanbul-buyuksehir-belediye-baskanlari',
 };
 
+const WIKI_LISTE: MayorSource = {
+  label: 'Wikipedia – Mayor of Istanbul',
+  url: 'https://en.wikipedia.org/wiki/Mayor_of_Istanbul',
+};
+const ISTANBUL_TARIHI: MayorSource = {
+  label: 'İstanbul Tarihi – İstanbul seçimleri',
+  url: 'https://istanbultarihi.ist/87-istanbul-secimleri-1950-2014',
+};
+
+// 1923–1984: tarihler Wikipedia listesi ve Biyografiler ile karşılaştırıldı
+const PARTIES: Record<string, string> = {
+  CHP: 'Cumhuriyet Halk Partisi',
+  AP: 'Adalet Partisi',
+  DP: 'Demokrat Parti',
+  Vali: 'Vali ve belediye başkanı (atanmış)',
+  Askerî: 'Askerî yönetim dönemi',
+  Bağımsız: 'Bağımsız',
+  Vekil: 'Vekâleten görev',
+};
+const COLORS = ['#94a3b8', '#38bdf8', '#a78bfa', '#2dd4bf', '#fbbf24', '#fb7185'];
+
+type Ymd = [number, number, number];
+const old = (
+  id: string, name: string, shortName: string, party: keyof typeof PARTIES,
+  [y, m, d]: Ymd, [ey, em, ed]: Ymd, extra: { acting?: boolean; role?: string; sources?: MayorSource[] } = {}
+): Omit<MayorTerm, 'color'> => ({
+  id, name, shortName, party, partyFull: PARTIES[party],
+  start: { year: y, month: m, day: d },
+  end: { year: ey, month: em, day: ed },
+  sources: [WIKI_LISTE, BIYOGRAFILER],
+  ...extra,
+});
+
+const EARLY_MAYORS: MayorTerm[] = [
+  old('yulug', 'Haydar Yuluğ', 'Yuluğ', 'Vali', [1923, 4, 15], [1924, 6, 8]),
+  old('erkul', 'Emin Erkul', 'Erkul', 'Vali', [1924, 6, 8], [1928, 10, 12]),
+  old('ustundag', 'Muhittin Üstündağ', 'Üstündağ', 'Vali', [1928, 10, 14], [1938, 12, 4]),
+  old('kirdar', 'Lütfi Kırdar', 'Kırdar', 'Vali', [1938, 12, 8], [1949, 10, 16]),
+  old('gokay', 'Fahrettin Kerim Gökay', 'Gökay', 'Vali', [1949, 10, 24], [1957, 10, 26]),
+  old('hadimli', 'Kemal Hadımlı', 'Hadımlı', 'Vekil', [1957, 7, 12], [1957, 10, 5],
+    { acting: true, role: 'Vali yardımcısı; tarihleri kaynakta Gökay dönemiyle çakışıyor' }),
+  old('tarhan', 'Mümtaz Tarhan', 'Tarhan', 'Vali', [1957, 11, 29], [1958, 5, 11]),
+  old('yetkiner', 'Ethem Yetkiner', 'Yetkiner', 'Vali', [1958, 5, 14], [1958, 12, 24]),
+  old('aygun', 'Kemal Aygün', 'Aygün', 'DP', [1958, 12, 25], [1960, 5, 27], {
+    role: 'Bazı kaynaklar başlangıcı 11 Temmuz 1958 verir',
+    sources: [WIKI_LISTE, BIYOGRAFILER, ISTANBUL_TARIHI],
+  }),
+  old('tulga-1', 'Refik Tulga', 'Tulga', 'Askerî', [1960, 5, 27], [1960, 6, 14]),
+  old('erensu', 'Şefik Erensü', 'Erensü', 'Askerî', [1960, 6, 14], [1960, 9, 24]),
+  old('tulga-2', 'Refik Tulga', 'Tulga', 'Askerî', [1960, 9, 24], [1962, 2, 26]),
+  old('ertug', 'Turan Ertuğ', 'Ertuğ', 'Vekil', [1962, 2, 27], [1962, 3, 16], { acting: true, sources: [WIKI_LISTE] }),
+  old('gorgun', 'Kamuran Görgün', 'Görgün', 'Askerî', [1962, 3, 18], [1963, 1, 30]),
+  old('ilkay', 'Kadri İlkay', 'İlkay', 'Vekil', [1963, 1, 30], [1963, 1, 31], { acting: true, sources: [WIKI_LISTE] }),
+  old('aki', 'Niyazi Akı', 'Akı', 'Vekil', [1963, 1, 31], [1963, 2, 28], { acting: true }),
+  old('ugur', 'Necdet Uğur', 'Uğur', 'Askerî', [1963, 2, 28], [1963, 12, 9]),
+  old('iscan', 'Haşim İşcan', 'İşcan', 'CHP', [1963, 12, 10], [1968, 3, 11]),
+  old('ilgaz', 'Faruk Ilgaz', 'Ilgaz', 'AP', [1968, 3, 12], [1968, 6, 6], { acting: true, sources: [WIKI_LISTE] }),
+  old('atabey', 'Fahri Atabey', 'Atabey', 'AP', [1968, 6, 8], [1973, 12, 9]),
+  old('isvan', 'Ahmet İsvan', 'İsvan', 'CHP', [1973, 12, 14], [1977, 12, 11]),
+  old('kotil', 'Aytekin Kotil', 'Kotil', 'CHP', [1977, 12, 14], [1980, 9, 12]),
+  old('akansel', 'İsmail Hakkı Akansel', 'Akansel', 'Askerî', [1980, 9, 12], [1981, 8, 30]),
+  old('kutay', 'Ecmel Kutay', 'Kutay', 'Askerî', [1981, 8, 30], [1982, 9, 24]),
+  old('tirtil', 'Abdullah Tırtıl', 'Tırtıl', 'Askerî', [1982, 9, 24], [1984, 3, 26]),
+].map((m, i) => ({ ...m, color: COLORS[i % COLORS.length] }));
+
+/** Listedeki ilk başkanın göreve başladığı yıl */
+export const FIRST_MAYOR_YEAR = 1923;
+
 export const ISTANBUL_MAYORS: MayorTerm[] = [
+  ...EARLY_MAYORS,
   {
     id: 'dalan',
     name: 'Bedrettin Dalan',
