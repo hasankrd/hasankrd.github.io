@@ -5,6 +5,7 @@ import { EarthMap } from './components/EarthMap';
 import { TimelineSlider } from './components/TimelineSlider';
 import { GaragePanel } from './components/GaragePanel';
 import { VehiclesPage } from './components/VehiclesPage';
+import { FleetPanel } from './components/FleetPanel';
 import { IettGarage, getOpenGarages } from './data/iettGaragesData';
 import { StationDetailsPanel } from './components/StationDetailsPanel';
 import { LineDetailsPanel } from './components/LineDetailsPanel';
@@ -45,6 +46,9 @@ export default function App() {
   const [selectedGarageId, setSelectedGarageId] = useState<string | null>(null);
   const openGarages = useMemo(() => getOpenGarages(currentDate), [currentDate]);
   const garagesVisible = isIettMode && showGarages;
+  // Filo paneli zaman çizgisine bağlıdır; garaj listesiyle aynı yeri kullanır
+  const [showFleet, setShowFleet] = useState<boolean>(false);
+  const fleetVisible = isIettMode && showFleet;
   const [showVehicles, setShowVehicles] = useState<boolean>(false);
 
   // Filter mode: 'cumulative' (Active Railway Network at Selected Date)
@@ -335,7 +339,7 @@ export default function App() {
             addressFocusKey={addressFocusKey}
             nearbyFutureLines={isIettMode ? NO_FUTURE_LINES : nearbyFutureLines}
             onSelectFutureLine={handleSelectFutureLine}
-            isAddressPanelOpen={isAddressOpen || garagesVisible}
+            isAddressPanelOpen={isAddressOpen || garagesVisible || fleetVisible}
           />
 
           {garagesVisible && !isAddressOpen && (
@@ -346,6 +350,10 @@ export default function App() {
               onSelect={(id) => setSelectedGarageId((v) => (v === id ? null : id))}
               onClose={() => setShowGarages(false)}
             />
+          )}
+
+          {fleetVisible && !isAddressOpen && (
+            <FleetPanel year={currentDate.year} onClose={() => setShowFleet(false)} />
           )}
 
           {isAddressOpen && (
@@ -448,9 +456,18 @@ export default function App() {
         onOpenVehicles={() => {
           setShowVehicles(true);
         }}
+        showFleet={showFleet}
+        onToggleFleet={() => {
+          setShowGarages(false);
+          if (isAddressOpen) {
+            closeAddress();
+            setShowFleet(true);
+          } else setShowFleet((v) => !v);
+        }}
         showGarages={showGarages}
         onToggleGarages={() => {
           // Adres paneli açıkken basılırsa garaj listesi öne gelir
+          setShowFleet(false);
           if (isAddressOpen) {
             closeAddress();
             setShowGarages(true);

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Bus, X } from 'lucide-react';
+import { ArrowLeft, Bus } from 'lucide-react';
 import {
   CAPACITY_CLASSES, CLASS_SOURCE, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS,
 } from '../data/iettFleetData';
-import { VEHICLE_SPECS } from '../data/vehicleSpecs';
+import { VehiclePopup } from './VehiclePopup';
 
 // Koyu yüzey için renk körlüğü denetiminden geçen üç renk; sıra sabit
 const CLASS_COLOR: Record<CapacityClass, string> = {
@@ -85,16 +85,15 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
   const prev = <T,>(arr: readonly T[]) => (i > 0 ? arr[i - 1] : null);
 
   useEffect(() => {
-    // Esc önce pop-up’ı, sonra sayfayı kapatır
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (openModel ? setOpenModel(null) : onClose());
+    // Pop-up açıkken Esc’yi pop-up yakalar
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose, openModel]);
+  }, [onClose]);
 
   const yearBrands = brands.filter((b) => b.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
   const yearModels = FLEET_MODELS.filter((x) => x.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
   const source = FLEET_SOURCES[i];
-  const spec = openModel ? VEHICLE_SPECS[openModel] : undefined;
 
   return (
     <div role="dialog" aria-modal="true" aria-label="İETT araçları" className="fixed inset-0 z-[2000] overflow-y-auto bg-neutral-950 text-neutral-200 select-text">
@@ -270,47 +269,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
         </footer>
       </main>
 
-      {openModel && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70 p-4" onClick={() => setOpenModel(null)}>
-          <div role="dialog" aria-modal="true" aria-label={openModel} onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md max-h-full flex flex-col rounded-2xl bg-neutral-900 border border-neutral-700 shadow-2xl">
-            <div className="flex items-start justify-between gap-3 p-4 border-b border-neutral-800">
-              <h2 className="text-sm font-bold text-white">{openModel}</h2>
-              <button type="button" autoFocus onClick={() => setOpenModel(null)} aria-label="Kapat"
-                className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            {/* Bilgisi henüz girilmemiş araçlarda pencere boş kalır */}
-            {!spec ? (
-              <div className="h-48" />
-            ) : (
-              <div className="min-h-0 overflow-y-auto p-4 text-[12.5px]">
-                <div className="h-44 flex items-center justify-center rounded-xl border border-dashed border-neutral-600 text-neutral-500">
-                  Fotoğraf alanı
-                </div>
-                <p className="mt-3 text-neutral-400">{spec.summary}</p>
-                {spec.sections.map((sec) => (
-                  <section key={sec.title}>
-                    <h3 className="mt-4 mb-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300">{sec.title}</h3>
-                    <dl>
-                      {sec.rows.map(([k, v]) => (
-                        <div key={k} className="flex justify-between gap-3 py-1.5 border-b border-neutral-800">
-                          <dt className="text-neutral-400">{k}</dt>
-                          <dd className="text-right text-neutral-50">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </section>
-                ))}
-                <p className="mt-3 text-[11px] text-neutral-500">
-                  Kaynak: <a href={spec.source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{spec.source.label}</a>. Donanım siparişe göre değişebilir.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+      {openModel && <VehiclePopup model={openModel} onClose={() => setOpenModel(null)} />}
     </div>
   );
 };

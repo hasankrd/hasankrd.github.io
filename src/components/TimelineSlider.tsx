@@ -56,7 +56,9 @@ interface TimelineSliderProps {
   onExitIettMode?: () => void;
   showGarages?: boolean; // İETT garajları haritada gösteriliyor mu
   onToggleGarages?: () => void;
-  onOpenVehicles?: () => void;
+  onOpenVehicles?: () => void; // Filo raporu sayfası (İstatistik düğmesi)
+  showFleet?: boolean; // Zaman çizgisine bağlı filo paneli açık mı
+  onToggleFleet?: () => void;
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
   onToggleDistricts?: () => void;
   isAddressOpen?: boolean; // Adres arama paneli açık mı
@@ -84,6 +86,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   showGarages = false,
   onToggleGarages,
   onOpenVehicles,
+  showFleet = false,
+  onToggleFleet,
   showDistricts = false,
   onToggleDistricts,
   isAddressOpen = false,
@@ -461,16 +465,20 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         {isIettMode && (
           <button
             type="button"
-            onClick={() => {
-              setIsPlaying(false);
-              onOpenVehicles?.();
-            }}
-            title="İETT araçları sayfasını aç"
-            className="hidden sm:flex absolute left-[148px] bottom-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer bg-neutral-800/90 hover:bg-neutral-700 text-emerald-300 hover:text-emerald-200 border-emerald-500/30 hover:border-emerald-500/60"
+            onClick={onToggleFleet}
+            aria-pressed={showFleet}
+            title="Seçili tarihteki İETT filosunu göster / gizle"
+            className={`hidden sm:flex absolute left-[148px] bottom-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+              showFleet
+                ? 'bg-emerald-600 text-white font-bold border-emerald-400 ring-2 ring-emerald-400/40'
+                : 'bg-neutral-800/90 hover:bg-neutral-700 text-emerald-300 hover:text-emerald-200 border-emerald-500/30 hover:border-emerald-500/60'
+            }`}
           >
             <Bus className="w-4 h-4 shrink-0" />
             <span>Araçlar</span>
-            <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-400/80">Sayfası</span>
+            <span className={`text-[9px] font-bold uppercase tracking-wider ${showFleet ? 'text-white/90' : 'text-emerald-400/80'}`}>
+              {showFleet ? 'Gizle' : 'Göster'}
+            </span>
           </button>
         )}
 
@@ -731,12 +739,20 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               {/* Yıllık İstatistik Button (Desktop) */}
               <button
                 type="button"
-                onClick={isIettMode ? undefined : onOpenYearlyStats}
-                title={isIettMode ? 'İETT istatistikleri (yakında)' : 'Yıl yıl raylı sistem açılış ve kilometre istatistikleri tablosunu görüntüle'}
+                onClick={() => {
+                  if (!isIettMode) return onOpenYearlyStats?.();
+                  setIsPlaying(false);
+                  onOpenVehicles?.();
+                }}
+                title={isIettMode ? 'İETT filo raporu' : 'Yıl yıl raylı sistem açılış ve kilometre istatistikleri tablosunu görüntüle'}
                 className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="short:hidden sm:max-[1420px]:hidden">Yıllık İstatistik</span>
+                {isIettMode ? (
+                  <span>Filo Raporu</span>
+                ) : (
+                  <span className="short:hidden sm:max-[1420px]:hidden">Yıllık İstatistik</span>
+                )}
               </button>
 
               {/* Filter Mode Selector with Km Display under each tab */}
@@ -903,12 +919,12 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               {isIettMode && (
                 <button
                   type="button"
-                  onClick={() => {
-              setIsPlaying(false);
-              onOpenVehicles?.();
-            }}
-                  title="İETT araçları sayfasını aç"
-                  className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold border active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] bg-neutral-800/90 text-emerald-300 border-emerald-500/30"
+                  onClick={onToggleFleet}
+                  aria-pressed={showFleet}
+                  title="Seçili tarihteki İETT filosunu göster / gizle"
+                  className={`flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold border active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] ${
+                    showFleet ? 'bg-emerald-600 text-white border-emerald-400' : 'bg-neutral-800/90 text-emerald-300 border-emerald-500/30'
+                  }`}
                 >
                   <Bus className="w-3.5 h-3.5 shrink-0" />
                   <span>Araçlar</span>
@@ -1231,12 +1247,16 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               {/* Yıllık İstatistik Button (Mobile only inside grid) */}
               <button
                 type="button"
-                onClick={isIettMode ? undefined : onOpenYearlyStats}
-                title={isIettMode ? 'İETT istatistikleri (yakında)' : 'Yıllık İstatistikler'}
+                onClick={() => {
+                  if (!isIettMode) return onOpenYearlyStats?.();
+                  setIsPlaying(false);
+                  onOpenVehicles?.();
+                }}
+                title={isIettMode ? 'İETT filo raporu' : 'Yıllık İstatistikler'}
                 className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap min-h-[36px]"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="truncate">İstatistik</span>
+                <span className="truncate">{isIettMode ? 'Filo Raporu' : 'İstatistik'}</span>
               </button>
             </div>
           </div>
