@@ -27,6 +27,33 @@ const brands = [...new Set(FLEET_MODELS.map((x) => x.brand))].map((brand) => ({
 const MAX_TOTAL = Math.ceil(Math.max(...totals) / 1000) * 1000;
 const MAX_BRAND = Math.max(...brands.flatMap((b) => b.counts));
 
+const HERITAGE = [
+  { label: 'Nostaljik otobüs', counts: FLEET_SUMMARY.nostalgicBus },
+  { label: 'Tünel vagonu', counts: FLEET_SUMMARY.tunnelCar },
+  { label: 'Taksim–Tünel tramvayı', counts: FLEET_SUMMARY.tramCar },
+];
+
+// “Yıllık araç sayıları” sayfasının kaynak sütunu
+const HERITAGE_REFS = [
+  'FR 2017, s.42 ve s.41',
+  'FR 2018, s.5, s.35–37',
+  'FR 2019, s.35–37; Sürdürülebilirlik 2018–2021, s.22',
+  'FR 2020, s.46–47; Sürdürülebilirlik 2018–2021, s.23',
+  'FR 2024, s.47; Sürdürülebilirlik 2018–2021, s.24 (nostaljik otobüs sayısı boş)',
+  'FR 2022, s.34, s.36–37, s.50–51',
+  'FR 2023, s.34–35, s.50–51',
+  'FR 2024, s.30–31, s.46–49',
+  'FR 2025, s.34–35, s.50–53',
+];
+
+// Basında anılan nostaljik otobüs modelleri; tabloda model kırılımı yok
+const NOSTALGIC_MODELS = [
+  { name: 'Renault-Scemia', text: '1927’de Fransa’dan alınan ilk otobüslerin aslına uygun yapımı.', source: 'Hukuki Haber', url: 'https://www.hukukihaber.net/foto-galeri/istanbula-geri-donuyorlar/amp' },
+  { name: 'Büssing', text: 'Almanya’dan 1951’den itibaren alınan otobüslerin aslına uygun yapımı.', source: 'Habertürk, İETT arşivi', url: 'https://www.haberturk.com/iett-arsivinden-cikan-eski-istanbul-fotograflari-2072110' },
+  { name: 'Leyland', text: '1968’de İngiltere’den 300 adet alınan modelin aslına uygun yapımı.', source: 'Hukuki Haber', url: 'https://www.hukukihaber.net/foto-galeri/istanbula-geri-donuyorlar/amp' },
+  { name: 'Tosun', text: 'Türkiye’nin ilk yerli troleybüsü (1968); elektrikli araç olarak yeniden yapıldı.', source: 'Haber7', url: 'https://www.haber7.com/foto-galeri/57491-tosun-yeniden-istanbul-yollarinda' },
+];
+
 const Card: React.FC<{ title: string; hint?: string; children: React.ReactNode }> = ({ title, hint, children }) => (
   <section className="rounded-2xl bg-neutral-900 border border-neutral-800 p-3.5 sm:p-5 min-w-0">
     <h2 className="text-sm font-bold text-white">{title}</h2>
@@ -125,6 +152,37 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           </div>
         </Card>
 
+        <Card title={`Nostaljik araçlar · ${year}`} hint="Toplam filoya dahil değil. Sütunlar 2017–2025; parlak olan seçili yıl.">
+          <div className="grid sm:grid-cols-3 gap-3">
+            {HERITAGE.map((h) => (
+              <div key={h.label} className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
+                <div className="text-[11px] text-amber-200">{h.label}</div>
+                <div className="text-2xl font-bold text-white">{h.counts[i] === null ? '—' : fmt(h.counts[i] as number)}</div>
+                <div className="mt-2 flex items-end gap-[2px] h-10 border-b border-neutral-800">
+                  {h.counts.map((n, k) => (
+                    <span key={k} title={`${h.label} ${FLEET_YEARS[k]}: ${n ?? 'veri yok'}`} className="flex-1 rounded-t-sm"
+                      style={{ height: n ? `${(n / 10) * 100}%` : 0, background: '#d28e05', opacity: k === i ? 1 : 0.4 }} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-[10.5px] text-neutral-500">
+            Sayılar tablodan; {year} kaynağı: {HERITAGE_REFS[i]}.{year === 2020 && ' Sürdürülebilirlik raporu tramvayı 2, faaliyet raporu 4 gösteriyor.'}
+          </p>
+          <h3 className="mt-4 text-xs font-bold text-white">Nostaljik otobüs modelleri</h3>
+          <p className="text-[11px] text-neutral-500">Model başına güncel adet bulunamadı.</p>
+          <ul className="mt-2 grid sm:grid-cols-2 gap-2">
+            {NOSTALGIC_MODELS.map((x) => (
+              <li key={x.name} className="rounded-lg border border-neutral-800 p-2.5 text-[11.5px]">
+                <span className="font-semibold text-neutral-100">{x.name}</span>
+                <span className="block text-neutral-400">{x.text}</span>
+                <a href={x.url} target="_blank" rel="noopener noreferrer" className="text-[10.5px] text-sky-300 hover:underline">{x.source}</a>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
         <div className="grid md:grid-cols-2 gap-4">
           <Card title={`Markalar · ${year}`} hint="Araç sayısı ve filodaki payı">
             <ul className="space-y-2">
@@ -188,12 +246,9 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           )}
         </Card>
 
-        <Card title={`Diğer araçlar · ${year}`} hint="Toplam filoya dahil değil">
+        <Card title={`Hizmet araçları · ${year}`} hint="Toplam filoya dahil değil">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Stat label="Hizmet aracı" value={FLEET_SUMMARY.service[i]} prev={prev(FLEET_SUMMARY.service)} />
-            <Stat label="Nostaljik otobüs" value={FLEET_SUMMARY.nostalgicBus[i]} prev={prev(FLEET_SUMMARY.nostalgicBus)} />
-            <Stat label="Tünel vagonu" value={FLEET_SUMMARY.tunnelCar[i]} prev={prev(FLEET_SUMMARY.tunnelCar)} />
-            <Stat label="Taksim–Tünel tramvayı" value={FLEET_SUMMARY.tramCar[i]} prev={prev(FLEET_SUMMARY.tramCar)} />
           </div>
         </Card>
 
