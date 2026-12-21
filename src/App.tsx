@@ -4,6 +4,7 @@ import { INITIAL_SAMPLE_LAYERS } from './data/sampleLayers';
 import { EarthMap } from './components/EarthMap';
 import { TimelineSlider } from './components/TimelineSlider';
 import { GaragePanel } from './components/GaragePanel';
+import { VehiclesPage } from './components/VehiclesPage';
 import { IettGarage, getOpenGarages } from './data/iettGaragesData';
 import { StationDetailsPanel } from './components/StationDetailsPanel';
 import { LineDetailsPanel } from './components/LineDetailsPanel';
@@ -44,6 +45,7 @@ export default function App() {
   const [selectedGarageId, setSelectedGarageId] = useState<string | null>(null);
   const openGarages = useMemo(() => getOpenGarages(currentDate), [currentDate]);
   const garagesVisible = isIettMode && showGarages;
+  const [showVehicles, setShowVehicles] = useState<boolean>(false);
 
   // Filter mode: 'cumulative' (Active Railway Network at Selected Date)
   const [filterMode, setFilterMode] = useState<TimeFilterMode>('cumulative');
@@ -443,6 +445,9 @@ export default function App() {
       <TimelineSlider
         onEnterIettMode={enterIettMode}
         isIettMode={isIettMode}
+        onOpenVehicles={() => {
+          setShowVehicles(true);
+        }}
         showGarages={showGarages}
         onToggleGarages={() => {
           // Adres paneli açıkken basılırsa garaj listesi öne gelir
@@ -480,6 +485,9 @@ export default function App() {
         onToggleAddress={() => (isAddressOpen ? closeAddress() : setIsAddressOpen(true))}
         onSelectMayorLine={handleSelectMayorLine}
       />
+      )}
+      {isIettMode && showVehicles && (
+        <VehiclesPage initialYear={currentDate.year} onClose={() => setShowVehicles(false)} />
       )}
     </div>
   );

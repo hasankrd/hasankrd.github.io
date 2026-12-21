@@ -1,0 +1,72 @@
+// Hasan’ın “İETT araç sayıları 2017–2025” tablosundan (İETT faaliyet raporları; 22 Aralık 2026 tarihli kopya).
+export const FLEET_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
+
+export type CapacityClass = 'Solo' | 'Körüklü' | 'Adalar elektrikli';
+export const CAPACITY_CLASSES: CapacityClass[] = ['Solo', 'Körüklü', 'Adalar elektrikli'];
+
+/** “Yıllık araç sayıları” sayfası; dizin FLEET_YEARS ile aynı. null = tabloda boş */
+export const FLEET_SUMMARY = {
+  bus: [2537, 2477, 2462, 2625, 2540, 2613, 2704, 2814, 2814],
+  metrobus: [593, 593, 603, 603, 672, 696, 702, 702, 702],
+  islandElectric: [null, 0, 0, 60, 120, 120, 170, 250, 250],
+  service: [38, 32, 16, 12, null, 11, 11, 11, 11],
+  nostalgicBus: [10, 10, 10, 10, null, 10, 10, 10, 10],
+  tunnelCar: [2, 2, 2, 2, 2, 2, 2, 2, 2],
+  tramCar: [4, 4, 4, 4, 4, 4, 4, 4, 4],
+} as const;
+
+export interface FleetModel {
+  brand: string;
+  model: string;
+  fuel: string;
+  cls: CapacityClass;
+  counts: number[]; // FLEET_YEARS sırasıyla
+}
+
+const m = (brand: string, model: string, fuel: string, cls: CapacityClass, ...counts: number[]): FleetModel => ({
+  brand, model, fuel, cls, counts,
+});
+
+/** “Marka-model” sayfası (boş hücre = 0) */
+export const FLEET_MODELS: FleetModel[] = [
+  m('Mercedes', 'Citaro O530', 'Euro III', 'Solo', 392, 392, 389, 388, 387, 387, 373, 355, 355),
+  m('Mercedes', 'Citaro O530G', 'Euro III', 'Körüklü', 99, 99, 98, 98, 98, 98, 98, 88, 88),
+  m('Mercedes', 'O345 Solo', 'Euro III', 'Solo', 0, 0, 0, 34, 29, 0, 0, 0, 0),
+  m('Mercedes', 'Capacity', 'Euro IV', 'Körüklü', 50, 50, 50, 50, 50, 50, 50, 50, 50),
+  m('Mercedes', 'Capacity', 'Euro V', 'Körüklü', 199, 199, 199, 199, 199, 199, 199, 199, 199),
+  m('Mercedes', 'Conecto G', 'Euro V', 'Körüklü', 391, 390, 390, 389, 389, 389, 389, 389, 389),
+  m('Mercedes', 'Conecto', 'Euro V', 'Solo', 0, 0, 0, 0, 0, 0, 13, 13, 13),
+  m('Mercedes', 'Citaro O530 elektrikli', 'Elektrikli', 'Solo', 0, 0, 0, 0, 0, 0, 0, 1, 1),
+  m('APTS', 'Phileas', 'Euro IV', 'Körüklü', 49, 49, 49, 44, 34, 0, 0, 0, 0),
+  m('Otokar', 'Kent 290 LF', 'EEV', 'Solo', 897, 912, 911, 934, 934, 934, 934, 933, 933),
+  m('Otokar', 'Kent 290 LF', 'Euro VI', 'Solo', 0, 0, 0, 0, 0, 0, 8, 0, 0),
+  m('Otokar', 'Kent XL', 'Euro VI', 'Körüklü', 0, 0, 0, 0, 0, 100, 120, 120, 120),
+  m('Karsan', 'Avancity CNG', 'CNG (EEV)', 'Solo', 239, 247, 247, 247, 247, 247, 245, 245, 245),
+  m('Karsan', 'Avancity / S Plus', 'EEV', 'Körüklü', 299, 309, 309, 309, 309, 309, 309, 305, 305),
+  m('Karsan', 'E-Jest', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 0, 0, 0, 0, 60, 60),
+  m('BMC', 'Procity', 'Euro V', 'Solo', 48, 48, 0, 48, 48, 48, 48, 48, 48),
+  m('BMC', 'Procity TR', 'Euro VI', 'Solo', 375, 375, 0, 381, 381, 381, 381, 381, 381),
+  m('BMC', 'BMC (2019 raporunda tek satır)', 'Euro V + VI', 'Solo', 0, 0, 423, 0, 0, 0, 0, 0, 0),
+  m('Temsa', 'Avenue LF CNG', 'CNG (EEV)', 'Solo', 92, 0, 0, 107, 107, 107, 107, 107, 107),
+  m('AKIA', 'LF25', 'Euro VI', 'Körüklü', 0, 0, 0, 0, 0, 60, 132, 132, 132),
+  m('AKIA', 'Ultra LF12', 'Euro VI', 'Solo', 0, 0, 0, 0, 0, 0, 0, 150, 150),
+  m('Green Car', 'Shuttle14 / S14', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 40, 40, 40, 40, 40, 40),
+  m('Green Car', 'LSV4', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 20, 20, 20, 20, 20, 20),
+  m('SGMS', 'Mastiff M4', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 0, 60, 60, 60, 60, 60),
+  m('Cleanvac', 'Emicro', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 0, 0, 0, 50, 60, 60),
+  m('Pilotcar', 'Premium PC-4 SL', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 0, 0, 0, 0, 10, 10),
+];
+
+const PDF = 'https://iett.istanbul/BBImages/Slider/Image/';
+export const FLEET_SOURCES: { year: number; label: string; url: string }[] = [
+  { year: 2017, label: 'FR 2017, s.42', url: PDF + 'iett-2017-faaliyet-raporu.pdf' },
+  { year: 2018, label: 'FR 2018, s.36', url: PDF + 'iett_faali%CC%87yet_2018.pdf' },
+  { year: 2019, label: 'FR 2019, s.36', url: PDF + '2019faaliyetraporu.pdf' },
+  { year: 2020, label: 'FR 2020, s.46', url: PDF + 'iett_2020_faaliyet-raporu.pdf' },
+  { year: 2021, label: 'FR 2021 (elle girildi); toplam: FR 2024, s.47', url: 'https://iett.istanbul/icerik/Raporlar' },
+  { year: 2022, label: 'FR 2022, s.50', url: PDF + '2022-i%CC%87ett-faali%CC%87yet-raporu.pdf' },
+  { year: 2023, label: 'FR 2023, s.50–51', url: PDF + '2023-i%CC%87ett-faali%CC%87yet-raporu.pdf' },
+  { year: 2024, label: 'FR 2024, s.46–47', url: PDF + 'i%CC%87ett-genel-mu%CC%88du%CC%88rlu%CC%88g%CC%86u%CC%88_2024-faaliyet-raporu-1.pdf' },
+  { year: 2025, label: 'FR 2025, s.50–51', url: PDF + '2025_iett_faaliyet_raporu_-16923.pdf' },
+];
+export const CLASS_SOURCE = { label: 'Stratejik Plan 2026–2030, Tablo 9', url: PDF + 'sp20262030-5104.pdf' };
