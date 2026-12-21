@@ -3,6 +3,7 @@ import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from './types';
 import { INITIAL_SAMPLE_LAYERS } from './data/sampleLayers';
 import { EarthMap } from './components/EarthMap';
 import { TimelineSlider } from './components/TimelineSlider';
+import { IettModeBar } from './components/IettModeBar';
 import { StationDetailsPanel } from './components/StationDetailsPanel';
 import { LineDetailsPanel } from './components/LineDetailsPanel';
 import { YearlyStatsModal } from './components/YearlyStatsModal';
@@ -19,9 +20,15 @@ import { ChevronUp } from 'lucide-react';
 
 export type OperatorFilter = 'all' | 'İBB' | 'İETT' | 'UAB';
 
+// İETT modunda haritaya verilen boş katman listesi (her çizimde yeni dizi oluşmasın diye sabit)
+const NO_LAYERS: KmlLayerItem[] = [];
+
 export default function App() {
   // Layers state containing Istanbul and Türkiye historical time series
   const [layers] = useState<KmlLayerItem[]>(INITIAL_SAMPLE_LAYERS);
+
+  // İETT modu: raylı sistem katmanları ve araçları gizlenir; içeriği ileride eklenecek
+  const [isIettMode, setIsIettMode] = useState<boolean>(false);
 
   // Current Date in Timeline: defaults to the last date (today / end of timeline) on page load and refresh
   const [currentDate, setCurrentDate] = useState<DatePoint>(() => {
@@ -193,6 +200,21 @@ export default function App() {
     }
   };
 
+  // İETT moduna geçerken açık raylı sistem panelleri ve seçimleri kapatılır
+  const enterIettMode = () => {
+    handleSelectLine(null);
+    setSelectedFeature(null);
+    setSelectedLayer(null);
+    setFlyToCoords(null);
+    setSelectedConstructionLine(null);
+    setIsConstructionModalOpen(false);
+    setIsConstructionDetailsOpen(false);
+    setIsYearlyStatsOpen(false);
+    setShowDistricts(false);
+    closeAddress();
+    setIsIettMode(true);
+  };
+
   const handleSelectStationFromLine = (stationName: string) => {
     const cleanTarget = stationName.trim().toLowerCase();
     // Aynı ya da benzer adlı istasyonlarda (ör. M5/M12 Çarşı) önce seçili hattın katmanlarına bakılır
@@ -251,9 +273,9 @@ export default function App() {
         {/* Map View Area */}
         <div className="relative flex-1 h-full overflow-hidden min-w-0">
           <EarthMap
-            layers={visibleLayers}
+            layers={isIettMode ? NO_LAYERS : visibleLayers}
             operatorFilter={operatorFilter}
-            onChangeOperatorFilter={setOperatorFilter}
+            onChangeOperatorFilter={isIettMode ? undefined : setOperatorFilter}
             currentDate={currentDate}
             filterMode={filterMode}
             baseMapStyle={baseMapStyle}
@@ -379,7 +401,7 @@ export default function App() {
           />
 
           {/* Zaman çizelgesi gizliyken haritanın altında küçük "göster" butonu */}
-          {isTimelineHidden && !isConstructionModalOpen && (
+          {isTimelineHidden && !isConstructionModalOpen && !isIettMode && (
             <button
               type="button"
               onClick={() => setTimelineHidden(false)}
@@ -394,8 +416,10 @@ export default function App() {
       </main>
 
       {/* Bottom Timeline Date Slider with 2 Action Buttons on the Right (hidden while the construction lines panel is open) */}
-      {!isConstructionModalOpen && !isTimelineHidden && (
+      {isIettMode && <IettModeBar onExit={() => setIsIettMode(false)} />}
+      {!isIettMode && !isConstructionModalOpen && !isTimelineHidden && (
       <TimelineSlider
+        onEnterIettMode={enterIettMode}
         currentDate={currentDate}
         onChangeDate={setCurrentDate}
         layers={layers}

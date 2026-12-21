@@ -10,6 +10,7 @@ import {
 } from '../utils/dateUtils';
 import {
   BarChart3,
+  Bus,
   Calendar,
   ChevronDown,
   ChevronLeft,
@@ -48,6 +49,7 @@ interface TimelineSliderProps {
   onToggleProjects?: () => void;
   onOpenYearlyStats?: () => void;
   onHide?: () => void; // Zaman çizelgesi panelini tamamen gizler
+  onEnterIettMode?: () => void; // Raylı sistemleri gizleyip İETT moduna geçer
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
   onToggleDistricts?: () => void;
   isAddressOpen?: boolean; // Adres arama paneli açık mı
@@ -69,6 +71,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onToggleProjects,
   onOpenYearlyStats,
   onHide,
+  onEnterIettMode,
   showDistricts = false,
   onToggleDistricts,
   isAddressOpen = false,
@@ -316,11 +319,22 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           <span>Gizle</span>
         </button>
       )}
-      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[244px]">
+      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[318px]">
+        {/* İETT modu (desktop): panelin en solunda */}
+        <button
+          type="button"
+          onClick={onEnterIettMode}
+          title="İETT moduna geç"
+          className="hidden sm:flex absolute left-0 top-0 bottom-0 w-[68px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer bg-neutral-800/90 hover:bg-neutral-700 text-red-300 hover:text-red-200 border-red-500/30 hover:border-red-500/60"
+        >
+          <Bus className="w-5 h-5 shrink-0" />
+          <span>İETT Moduna Geç</span>
+        </button>
+
         {/* Hat seçici (desktop): left of the mayors button */}
         <label
           title="Seçtiğiniz hattın açılış ve uzatma tarihlerini tarih çizgisinde gösterir"
-          className={`hidden sm:flex absolute left-0 top-0 bottom-0 w-[80px] flex-col items-center justify-center gap-1.5 px-1.5 rounded-xl border transition-all shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-[74px] top-0 bottom-0 w-[80px] flex-col items-center justify-center gap-1.5 px-1.5 rounded-xl border transition-all shadow-sm cursor-pointer ${
             selectedLine
               ? 'bg-neutral-950 border-2'
               : 'bg-neutral-800/90 hover:bg-neutral-700 border-emerald-500/30 hover:border-emerald-500/60'
@@ -373,7 +387,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           onClick={onToggleDistricts}
           title="İstanbul'un ilçelerini nüfusa göre renklendirilmiş olarak haritada göster / gizle"
           aria-pressed={showDistricts}
-          className={`hidden sm:flex absolute left-[86px] top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-[160px] top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             showDistricts
               ? 'bg-sky-600 text-white font-bold border-sky-400 shadow-sky-500/25 ring-2 ring-sky-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-sky-300 hover:text-sky-200 border-sky-500/30 hover:border-sky-500/60'
@@ -392,7 +406,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           onClick={onToggleAddress}
           title="Adresinizi girin; yakınındaki işletmedeki, inşa halindeki ve proje aşamasındaki hatları görün"
           aria-pressed={isAddressOpen}
-          className={`hidden sm:flex absolute left-[86px] bottom-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-[160px] bottom-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             isAddressOpen
               ? 'bg-violet-600 text-white font-bold border-violet-400 shadow-violet-500/25 ring-2 ring-violet-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-violet-300 hover:text-violet-200 border-violet-500/30 hover:border-violet-500/60'
@@ -414,7 +428,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         }}
           title="İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster / gizle"
           aria-pressed={showMayors}
-          className={`hidden sm:flex absolute left-[160px] top-0 bottom-0 w-[74px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute left-[234px] top-0 bottom-0 w-[74px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             showMayors
               ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
@@ -430,6 +444,16 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         {/* If Mobile Collapsed: Show minimal slim bar */}
         {isMobileCollapsed ? (
           <div className="flex sm:hidden short:flex items-center justify-between gap-1.5 py-0.5">
+            <button
+              type="button"
+              onClick={onEnterIettMode}
+              title="İETT moduna geç"
+              aria-label="İETT moduna geç"
+              className="p-1.5 rounded-xl bg-neutral-800 text-red-300 border border-red-500/30"
+            >
+              <Bus className="w-3.5 h-3.5" />
+            </button>
+
             {/* Active Date Badge */}
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-neutral-950/80 border border-cyan-500/40 shadow-inner">
               <Calendar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -723,6 +747,15 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-4 pt-0.5">
             {/* Mobile: line selector + mayors button */}
             <div className="sm:hidden flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={onEnterIettMode}
+                title="İETT moduna geç"
+                aria-label="İETT moduna geç"
+                className="flex items-center justify-center p-1.5 rounded-xl border bg-neutral-800/90 text-red-300 border-red-500/30 active:scale-95 shadow-sm cursor-pointer shrink-0 min-h-[32px]"
+              >
+                <Bus className="w-3.5 h-3.5 shrink-0" />
+              </button>
               <select
                 value={selectedLineCode}
                 onChange={(e) => selectLine(e.target.value)}
