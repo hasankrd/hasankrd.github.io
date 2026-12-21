@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
+import { IettGarage, garageArea } from '../data/iettGaragesData';
 import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import { isLayerActiveAtDate, formatDateLong } from '../utils/dateUtils';
 import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, X, HardHat, Train, Eye, EyeOff } from 'lucide-react';
@@ -34,6 +35,10 @@ interface EarthMapProps {
   selectedLine?: LineDetail | null;
   onSelectLine?: (line: LineDetail | null) => void;
   operatorFilter?: 'all' | 'İBB' | 'İETT' | 'UAB';
+  garages?: IettGarage[]; // İETT modunda gösterilecek garajlar
+  garageYear?: number;
+  selectedGarageId?: string | null;
+  onSelectGarage?: (id: string) => void;
   onChangeOperatorFilter?: (filter: 'all' | 'İBB' | 'İETT' | 'UAB') => void;
   /** Depoları gösterilecek işletmedeki hattın kodu; null ise depo katmanı boş kalır. */
   depotLineCode?: string | null;
@@ -172,6 +177,10 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   baseMapStyle,
   onChangeBaseMapStyle,
   operatorFilter = 'all',
+  garages,
+  garageYear,
+  selectedGarageId = null,
+  onSelectGarage,
   onChangeOperatorFilter,
   onSelectPlacemark,
   onUnselect,
@@ -1204,6 +1213,66 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   useEffect(() => {
     overlayLabelsLayerRef.current?.setOpacity(showDistricts ? 0 : 0.85);
   }, [showDistricts, baseMapStyle, satelliteEra]);
+
+  // İETT garajları: işaretler seçili tarihe göre yeniden çizilir
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !garages?.length) return;
+    const group = L.layerGroup().addTo(map);
+    garages.forEach((g) => {
+      if (!g.position) return;
+      const selected = g.id === selectedGarageId;
+      const area = garageArea(g, garageYear ?? 0);
+      const marker = L.marker(g.position, {
+        zIndexOffset: selected ? 1500 : 500,
+        riseOnHover: true,
+        icon: L.divIcon({
+          className: 'garage-divicon',
+          html: `<div style="width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:${
+            g.kind === 'Park' ? '#a16207' : '#ea580c'
+          };border:2px ${g.approx ? 'dashed' : 'solid'} #fff;color:#fff;font:800 13px sans-serif;box-shadow:0 2px 8px #0009;${
+            selected ? 'transform:scale(1.35);' : ''
+          }">G</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+        }),
+      }).addTo(group);
+      marker.bindTooltip(
+        `<b>${g.name}</b><br>${g.district} · Açılış ${g.openYear ?? '?'}${
+          area ? `<br>${area.m2.toLocaleString('tr-TR')} m²` : ''
+        }`,
+        { direction: 'top', offset: [0, -14], permanent: selected }
+      );
+      marker.on('click', () => onSelectGarage?.(g.id));
+    });
+    return () => {
+      group.remove();
+    };
+  }, [garages, garageYear, selectedGarageId, onSelectGarage]);
+
+  // Garajlar ilk açıldığında hepsi görünecek şekilde uzaklaş (panel payı bırakılır)
+  const hasGarages = !!garages?.length;
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const points = (garages ?? []).flatMap((g) => (g.position ? [g.position] : []));
+    if (!map || !hasGarages || points.length < 2) return;
+    const wide = map.getSize().x >= 640;
+    map.flyToBounds(L.latLngBounds(points), {
+      paddingTopLeft: wide ? [350, 70] : [24, Math.round(map.getSize().y * 0.6)],
+      paddingBottomRight: wide ? [80, 40] : [50, 24],
+      duration: 0.8,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasGarages]);
+
+  // Listeden seçilen garaja yaklaş
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const g = garages?.find((x) => x.id === selectedGarageId);
+    if (map && g?.position) map.flyTo(g.position, 15, { duration: 0.8 });
+    // Yalnızca seçim değişince uçulur; tarih değişimi haritayı oynatmaz
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedGarageId]);
 
   // Aranan adres: işaret + yakınlık çemberi
   useEffect(() => {

@@ -3,6 +3,8 @@ import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from './types';
 import { INITIAL_SAMPLE_LAYERS } from './data/sampleLayers';
 import { EarthMap } from './components/EarthMap';
 import { TimelineSlider } from './components/TimelineSlider';
+import { GaragePanel } from './components/GaragePanel';
+import { IettGarage, getOpenGarages } from './data/iettGaragesData';
 import { StationDetailsPanel } from './components/StationDetailsPanel';
 import { LineDetailsPanel } from './components/LineDetailsPanel';
 import { YearlyStatsModal } from './components/YearlyStatsModal';
@@ -22,6 +24,7 @@ export type OperatorFilter = 'all' | 'İBB' | 'İETT' | 'UAB';
 // İETT modunda haritaya verilen boş katman listesi (her çizimde yeni dizi oluşmasın diye sabit)
 const NO_LAYERS: KmlLayerItem[] = [];
 const NO_FUTURE_LINES: FutureProjectLine[] = [];
+const NO_GARAGES: IettGarage[] = [];
 
 export default function App() {
   // Layers state containing Istanbul and Türkiye historical time series
@@ -35,6 +38,12 @@ export default function App() {
     const now = new Date();
     return { year: now.getFullYear(), month: now.getMonth() + 1 };
   });
+
+  // İETT garajları: yalnız İETT modunda; seçili tarihte açılmamış olanlar gösterilmez
+  const [showGarages, setShowGarages] = useState<boolean>(false);
+  const [selectedGarageId, setSelectedGarageId] = useState<string | null>(null);
+  const openGarages = useMemo(() => getOpenGarages(currentDate), [currentDate]);
+  const garagesVisible = isIettMode && showGarages;
 
   // Filter mode: 'cumulative' (Active Railway Network at Selected Date)
   const [filterMode, setFilterMode] = useState<TimeFilterMode>('cumulative');
@@ -315,13 +324,27 @@ export default function App() {
             depotLineCode={showDepots && selectedLine ? selectedLine.code : null}
             showDistricts={showDistricts}
             onHideDistricts={() => setShowDistricts(false)}
+            garages={garagesVisible ? openGarages : NO_GARAGES}
+            garageYear={currentDate.year}
+            selectedGarageId={selectedGarageId}
+            onSelectGarage={setSelectedGarageId}
             address={address}
             addressRadiusKm={addressRadiusKm}
             addressFocusKey={addressFocusKey}
             nearbyFutureLines={isIettMode ? NO_FUTURE_LINES : nearbyFutureLines}
             onSelectFutureLine={handleSelectFutureLine}
-            isAddressPanelOpen={isAddressOpen}
+            isAddressPanelOpen={isAddressOpen || garagesVisible}
           />
+
+          {garagesVisible && !isAddressOpen && (
+            <GaragePanel
+              garages={openGarages}
+              year={currentDate.year}
+              selectedId={selectedGarageId}
+              onSelect={(id) => setSelectedGarageId((v) => (v === id ? null : id))}
+              onClose={() => setShowGarages(false)}
+            />
+          )}
 
           {isAddressOpen && (
             <AddressFinder
@@ -420,6 +443,14 @@ export default function App() {
       <TimelineSlider
         onEnterIettMode={enterIettMode}
         isIettMode={isIettMode}
+        showGarages={showGarages}
+        onToggleGarages={() => {
+          // Adres paneli açıkken basılırsa garaj listesi öne gelir
+          if (isAddressOpen) {
+            closeAddress();
+            setShowGarages(true);
+          } else setShowGarages((v) => !v);
+        }}
         onExitIettMode={() => {
           closeAddress();
           setIsIettMode(false);

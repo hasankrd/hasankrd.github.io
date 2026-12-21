@@ -54,6 +54,8 @@ interface TimelineSliderProps {
   onEnterIettMode?: () => void; // Raylı sistemleri gizleyip İETT moduna geçer
   isIettMode?: boolean; // İETT modunda raylı sisteme özgü düğme ve veriler gizlenir
   onExitIettMode?: () => void;
+  showGarages?: boolean; // İETT garajları haritada gösteriliyor mu
+  onToggleGarages?: () => void;
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
   onToggleDistricts?: () => void;
   isAddressOpen?: boolean; // Adres arama paneli açık mı
@@ -78,6 +80,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onEnterIettMode,
   isIettMode = false,
   onExitIettMode,
+  showGarages = false,
+  onToggleGarages,
   showDistricts = false,
   onToggleDistricts,
   isAddressOpen = false,
@@ -427,16 +431,24 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           </span>
         </button>
 
-        {/* Garajlar (desktop, yalnız İETT modu): İlçeler düğmesinin sağında. İşlevi sonra eklenecek */}
+        {/* Garajlar (desktop, yalnız İETT modu): İlçeler düğmesinin sağında. */}
         {isIettMode && (
           <button
             type="button"
-            title="İETT garajlarını haritada göster (yakında)"
-            className="hidden sm:flex absolute left-[148px] top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer bg-neutral-800/90 hover:bg-neutral-700 text-orange-300 hover:text-orange-200 border-orange-500/30 hover:border-orange-500/60"
+            onClick={onToggleGarages}
+            aria-pressed={showGarages}
+            title="İETT garajlarını haritada göster / gizle"
+            className={`hidden sm:flex absolute left-[148px] top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+              showGarages
+                ? 'bg-orange-600 text-white font-bold border-orange-400 ring-2 ring-orange-400/40'
+                : 'bg-neutral-800/90 hover:bg-neutral-700 text-orange-300 hover:text-orange-200 border-orange-500/30 hover:border-orange-500/60'
+            }`}
           >
             <Warehouse className="w-4 h-4 shrink-0" />
             <span>Garajları</span>
-            <span className="text-[9px] font-bold uppercase tracking-wider text-orange-400/80">Göster</span>
+            <span className={`text-[9px] font-bold uppercase tracking-wider ${showGarages ? 'text-white/90' : 'text-orange-400/80'}`}>
+              {showGarages ? 'Gizle' : 'Göster'}
+            </span>
           </button>
         )}
 
@@ -855,8 +867,12 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               {isIettMode && (
                 <button
                   type="button"
-                  title="İETT garajlarını haritada göster (yakında)"
-                  className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold border bg-neutral-800/90 text-orange-300 border-orange-500/30 active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px]"
+                  onClick={onToggleGarages}
+                  aria-pressed={showGarages}
+                  title="İETT garajlarını haritada göster / gizle"
+                  className={`flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold border active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px] ${
+                    showGarages ? 'bg-orange-600 text-white border-orange-400' : 'bg-neutral-800/90 text-orange-300 border-orange-500/30'
+                  }`}
                 >
                   <Warehouse className="w-3.5 h-3.5 shrink-0" />
                   <span>Garajlar</span>
