@@ -459,13 +459,15 @@ export default function App() {
         onExitIettMode={() => {
           closeAddress();
           setIsIettMode(false);
+          // Raylı sistem çizelgesi 1989’dan başlar
+          setCurrentDate((d) => (d.year < 1989 ? { year: 1989, month: 1 } : d));
         }}
         currentDate={currentDate}
         onChangeDate={setCurrentDate}
         layers={isIettMode ? NO_LAYERS : layers}
         filterMode={filterMode}
         onChangeFilterMode={setFilterMode}
-        minYear={1989}
+        minYear={isIettMode ? 1926 : 1989} // İETT modunda otobüs dönemi 1926’ya kadar gider
         maxYear={2026}
         isConstructionActive={
           (isConstructionModalOpen && listMode === 'construction') ||

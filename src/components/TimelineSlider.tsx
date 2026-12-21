@@ -139,9 +139,12 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
       const isStart = y === effectiveMinYear;
       const isEnd = y === effectiveMaxYear;
       const isTenYear = y % 10 === 0;
-      const isFiveYear = y % 5 === 0 && y !== 1990 && effectiveMaxYear - y >= 3; // Avoid crowding next to 1989 and the end year
+      // Avoid crowding next to the start and end years
+      const clear = (gap: number) => y - effectiveMinYear >= gap && effectiveMaxYear - y >= gap;
+      const longRange = effectiveMaxYear - effectiveMinYear > 60;
+      const isFiveYear = y % 5 === 0 && clear(3);
       const showLabel = isStart || isEnd || isFiveYear;
-      const showLabelMobile = isStart || isEnd || isTenYear;
+      const showLabelMobile = isStart || isEnd || (longRange ? y % 20 === 0 && clear(8) : isTenYear);
       const isMajor = showLabel || y % 5 === 0;
 
       list.push({ year: y, percent, showLabel, showLabelMobile, isMajor });
