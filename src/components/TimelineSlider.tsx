@@ -23,6 +23,8 @@ import {
   Map as MapIcon,
   MapPin,
   Route,
+  TrainFront,
+  Warehouse,
   Pause,
   Play,
   SkipBack,
@@ -50,6 +52,8 @@ interface TimelineSliderProps {
   onOpenYearlyStats?: () => void;
   onHide?: () => void; // Zaman çizelgesi panelini tamamen gizler
   onEnterIettMode?: () => void; // Raylı sistemleri gizleyip İETT moduna geçer
+  isIettMode?: boolean; // İETT modunda raylı sisteme özgü düğme ve veriler gizlenir
+  onExitIettMode?: () => void;
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
   onToggleDistricts?: () => void;
   isAddressOpen?: boolean; // Adres arama paneli açık mı
@@ -72,6 +76,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onOpenYearlyStats,
   onHide,
   onEnterIettMode,
+  isIettMode = false,
+  onExitIettMode,
   showDistricts = false,
   onToggleDistricts,
   isAddressOpen = false,
@@ -252,6 +258,13 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [selectedMayorId]);
 
+  // İETT moduna geçince seçili raylı hat bırakılır
+  useEffect(() => {
+    if (!isIettMode) return;
+    setSelectedLineCode('');
+    setPinnedEvent(null);
+  }, [isIettMode]);
+
   // Playback loop
   useEffect(() => {
     if (!isPlaying) return;
@@ -319,8 +332,19 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           <span>Gizle</span>
         </button>
       )}
-      <div className="relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 sm:pl-[318px]">
-        {/* İETT modu (desktop): panelin en solunda */}
+      <div className={`relative max-w-7xl mx-auto flex flex-col gap-1.5 sm:gap-3 short:gap-1 ${isIettMode ? 'sm:pl-[306px]' : 'sm:pl-[318px]'}`}>
+        {/* Mod değiştirme (desktop): panelin en solunda */}
+        {isIettMode ? (
+        <button
+          type="button"
+          onClick={onExitIettMode}
+          title="Raylı sistemlere dön"
+          className="hidden sm:flex absolute left-0 top-0 bottom-0 w-[68px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer bg-neutral-800/90 hover:bg-neutral-700 text-cyan-300 hover:text-cyan-200 border-cyan-500/30 hover:border-cyan-500/60"
+        >
+          <TrainFront className="w-5 h-5 shrink-0" />
+          <span>Raylı Sisteme Dön</span>
+        </button>
+        ) : (
         <button
           type="button"
           onClick={onEnterIettMode}
@@ -330,8 +354,10 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           <Bus className="w-5 h-5 shrink-0" />
           <span>İETT Moduna Geç</span>
         </button>
+        )}
 
         {/* Hat seçici (desktop): left of the mayors button */}
+        {!isIettMode && (
         <label
           title="Seçtiğiniz hattın açılış ve uzatma tarihlerini tarih çizgisinde gösterir"
           className={`hidden sm:flex absolute left-[74px] top-0 bottom-0 w-[80px] flex-col items-center justify-center gap-1.5 px-1.5 rounded-xl border transition-all shadow-sm cursor-pointer ${
@@ -380,6 +406,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             </optgroup>
           </select>
         </label>
+        )}
 
         {/* İlçeler toggle (desktop): hat seçici ile belediye başkanları arasında */}
         <button
@@ -387,7 +414,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           onClick={onToggleDistricts}
           title="İstanbul'un ilçelerini nüfusa göre renklendirilmiş olarak haritada göster / gizle"
           aria-pressed={showDistricts}
-          className={`hidden sm:flex absolute left-[160px] top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute ${isIettMode ? 'left-[74px]' : 'left-[160px]'} top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             showDistricts
               ? 'bg-sky-600 text-white font-bold border-sky-400 shadow-sky-500/25 ring-2 ring-sky-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-sky-300 hover:text-sky-200 border-sky-500/30 hover:border-sky-500/60'
@@ -400,13 +427,26 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           </span>
         </button>
 
+        {/* Garajlar (desktop, yalnız İETT modu): İlçeler düğmesinin sağında. İşlevi sonra eklenecek */}
+        {isIettMode && (
+          <button
+            type="button"
+            title="İETT garajlarını haritada göster (yakında)"
+            className="hidden sm:flex absolute left-[148px] top-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer bg-neutral-800/90 hover:bg-neutral-700 text-orange-300 hover:text-orange-200 border-orange-500/30 hover:border-orange-500/60"
+          >
+            <Warehouse className="w-4 h-4 shrink-0" />
+            <span>Garajları</span>
+            <span className="text-[9px] font-bold uppercase tracking-wider text-orange-400/80">Göster</span>
+          </button>
+        )}
+
         {/* Adres Ara (desktop): İlçeler düğmesinin altında */}
         <button
           type="button"
           onClick={onToggleAddress}
           title="Adresinizi girin; yakınındaki işletmedeki, inşa halindeki ve proje aşamasındaki hatları görün"
           aria-pressed={isAddressOpen}
-          className={`hidden sm:flex absolute left-[160px] bottom-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute ${isIettMode ? 'left-[74px]' : 'left-[160px]'} bottom-0 h-[calc(50%-3px)] w-[68px] flex-col items-center justify-center gap-0.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             isAddressOpen
               ? 'bg-violet-600 text-white font-bold border-violet-400 shadow-violet-500/25 ring-2 ring-violet-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-violet-300 hover:text-violet-200 border-violet-500/30 hover:border-violet-500/60'
@@ -428,7 +468,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
         }}
           title="İstanbul Büyükşehir Belediye Başkanlarını tarih çizgisinin üzerinde göster / gizle"
           aria-pressed={showMayors}
-          className={`hidden sm:flex absolute left-[234px] top-0 bottom-0 w-[74px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
+          className={`hidden sm:flex absolute ${isIettMode ? 'left-[222px]' : 'left-[234px]'} top-0 bottom-0 w-[74px] flex-col items-center justify-center gap-1.5 px-1 rounded-xl text-[10.5px] font-semibold leading-tight text-center border transition-all active:scale-95 shadow-sm cursor-pointer ${
             showMayors
               ? 'bg-rose-500 text-white font-bold border-rose-400 shadow-rose-500/25 ring-2 ring-rose-400/40'
               : 'bg-neutral-800/90 hover:bg-neutral-700 text-rose-300 hover:text-rose-200 border-rose-500/30 hover:border-rose-500/60'
@@ -446,12 +486,12 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           <div className="flex sm:hidden short:flex items-center justify-between gap-1.5 py-0.5">
             <button
               type="button"
-              onClick={onEnterIettMode}
-              title="İETT moduna geç"
-              aria-label="İETT moduna geç"
-              className="p-1.5 rounded-xl bg-neutral-800 text-red-300 border border-red-500/30"
+              onClick={isIettMode ? onExitIettMode : onEnterIettMode}
+              title={isIettMode ? 'Raylı sistemlere dön' : 'İETT moduna geç'}
+              aria-label={isIettMode ? 'Raylı sistemlere dön' : 'İETT moduna geç'}
+              className={`p-1.5 rounded-xl bg-neutral-800 border ${isIettMode ? 'text-cyan-300 border-cyan-500/30' : 'text-red-300 border-red-500/30'}`}
             >
-              <Bus className="w-3.5 h-3.5" />
+              {isIettMode ? <TrainFront className="w-3.5 h-3.5" /> : <Bus className="w-3.5 h-3.5" />}
             </button>
 
             {/* Active Date Badge */}
@@ -497,10 +537,11 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
 
             {/* Quick Km indicator */}
             <div className="px-2 py-0.5 rounded-lg bg-neutral-950/80 border border-neutral-800 text-[10px] font-mono text-cyan-300">
-              {activeStats.totalKm.toFixed(0)} km
+              {isIettMode ? '—' : `${activeStats.totalKm.toFixed(0)} km`}
             </div>
 
             {/* Quick Construction Lines button */}
+            {!isIettMode && (
             <button
               type="button"
               onClick={onToggleConstruction}
@@ -513,6 +554,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             >
               <HardHat className="w-3.5 h-3.5" />
             </button>
+            )}
 
             {/* Expand Chevron */}
             <button
@@ -655,8 +697,8 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               {/* Yıllık İstatistik Button (Desktop) */}
               <button
                 type="button"
-                onClick={onOpenYearlyStats}
-                title="Yıl yıl raylı sistem açılış ve kilometre istatistikleri tablosunu görüntüle"
+                onClick={isIettMode ? undefined : onOpenYearlyStats}
+                title={isIettMode ? 'İETT istatistikleri (yakında)' : 'Yıl yıl raylı sistem açılış ve kilometre istatistikleri tablosunu görüntüle'}
                 className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -681,7 +723,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                       filterMode === 'cumulative' ? 'text-neutral-950 font-extrabold' : 'text-cyan-400'
                     }`}
                   >
-                    {cumulativeStats.totalKm.toFixed(1)} km
+                    {isIettMode ? '—' : `${cumulativeStats.totalKm.toFixed(1)} km`}
                   </span>
                 </button>
 
@@ -701,12 +743,13 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                       filterMode === 'exact-month' ? 'text-neutral-950 font-extrabold' : 'text-cyan-400'
                     }`}
                   >
-                    {exactMonthStats.totalKm.toFixed(1)} km
+                    {isIettMode ? '—' : `${exactMonthStats.totalKm.toFixed(1)} km`}
                   </span>
                 </button>
               </div>
 
               {/* Total Km and Builder Breakdown (Metro İstanbul / İETT / UAB) */}
+              {!isIettMode && (
               <div className="flex short:hidden items-center gap-0.5 sm:gap-2 text-[8.5px] sm:text-[11px] px-1 sm:px-2 py-1 sm:py-1.5 rounded-lg bg-neutral-950/80 border border-neutral-800 shadow-sm whitespace-nowrap">
                 {/* Toplam, yandaki seçili sekmede zaten yazdığı için dar ekranlarda gizlenir */}
                 <div className="flex max-[1500px]:hidden items-center gap-1 text-neutral-300">
@@ -740,6 +783,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   </span>
                 </div>
               </div>
+              )}
             </div>
           </div>
 
@@ -749,13 +793,14 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             <div className="sm:hidden flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={onEnterIettMode}
-                title="İETT moduna geç"
-                aria-label="İETT moduna geç"
-                className="flex items-center justify-center p-1.5 rounded-xl border bg-neutral-800/90 text-red-300 border-red-500/30 active:scale-95 shadow-sm cursor-pointer shrink-0 min-h-[32px]"
+                onClick={isIettMode ? onExitIettMode : onEnterIettMode}
+                title={isIettMode ? 'Raylı sistemlere dön' : 'İETT moduna geç'}
+                aria-label={isIettMode ? 'Raylı sistemlere dön' : 'İETT moduna geç'}
+                className={`flex items-center justify-center p-1.5 rounded-xl border bg-neutral-800/90 active:scale-95 shadow-sm cursor-pointer shrink-0 min-h-[32px] ${isIettMode ? 'text-cyan-300 border-cyan-500/30' : 'text-red-300 border-red-500/30'}`}
               >
-                <Bus className="w-3.5 h-3.5 shrink-0" />
+                {isIettMode ? <TrainFront className="w-3.5 h-3.5 shrink-0" /> : <Bus className="w-3.5 h-3.5 shrink-0" />}
               </button>
+              {!isIettMode && (
               <select
                 value={selectedLineCode}
                 onChange={(e) => selectLine(e.target.value)}
@@ -779,6 +824,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   ))}
                 </optgroup>
               </select>
+              )}
               {selectedLine && (
                 <button
                   type="button"
@@ -806,6 +852,16 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 <MapIcon className="w-3.5 h-3.5 shrink-0" />
                 <span>İlçeler</span>
               </button>
+              {isIettMode && (
+                <button
+                  type="button"
+                  title="İETT garajlarını haritada göster (yakında)"
+                  className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold border bg-neutral-800/90 text-orange-300 border-orange-500/30 active:scale-95 shadow-sm cursor-pointer shrink-0 leading-tight min-h-[32px]"
+                >
+                  <Warehouse className="w-3.5 h-3.5 shrink-0" />
+                  <span>Garajlar</span>
+                </button>
+              )}
               {/* Adres Ara (mobile) */}
               <button
                 type="button"
@@ -846,6 +902,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               {/* Selected mayor info card */}
               {selectedMayor && (
                 <MayorDetailsCard
+          hideRail={isIettMode}
                   mayor={selectedMayor}
                   onClose={() => setSelectedMayorId(null)}
                   onShowOnTimeline={handleShowOnTimeline}
@@ -1080,6 +1137,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             {/* Action Buttons: 3-item grid on mobile, stacked on desktop */}
             <div className="grid grid-cols-3 sm:flex sm:flex-col short:flex-row gap-1.5 shrink-0 justify-center w-full sm:w-auto">
               {/* İnşaası Devam Edenler */}
+              {!isIettMode && (
               <button
                 type="button"
                 onClick={onToggleConstruction}
@@ -1096,8 +1154,10 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span className="hidden sm:inline short:hidden">İnşaası Devam Edenler</span>
                 </span>
               </button>
+              )}
 
               {/* Proje Aşamasındakiler */}
+              {!isIettMode && (
               <button
                 type="button"
                 onClick={onToggleProjects}
@@ -1114,12 +1174,13 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span className="hidden sm:inline short:hidden">Proje Aşamasındakiler</span>
                 </span>
               </button>
+              )}
 
               {/* Yıllık İstatistik Button (Mobile only inside grid) */}
               <button
                 type="button"
-                onClick={onOpenYearlyStats}
-                title="Yıllık İstatistikler"
+                onClick={isIettMode ? undefined : onOpenYearlyStats}
+                title={isIettMode ? 'İETT istatistikleri (yakında)' : 'Yıllık İstatistikler'}
                 className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap min-h-[36px]"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />

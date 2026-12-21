@@ -3,7 +3,6 @@ import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from './types';
 import { INITIAL_SAMPLE_LAYERS } from './data/sampleLayers';
 import { EarthMap } from './components/EarthMap';
 import { TimelineSlider } from './components/TimelineSlider';
-import { IettModeBar } from './components/IettModeBar';
 import { StationDetailsPanel } from './components/StationDetailsPanel';
 import { LineDetailsPanel } from './components/LineDetailsPanel';
 import { YearlyStatsModal } from './components/YearlyStatsModal';
@@ -22,6 +21,7 @@ export type OperatorFilter = 'all' | 'İBB' | 'İETT' | 'UAB';
 
 // İETT modunda haritaya verilen boş katman listesi (her çizimde yeni dizi oluşmasın diye sabit)
 const NO_LAYERS: KmlLayerItem[] = [];
+const NO_FUTURE_LINES: FutureProjectLine[] = [];
 
 export default function App() {
   // Layers state containing Istanbul and Türkiye historical time series
@@ -210,7 +210,6 @@ export default function App() {
     setIsConstructionModalOpen(false);
     setIsConstructionDetailsOpen(false);
     setIsYearlyStatsOpen(false);
-    setShowDistricts(false);
     closeAddress();
     setIsIettMode(true);
   };
@@ -319,7 +318,7 @@ export default function App() {
             address={address}
             addressRadiusKm={addressRadiusKm}
             addressFocusKey={addressFocusKey}
-            nearbyFutureLines={nearbyFutureLines}
+            nearbyFutureLines={isIettMode ? NO_FUTURE_LINES : nearbyFutureLines}
             onSelectFutureLine={handleSelectFutureLine}
             isAddressPanelOpen={isAddressOpen}
           />
@@ -328,6 +327,7 @@ export default function App() {
             <AddressFinder
               address={address}
               nearby={nearbyLines}
+              hideLines={isIettMode}
               radiusKm={addressRadiusKm}
               onChangeRadius={(km) => {
                 setAddressRadiusKm(km);
@@ -401,7 +401,7 @@ export default function App() {
           />
 
           {/* Zaman çizelgesi gizliyken haritanın altında küçük "göster" butonu */}
-          {isTimelineHidden && !isConstructionModalOpen && !isIettMode && (
+          {isTimelineHidden && !isConstructionModalOpen && (
             <button
               type="button"
               onClick={() => setTimelineHidden(false)}
@@ -416,13 +416,17 @@ export default function App() {
       </main>
 
       {/* Bottom Timeline Date Slider with 2 Action Buttons on the Right (hidden while the construction lines panel is open) */}
-      {isIettMode && <IettModeBar onExit={() => setIsIettMode(false)} />}
-      {!isIettMode && !isConstructionModalOpen && !isTimelineHidden && (
+      {!isConstructionModalOpen && !isTimelineHidden && (
       <TimelineSlider
         onEnterIettMode={enterIettMode}
+        isIettMode={isIettMode}
+        onExitIettMode={() => {
+          closeAddress();
+          setIsIettMode(false);
+        }}
         currentDate={currentDate}
         onChangeDate={setCurrentDate}
-        layers={layers}
+        layers={isIettMode ? NO_LAYERS : layers}
         filterMode={filterMode}
         onChangeFilterMode={setFilterMode}
         minYear={1989}

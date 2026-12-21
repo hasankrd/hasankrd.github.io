@@ -9,6 +9,7 @@ interface AddressFinderProps {
   address: AddressResult | null;
   nearby: NearbyLines | null;
   radiusKm: number;
+  hideLines?: boolean; // İETT modunda raylı hat listesi gösterilmez
   onChangeRadius: (km: number) => void;
   onSelectAddress: (address: AddressResult) => void;
   onRefocus: () => void;
@@ -26,6 +27,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
   address,
   nearby,
   radiusKm,
+  hideLines = false,
   onChangeRadius,
   onSelectAddress,
   onRefocus,
@@ -111,7 +113,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 text-xs font-bold text-white">
             <MapPin className="w-3.5 h-3.5 text-violet-300" />
-            Adresime yakın hatlar
+            {hideLines ? 'Adres ara' : 'Adresime yakın hatlar'}
           </span>
           <button
             type="button"
@@ -159,7 +161,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
           type="button"
           onClick={handleLocate}
           disabled={status === 'locating'}
-          title="Cihazınızın konumunu kullanarak yakındaki hatları göster"
+          title={hideLines ? 'Cihazınızın konumunu kullan' : 'Cihazınızın konumunu kullanarak yakındaki hatları göster'}
           className={`mt-1.5 w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-violet-500/40 text-xs font-semibold text-violet-200 cursor-pointer disabled:cursor-default ${showResults ? 'max-sm:hidden' : ''}`}
         >
           {status === 'locating' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Navigation className="w-3.5 h-3.5" />}
@@ -232,7 +234,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
               ))}
             </div>
 
-            {SECTIONS.map(({ key, title, Icon, color }) => {
+            {!hideLines && SECTIONS.map(({ key, title, Icon, color }) => {
               const inside = nearby[key].filter((l) => l.distanceKm <= radiusKm);
               const closest = nearby[key][0];
               return (
@@ -256,7 +258,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
               );
             })}
 
-            {nearby.projectsWithoutRoute.length > 0 && (
+            {!hideLines && nearby.projectsWithoutRoute.length > 0 && (
               <details className="mt-2 text-[10.5px] text-neutral-400">
                 <summary className="cursor-pointer">
                   Güzergâhı bilinmeyen {nearby.projectsWithoutRoute.length} proje hattı listeye katılmadı
@@ -266,7 +268,7 @@ export const AddressFinder: React.FC<AddressFinderProps> = ({
                 </p>
               </details>
             )}
-            <p className="mt-2 text-[10px] text-neutral-500">Mesafeler kuş uçuşudur.</p>
+            {!hideLines && <p className="mt-2 text-[10px] text-neutral-500">Mesafeler kuş uçuşudur.</p>}
           </>
         )}
 

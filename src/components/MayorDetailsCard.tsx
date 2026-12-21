@@ -8,6 +8,7 @@ import { getOfficialMetroColor } from '../data/metroColors';
 
 interface MayorDetailsCardProps {
   mayor: MayorTerm;
+  hideRail?: boolean; // İETT modunda raylı sistem listeleri gösterilmez
   onClose: () => void;
   /** Satıra tıklanınca hattın detay panelini açar */
   onSelectLine?: (event: MayorLineEvent) => void;
@@ -32,7 +33,7 @@ const SECTIONS = [
   { kind: 'opening', title: 'Açılan', Icon: TrainFront, color: 'text-emerald-300' },
 ] as const;
 
-export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClose, onSelectLine, onShowOnTimeline }) => {
+export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, hideRail = false, onClose, onSelectLine, onShowOnTimeline }) => {
   const sectionRefs = useRef<Partial<Record<MayorLineEventKind, HTMLElement | null>>>({});
   const ruling = useMemo(() => getRulingPeriods(mayor), [mayor]);
   const events = useMemo(() => getMayorLineEvents(mayor.id), [mayor.id]);
@@ -73,7 +74,7 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
             {formatMayorDay(mayor.start)} – {mayor.end ? formatMayorDay(mayor.end) : 'Görevde'}
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {SECTIONS.map(({ kind, title, Icon, color }) =>
+            {!hideRail && SECTIONS.map(({ kind, title, Icon, color }) =>
               kind === 'restart' && events[kind].length === 0 ? null : (
                 <button
                   key={kind}
@@ -132,7 +133,7 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
               ))}
             </p>
           </section>
-          {SECTIONS.map(({ kind, title, Icon, color }) => {
+          {!hideRail && SECTIONS.map(({ kind, title, Icon, color }) => {
             const list = events[kind];
             const km = kmSummary(list);
             if (kind === 'restart' && list.length === 0) return null;
@@ -209,6 +210,7 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
             );
           })}
 
+          {!hideRail && (
           <p className="pt-2 border-t border-neutral-800 text-[10px] leading-relaxed text-neutral-500">
             Liste olayın tarihine göredir; bir hattın inşaatı bir dönemde başlayıp başka bir dönemde açılmış olabilir.
             “UAB” etiketli kesimleri belediye değil, Ulaştırma ve Altyapı Bakanlığı yaptı. İnşaat başlangıcı için
@@ -216,6 +218,7 @@ export const MayorDetailsCard: React.FC<MayorDetailsCardProps> = ({ mayor, onClo
             ölçüldü, resmî değerlerden biraz farklı olabilir; inşaatı süren veya başlarken kapsamı daha geniş olan hatlarda
             planlanan uzunluk yazılıdır.
           </p>
+          )}
         </div>
       </div>
     </div>,
