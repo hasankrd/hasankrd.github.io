@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Bus } from 'lucide-react';
+import { ArrowLeft, Bus, X } from 'lucide-react';
 import {
   CAPACITY_CLASSES, CLASS_SOURCE, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS,
 } from '../data/iettFleetData';
@@ -78,15 +78,17 @@ const Stat: React.FC<{ label: string; value: number | null; prev?: number | null
 export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }> = ({ initialYear, onClose }) => {
   const clamp = Math.min(2025, Math.max(2017, initialYear));
   const [year, setYear] = useState<number>(clamp);
-  const [showTable, setShowTable] = useState(false);
+  const [showTable, setShowTable] = useState(true);
+  const [openModel, setOpenModel] = useState<string | null>(null); // pop-up’ta gösterilen araç modeli
   const i = year - 2017;
   const prev = <T,>(arr: readonly T[]) => (i > 0 ? arr[i - 1] : null);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    // Esc önce pop-up’ı, sonra sayfayı kapatır
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (openModel ? setOpenModel(null) : onClose());
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose, openModel]);
 
   const yearBrands = brands.filter((b) => b.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
   const yearModels = FLEET_MODELS.filter((x) => x.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
@@ -175,7 +177,8 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           <ul className="mt-2 grid sm:grid-cols-2 gap-2">
             {NOSTALGIC_MODELS.map((x) => (
               <li key={x.name} className="rounded-lg border border-neutral-800 p-2.5 text-[11.5px]">
-                <span className="font-semibold text-neutral-100">{x.name}</span>
+                <button type="button" aria-haspopup="dialog" onClick={() => setOpenModel(x.name)}
+                  className="block font-semibold text-neutral-100 underline decoration-neutral-600 underline-offset-2 cursor-pointer">{x.name}</button>
                 <span className="block text-neutral-400">{x.text}</span>
                 <a href={x.url} target="_blank" rel="noopener noreferrer" className="text-[10.5px] text-sky-300 hover:underline">{x.source}</a>
               </li>
@@ -218,7 +221,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           </Card>
         </div>
 
-        <Card title={`Modeller · ${year}`} hint={`${yearModels.length} model satırı`}>
+        <Card title={`Modeller · ${year}`} hint={`${yearModels.length} model satırı. Ayrıntı için modele dokun.`}>
           <button type="button" onClick={() => setShowTable((v) => !v)} aria-expanded={showTable}
             className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-700 hover:bg-neutral-800 cursor-pointer">
             {showTable ? 'Tabloyu gizle' : 'Tabloyu göster'}
@@ -231,8 +234,11 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
                 </thead>
                 <tbody>
                   {yearModels.map((x) => (
-                    <tr key={x.brand + x.model + x.fuel} className="border-t border-neutral-800">
-                      <td className="py-1 pr-3 text-neutral-200">{x.brand} {x.model}</td>
+                    <tr key={x.brand + x.model + x.fuel} onClick={() => setOpenModel(`${x.brand} ${x.model} · ${x.fuel}`)}
+                      className="border-t border-neutral-800 cursor-pointer hover:bg-neutral-800">
+                      <td className="py-1 pr-3 text-neutral-200">
+                        <button type="button" aria-haspopup="dialog" className="text-left underline decoration-neutral-600 underline-offset-2 cursor-pointer">{x.brand} {x.model}</button>
+                      </td>
                       <td className="pr-3 text-neutral-400">{x.fuel}</td>
                       <td className="pr-3 text-neutral-400">
                         <span className="inline-block w-2 h-2 mr-1.5 rounded-sm" style={{ background: CLASS_COLOR[x.cls] }} />{x.cls}
@@ -261,6 +267,23 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           {year >= 2024 && <p>2024 ve 2025 sayıları birebir aynı görünüyor; 2025 raporundan ayrıca kontrol edilmeli.</p>}
         </footer>
       </main>
+
+      {openModel && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70 p-4" onClick={() => setOpenModel(null)}>
+          <div role="dialog" aria-modal="true" aria-label={openModel} onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl bg-neutral-900 border border-neutral-700 shadow-2xl">
+            <div className="flex items-start justify-between gap-3 p-4 border-b border-neutral-800">
+              <h2 className="text-sm font-bold text-white">{openModel}</h2>
+              <button type="button" autoFocus onClick={() => setOpenModel(null)} aria-label="Kapat"
+                className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {/* Araç ayrıntıları sonra eklenecek */}
+            <div className="h-48" />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
