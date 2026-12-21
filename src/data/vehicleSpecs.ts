@@ -1,0 +1,57 @@
+// Araç pop-up’ındaki teknik bilgiler. Anahtar, pop-up başlığıdır. Yalnız araca ait bilgi yazılır.
+export interface VehicleSpec {
+  summary: string;
+  sections: { title: string; rows: [string, string][] }[];
+  source: { label: string; url: string };
+}
+
+export const VEHICLE_SPECS: Record<string, VehicleSpec> = {
+  'Mercedes Conecto G · Euro V': {
+    summary: 'Üç akslı, körüklü, alçak tabanlı şehir içi otobüsü.',
+    sections: [
+      {
+        title: 'Boyutlar',
+        rows: [
+          ['Uzunluk', '17,94 m'],
+          ['Genişlik', '2,55 m'],
+          ['Yükseklik (klima dahil)', '3,08 m'],
+          ['Dönüş çapı (dış)', '22,82 m'],
+          ['Kapı genişliği', '1,25 m'],
+          ['Taban yüksekliği (alçak taban)', '370 mm'],
+        ],
+      },
+      {
+        title: 'Yolcu kapasitesi (standart)',
+        rows: [
+          ['Oturan', '41 (seçeneğe göre en çok 51)'],
+          ['Ayakta', '107'],
+          ['Toplam', '148 + sürücü'],
+        ],
+      },
+      {
+        title: 'Motor ve aktarma',
+        rows: [
+          ['Motor', 'Mercedes-Benz OM 457 LA, dizel'],
+          ['Hacim', '11.967 cm³'],
+          ['Güç', '260 kW (354 HP)'],
+          ['Tork', '1.600 Nm / 1.100 d/dk'],
+          ['Şanzıman', 'ZF Ecomat, 6 ileri otomatik'],
+          ['Emisyon', 'Euro V / EEV (SCR, BlueTec)'],
+        ],
+      },
+      {
+        title: 'Ağırlık ve depo',
+        rows: [
+          ['Boş ağırlık', '16.568 kg'],
+          ['Azami ağırlık', '29.000 kg'],
+          ['Yakıt deposu', '300 L'],
+          ['AdBlue deposu', '46 L'],
+        ],
+      },
+    ],
+    source: {
+      label: 'Mercedes-Benz, Conecto Euro V teknik verileri',
+      url: 'https://www.mercedes-benz-bus.com/en_AM/models/conecto-5/facts/technical-data.html',
+    },
+  },
+};
