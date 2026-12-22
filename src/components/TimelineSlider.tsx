@@ -545,10 +545,16 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             {/* Active Date Badge */}
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-neutral-950/80 border border-cyan-500/40 shadow-inner">
               <Calendar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-              <span className="font-heading text-xs font-bold text-white tracking-wide">
-                {MONTH_NAMES_SHORT[currentDate.month - 1].toUpperCase()}
+              <span className="grid justify-items-center font-heading text-xs font-bold text-white tracking-wide">
+                {/* Tüm ay adları üst üste: genişlik en uzununa sabit kalır, oynatma düğmeleri kaymaz */}
+                {MONTH_NAMES_SHORT.map((m, k) => (
+                  <span key={m} aria-hidden={k !== currentDate.month - 1}
+                    className={`col-start-1 row-start-1 ${k === currentDate.month - 1 ? '' : 'invisible'}`}>
+                    {m.toUpperCase()}
+                  </span>
+                ))}
               </span>
-              <span className="font-heading text-xs font-bold text-cyan-400">
+              <span className="font-heading text-xs font-bold text-cyan-400 tabular-nums">
                 {currentDate.year}
               </span>
             </div>
@@ -626,10 +632,16 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <div className="flex items-center gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-neutral-950/80 border border-cyan-500/40 shadow-inner shrink-0">
                   <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400 shrink-0" />
-                  <span className="font-heading text-xs sm:text-base font-bold text-white tracking-wide">
-                    {MONTH_NAMES_FULL[currentDate.month - 1].toUpperCase()}
+                  <span className="grid justify-items-center font-heading text-xs sm:text-base font-bold text-white tracking-wide">
+                    {/* Tüm ay adları üst üste: genişlik en uzununa sabit kalır, oynatma düğmeleri kaymaz */}
+                    {MONTH_NAMES_FULL.map((m, k) => (
+                      <span key={m} aria-hidden={k !== currentDate.month - 1}
+                        className={`col-start-1 row-start-1 ${k === currentDate.month - 1 ? '' : 'invisible'}`}>
+                        {m.toUpperCase()}
+                      </span>
+                    ))}
                   </span>
-                  <span className="font-heading text-xs sm:text-base font-bold text-cyan-400">
+                  <span className="font-heading text-xs sm:text-base font-bold text-cyan-400 tabular-nums">
                     {currentDate.year}
                   </span>
                   {currentDate.year === 1875 && (
