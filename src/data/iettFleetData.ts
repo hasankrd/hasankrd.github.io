@@ -70,3 +70,36 @@ export const FLEET_SOURCES: { year: number; label: string; url: string }[] = [
   { year: 2025, label: 'FR 2025, s.50–51', url: PDF + '2025_iett_faaliyet_raporu_-16923.pdf' },
 ];
 export const CLASS_SOURCE = { label: 'Stratejik Plan 2026–2030, Tablo 9', url: PDF + 'sp20262030-5104.pdf' };
+
+// 2017 öncesi: yalnız hizmet dönemi kaynakla belli olan araçlar
+const KATALOG = {
+  label: 'İETT, Omnibüsten Metrobüse sergi kataloğu (2012)',
+  url: 'https://iett.istanbul/BBImages/Slider/Image/omnibusten-metrobuse---sergi-katalogu--2012.pdf',
+};
+
+export interface HistoricVehicle {
+  brand: string;
+  model: string;
+  fuel: string;
+  cls: CapacityClass;
+  count: number;
+  /** Hizmette olduğu ilk ve son ay (dahil) */
+  from: { year: number; month: number };
+  to: { year: number; month: number };
+  note: string;
+  source: { label: string; url: string };
+}
+
+export const HISTORIC_VEHICLES: HistoricVehicle[] = [
+  {
+    brand: 'Renault-Scémia',
+    model: 'TN-06',
+    fuel: '',
+    cls: 'Solo',
+    count: 4,
+    from: { year: 1927, month: 6 },
+    to: { year: 1942, month: 9 },
+    note: 'Kapı no 1–4. İlk deneme seferi 2 Haziran 1927, düzenli sefer 21 Ekim 1927. 1942 sonbaharında seferden alındı.',
+    source: KATALOG,
+  },
+];

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Bus, ChevronDown, ChevronUp, X } from 'lucide-react';
 import {
-  CAPACITY_CLASSES, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS,
+  CAPACITY_CLASSES, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, HISTORIC_VEHICLES,
 } from '../data/iettFleetData';
 import { VehiclePopup } from './VehiclePopup';
 
@@ -21,11 +21,13 @@ const totalAt = (i: number) => FLEET_MODELS.reduce((s, x) => s + x.counts[i], 0)
 const name = (x: (typeof FLEET_MODELS)[number]) => `${x.brand} ${x.model}`;
 
 /** Zaman çizgisinde seçili yıldaki filo */
-export const FleetPanel: React.FC<{ year: number; onClose: () => void }> = ({ year, onClose }) => {
+export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => void }> = ({ year, month, onClose }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [openModel, setOpenModel] = useState<string | null>(null);
 
   const hasData = year >= FIRST;
+  const at = year * 12 + month;
+  const historic = HISTORIC_VEHICLES.filter((v) => at >= v.from.year * 12 + v.from.month && at <= v.to.year * 12 + v.to.month);
   const i = Math.min(year, LAST) - FIRST; // 2025 sonrası: son veri
   const total = hasData ? totalAt(i) : 0;
   const prevTotal = hasData && i > 0 && year <= LAST ? totalAt(i - 1) : null;
@@ -55,9 +57,17 @@ export const FleetPanel: React.FC<{ year: number; onClose: () => void }> = ({ ye
           </div>
 
           {!hasData ? (
-            <p className="mt-2 text-[11px] text-neutral-400">
-              {year} için filo verisi henüz yok. Veri {FIRST} yılından başlıyor.
-            </p>
+            historic.length === 0 ? (
+              <p className="mt-2 text-[11px] text-neutral-400">{year} için filo verisi henüz yok.</p>
+            ) : (
+              <>
+                <div className="mt-1 flex items-baseline gap-2">
+                  <span data-total className="text-2xl font-bold text-white">{fmt(historic.reduce((n, v) => n + v.count, 0))}</span>
+                  <span className="text-[11px] text-neutral-400">araç</span>
+                </div>
+                <p className="text-[10.5px] text-amber-300">Yalnız kaynağı girilen araçlar; filonun tamamı değil.</p>
+              </>
+            )
           ) : (
             <>
               <div className="mt-1 flex items-baseline gap-2">
@@ -85,6 +95,31 @@ export const FleetPanel: React.FC<{ year: number; onClose: () => void }> = ({ ye
             </>
           )}
         </div>
+
+        {!collapsed && !hasData && historic.length > 0 && (
+          <div className="min-h-0 overflow-y-auto px-2.5 pb-2.5">
+            {historic.map((v) => {
+              const key = `${v.brand} ${v.model}`;
+              return (
+                <div key={key}>
+                  <button type="button" aria-haspopup="dialog" onClick={() => setOpenModel(key)}
+                    className="w-full text-left px-1.5 py-1 rounded-lg hover:bg-neutral-800 cursor-pointer">
+                    <span className="flex items-baseline justify-between gap-2 text-[11.5px]">
+                      <span className="truncate text-neutral-100">{key}</span>
+                      <span className="shrink-0 font-mono text-white">{fmt(v.count)}</span>
+                    </span>
+                    <span className="mt-0.5 block h-1.5 rounded-r" style={{ background: CLASS_COLOR[v.cls] }} />
+                  </button>
+                  <p className="mt-1 px-1.5 text-[10.5px] text-neutral-400">{v.note}</p>
+                  <p className="mt-2 px-1.5 text-[10px] text-neutral-500">
+                    Kaynak:{' '}
+                    <a href={v.source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{v.source.label}</a>
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         {!collapsed && hasData && (
           <div className="min-h-0 overflow-y-auto px-2.5 pb-2.5">

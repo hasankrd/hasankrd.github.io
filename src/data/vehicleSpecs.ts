@@ -6,6 +6,24 @@ export interface VehicleSpec {
 }
 
 export const VEHICLE_SPECS: Record<string, VehicleSpec> = {
+  'Renault-Scémia TN-06': {
+    summary: 'Fransız yapımı şehir içi otobüsü.',
+    sections: [
+      {
+        title: 'Genel',
+        rows: [
+          ['Marka', 'Renault-Scémia'],
+          ['Model', 'TN-06'],
+          ['Menşei', 'Fransa'],
+          ['Yolcu kapasitesi', '28 kişi'],
+        ],
+      },
+    ],
+    source: {
+      label: 'İETT sergi kataloğu (2012); kapasite: KargoHaber (2015)',
+      url: 'https://www.kargohaber.com/nostaljik-otobusler-sefere-basladi-3020h.htm',
+    },
+  },
   'Mercedes Conecto G · Euro V': {
     summary: 'Üç akslı, körüklü, alçak tabanlı şehir içi otobüsü.',
     sections: [

@@ -353,7 +353,7 @@ export default function App() {
           )}
 
           {fleetVisible && !isAddressOpen && (
-            <FleetPanel year={currentDate.year} onClose={() => setShowFleet(false)} />
+            <FleetPanel year={currentDate.year} month={currentDate.month} onClose={() => setShowFleet(false)} />
           )}
 
           {isAddressOpen && (
