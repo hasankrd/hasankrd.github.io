@@ -5,7 +5,32 @@ export interface VehicleSpec {
   source: { label: string; url: string };
 }
 
+const KATALOG = {
+  label: 'İETT sergi kataloğu (2012)',
+  url: 'https://iett.istanbul/BBImages/Slider/Image/omnibusten-metrobuse---sergi-katalogu--2012.pdf',
+};
+
 export const VEHICLE_SPECS: Record<string, VehicleSpec> = {
+  'Scania Vabis (modifiye kamyon şasisi)': {
+    summary: 'Kamyon şasisinden otobüse dönüştürülmüş araç.',
+    sections: [{ title: 'Genel', rows: [['Marka', 'Scania Vabis'], ['Model', 'Modifiye'], ['Menşei', 'İsveç']] }],
+    source: KATALOG,
+  },
+  'Scania Vabis B-41': {
+    summary: 'Burunsuz (motoru kabin içinde) otobüs.',
+    sections: [{ title: 'Genel', rows: [['Marka', 'Scania Vabis'], ['Model', 'B-41'], ['Menşei', 'İsveç'], ['Direksiyon', 'Sağda']] }],
+    source: KATALOG,
+  },
+  'Scania Vabis Bulldog-41': {
+    summary: 'Burunsuz (motoru kabin içinde) otobüs.',
+    sections: [{ title: 'Genel', rows: [['Marka', 'Scania Vabis'], ['Model', 'Bulldog-41'], ['Menşei', 'İsveç']] }],
+    source: KATALOG,
+  },
+  'Scania Vabis B-42': {
+    summary: 'B-41’e göre daha gelişmiş model.',
+    sections: [{ title: 'Genel', rows: [['Marka', 'Scania Vabis'], ['Model', 'B-42'], ['Menşei', 'İsveç']] }],
+    source: KATALOG,
+  },
   'Renault-Scémia TN-06': {
     summary: 'Fransız yapımı şehir içi otobüsü.',
     sections: [

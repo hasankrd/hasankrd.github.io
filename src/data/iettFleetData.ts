@@ -102,4 +102,29 @@ export const HISTORIC_VEHICLES: HistoricVehicle[] = [
     note: 'Kapı no 1–4. İlk deneme seferi 2 Haziran 1927, düzenli sefer 21 Ekim 1927. 1942 sonbaharında seferden alındı.',
     source: KATALOG,
   },
+  // Katalog Scania’lar için yalnız yıl veriyor: giriş yılının Ocak ayından çekilme yılının Aralık ayına kadar gösterilir
+  {
+    brand: 'Scania Vabis', model: '(modifiye kamyon şasisi)', fuel: '', cls: 'Solo', count: 15,
+    from: { year: 1943, month: 1 }, to: { year: 1949, month: 12 },
+    note: 'Kapı no 5–33 (tek). Kamyon şasisinden otobüse çevrildi; 1943–1949.',
+    source: KATALOG,
+  },
+  {
+    brand: 'Scania Vabis', model: 'B-41', fuel: '', cls: 'Solo', count: 5,
+    from: { year: 1945, month: 1 }, to: { year: 1950, month: 12 },
+    note: 'Kapı no 24–32. 1945–1950.',
+    source: KATALOG,
+  },
+  {
+    brand: 'Scania Vabis', model: 'Bulldog-41', fuel: '', cls: 'Solo', count: 50,
+    from: { year: 1947, month: 1 }, to: { year: 1956, month: 12 },
+    note: 'Kapı no 34–132 (çift). 1947–48’de geldi; 1956’ya kadar.',
+    source: KATALOG,
+  },
+  {
+    brand: 'Scania Vabis', model: 'B-42', fuel: '', cls: 'Solo', count: 2,
+    from: { year: 1949, month: 1 }, to: { year: 1957, month: 12 },
+    note: 'Kapı no 134–136. 1949–50’de geldi; 1957’ye kadar.',
+    source: KATALOG,
+  },
 ];

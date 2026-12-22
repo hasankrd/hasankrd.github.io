@@ -108,16 +108,21 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                       <span className="truncate text-neutral-100">{key}</span>
                       <span className="shrink-0 font-mono text-white">{fmt(v.count)}</span>
                     </span>
-                    <span className="mt-0.5 block h-1.5 rounded-r" style={{ background: CLASS_COLOR[v.cls] }} />
+                    <span className="mt-0.5 block h-1.5">
+                      <span className="block h-full rounded-r transition-all duration-500"
+                        style={{ width: `${Math.max(2, (v.count / Math.max(...historic.map((h) => h.count))) * 100)}%`, background: CLASS_COLOR[v.cls] }} />
+                    </span>
                   </button>
                   <p className="mt-1 px-1.5 text-[10.5px] text-neutral-400">{v.note}</p>
-                  <p className="mt-2 px-1.5 text-[10px] text-neutral-500">
-                    Kaynak:{' '}
-                    <a href={v.source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{v.source.label}</a>
-                  </p>
                 </div>
               );
             })}
+            {[...new Map(historic.map((v) => [v.source.url, v.source])).values()].map((src) => (
+              <p key={src.url} className="mt-2 px-1.5 text-[10px] text-neutral-500">
+                Kaynak:{' '}
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{src.label}</a>
+              </p>
+            ))}
           </div>
         )}
 
