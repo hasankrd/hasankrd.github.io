@@ -72,6 +72,37 @@ export const FLEET_SOURCES: { year: number; label: string; url: string }[] = [
 ];
 export const CLASS_SOURCE = { label: 'Stratejik Plan 2026–2030, Tablo 9', url: PDF + 'sp20262030-5104.pdf' };
 
+/** “Yıllık araç sayıları” sayfası. bus/metrobus null = kaynakta ayrım yok. other = toplama dahil nostaljik otobüs */
+export interface YearTotal {
+  year: number;
+  total: number;
+  bus: number | null;
+  metrobus: number | null;
+  electric: number | null;
+  other: number;
+  nostalgicBus: number | null;
+  source: string;
+}
+
+const FR2011 = '2011 Faaliyet Raporu, İETT tablosu, “Araç Sayısı”';
+const TABLO = 'İETT araç sayıları tablosu (rapor ve sayfa henüz yazılmadı)';
+const old = (year: number, total: number): YearTotal =>
+  ({ year, total, bus: null, metrobus: null, electric: null, other: 0, nostalgicBus: null, source: FR2011 });
+const mid = (year: number, total: number, bus: number, metrobus: number, nostalgicBus: number): YearTotal =>
+  ({ year, total, bus, metrobus, electric: null, other: total - bus - metrobus, nostalgicBus, source: TABLO });
+
+export const YEARLY_TOTALS: YearTotal[] = [
+  old(2007, 2824), old(2008, 2841), old(2009, 2824), old(2010, 2768), old(2011, 2609),
+  mid(2012, 2695, 2285, 410, 0), mid(2013, 3059, 2524, 535, 0), mid(2014, 3007, 2472, 535, 0),
+  mid(2015, 2772, 2156, 610, 6), mid(2016, 2719, 2120, 593, 6),
+  ...FLEET_YEARS.map((year, i): YearTotal => {
+    const bus = FLEET_SUMMARY.bus[i], metrobus = FLEET_SUMMARY.metrobus[i], electric = FLEET_SUMMARY.islandElectric[i];
+    return { year, total: bus + metrobus + (electric ?? 0), bus, metrobus, electric, other: 0, nostalgicBus: FLEET_SUMMARY.nostalgicBus[i], source: `İETT faaliyet raporu ${year}` };
+  }),
+];
+
+export const MAN_IKARUS_NOTE = '2013 Faaliyet Raporu’na göre tüm MAN ve Ikarus otobüsler hizmetten çıkarıldı.';
+
 // 2017 öncesi: yalnız hizmet dönemi kaynakla belli olan araçlar
 const KATALOG = {
   label: 'İETT, Omnibüsten Metrobüse sergi kataloğu (2012)',

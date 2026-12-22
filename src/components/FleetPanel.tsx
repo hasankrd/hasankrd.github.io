@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Bus, ChevronDown, ChevronUp, X } from 'lucide-react';
 import {
-  CAPACITY_CLASSES, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, HISTORIC_VEHICLES,
+  CAPACITY_CLASSES, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, HISTORIC_VEHICLES, MAN_IKARUS_NOTE, YEARLY_TOTALS,
 } from '../data/iettFleetData';
 import { VehiclePopup } from './VehiclePopup';
 
@@ -34,6 +34,8 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
   const shown = hasData ? MODELS.filter((x) => x.counts[i] > 0) : [];
   const left = hasData && i > 0 && year <= LAST ? MODELS.filter((x) => x.counts[i] === 0 && x.counts[i - 1] > 0) : [];
   const source = hasData ? FLEET_SOURCES[i] : null;
+  // 2007–2016: yalnız yıllık toplam var; model listesi toplamı açıklamaz
+  const yearly = hasData ? undefined : YEARLY_TOTALS.find((y) => y.year === year);
 
   return (
     <>
@@ -56,7 +58,24 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
             </div>
           </div>
 
-          {!hasData ? (
+          {year === 2013 && <p className="mt-1 text-[10.5px] text-emerald-300">{MAN_IKARUS_NOTE}</p>}
+          {yearly ? (
+            <>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span data-total className="text-2xl font-bold text-white">{fmt(yearly.total)}</span>
+                <span className="text-[11px] text-neutral-400">araç</span>
+              </div>
+              <p className="text-[10.5px] text-neutral-300">
+                {yearly.bus === null || yearly.metrobus === null
+                  ? 'Kaynakta yalnız toplam var.'
+                  : `Otobüs ${fmt(yearly.bus)} · Metrobüs ${fmt(yearly.metrobus)}${yearly.other ? ` · Nostaljik ${yearly.other} (toplama dahil)` : ''}`}
+              </p>
+              <p className="text-[10px] text-neutral-500">Kaynak: {yearly.source}</p>
+              {historic.length > 0 && (
+                <p className="mt-1 text-[10.5px] text-amber-300">Aşağıdaki modellerde adetler alım adedidir; o yıl hizmette olan sayı daha az olabilir, toplamla karşılaştırılmaz.</p>
+              )}
+            </>
+          ) : !hasData ? (
             historic.length === 0 ? (
               <p className="mt-2 text-[11px] text-neutral-400">{year} için filo verisi henüz yok.</p>
             ) : (

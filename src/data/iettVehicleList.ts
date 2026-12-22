@@ -1,8 +1,11 @@
 import type { HistoricVehicle } from './iettFleetData';
 
-// Kaynak: Hasan'ın kapı numarasına göre araç listesi (iett-no.xlsx). Yalnız giriş ve çıkış yılı belli kayıtlar.
+// Kaynak: Hasan'ın kapı numarasına göre araç listesi (iett-no.xlsx). Giriş ve çıkış yılı belli kayıtlar.
 // Yıl dışında bilgi olmadığından giriş yılının Ocak ayından çıkış yılının Aralık ayına kadar gösterilir.
 const LISTE = { label: 'Kapı numarasına göre araç listesi (iett-no.xlsx)' };
+
+// Listede çıkış yılı boş olan MAN ve Ikarus’lar: 2013 Faaliyet Raporu’na göre tümü hizmetten çıkarıldı.
+const LISTE_2013 = { label: 'iett-no.xlsx; çıkış yılı: 2013 Faaliyet Raporu' };
 
 export const LIST_VEHICLES: HistoricVehicle[] = [
   { brand: "Gasoille White", model: "", fuel: '', cls: 'Solo', count: 9, from: { year: 1943, month: 1 }, to: { year: 1951, month: 12 }, note: "Kapı no 6–22 (çift). 1943–1951.", source: LISTE },
@@ -39,4 +42,9 @@ export const LIST_VEHICLES: HistoricVehicle[] = [
   { brand: "Berkhof", model: "Premier", fuel: '', cls: 'Solo', count: 6, from: { year: 1996, month: 1 }, to: { year: 2009, month: 12 }, note: "Kapı no 96/101–96/106. 1996–2009.", source: LISTE },
   { brand: "MAN", model: "SL-232", fuel: '', cls: 'Solo', count: 4, from: { year: 1997, month: 1 }, to: { year: 2006, month: 12 }, note: "Kapı no 97/237–97/240. 1997–2006.", source: LISTE },
   { brand: "MAN", model: "SG-272(Körüklü)", fuel: '', cls: 'Körüklü', count: 1, from: { year: 2006, month: 1 }, to: { year: 2010, month: 12 }, note: "Kapı no 2000/828. 2006–2010.", source: LISTE },
+  { brand: "MAN", model: "SL-200", fuel: '', cls: 'Solo', count: 650, from: { year: 1983, month: 1 }, to: { year: 2013, month: 12 }, note: "Kapı no 2501–3150. 1983–2013. Adet alım adedidir.", source: LISTE_2013 },
+  { brand: "MAN", model: "SG-220", fuel: '', cls: 'Solo', count: 184, from: { year: 1986, month: 1 }, to: { year: 2013, month: 12 }, note: "Kapı no 3151–3334. 1986–2013. Adet alım adedidir.", source: LISTE_2013 },
+  { brand: "Ikarus", model: "260.25", fuel: '', cls: 'Solo', count: 1149, from: { year: 1990, month: 1 }, to: { year: 2013, month: 12 }, note: "Kapı no 90/101–94/148 (aralıklı). 1990–2013. Adet alım adedidir.", source: LISTE_2013 },
+  { brand: "Ikarus", model: "280.67 (Körüklü, 4 Kapılı)", fuel: '', cls: 'Körüklü', count: 130, from: { year: 1991, month: 1 }, to: { year: 2013, month: 12 }, note: "Kapı no 91/801–91/930. 1991–2013. Adet alım adedidir.", source: LISTE_2013 },
+  { brand: "Ikarus", model: "260.25", fuel: '', cls: 'Solo', count: 100, from: { year: 1993, month: 1 }, to: { year: 2013, month: 12 }, note: "Kapı no 93/501–93/600. 1993–2013. Adet alım adedidir.", source: LISTE_2013 },
 ];

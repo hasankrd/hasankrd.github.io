@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Bus } from 'lucide-react';
 import {
-  CAPACITY_CLASSES, CLASS_SOURCE, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS,
+  CAPACITY_CLASSES, CLASS_SOURCE, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, MAN_IKARUS_NOTE, YEARLY_TOTALS,
 } from '../data/iettFleetData';
 import { VehiclePopup } from './VehiclePopup';
 
@@ -54,6 +54,15 @@ const NOSTALGIC_MODELS = [
   { name: 'Leyland', text: '1968’de İngiltere’den 300 adet alınan modelin aslına uygun yapımı.', source: 'Hukuki Haber', url: 'https://www.hukukihaber.net/foto-galeri/istanbula-geri-donuyorlar/amp' },
   { name: 'Tosun', text: 'Türkiye’nin ilk yerli troleybüsü (1968); elektrikli araç olarak yeniden yapıldı.', source: 'Haber7', url: 'https://www.haber7.com/foto-galeri/57491-tosun-yeniden-istanbul-yollarinda' },
 ];
+
+const PARTS = [
+  { key: 'bus', label: 'Otobüs', color: '#338ced' },
+  { key: 'metrobus', label: 'Metrobüs', color: '#d55181' },
+  { key: 'electric', label: 'Elektrikli (Adalar)', color: '#00a888' },
+  { key: 'other', label: 'Nostaljik (toplama dahil)', color: '#d28e05' },
+] as const;
+const UNSPLIT = '#737373';
+const YEARLY_MAX = Math.max(...YEARLY_TOTALS.map((y) => y.total));
 
 const Card: React.FC<{ title: string; hint?: string; children: React.ReactNode }> = ({ title, hint, children }) => (
   <section className="rounded-2xl bg-neutral-900 border border-neutral-800 p-3.5 sm:p-5 min-w-0">
@@ -124,7 +133,35 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           <Stat label="Elektrikli (Adalar)" value={FLEET_SUMMARY.islandElectric[i]} prev={prev(FLEET_SUMMARY.islandElectric)} />
         </div>
 
-        <Card title="Yıllara göre filo" hint="Kapasite türüne göre. Bir sütuna dokununca o yıl seçilir.">
+        <Card title="Yıllık toplam filo · 2007–2025" hint="İETT araç sayıları tablosundan.">
+          <div className="flex gap-3 text-[11px] text-neutral-300 flex-wrap">
+            {[...PARTS, { key: 'unsplit', label: 'Ayrım yok', color: UNSPLIT }].map((p) => (
+              <span key={p.key} className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-sm" style={{ background: p.color }} /> {p.label}
+              </span>
+            ))}
+          </div>
+          <ul className="mt-3 space-y-1">
+            {YEARLY_TOTALS.map((y) => (
+              <li key={y.year} title={y.source} className="grid grid-cols-[36px_1fr_44px] items-center gap-2 text-[11.5px] font-mono">
+                <span className="text-neutral-400">{y.year}</span>
+                <span className="h-3 flex">
+                  <span className="flex gap-[2px] h-full rounded-r overflow-hidden" style={{ width: `${(y.total / YEARLY_MAX) * 100}%` }}>
+                    {y.bus === null
+                      ? <span className="flex-1" style={{ background: UNSPLIT }} />
+                      : PARTS.map((p) => !!y[p.key] && <span key={p.key} style={{ flexGrow: y[p.key] ?? 0, flexBasis: 0, background: p.color }} />)}
+                  </span>
+                </span>
+                <span className="text-right text-neutral-200">{fmt(y.total)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[10.5px] text-neutral-500">
+            2007–2011: 2011 Faaliyet Raporu. 2012–2016: kaynak rapor henüz yazılmadı; 2015–2016 toplamı 6 nostaljik otobüsü de içeriyor. 2017–2025: İETT faaliyet raporları. {MAN_IKARUS_NOTE}
+          </p>
+        </Card>
+
+        <Card title="Kapasite türüne göre filo · 2017–2025" hint="Bir sütuna dokununca o yıl seçilir.">
           <div className="flex gap-3 text-[11px] text-neutral-300 flex-wrap">
             {CAPACITY_CLASSES.map((c) => (
               <span key={c} className="flex items-center gap-1.5">
