@@ -1,3 +1,4 @@
+import { LIST_VEHICLES } from './iettVehicleList';
 // Hasan’ın “İETT araç sayıları 2017–2025” tablosundan (İETT faaliyet raporları; 22 Aralık 2026 tarihli kopya).
 export const FLEET_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
 
@@ -87,10 +88,10 @@ export interface HistoricVehicle {
   from: { year: number; month: number };
   to: { year: number; month: number };
   note: string;
-  source: { label: string; url: string };
+  source: { label: string; url?: string };
 }
 
-export const HISTORIC_VEHICLES: HistoricVehicle[] = [
+const CATALOG_VEHICLES: HistoricVehicle[] = [
   {
     brand: 'Renault-Scémia',
     model: 'TN-06',
@@ -128,3 +129,6 @@ export const HISTORIC_VEHICLES: HistoricVehicle[] = [
     source: KATALOG,
   },
 ];
+
+export const HISTORIC_VEHICLES: HistoricVehicle[] = [...CATALOG_VEHICLES, ...LIST_VEHICLES]
+  .sort((a, b) => a.from.year - b.from.year);

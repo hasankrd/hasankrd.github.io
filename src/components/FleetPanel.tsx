@@ -99,9 +99,9 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
         {!collapsed && !hasData && historic.length > 0 && (
           <div className="min-h-0 overflow-y-auto px-2.5 pb-2.5">
             {historic.map((v) => {
-              const key = `${v.brand} ${v.model}`;
+              const key = `${v.brand} ${v.model}`.trim();
               return (
-                <div key={key}>
+                <div key={`${key} ${v.from.year}`}>
                   <button type="button" aria-haspopup="dialog" onClick={() => setOpenModel(key)}
                     className="w-full text-left px-1.5 py-1 rounded-lg hover:bg-neutral-800 cursor-pointer">
                     <span className="flex items-baseline justify-between gap-2 text-[11.5px]">
@@ -117,10 +117,12 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                 </div>
               );
             })}
-            {[...new Map(historic.map((v) => [v.source.url, v.source])).values()].map((src) => (
-              <p key={src.url} className="mt-2 px-1.5 text-[10px] text-neutral-500">
+            {[...new Map(historic.map((v) => [v.source.label, v.source])).values()].map((src) => (
+              <p key={src.label} className="mt-2 px-1.5 text-[10px] text-neutral-500">
                 Kaynak:{' '}
-                <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{src.label}</a>
+                {src.url ? (
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{src.label}</a>
+                ) : src.label}
               </p>
             ))}
           </div>
