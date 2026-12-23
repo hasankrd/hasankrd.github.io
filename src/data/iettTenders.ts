@@ -15,6 +15,8 @@ export interface Tender {
   sources: { label: string; url: string }[];
   /** [adet, en geç kaçıncı takvim günü], parti sırasıyla */
   deliveries?: [number, number][];
+  /** Teslim edilen parti sayısı (ilk partiden itibaren) ve bilginin kaynağı */
+  delivered?: { lots: number; source: string };
   deliveriesSource?: { label: string; url: string };
 }
 
@@ -41,6 +43,7 @@ export const TENDERS: Tender[] = [
       ['Sözleşme', 'Mayıs 2026 (26 Mayıs’ta duyuruldu)'],
       ['İşin bitiş tarihi', '18 Mayıs 2027'],
     ],
+    delivered: { lots: 1, source: 'Hasan’ın bildirimi' },
     deliveries: [[20, 180], [30, 210], [40, 240], [40, 270], [40, 300], [40, 330], [40, 360]],
     deliveriesSource: { label: 'İBB TV, 21 Aralık 2026 hizmete alım töreni videosu', url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g' },
     sources: [TEKLIF, SOZLESME],
