@@ -11,6 +11,9 @@ export interface Tender {
   winner: string;
   schedule: [string, string][];
   sources: { label: string; url: string }[];
+  /** [adet, en geç kaçıncı takvim günü], parti sırasıyla */
+  deliveries?: [number, number][];
+  deliveriesSource?: string;
 }
 
 export const TENDERS: Tender[] = [
@@ -36,6 +39,8 @@ export const TENDERS: Tender[] = [
       ['Sözleşme', 'Mayıs 2026 (26 Mayıs’ta duyuruldu)'],
       ['İşin bitiş tarihi', '18 Mayıs 2027'],
     ],
+    deliveries: [[20, 180], [30, 210], [40, 240], [40, 270], [40, 300], [40, 330], [40, 360]],
+    deliveriesSource: 'Hasan’ın aktardığı metin (belge adı henüz yazılmadı)',
     sources: [TEKLIF, SOZLESME],
   },
 ];
