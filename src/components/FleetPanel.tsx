@@ -73,7 +73,11 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
   const at = year * 12 + month;
   const historic = HISTORIC_VEHICLES.filter((v) => at >= v.from.year * 12 + v.from.month && at <= v.to.year * 12 + v.to.month);
   const i = Math.min(year, LAST) - FIRST; // 2025 sonrası: son veri
-  const total = hasData ? totalAt(i) : 0;
+  // Model tablosundan sonraki yıllar: son tabloya kaynaklı yeni alımlar eklenir
+  const extra = NEW_ACQUISITIONS.filter((a) => a.year > LAST && a.year <= year);
+  const extraCount = extra.reduce((s, a) => s + a.count, 0);
+  const extraOf = (c: CapacityClass) => extra.filter((a) => a.cls === c).reduce((s, a) => s + a.count, 0);
+  const total = hasData ? totalAt(i) + extraCount : 0;
   const prevTotal = hasData && i > 0 && year <= LAST ? totalAt(i - 1) : null;
   const shown = hasData ? MODELS.filter((x) => x.counts[i] > 0) : [];
   const left = hasData && i > 0 && year <= LAST ? MODELS.filter((x) => x.counts[i] === 0 && x.counts[i - 1] > 0) : [];
@@ -145,10 +149,16 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                   <span className="text-[11px] text-neutral-400">{signed(total - prevTotal)} (önceki yıla göre)</span>
                 )}
               </div>
-              {year > LAST && <p className="text-[10.5px] text-amber-300">{year} verisi yok; {LAST} sayıları gösteriliyor.</p>}
+              {year > LAST && (
+                <p data-extra className="text-[10.5px] text-amber-300">
+                  {extraCount > 0
+                    ? `${LAST} filosu ${fmt(totalAt(i))} + ${year}’da alınan ${fmt(extraCount)}. Hizmetten çıkanlar düşülmedi; liste ${LAST} sayılarıdır.`
+                    : `${year} verisi yok; ${LAST} sayıları gösteriliyor.`}
+                </p>
+              )}
               <div className="mt-1.5 flex gap-[2px] h-2 rounded overflow-hidden">
                 {CAPACITY_CLASSES.map((c) => {
-                  const n = shown.filter((x) => x.cls === c).reduce((s, x) => s + x.counts[i], 0);
+                  const n = shown.filter((x) => x.cls === c).reduce((s, x) => s + x.counts[i], 0) + extraOf(c);
                   return <span key={c} className="transition-all duration-500" style={{ width: `${(n / total) * 100}%`, background: CLASS_COLOR[c] }} />;
                 })}
               </div>
@@ -156,7 +166,7 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                 {CAPACITY_CLASSES.map((c) => (
                   <span key={c} className="flex items-center gap-1">
                     <span className="w-2 h-2 rounded-sm" style={{ background: CLASS_COLOR[c] }} />
-                    {c} {fmt(shown.filter((x) => x.cls === c).reduce((s, x) => s + x.counts[i], 0))}
+                    {c} {fmt(shown.filter((x) => x.cls === c).reduce((s, x) => s + x.counts[i], 0) + extraOf(c))}
                   </span>
                 ))}
               </div>
