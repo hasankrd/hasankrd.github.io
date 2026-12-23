@@ -4,6 +4,8 @@ import {
   CAPACITY_CLASSES, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, HISTORIC_VEHICLES, MAN_IKARUS_NOTE, NEW_ACQUISITIONS, YEARLY_TOTALS,
 } from '../data/iettFleetData';
 import { VehiclePopup } from './VehiclePopup';
+import { TenderPopup } from './TenderPopup';
+import { TENDERS, Tender } from '../data/iettTenders';
 
 const CLASS_COLOR: Record<CapacityClass, string> = {
   Solo: '#338ced',
@@ -62,6 +64,7 @@ const Acquired: React.FC<{
 export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => void }> = ({ year, month, onClose }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [openModel, setOpenModel] = useState<string | null>(null);
+  const [openTender, setOpenTender] = useState<Tender | null>(null);
 
   const hasData = year >= FIRST;
   const at = year * 12 + month;
@@ -74,6 +77,7 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
   const source = hasData ? FLEET_SOURCES[i] : null;
   // Model tablosu yoksa: kaynaklı tarihî kayıtlardan o yıl hizmete girenler
   const entered = HISTORIC_VEHICLES.filter((v) => v.from.year === year);
+  const tenders = TENDERS.filter((t) => t.year === year);
   const added = NEW_ACQUISITIONS.filter((a) => a.year === year);
   const acquired = hasData && i > 0 && year <= LAST ? acquiredAt(i) : [];
   // 2007–2016: yalnız yıllık toplam var; model listesi toplamı açıklamaz
@@ -233,6 +237,22 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                 </p>
               )}
             </Acquired>
+            {tenders.length > 0 && (
+              <div data-tenders className="mb-2 rounded-xl border border-sky-500/30 bg-sky-500/5 p-2">
+                <h3 className="text-[11.5px] font-bold text-sky-300">Bu yıl yapılan ihaleler · {year}</h3>
+                <ul className="mt-1">
+                  {tenders.map((t) => (
+                    <li key={t.ikn}>
+                      <button type="button" aria-haspopup="dialog" onClick={() => setOpenTender(t)}
+                        className="w-full px-1 py-0.5 rounded text-left text-[11.5px] hover:bg-neutral-800 cursor-pointer">
+                        <span className="block text-neutral-100">{t.title}</span>
+                        <span className="block text-[10px] text-neutral-500">İKN {t.ikn} · detay için dokun</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <ul className="space-y-0.5">
               {shown.map((x) => {
                 const n = x.counts[i];
@@ -281,6 +301,7 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
           </div>
         )}
       </section>
+      {openTender && <TenderPopup tender={openTender} onClose={() => setOpenTender(null)} />}
       {openModel && <VehiclePopup model={openModel} onClose={() => setOpenModel(null)} />}
     </>
   );
