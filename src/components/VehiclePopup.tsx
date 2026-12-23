@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
-import { VEHICLE_SPECS } from '../data/vehicleSpecs';
+import { VehicleCard } from './VehicleCard';
 
-/** Araç modeli penceresi; bilgisi henüz girilmemiş araçlarda içi boş kalır */
+/** Araç modeli penceresi; içeriği katalog kartıdır */
 export const VehiclePopup: React.FC<{ model: string; onClose: () => void }> = ({ model, onClose }) => {
-  const spec = VEHICLE_SPECS[model];
   useEffect(() => {
     // Esc yalnız pencereyi kapatır, altındaki sayfayı değil
     const onKey = (e: KeyboardEvent) => {
@@ -27,36 +26,9 @@ export const VehiclePopup: React.FC<{ model: string; onClose: () => void }> = ({
             <X className="w-4 h-4" />
           </button>
         </div>
-        {!spec ? (
-          <div className="h-48" />
-        ) : (
-          <div className="min-h-0 overflow-y-auto p-4 text-[12.5px]">
-            <div className="h-44 flex items-center justify-center rounded-xl border border-dashed border-neutral-600 text-neutral-500">
-              Fotoğraf alanı
-            </div>
-            <p className="mt-3 text-neutral-400">{spec.summary}</p>
-            {spec.sections.map((sec) => (
-              <section key={sec.title}>
-                <h3 className="mt-4 mb-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300">{sec.title}</h3>
-                <dl>
-                  {sec.rows.map(([k, v]) => (
-                    <div key={k} className="flex justify-between gap-3 py-1.5 border-b border-neutral-800">
-                      <dt className="text-neutral-400">{k}</dt>
-                      <dd className="text-right text-neutral-50">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            ))}
-            <p className="mt-3 text-[11px] text-neutral-500">
-              Kaynak:{' '}
-              <a href={spec.source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">
-                {spec.source.label}
-              </a>
-              . Donanım siparişe göre değişebilir.
-            </p>
-          </div>
-        )}
+        <div className="min-h-0 overflow-y-auto p-4">
+          <VehicleCard vehicle={model} />
+        </div>
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ import {
 } from '../utils/dateUtils';
 import {
   BarChart3,
+  BookOpen,
   Bus,
   Calendar,
   ChevronDown,
@@ -57,6 +58,7 @@ interface TimelineSliderProps {
   showGarages?: boolean; // İETT garajları haritada gösteriliyor mu
   onToggleGarages?: () => void;
   onOpenVehicles?: () => void; // Filo raporu sayfası (İstatistik düğmesi)
+  onOpenCatalog?: () => void; // Araç Kataloğu (yalnız İETT modu)
   showFleet?: boolean; // Zaman çizgisine bağlı filo paneli açık mı
   onToggleFleet?: () => void;
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
@@ -86,6 +88,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   showGarages = false,
   onToggleGarages,
   onOpenVehicles,
+  onOpenCatalog,
   showFleet = false,
   onToggleFleet,
   showDistricts = false,
@@ -755,6 +758,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             {/* Right Controls: Yıllık İstatistik, Filter Mode Tabs, and Km Stats Breakdown */}
             <div className="flex items-center justify-between sm:justify-end sm:max-xl:flex-wrap gap-1.5 sm:gap-2 shrink-0">
               {/* Yıllık İstatistik Button (Desktop) */}
+              <div className="hidden sm:flex flex-col gap-1">
               <button
                 type="button"
                 onClick={() => {
@@ -772,6 +776,18 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span className="short:hidden sm:max-[1420px]:hidden">Yıllık İstatistik</span>
                 )}
               </button>
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenCatalog?.(); }}
+                  title="İETT araç kataloğu"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 hover:text-white border border-neutral-800 hover:border-emerald-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span>Araç Kataloğu</span>
+                </button>
+              )}
+              </div>
 
               {/* Filter Mode Selector with Km Display under each tab */}
               <div className="flex items-center bg-neutral-950/90 rounded-xl p-0.5 sm:p-1 border border-neutral-800 text-xs shadow-inner flex-1 sm:flex-initial justify-center sm:justify-start">
@@ -1276,6 +1292,17 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span className="truncate">{isIettMode ? 'Filo Raporu' : 'İstatistik'}</span>
               </button>
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenCatalog?.(); }}
+                  title="İETT araç kataloğu"
+                  className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 border border-neutral-800 cursor-pointer whitespace-nowrap min-h-[36px]"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Araç Kataloğu</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
