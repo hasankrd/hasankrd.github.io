@@ -54,9 +54,9 @@ export const VEHICLE_CATALOG: Record<string, VehicleEntry> = {
     },
     sources: [VIDEO, HASAN],
   },
-  'AKIA 25 m çift körüklü metrobüs': {
-    summary: 'Metrobüs hattı için 2026’da filoya katılan çift körüklü otobüs.',
-    fields: { brand: ['AKIA', 1], usage: 'Metrobüs', length: '25 m', total: '280 kişi' },
+  'AKIA Ultra LF25 · Euro VI': {
+    summary: 'Metrobüs hattında kullanılan çift körüklü otobüs. 2026’da filoya 45 adet daha katıldı.',
+    fields: { brand: ['AKIA', 1], model: ['Ultra LF25', 1], usage: 'Metrobüs', length: '25 m', total: '280 kişi (2026 partisi)' },
     sources: [VIDEO, HASAN],
   },
   'Mercedes Conecto G · Euro V': {

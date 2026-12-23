@@ -49,7 +49,7 @@ export const FLEET_MODELS: FleetModel[] = [
   m('BMC', 'Procity TR', 'Euro VI', 'Solo', 375, 375, 0, 381, 381, 381, 381, 381, 381),
   m('BMC', 'BMC (2019 raporunda tek satır)', 'Euro V + VI', 'Solo', 0, 0, 423, 0, 0, 0, 0, 0, 0),
   m('Temsa', 'Avenue LF CNG', 'CNG (EEV)', 'Solo', 92, 0, 0, 107, 107, 107, 107, 107, 107),
-  m('AKIA', 'LF25', 'Euro VI', 'Körüklü', 0, 0, 0, 0, 0, 60, 132, 132, 132),
+  m('AKIA', 'Ultra LF25', 'Euro VI', 'Körüklü', 0, 0, 0, 0, 0, 60, 132, 132, 132),
   m('AKIA', 'Ultra LF12', 'Euro VI', 'Solo', 0, 0, 0, 0, 0, 0, 0, 150, 150),
   m('Green Car', 'Shuttle14 / S14', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 40, 40, 40, 40, 40, 40),
   m('Green Car', 'LSV4', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 20, 20, 20, 20, 20, 20),
@@ -62,7 +62,8 @@ export const FLEET_MODELS: FleetModel[] = [
 export const NEW_ACQUISITIONS: { year: number; label: string; /** Katalogdaki araç adı, label’dan farklıysa */ key?: string; tag?: string; cls: CapacityClass; count: number; source: { label: string; url: string } }[] = [
   {
     year: 2026,
-    label: 'AKIA 25 m çift körüklü',
+    label: 'AKIA Ultra LF25',
+    key: 'AKIA Ultra LF25 · Euro VI',
     tag: 'METROBÜS',
     cls: 'Körüklü',
     count: 45,
