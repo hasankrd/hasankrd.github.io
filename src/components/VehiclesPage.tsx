@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Bus } from 'lucide-react';
 import {
-  CAPACITY_CLASSES, CLASS_SOURCE, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, MAN_IKARUS_NOTE, YEARLY_TOTALS,
+  CAPACITY_CLASSES, CLASS_SOURCE, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, MAN_IKARUS_NOTE, NEW_ACQUISITIONS, YEARLY_TOTALS,
 } from '../data/iettFleetData';
 import { VehiclePopup } from './VehiclePopup';
+import { TENDERS, Tender } from '../data/iettTenders';
+import { TenderPopup } from './TenderPopup';
 
 // Koyu yüzey için renk körlüğü denetiminden geçen üç renk; sıra sabit
 const CLASS_COLOR: Record<CapacityClass, string> = {
@@ -15,23 +17,71 @@ const CLASS_COLOR: Record<CapacityClass, string> = {
 const fmt = (n: number) => n.toLocaleString('tr-TR');
 const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
 
-const totals = FLEET_YEARS.map((_, i) => sum(FLEET_MODELS.map((x) => x.counts[i])));
-const byClass = FLEET_YEARS.map((_, i) =>
+// Son faaliyet raporu 2025; sonraki yıl = 2025 sayıları + kaynağı girilmiş alımlar (geçici)
+const LAST = FLEET_YEARS[FLEET_YEARS.length - 1];
+const NOW = 2026;
+const YEARS: number[] = [...FLEET_YEARS, NOW];
+const FIRST = YEARS[0];
+const added = NEW_ACQUISITIONS.filter((a) => a.year === NOW);
+const addedOf = (cond: (a: (typeof added)[number]) => boolean) => sum(added.filter(cond).map((a) => a.count));
+
+const models = [
+  ...FLEET_MODELS.map((x) => ({ ...x, counts: [...x.counts, x.counts[x.counts.length - 1]], popup: `${x.brand} ${x.model} · ${x.fuel}` })),
+  ...added.map((a) => ({
+    brand: a.label.split(' ')[0],
+    model: a.label.slice(a.label.indexOf(' ') + 1) + (a.tag ? ' metrobüs' : ''),
+    fuel: '—',
+    cls: a.cls,
+    counts: [...FLEET_YEARS.map(() => 0), a.count],
+    popup: a.tag ? `${a.label} metrobüs` : a.label,
+  })),
+];
+
+const extend = (arr: readonly (number | null)[], extra: number) => {
+  const last = arr[arr.length - 1];
+  return [...arr, last === null ? null : last + extra];
+};
+const summary = {
+  bus: extend(FLEET_SUMMARY.bus, addedOf((a) => !a.tag && a.cls !== 'Adalar elektrikli')),
+  metrobus: extend(FLEET_SUMMARY.metrobus, addedOf((a) => !!a.tag)),
+  islandElectric: extend(FLEET_SUMMARY.islandElectric, addedOf((a) => a.cls === 'Adalar elektrikli')),
+  service: [...FLEET_SUMMARY.service, null],
+  nostalgicBus: [...FLEET_SUMMARY.nostalgicBus, null],
+  tunnelCar: [...FLEET_SUMMARY.tunnelCar, null],
+  tramCar: [...FLEET_SUMMARY.tramCar, null],
+};
+
+const totals = YEARS.map((_, i) => sum(models.map((x) => x.counts[i])));
+const byClass = YEARS.map((_, i) =>
   Object.fromEntries(
-    CAPACITY_CLASSES.map((c) => [c, sum(FLEET_MODELS.filter((x) => x.cls === c).map((x) => x.counts[i]))])
+    CAPACITY_CLASSES.map((c) => [c, sum(models.filter((x) => x.cls === c).map((x) => x.counts[i]))])
   ) as Record<CapacityClass, number>
 );
-const brands = [...new Set(FLEET_MODELS.map((x) => x.brand))].map((brand) => ({
+const brands = [...new Set(models.map((x) => x.brand))].map((brand) => ({
   brand,
-  counts: FLEET_YEARS.map((_, i) => sum(FLEET_MODELS.filter((x) => x.brand === brand).map((x) => x.counts[i]))),
+  counts: YEARS.map((_, i) => sum(models.filter((x) => x.brand === brand).map((x) => x.counts[i]))),
 }));
 const MAX_TOTAL = Math.ceil(Math.max(...totals) / 1000) * 1000;
 const MAX_BRAND = Math.max(...brands.flatMap((b) => b.counts));
 
+const k26 = FLEET_YEARS.length;
+const yearly = [
+  ...YEARLY_TOTALS,
+  {
+    year: NOW,
+    total: totals[k26],
+    bus: summary.bus[k26],
+    metrobus: summary.metrobus[k26],
+    electric: summary.islandElectric[k26],
+    other: 0,
+    source: `Geçici: ${LAST} filosu + ${NOW}’da alınanlar`,
+  },
+];
+
 const HERITAGE = [
-  { label: 'Nostaljik otobüs', counts: FLEET_SUMMARY.nostalgicBus },
-  { label: 'Tünel vagonu', counts: FLEET_SUMMARY.tunnelCar },
-  { label: 'Taksim–Tünel tramvayı', counts: FLEET_SUMMARY.tramCar },
+  { label: 'Nostaljik otobüs', counts: summary.nostalgicBus },
+  { label: 'Tünel vagonu', counts: summary.tunnelCar },
+  { label: 'Taksim–Tünel tramvayı', counts: summary.tramCar },
 ];
 
 // “Yıllık araç sayıları” sayfasının kaynak sütunu
@@ -45,6 +95,7 @@ const HERITAGE_REFS = [
   'FR 2023, s.34–35, s.50–51',
   'FR 2024, s.30–31, s.46–49',
   'FR 2025, s.34–35, s.50–53',
+  'henüz veri yok',
 ];
 
 // Basında anılan nostaljik otobüs modelleri; tabloda model kırılımı yok
@@ -62,7 +113,7 @@ const PARTS = [
   { key: 'other', label: 'Nostaljik (toplama dahil)', color: '#d28e05' },
 ] as const;
 const UNSPLIT = '#737373';
-const YEARLY_MAX = Math.max(...YEARLY_TOTALS.map((y) => y.total));
+const YEARLY_MAX = Math.max(...yearly.map((y) => y.total));
 
 const Card: React.FC<{ title: string; hint?: string; children: React.ReactNode }> = ({ title, hint, children }) => (
   <section className="rounded-2xl bg-neutral-900 border border-neutral-800 p-3.5 sm:p-5 min-w-0">
@@ -86,11 +137,13 @@ const Stat: React.FC<{ label: string; value: number | null; prev?: number | null
 };
 
 export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }> = ({ initialYear, onClose }) => {
-  const clamp = Math.min(2025, Math.max(2017, initialYear));
+  const clamp = Math.min(NOW, Math.max(FIRST, initialYear));
   const [year, setYear] = useState<number>(clamp);
   const [showTable, setShowTable] = useState(true);
   const [openModel, setOpenModel] = useState<string | null>(null); // pop-up’ta gösterilen araç modeli
-  const i = year - 2017;
+  const [openTender, setOpenTender] = useState<Tender | null>(null);
+  const tenders = TENDERS.filter((t) => t.year === year);
+  const i = year - FIRST;
   const prev = <T,>(arr: readonly T[]) => (i > 0 ? arr[i - 1] : null);
 
   useEffect(() => {
@@ -101,7 +154,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
   }, [onClose]);
 
   const yearBrands = brands.filter((b) => b.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
-  const yearModels = FLEET_MODELS.filter((x) => x.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
+  const yearModels = models.filter((x) => x.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
   const source = FLEET_SOURCES[i];
 
   return (
@@ -115,7 +168,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
             <Bus className="w-4 h-4 text-emerald-300" /> İETT araçları
           </h1>
           <div role="group" aria-label="Yıl" className="flex w-full justify-between gap-0.5 sm:w-auto sm:ml-auto sm:gap-1">
-            {FLEET_YEARS.map((y) => (
+            {YEARS.map((y) => (
               <button key={y} type="button" onClick={() => setYear(y)} aria-pressed={y === year}
                 className={`px-1 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono cursor-pointer ${y === year ? 'bg-white text-neutral-900 font-bold' : 'text-neutral-400 hover:bg-neutral-800'}`}>
                 {y}
@@ -128,12 +181,48 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
       <main className="mx-auto max-w-5xl px-3 py-4 space-y-4">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <Stat label={`Toplam filo · ${year}`} value={totals[i]} prev={prev(totals)} />
-          <Stat label="Otobüs" value={FLEET_SUMMARY.bus[i]} prev={prev(FLEET_SUMMARY.bus)} />
-          <Stat label="Metrobüs" value={FLEET_SUMMARY.metrobus[i]} prev={prev(FLEET_SUMMARY.metrobus)} />
-          <Stat label="Elektrikli (Adalar)" value={FLEET_SUMMARY.islandElectric[i]} prev={prev(FLEET_SUMMARY.islandElectric)} />
+          <Stat label="Otobüs" value={summary.bus[i]} prev={prev(summary.bus)} />
+          <Stat label="Metrobüs" value={summary.metrobus[i]} prev={prev(summary.metrobus)} />
+          <Stat label="Elektrikli (Adalar)" value={summary.islandElectric[i]} prev={prev(summary.islandElectric)} />
         </div>
 
-        <Card title="Yıllık toplam filo · 2007–2025" hint="İETT araç sayıları tablosundan.">
+        {year === NOW && (
+          <p className="text-[11.5px] text-amber-300">
+            {NOW} geçici: faaliyet raporu henüz yok. {LAST} filosu {fmt(totals[k26 - 1])} + {NOW}’da alınan {fmt(addedOf(() => true))}. Hizmetten çıkanlar düşülmedi.
+          </p>
+        )}
+        {year === NOW && (
+          <div className="grid md:grid-cols-2 gap-4">
+            <Card title={`Bu yıl alınanlar · ${year}`} hint="Ayrıntı için araca dokun.">
+              <ul className="space-y-2">
+                {added.map((a) => (
+                  <li key={a.label} className="text-[11.5px]">
+                    <button type="button" aria-haspopup="dialog" onClick={() => setOpenModel(a.tag ? `${a.label} metrobüs` : a.label)}
+                      className="flex w-full justify-between gap-2 text-left cursor-pointer hover:bg-neutral-800 rounded-lg">
+                      <span className="text-neutral-200">{a.tag && <b className="mr-1.5 text-[10px] text-pink-300">{a.tag}</b>}{a.label}</span>
+                      <span className="font-mono text-emerald-300">+{fmt(a.count)}</span>
+                    </button>
+                    <a href={a.source.url} target="_blank" rel="noopener noreferrer" className="text-[10.5px] text-sky-300 hover:underline">{a.source.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+            <Card title={`Bu yıl yapılan ihaleler · ${year}`} hint="Ayrıntı ve kaynaklar için ihaleye dokun.">
+              <ul className="space-y-2">
+                {tenders.map((t) => (
+                  <li key={t.ikn} className="text-[11.5px]">
+                    <button type="button" aria-haspopup="dialog" onClick={() => setOpenTender(t)} className="w-full text-left cursor-pointer hover:bg-neutral-800 rounded-lg">
+                      <span className="block text-neutral-200">{t.title}</span>
+                      <span className="block text-[10.5px] text-neutral-500">İKN {t.ikn}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </div>
+        )}
+
+        <Card title={`Yıllık toplam filo · 2007–${NOW}`} hint={`İETT araç sayıları tablosundan; ${NOW} geçici.`}>
           <div className="flex gap-3 text-[11px] text-neutral-300 flex-wrap">
             {[...PARTS, { key: 'unsplit', label: 'Ayrım yok', color: UNSPLIT }].map((p) => (
               <span key={p.key} className="flex items-center gap-1.5">
@@ -142,7 +231,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
             ))}
           </div>
           <ul className="mt-3 space-y-1">
-            {YEARLY_TOTALS.map((y) => (
+            {yearly.map((y) => (
               <li key={y.year} title={y.source} className="grid grid-cols-[36px_1fr_44px] items-center gap-2 text-[11.5px] font-mono">
                 <span className="text-neutral-400">{y.year}</span>
                 <span className="h-3 flex">
@@ -157,11 +246,11 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
             ))}
           </ul>
           <p className="mt-2 text-[10.5px] text-neutral-500">
-            2007–2011: 2011 Faaliyet Raporu. 2012–2016: kaynak rapor henüz yazılmadı; 2015–2016 toplamı 6 nostaljik otobüsü de içeriyor. 2017–2025: İETT faaliyet raporları. {MAN_IKARUS_NOTE}
+            2007–2011: 2011 Faaliyet Raporu. 2012–2016: kaynak rapor henüz yazılmadı; 2015–2016 toplamı 6 nostaljik otobüsü de içeriyor. 2017–2025: İETT faaliyet raporları. {NOW}: 2025 sayıları + kaynağı girilmiş alımlar. {MAN_IKARUS_NOTE}
           </p>
         </Card>
 
-        <Card title="Kapasite türüne göre filo · 2017–2025" hint="Bir sütuna dokununca o yıl seçilir.">
+        <Card title={`Kapasite türüne göre filo · ${FIRST}–${NOW}`} hint="Bir sütuna dokununca o yıl seçilir.">
           <div className="flex gap-3 text-[11px] text-neutral-300 flex-wrap">
             {CAPACITY_CLASSES.map((c) => (
               <span key={c} className="flex items-center gap-1.5">
@@ -170,7 +259,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
             ))}
           </div>
           <div className="mt-3 flex items-stretch gap-1.5 sm:gap-4 h-64">
-            {FLEET_YEARS.map((y, k) => (
+            {YEARS.map((y, k) => (
               <button key={y} type="button" onClick={() => setYear(y)}
                 aria-label={`${y}: toplam ${fmt(totals[k])}; ${CAPACITY_CLASSES.map((c) => `${c} ${fmt(byClass[k][c])}`).join(', ')}`}
                 className={`group relative flex-1 min-w-0 flex flex-col items-center justify-end gap-1 cursor-pointer ${y === year ? '' : 'opacity-60 hover:opacity-100'}`}>
@@ -183,7 +272,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
                 <span className={`text-[10px] sm:text-[11px] font-mono ${y === year ? 'text-white font-bold' : 'text-neutral-500'}`}>
                   <span className="sm:hidden">’{String(y).slice(2)}</span><span className="hidden sm:inline">{y}</span>
                 </span>
-                <span role="tooltip" className={`pointer-events-none absolute z-10 top-0 ${k < 2 ? 'left-0' : k > 6 ? 'right-0' : 'left-1/2 -translate-x-1/2'} hidden group-hover:block group-focus-visible:block whitespace-nowrap rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 py-1.5 text-left text-[11px] shadow-xl`}>
+                <span role="tooltip" className={`pointer-events-none absolute z-10 top-0 ${k < 2 ? 'left-0' : k > YEARS.length - 4 ? 'right-0' : 'left-1/2 -translate-x-1/2'} hidden group-hover:block group-focus-visible:block whitespace-nowrap rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 py-1.5 text-left text-[11px] shadow-xl`}>
                   <b className="text-white">{y} · {fmt(totals[k])}</b>
                   {CAPACITY_CLASSES.map((c) => <span key={c} className="block text-neutral-300">{c}: {fmt(byClass[k][c])}</span>)}
                 </span>
@@ -192,7 +281,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           </div>
         </Card>
 
-        <Card title={`Nostaljik araçlar · ${year}`} hint="Toplam filoya dahil değil. Sütunlar 2017–2025; parlak olan seçili yıl.">
+        <Card title={`Nostaljik araçlar · ${year}`} hint="Toplam filoya dahil değil. Sütunlar 2017–2026; parlak olan seçili yıl.">
           <div className="grid sm:grid-cols-3 gap-3">
             {HERITAGE.map((h) => (
               <div key={h.label} className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
@@ -200,7 +289,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
                 <div className="text-2xl font-bold text-white">{h.counts[i] === null ? '—' : fmt(h.counts[i] as number)}</div>
                 <div className="mt-2 flex items-end gap-[2px] h-10 border-b border-neutral-800">
                   {h.counts.map((n, k) => (
-                    <span key={k} title={`${h.label} ${FLEET_YEARS[k]}: ${n ?? 'veri yok'}`} className="flex-1 rounded-t-sm"
+                    <span key={k} title={`${h.label} ${YEARS[k]}: ${n ?? 'veri yok'}`} className="flex-1 rounded-t-sm"
                       style={{ height: n ? `${(n / 10) * 100}%` : 0, background: '#d28e05', opacity: k === i ? 1 : 0.4 }} />
                   ))}
                 </div>
@@ -239,7 +328,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
             </ul>
           </Card>
 
-          <Card title="Marka değişimi 2017–2025" hint="Her kutuda aynı ölçek; parlak sütun seçili yıl">
+          <Card title={`Marka değişimi ${FIRST}–${NOW}`} hint="Her kutuda aynı ölçek; parlak sütun seçili yıl">
             <div className="grid grid-cols-3 gap-2">
               {[...brands].sort((a, b) => b.counts[i] - a.counts[i]).map((b) => (
                 <div key={b.brand} className="rounded-lg border border-neutral-800 p-2">
@@ -249,7 +338,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
                   </div>
                   <div className="mt-1 flex items-end gap-[2px] h-10 border-b border-neutral-800">
                     {b.counts.map((n, k) => (
-                      <span key={k} title={`${b.brand} ${FLEET_YEARS[k]}: ${fmt(n)}`} className="flex-1 rounded-t-sm"
+                      <span key={k} title={`${b.brand} ${YEARS[k]}: ${fmt(n)}`} className="flex-1 rounded-t-sm"
                         style={{ height: n ? `${Math.max(4, (n / MAX_BRAND) * 100)}%` : 0, background: '#338ced', opacity: k === i ? 1 : 0.4 }} />
                     ))}
                   </div>
@@ -272,7 +361,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
                 </thead>
                 <tbody>
                   {yearModels.map((x) => (
-                    <tr key={x.brand + x.model + x.fuel} onClick={() => setOpenModel(`${x.brand} ${x.model} · ${x.fuel}`)}
+                    <tr key={x.popup} onClick={() => setOpenModel(x.popup)}
                       className="border-t border-neutral-800 cursor-pointer hover:bg-neutral-800">
                       <td className="py-1 pr-3 text-neutral-200">
                         <button type="button" aria-haspopup="dialog" className="text-left underline decoration-neutral-600 underline-offset-2 cursor-pointer">{x.brand} {x.model}</button>
@@ -292,21 +381,24 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
 
         <Card title={`Hizmet araçları · ${year}`} hint="Toplam filoya dahil değil">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <Stat label="Hizmet aracı" value={FLEET_SUMMARY.service[i]} prev={prev(FLEET_SUMMARY.service)} />
+            <Stat label="Hizmet aracı" value={summary.service[i]} prev={prev(summary.service)} />
           </div>
         </Card>
 
         <footer className="pb-6 text-[11px] leading-relaxed text-neutral-500">
           <p>
-            Kaynak ({year}): <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{source.label}</a>.
+            Kaynak ({year}): {source
+              ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{source.label}</a>
+              : <>{LAST} faaliyet raporu ve “Bu yıl alınanlar” bölümündeki kaynaklar</>}.
             Kapasite türü sınıflandırması: <a href={CLASS_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{CLASS_SOURCE.label}</a>.
           </p>
           <p>Kapsam İETT filo tablolarıdır; Otobüs A.Ş. ve Özel Halk Otobüsü araçları dahil değildir.</p>
-          {year >= 2024 && <p>2024 ve 2025 sayıları birebir aynı görünüyor; 2025 raporundan ayrıca kontrol edilmeli.</p>}
+          {year >= 2024 && year <= LAST && <p>2024 ve 2025 sayıları birebir aynı görünüyor; 2025 raporundan ayrıca kontrol edilmeli.</p>}
         </footer>
       </main>
 
       {openModel && <VehiclePopup model={openModel} onClose={() => setOpenModel(null)} />}
+      {openTender && <TenderPopup tender={openTender} onClose={() => setOpenTender(null)} />}
     </div>
   );
 };
