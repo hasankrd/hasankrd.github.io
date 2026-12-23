@@ -53,7 +53,15 @@ export const TenderPopup: React.FC<{ tender: Tender; onClose: () => void }> = ({
               <h3 className={H3}>Teslimat partileri</h3>
               <Rows rows={tender.deliveries.map(([n, day], i) => [`${i + 1}. parti · ${n} adet`, `${day}. takvim gününe kadar`])} />
               <p className="mt-1 text-[11px] text-neutral-500">
-                Toplam {tender.deliveries.reduce((t, [n]) => t + n, 0)} adet. Kaynak: {tender.deliveriesSource}.
+                Toplam {tender.deliveries.reduce((t, [n]) => t + n, 0)} adet.
+                {tender.deliveriesSource && (
+                  <>
+                    {' '}Kaynak:{' '}
+                    <a href={tender.deliveriesSource.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">
+                      {tender.deliveriesSource.label}
+                    </a>
+                  </>
+                )}
               </p>
             </>
           )}

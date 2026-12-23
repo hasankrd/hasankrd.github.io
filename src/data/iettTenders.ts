@@ -13,7 +13,7 @@ export interface Tender {
   sources: { label: string; url: string }[];
   /** [adet, en geç kaçıncı takvim günü], parti sırasıyla */
   deliveries?: [number, number][];
-  deliveriesSource?: string;
+  deliveriesSource?: { label: string; url: string };
 }
 
 export const TENDERS: Tender[] = [
@@ -40,7 +40,7 @@ export const TENDERS: Tender[] = [
       ['İşin bitiş tarihi', '18 Mayıs 2027'],
     ],
     deliveries: [[20, 180], [30, 210], [40, 240], [40, 270], [40, 300], [40, 330], [40, 360]],
-    deliveriesSource: 'Hasan’ın aktardığı metin (belge adı henüz yazılmadı)',
+    deliveriesSource: { label: 'İBB TV, 21 Aralık 2026 hizmete alım töreni videosu', url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g' },
     sources: [TEKLIF, SOZLESME],
   },
 ];
