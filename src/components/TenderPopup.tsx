@@ -44,6 +44,7 @@ export const TenderPopup: React.FC<{ tender: Tender; onClose: () => void }> = ({
           <Rows rows={tender.rows} />
           <h3 className={H3}>Kimler girdi</h3>
           <Rows rows={tender.bids.map(([n, v]) => [n, `${v.toLocaleString('tr-TR')} TL`])} />
+          {tender.bidsNote && <p className="mt-1 text-[11px] text-amber-300">{tender.bidsNote}</p>}
           <h3 className={H3}>Kim kazandı</h3>
           <p className="font-semibold text-white">{tender.winner}</p>
           <h3 className={H3}>İş takvimi</h3>
