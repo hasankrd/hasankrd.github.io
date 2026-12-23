@@ -20,6 +20,43 @@ const MAX_COUNT = Math.max(...FLEET_MODELS.flatMap((x) => x.counts));
 const totalAt = (i: number) => FLEET_MODELS.reduce((s, x) => s + x.counts[i], 0);
 const name = (x: (typeof FLEET_MODELS)[number]) => `${x.brand} ${x.model}`;
 
+/** Model tablosuna göre bir önceki yıla kıyasla artan modeller (net artış; alım kaydı değil) */
+const acquiredAt = (i: number) =>
+  MODELS.flatMap((x) => {
+    const diff = x.counts[i] - x.counts[i - 1];
+    // Tablodaki boşluktan sonra yeniden görünen ya da 2019’da tek satırda toplanan BMC’ler alım sayılmaz
+    const gap = x.counts[i - 1] === 0 && x.counts.slice(0, i - 1).some((n) => n > 0);
+    return diff > 0 && !gap && !x.model.startsWith('BMC (') ? [{ x, diff }] : [];
+  });
+
+const Acquired: React.FC<{
+  year: number;
+  rows: { key: string; label: string; count: string }[];
+  empty: string;
+  onOpen: (key: string) => void;
+  children?: React.ReactNode;
+}> = ({ year, rows, empty, onOpen, children }) => (
+  <div data-acquired className="mb-2 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2">
+    <h3 className="text-[11.5px] font-bold text-emerald-300">Bu yıl alınanlar · {year}</h3>
+    {rows.length === 0 ? (
+      <p className="mt-1 text-[10.5px] text-neutral-400">{empty}</p>
+    ) : (
+      <ul className="mt-1">
+        {rows.map((r) => (
+          <li key={r.label}>
+            <button type="button" aria-haspopup="dialog" onClick={() => onOpen(r.key)}
+              className="w-full flex items-baseline justify-between gap-2 px-1 py-0.5 rounded text-left text-[11.5px] hover:bg-neutral-800 cursor-pointer">
+              <span className="truncate text-neutral-100">{r.label}</span>
+              <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    )}
+    {children}
+  </div>
+);
+
 /** Zaman çizgisinde seçili yıldaki filo */
 export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => void }> = ({ year, month, onClose }) => {
   const [collapsed, setCollapsed] = useState(false);
@@ -34,6 +71,9 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
   const shown = hasData ? MODELS.filter((x) => x.counts[i] > 0) : [];
   const left = hasData && i > 0 && year <= LAST ? MODELS.filter((x) => x.counts[i] === 0 && x.counts[i - 1] > 0) : [];
   const source = hasData ? FLEET_SOURCES[i] : null;
+  // Model tablosu yoksa: kaynaklı tarihî kayıtlardan o yıl hizmete girenler
+  const entered = HISTORIC_VEHICLES.filter((v) => v.from.year === year);
+  const acquired = hasData && i > 0 && year <= LAST ? acquiredAt(i) : [];
   // 2007–2016: yalnız yıllık toplam var; model listesi toplamı açıklamaz
   const yearly = hasData ? undefined : YEARLY_TOTALS.find((y) => y.year === year);
 
@@ -117,6 +157,17 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
 
         {!collapsed && !hasData && historic.length > 0 && (
           <div className="min-h-0 overflow-y-auto px-2.5 pb-2.5">
+            <Acquired year={year} onOpen={setOpenModel} empty="Girilen kaynaklarda bu yıl hizmete giren araç yok."
+              rows={entered.map((v) => {
+                const key = `${v.brand} ${v.model}`.trim();
+                return { key, label: key, count: fmt(v.count) };
+              })}>
+              {entered.length > 0 && (
+                <p className="mt-1 text-[10px] text-neutral-500">
+                  O yıl hizmete giren araçlar. Kaynak: {[...new Set(entered.map((v) => v.source.label))].join('; ')}
+                </p>
+              )}
+            </Acquired>
             {historic.map((v) => {
               const key = `${v.brand} ${v.model}`.trim();
               return (
@@ -149,6 +200,28 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
 
         {!collapsed && hasData && (
           <div className="min-h-0 overflow-y-auto px-2.5 pb-2.5">
+            <Acquired year={year} onOpen={setOpenModel}
+              empty={year > LAST ? `${year} için filo verisi henüz yok.`
+                : i === 0 ? `${FIRST - 1} model dökümü olmadığı için hesaplanamıyor.`
+                : 'Tabloya göre bu yıl sayısı artan model yok.'}
+              rows={acquired.map(({ x, diff }) => ({
+                key: `${name(x)} · ${x.fuel}`, label: `${name(x)} ${x.fuel}`, count: `+${fmt(diff)}`,
+              }))}>
+              {i > 0 && year <= LAST && (
+                <p className="mt-1 text-[10px] text-neutral-500">
+                  {acquired.length > 0 && `Toplam +${fmt(acquired.reduce((n, a) => n + a.diff, 0))}. `}
+                  Önceki yıla göre net artış; alım kaydı değildir.
+                  {(year === 2019 || year === 2020) && ' BMC satırları 2019 raporunda birleştiği, Temsa 2018–2019’da boş olduğu için sayılmadı.'}
+                  {' '}Kaynak:{' '}
+                  {[FLEET_SOURCES[i - 1], FLEET_SOURCES[i]].map((src, k) => (
+                    <React.Fragment key={src.year}>
+                      {k > 0 && ' ve '}
+                      <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{src.label}</a>
+                    </React.Fragment>
+                  ))}
+                </p>
+              )}
+            </Acquired>
             <ul className="space-y-0.5">
               {shown.map((x) => {
                 const n = x.counts[i];
