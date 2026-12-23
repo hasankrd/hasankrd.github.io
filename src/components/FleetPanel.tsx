@@ -33,7 +33,7 @@ const ROW = 'w-full flex items-baseline justify-between gap-2 px-1 py-0.5 rounde
 
 const Acquired: React.FC<{
   year: number;
-  rows: { key: string; label: string; count: string; href?: string }[];
+  rows: { key: string; label: string; count: string }[];
   empty: string;
   onOpen: (key: string) => void;
   children?: React.ReactNode;
@@ -46,17 +46,10 @@ const Acquired: React.FC<{
       <ul className="mt-1">
         {rows.map((r) => (
           <li key={r.label}>
-            {r.href ? (
-              <a href={r.href} target="_blank" rel="noopener noreferrer" className={ROW}>
-                <span className="truncate text-neutral-100">{r.label}</span>
-                <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
-              </a>
-            ) : (
-              <button type="button" aria-haspopup="dialog" onClick={() => onOpen(r.key)} className={ROW}>
-                <span className="truncate text-neutral-100">{r.label}</span>
-                <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
-              </button>
-            )}
+            <button type="button" aria-haspopup="dialog" onClick={() => onOpen(r.key)} className={ROW}>
+              <span className="truncate text-neutral-100">{r.label}</span>
+              <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
+            </button>
           </li>
         ))}
       </ul>
@@ -217,7 +210,7 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                 ...acquired.map(({ x, diff }) => ({
                   key: `${name(x)} · ${x.fuel}`, label: `${name(x)} ${x.fuel}`, count: `+${fmt(diff)}`,
                 })),
-                ...added.map((a) => ({ key: a.label, label: a.label, count: `+${fmt(a.count)}`, href: a.source.url })),
+                ...added.map((a) => ({ key: a.label, label: a.label, count: `+${fmt(a.count)}` })),
               ]}>
               {added.map((a) => (
                 <p key={a.label} className="mt-1 text-[10px] text-neutral-500">

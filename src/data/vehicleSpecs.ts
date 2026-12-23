@@ -49,6 +49,33 @@ export const VEHICLE_SPECS: Record<string, VehicleSpec> = {
       url: 'https://www.kargohaber.com/nostaljik-otobusler-sefere-basladi-3020h.htm',
     },
   },
+  'AKIA 12 m solo (kırmızı)': {
+    summary: '2026’da filoya katılan kırmızı renkli solo şehir içi otobüsü.',
+    sections: [
+      {
+        title: 'Genel',
+        rows: [
+          ['Marka', 'AKIA'],
+          ['Uzunluk', '12 m'],
+          ['Yolcu kapasitesi', '100 kişi'],
+          ['Hizmete giriş', '21 Aralık 2026'],
+        ],
+      },
+      {
+        title: 'Güvenlik donanımı',
+        rows: [
+          ['Kamera', '360 derece'],
+          ['Hız', 'Akıllı hız asistanı'],
+          ['Görüş', 'Kör nokta algılama'],
+          ['Sürücü', 'Yorgunluk ve dikkat uyarısı'],
+        ],
+      },
+    ],
+    source: {
+      label: 'İBB TV, hizmete alım töreni (10:38 ve 20:23–20:46); marka bu kayıttan değil',
+      url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g&t=1223s',
+    },
+  },
   'Mercedes Conecto G · Euro V': {
     summary: 'Üç akslı, körüklü, alçak tabanlı şehir içi otobüsü.',
     sections: [
