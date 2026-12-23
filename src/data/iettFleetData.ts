@@ -58,6 +58,16 @@ export const FLEET_MODELS: FleetModel[] = [
   m('Pilotcar', 'Premium PC-4 SL', 'Elektrikli', 'Adalar elektrikli', 0, 0, 0, 0, 0, 0, 0, 10, 10),
 ];
 
+/** Yıllık model tablosunda henüz olmayan, ayrı kaynakla girilen alımlar */
+export const NEW_ACQUISITIONS = [
+  {
+    year: 2026,
+    label: 'AKIA 12 m solo (kırmızı)',
+    count: 20,
+    source: { label: 'İBB TV, 21 Aralık 2026 hizmete alım töreni (10:38)', url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g&t=638s' },
+  },
+];
+
 const PDF = 'https://iett.istanbul/BBImages/Slider/Image/';
 export const FLEET_SOURCES: { year: number; label: string; url: string }[] = [
   { year: 2017, label: 'FR 2017, s.42', url: PDF + 'iett-2017-faaliyet-raporu.pdf' },

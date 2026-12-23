@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Bus, ChevronDown, ChevronUp, X } from 'lucide-react';
 import {
-  CAPACITY_CLASSES, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, HISTORIC_VEHICLES, MAN_IKARUS_NOTE, YEARLY_TOTALS,
+  CAPACITY_CLASSES, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, HISTORIC_VEHICLES, MAN_IKARUS_NOTE, NEW_ACQUISITIONS, YEARLY_TOTALS,
 } from '../data/iettFleetData';
 import { VehiclePopup } from './VehiclePopup';
 
@@ -29,9 +29,11 @@ const acquiredAt = (i: number) =>
     return diff > 0 && !gap && !x.model.startsWith('BMC (') ? [{ x, diff }] : [];
   });
 
+const ROW = 'w-full flex items-baseline justify-between gap-2 px-1 py-0.5 rounded text-left text-[11.5px] hover:bg-neutral-800 cursor-pointer';
+
 const Acquired: React.FC<{
   year: number;
-  rows: { key: string; label: string; count: string }[];
+  rows: { key: string; label: string; count: string; href?: string }[];
   empty: string;
   onOpen: (key: string) => void;
   children?: React.ReactNode;
@@ -44,11 +46,17 @@ const Acquired: React.FC<{
       <ul className="mt-1">
         {rows.map((r) => (
           <li key={r.label}>
-            <button type="button" aria-haspopup="dialog" onClick={() => onOpen(r.key)}
-              className="w-full flex items-baseline justify-between gap-2 px-1 py-0.5 rounded text-left text-[11.5px] hover:bg-neutral-800 cursor-pointer">
-              <span className="truncate text-neutral-100">{r.label}</span>
-              <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
-            </button>
+            {r.href ? (
+              <a href={r.href} target="_blank" rel="noopener noreferrer" className={ROW}>
+                <span className="truncate text-neutral-100">{r.label}</span>
+                <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
+              </a>
+            ) : (
+              <button type="button" aria-haspopup="dialog" onClick={() => onOpen(r.key)} className={ROW}>
+                <span className="truncate text-neutral-100">{r.label}</span>
+                <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
+              </button>
+            )}
           </li>
         ))}
       </ul>
@@ -73,6 +81,7 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
   const source = hasData ? FLEET_SOURCES[i] : null;
   // Model tablosu yoksa: kaynaklı tarihî kayıtlardan o yıl hizmete girenler
   const entered = HISTORIC_VEHICLES.filter((v) => v.from.year === year);
+  const added = NEW_ACQUISITIONS.filter((a) => a.year === year);
   const acquired = hasData && i > 0 && year <= LAST ? acquiredAt(i) : [];
   // 2007–2016: yalnız yıllık toplam var; model listesi toplamı açıklamaz
   const yearly = hasData ? undefined : YEARLY_TOTALS.find((y) => y.year === year);
@@ -204,9 +213,18 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
               empty={year > LAST ? `${year} için filo verisi henüz yok.`
                 : i === 0 ? `${FIRST - 1} model dökümü olmadığı için hesaplanamıyor.`
                 : 'Tabloya göre bu yıl sayısı artan model yok.'}
-              rows={acquired.map(({ x, diff }) => ({
-                key: `${name(x)} · ${x.fuel}`, label: `${name(x)} ${x.fuel}`, count: `+${fmt(diff)}`,
-              }))}>
+              rows={[
+                ...acquired.map(({ x, diff }) => ({
+                  key: `${name(x)} · ${x.fuel}`, label: `${name(x)} ${x.fuel}`, count: `+${fmt(diff)}`,
+                })),
+                ...added.map((a) => ({ key: a.label, label: a.label, count: `+${fmt(a.count)}`, href: a.source.url })),
+              ]}>
+              {added.map((a) => (
+                <p key={a.label} className="mt-1 text-[10px] text-neutral-500">
+                  Kaynak:{' '}
+                  <a href={a.source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{a.source.label}</a>
+                </p>
+              ))}
               {i > 0 && year <= LAST && (
                 <p className="mt-1 text-[10px] text-neutral-500">
                   {acquired.length > 0 && `Toplam +${fmt(acquired.reduce((n, a) => n + a.diff, 0))}. `}
