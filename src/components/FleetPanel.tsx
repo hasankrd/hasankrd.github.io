@@ -35,7 +35,7 @@ const ROW = 'w-full flex items-baseline justify-between gap-2 px-1 py-0.5 rounde
 
 const Acquired: React.FC<{
   year: number;
-  rows: { key: string; label: string; count: string }[];
+  rows: { key: string; label: string; count: string; tag?: string }[];
   empty: string;
   onOpen: (key: string) => void;
   children?: React.ReactNode;
@@ -49,7 +49,10 @@ const Acquired: React.FC<{
         {rows.map((r) => (
           <li key={r.label}>
             <button type="button" aria-haspopup="dialog" onClick={() => onOpen(r.key)} className={ROW}>
-              <span className="truncate text-neutral-100">{r.label}</span>
+              <span className="truncate text-neutral-100">
+                {r.tag && <span className="mr-1 px-1 rounded bg-rose-500/25 text-rose-300 text-[9.5px] font-bold">{r.tag}</span>}
+                {r.label}
+              </span>
               <span className="shrink-0 font-mono text-emerald-300">{r.count}</span>
             </button>
           </li>
@@ -214,7 +217,9 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                 ...acquired.map(({ x, diff }) => ({
                   key: `${name(x)} · ${x.fuel}`, label: `${name(x)} ${x.fuel}`, count: `+${fmt(diff)}`,
                 })),
-                ...added.map((a) => ({ key: a.label, label: a.label, count: `+${fmt(a.count)}` })),
+                ...added.map((a) => ({
+                  key: a.tag ? `${a.label} metrobüs` : a.label, label: a.label, tag: a.tag, count: `+${fmt(a.count)}`,
+                })),
               ]}>
               {added.map((a) => (
                 <p key={a.label} className="mt-1 text-[10px] text-neutral-500">

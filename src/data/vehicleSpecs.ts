@@ -76,6 +76,24 @@ export const VEHICLE_SPECS: Record<string, VehicleSpec> = {
       url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g&t=1223s',
     },
   },
+  'AKIA 25 m çift körüklü metrobüs': {
+    summary: 'Metrobüs hattı için 2026’da filoya katılan çift körüklü otobüs.',
+    sections: [
+      {
+        title: 'Genel',
+        rows: [
+          ['Marka', 'AKIA'],
+          ['Kullanım', 'Metrobüs'],
+          ['Uzunluk', '25 m'],
+          ['Yolcu kapasitesi', '280 kişi'],
+        ],
+      },
+    ],
+    source: {
+      label: 'İBB TV, hizmete alım töreni (10:29 ve 20:15); marka bu kayıttan değil',
+      url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g&t=1215s',
+    },
+  },
   'Mercedes Conecto G · Euro V': {
     summary: 'Üç akslı, körüklü, alçak tabanlı şehir içi otobüsü.',
     sections: [

@@ -59,7 +59,14 @@ export const FLEET_MODELS: FleetModel[] = [
 ];
 
 /** Yıllık model tablosunda henüz olmayan, ayrı kaynakla girilen alımlar */
-export const NEW_ACQUISITIONS = [
+export const NEW_ACQUISITIONS: { year: number; label: string; tag?: string; count: number; source: { label: string; url: string } }[] = [
+  {
+    year: 2026,
+    label: 'AKIA 25 m çift körüklü',
+    tag: 'METROBÜS',
+    count: 45,
+    source: { label: 'İBB TV, 21 Aralık 2026 hizmete alım töreni (10:29)', url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g&t=629s' },
+  },
   {
     year: 2026,
     label: 'AKIA 12 m solo (kırmızı)',
