@@ -5,6 +5,7 @@ import {
 } from '../data/iettFleetData';
 import { VehiclePopup } from './VehiclePopup';
 import { TenderPopup } from './TenderPopup';
+import { acquisitionKey } from '../data/vehicleCatalog';
 import { TENDERS, Tender } from '../data/iettTenders';
 
 const CLASS_COLOR: Record<CapacityClass, string> = {
@@ -228,7 +229,7 @@ export const FleetPanel: React.FC<{ year: number; month: number; onClose: () => 
                   key: `${name(x)} · ${x.fuel}`, label: `${name(x)} ${x.fuel}`, count: `+${fmt(diff)}`,
                 })),
                 ...added.map((a) => ({
-                  key: a.tag ? `${a.label} metrobüs` : a.label, label: a.label, tag: a.tag, count: `+${fmt(a.count)}`,
+                  key: acquisitionKey(a), label: a.label, tag: a.tag, count: `+${fmt(a.count)}`,
                 })),
               ]}>
               {added.map((a) => (

@@ -30,7 +30,7 @@ const KATALOG = {
   url: 'https://iett.istanbul/BBImages/Slider/Image/omnibusten-metrobuse---sergi-katalogu--2012.pdf',
 };
 const VIDEO = { label: 'İBB TV, hizmete alım töreni, 21 Aralık 2026', url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g&t=1215s' };
-const HASAN = { label: 'Hasan’ın bildirimi (marka bu törende söylenmiyor)' };
+const HASAN = { label: 'Hasan’ın bildirimi (törende marka ve model söylenmiyor)' };
 
 const scania = (model: string, summary: string): VehicleEntry => ({
   summary, fields: { brand: 'Scania Vabis', model, origin: 'İsveç' }, sources: [KATALOG],
@@ -46,11 +46,11 @@ export const VEHICLE_CATALOG: Record<string, VehicleEntry> = {
     fields: { brand: 'Renault-Scémia', model: 'TN-06', origin: 'Fransa', total: ['28 kişi', 1] },
     sources: [KATALOG, { label: 'KargoHaber (2015)', url: 'https://www.kargohaber.com/nostaljik-otobusler-sefere-basladi-3020h.htm' }],
   },
-  'AKIA 12 m solo (kırmızı)': {
-    summary: '2026’da filoya katılan kırmızı renkli solo şehir içi otobüsü.',
+  'AKIA Ultra LF12 · Euro VI': {
+    summary: 'Solo şehir içi otobüsü. 2026’da filoya kırmızı renkli 20 adet daha katıldı.',
     fields: {
-      brand: ['AKIA', 1], entry: '21 Aralık 2026', length: '12 m', total: '100 kişi',
-      safety: '360 derece kamera, akıllı hız asistanı, kör nokta algılama, yorgunluk ve dikkat uyarısı',
+      brand: ['AKIA', 1], model: ['Ultra LF12', 1], length: '12 m', total: '100 kişi (2026 partisi)',
+      safety: '2026 partisi: 360 derece kamera, akıllı hız asistanı, kör nokta algılama, yorgunluk ve dikkat uyarısı',
     },
     sources: [VIDEO, HASAN],
   },
@@ -76,7 +76,7 @@ export const VEHICLE_CATALOG: Record<string, VehicleEntry> = {
 export const fieldCount = (key: string) => Object.keys(VEHICLE_CATALOG[key]?.fields ?? {}).length;
 export const TEMPLATE_SIZE = VEHICLE_TEMPLATE.reduce((n, s) => n + Object.keys(s.fields).length, 0);
 
-export const acquisitionKey = (a: { label: string; tag?: string }) => (a.tag ? `${a.label} metrobüs` : a.label);
+export const acquisitionKey = (a: { label: string; tag?: string; key?: string }) => a.key ?? (a.tag ? `${a.label} metrobüs` : a.label);
 
 export interface UsedVehicle { key: string; brand: string; current: boolean }
 

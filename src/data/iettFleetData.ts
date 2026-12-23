@@ -59,7 +59,7 @@ export const FLEET_MODELS: FleetModel[] = [
 ];
 
 /** Yıllık model tablosunda henüz olmayan, ayrı kaynakla girilen alımlar */
-export const NEW_ACQUISITIONS: { year: number; label: string; tag?: string; cls: CapacityClass; count: number; source: { label: string; url: string } }[] = [
+export const NEW_ACQUISITIONS: { year: number; label: string; /** Katalogdaki araç adı, label’dan farklıysa */ key?: string; tag?: string; cls: CapacityClass; count: number; source: { label: string; url: string } }[] = [
   {
     year: 2026,
     label: 'AKIA 25 m çift körüklü',
@@ -70,7 +70,8 @@ export const NEW_ACQUISITIONS: { year: number; label: string; tag?: string; cls:
   },
   {
     year: 2026,
-    label: 'AKIA 12 m solo (kırmızı)',
+    label: 'AKIA Ultra LF12 (kırmızı)',
+    key: 'AKIA Ultra LF12 · Euro VI',
     cls: 'Solo',
     count: 20,
     source: { label: 'İBB TV, 21 Aralık 2026 hizmete alım töreni (10:38)', url: 'https://www.youtube.com/watch?v=-u7yNXq0p8g&t=638s' },

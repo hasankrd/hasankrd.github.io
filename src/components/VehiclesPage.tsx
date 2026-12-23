@@ -6,6 +6,7 @@ import {
 import { VehiclePopup } from './VehiclePopup';
 import { TENDERS, Tender } from '../data/iettTenders';
 import { TenderPopup } from './TenderPopup';
+import { acquisitionKey } from '../data/vehicleCatalog';
 
 // Koyu yüzey için renk körlüğü denetiminden geçen üç renk; sıra sabit
 const CLASS_COLOR: Record<CapacityClass, string> = {
@@ -25,15 +26,21 @@ const FIRST = YEARS[0];
 const added = NEW_ACQUISITIONS.filter((a) => a.year === NOW);
 const addedOf = (cond: (a: (typeof added)[number]) => boolean) => sum(added.filter(cond).map((a) => a.count));
 
+// Alım, tablodaki bir modele aitse o satırın NOW sayısına eklenir; değilse yeni satır olur
+const known = FLEET_MODELS.map((x) => `${x.brand} ${x.model} · ${x.fuel}`);
 const models = [
-  ...FLEET_MODELS.map((x) => ({ ...x, counts: [...x.counts, x.counts[x.counts.length - 1]], popup: `${x.brand} ${x.model} · ${x.fuel}` })),
-  ...added.map((a) => ({
+  ...FLEET_MODELS.map((x, k) => ({
+    ...x,
+    counts: [...x.counts, x.counts[x.counts.length - 1] + addedOf((a) => acquisitionKey(a) === known[k])],
+    popup: known[k],
+  })),
+  ...added.filter((a) => !known.includes(acquisitionKey(a))).map((a) => ({
     brand: a.label.split(' ')[0],
     model: a.label.slice(a.label.indexOf(' ') + 1) + (a.tag ? ' metrobüs' : ''),
     fuel: '—',
     cls: a.cls,
     counts: [...FLEET_YEARS.map(() => 0), a.count],
-    popup: a.tag ? `${a.label} metrobüs` : a.label,
+    popup: acquisitionKey(a),
   })),
 ];
 
@@ -197,7 +204,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
               <ul className="space-y-2">
                 {added.map((a) => (
                   <li key={a.label} className="text-[11.5px]">
-                    <button type="button" aria-haspopup="dialog" onClick={() => setOpenModel(a.tag ? `${a.label} metrobüs` : a.label)}
+                    <button type="button" aria-haspopup="dialog" onClick={() => setOpenModel(acquisitionKey(a))}
                       className="flex w-full justify-between gap-2 text-left cursor-pointer hover:bg-neutral-800 rounded-lg">
                       <span className="text-neutral-200">{a.tag && <b className="mr-1.5 text-[10px] text-pink-300">{a.tag}</b>}{a.label}</span>
                       <span className="font-mono text-emerald-300">+{fmt(a.count)}</span>
