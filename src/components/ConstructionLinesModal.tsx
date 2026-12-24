@@ -14,6 +14,8 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { ConstructionYearList } from './ConstructionYearList';
+import { FIRST_CONSTRUCTION_YEAR, getSegmentsInYear } from '../data/constructionHistory';
 
 interface ConstructionLinesModalProps {
   isOpen: boolean;
@@ -22,6 +24,8 @@ interface ConstructionLinesModalProps {
   onMinimize?: () => void; // seçimi koruyarak paneli gizler (mobilde haritayı göstermek için)
   selectedLine: FutureProjectLine | null;
   onSelectLine: (line: FutureProjectLine | null) => void;
+  currentDate: { year: number; month: number };
+  onChangeDate: (date: { year: number; month: number }) => void;
 }
 
 export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
@@ -31,6 +35,8 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
   onMinimize,
   selectedLine,
   onSelectLine,
+  currentDate,
+  onChangeDate,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [authorityFilter, setAuthorityFilter] = useState<'all' | 'İBB' | 'UAB'>('all');
@@ -90,7 +96,20 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
   const ibbCount = useMemo(() => LINES.filter((l) => l.authority === 'İBB').length, [LINES]);
   const uabCount = useMemo(() => LINES.filter((l) => l.authority === 'UAB').length, [LINES]);
 
+  const now = new Date();
+  const today = { year: now.getFullYear(), month: now.getMonth() + 1 };
+  const year = Math.min(currentDate.year, today.year);
+  // Geçmiş bir yıl seçiliyse güncel kartlar yerine o yılın inşaatları listelenir
+  const isPast = !isProject && year < today.year;
+  const yearItems = isProject ? [] : getSegmentsInYear(year, today);
+  const openedThisYear = yearItems.filter((i) => !isPast && i.segment.end?.year === year);
+
   if (!isOpen) return null;
+
+  const changeYear = (next: number) => {
+    onSelectLine(null);
+    onChangeDate({ year: next, month: next === today.year ? today.month : currentDate.month });
+  };
 
   return (
     <>
@@ -114,14 +133,16 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
           </div>
           <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-bold text-white font-heading truncate flex items-center gap-1.5">
-              <span>{isProject ? 'Proje Aşamasındakiler' : 'İnşaası Devam Edenler'}</span>
+              <span>{isProject ? 'Proje Aşamasındakiler' : isPast ? `${year} Yılında İnşaat` : 'İnşaası Devam Edenler'}</span>
               <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full border ${isProject ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' : 'bg-amber-500/20 text-amber-300 border-amber-500/30'}`}>
-                {LINES.length} Hat
+                {isPast ? `${yearItems.length} Kesim` : `${LINES.length} Hat`}
               </span>
             </h2>
             <p className="text-[11px] text-neutral-400 truncate">
               {isProject
                 ? `${totalKm.toFixed(1)} km • Proje ve onay aşamasında`
+                : isPast
+                ? `${yearItems.filter((i) => !i.stopped).length} kesimde çalışma, ${yearItems.filter((i) => i.stopped).length} kesim duruyor`
                 : `${totalKm.toFixed(1)} km • Ort. %${avgProgress} Tamamlandı`}
             </p>
           </div>
@@ -137,6 +158,50 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
         </button>
       </div>
 
+      {!isProject && (
+        <div className="px-3.5 py-2 border-b border-neutral-800/80 bg-neutral-900/80 flex items-center justify-between gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => changeYear(year - 1)}
+            disabled={year <= FIRST_CONSTRUCTION_YEAR}
+            aria-label="Önceki yıl"
+            className="px-3 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white disabled:opacity-30 cursor-pointer"
+          >
+            ‹
+          </button>
+          <select
+            value={year}
+            onChange={(e) => changeYear(Number(e.target.value))}
+            aria-label="Yıl seç"
+            className="bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-1 text-sm font-mono font-bold text-white cursor-pointer"
+          >
+            {year < FIRST_CONSTRUCTION_YEAR && <option value={year}>{year}</option>}
+            {Array.from({ length: today.year - FIRST_CONSTRUCTION_YEAR + 1 }, (_, i) => today.year - i).map((y) => (
+              <option key={y} value={y}>{y}</option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => changeYear(Math.max(year + 1, FIRST_CONSTRUCTION_YEAR))}
+            disabled={year >= today.year}
+            aria-label="Sonraki yıl"
+            className="px-3 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white disabled:opacity-30 cursor-pointer"
+          >
+            ›
+          </button>
+        </div>
+      )}
+
+      {isPast ? (
+        <ConstructionYearList
+          year={year}
+          items={yearItems}
+          selectedId={selectedLine?.id}
+          onSelectLine={onSelectLine}
+          onShowOnMap={onMinimize ?? onClose}
+        />
+      ) : (
+      <>
       {/* Search & Authority Filter */}
       <div className="px-3.5 py-2.5 bg-neutral-900/80 border-b border-neutral-800/80 flex flex-col gap-2 shrink-0">
         {isProject && (
@@ -398,7 +463,23 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
             </React.Fragment>
           ))
         )}
+        {openedThisYear.length > 0 && !searchQuery.trim() && authorityFilter === 'all' && (
+          <div className="pt-2 space-y-2">
+            <span className="block px-1 text-[11px] font-semibold text-emerald-300">{year} yılında açılanlar</span>
+            <ConstructionYearList
+              embedded
+              year={year}
+              items={openedThisYear}
+              selectedId={selectedLine?.id}
+              onSelectLine={onSelectLine}
+              onShowOnMap={onMinimize ?? onClose}
+            />
+          </div>
+        )}
       </div>
+
+      </>
+      )}
 
       {/* Footer */}
       <div className="px-3.5 py-2.5 border-t border-neutral-800 bg-neutral-950/90 flex items-center justify-between text-[11px] text-neutral-400 shrink-0">

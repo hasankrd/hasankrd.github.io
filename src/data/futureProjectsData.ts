@@ -79,6 +79,10 @@ export interface FutureProjectLine {
   stationCount?: number;
   description: string;
   coordinates: [number, number][]; // [lng, lat] for line polyline
+  // Birbirinden ayrı parçalardan oluşan güzergah (geçmiş yılların inşaat kesimleri)
+  paths?: [number, number][][];
+  // Geçmiş yıl listesinden seçilen kesim: detay paneli yok
+  historical?: boolean;
   stations: {
     name: string;
     coordinates?: [number, number]; // [lng, lat] — Hasan'dan alınana kadar boş kalabilir

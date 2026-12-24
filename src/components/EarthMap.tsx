@@ -752,11 +752,11 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     if (!selectedConstructionLine) return;
 
     // Convert [lng, lat] coordinates to Leaflet's [lat, lng]
-    const latLngs: L.LatLngExpression[] = selectedConstructionLine.coordinates.map(
-      ([lng, lat]) => [lat, lng]
-    );
+    const latLngs: L.LatLngExpression[][] = (
+      selectedConstructionLine.paths ?? [selectedConstructionLine.coordinates]
+    ).map((path) => path.map(([lng, lat]) => [lat, lng] as L.LatLngExpression));
 
-    if (latLngs.length === 0) return;
+    if (selectedConstructionLine.coordinates.length === 0) return;
 
     // Parlama: hattın arkasında bulanık, yavaşça nabız gibi atan geniş bir hale
     L.polyline(latLngs, {
@@ -1454,7 +1454,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
               <span className="hidden sm:inline">{isolateSelectedLine ? 'Tüm hatlar' : 'Yalnız bu hat'}</span>
             </button>
 
-            {onOpenConstructionDetails && (
+            {onOpenConstructionDetails && !selectedConstructionLine.historical && (
               <button
                 type="button"
                 onClick={onOpenConstructionDetails}

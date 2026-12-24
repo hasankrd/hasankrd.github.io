@@ -14,6 +14,7 @@ import { YearlyStatsModal } from './components/YearlyStatsModal';
 import { ConstructionLinesModal } from './components/ConstructionLinesModal';
 import { ConstructionLineDetailsPanel } from './components/ConstructionLineDetailsPanel';
 import { UNDER_CONSTRUCTION_LINES, PLANNED_PROJECT_LINES, FutureProjectLine } from './data/futureProjectsData';
+import { CONSTRUCTION_SEGMENTS, isBuiltInYear } from './data/constructionHistory';
 import { LineDetail, getLineDetail } from './data/linesData';
 import { getLayerOperator } from './utils/lineStats';
 import { MayorLineEvent } from './data/mayorLineEvents';
@@ -165,6 +166,18 @@ export default function App() {
 
   const handleToggleProjects = () => handleToggleList('project');
 
+  // Yıl değişince o yıla ait olmayan inşaat seçimi haritadan kalkar
+  useEffect(() => {
+    setSelectedConstructionLine((line) => {
+      if (!line || line.category !== 'construction') return line;
+      if (line.historical) {
+        const segment = CONSTRUCTION_SEGMENTS.find((s) => s.id === line.id);
+        return segment && isBuiltInYear(segment, currentDate.year) ? line : null;
+      }
+      return currentDate.year >= new Date().getFullYear() ? line : null;
+    });
+  }, [currentDate.year]);
+
   const handleSelectLine = (line: LineDetail | null) => {
     setSelectedLine(line);
     if (line) {
@@ -268,6 +281,8 @@ export default function App() {
             key={listMode}
             isOpen={isConstructionModalOpen}
             mode={listMode}
+            currentDate={currentDate}
+            onChangeDate={setCurrentDate}
             onClose={() => {
               setIsConstructionModalOpen(false);
               setSelectedConstructionLine(null);
@@ -277,7 +292,7 @@ export default function App() {
             selectedLine={selectedConstructionLine}
             onSelectLine={(line) => {
               setSelectedConstructionLine(line);
-              if (line) {
+              if (line && !line.historical) {
                 openConstructionDetails();
               } else {
                 setIsConstructionDetailsOpen(false);
@@ -407,7 +422,7 @@ export default function App() {
           )}
 
           {/* Right-Side Construction Line Details */}
-          {isConstructionDetailsOpen && selectedConstructionLine && !selectedLine && (
+          {isConstructionDetailsOpen && selectedConstructionLine && !selectedConstructionLine.historical && !selectedLine && (
             <ConstructionLineDetailsPanel
               line={selectedConstructionLine}
               onClose={() => setIsConstructionDetailsOpen(false)}
