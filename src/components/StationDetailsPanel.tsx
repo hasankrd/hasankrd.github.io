@@ -3,6 +3,7 @@ import { KmlLayerItem } from '../types';
 import { formatDateLong } from '../utils/dateUtils';
 import { getM1StationDetail, StationDetail, StationInterchange } from '../data/m1StationsData';
 import { getT1StationDetail } from '../data/t1StationsData';
+import type { EntranceState } from '../utils/stationEntrances';
 import { getM2StationDetail } from '../data/m2StationsData';
 import { getT3StationDetail } from '../data/t3StationsData';
 import { getF1StationDetail } from '../data/f1StationsData';
@@ -37,6 +38,8 @@ import {
 } from 'lucide-react';
 
 interface StationDetailsPanelProps {
+  /** Girişleri haritada gösterilen istasyonlarda durum; diğerlerinde null */
+  entrances?: EntranceState | null;
   feature: any | null;
   layer: KmlLayerItem | null;
   onClose: () => void;
@@ -45,6 +48,7 @@ interface StationDetailsPanelProps {
 }
 
 export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
+  entrances = null,
   feature,
   layer,
   onClose,
@@ -188,13 +192,13 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
       {/* Mobile backdrop to allow easy tapping outside to dismiss */}
       <div
         onClick={onClose}
-        className="sm:hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[490] animate-in fade-in"
+        className={`sm:hidden fixed inset-0 z-[490] animate-in fade-in ${entrances ? 'pointer-events-none' : 'bg-black/50 backdrop-blur-xs'}`}
       />
 
       <aside
         onClick={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
-        className="fixed inset-x-0 bottom-0 sm:absolute sm:top-4 sm:right-4 sm:bottom-4 sm:left-auto z-[500] w-full sm:max-w-md lg:max-w-[450px] max-h-[82vh] sm:max-h-none bg-neutral-950/98 backdrop-blur-2xl border-t sm:border border-neutral-800 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-neutral-100 select-text pointer-events-auto animate-in slide-in-from-bottom duration-300 sm:animate-slide-in-right"
+        className={`fixed inset-x-0 bottom-0 sm:absolute sm:top-4 sm:right-4 sm:bottom-4 sm:left-auto z-[500] w-full sm:max-w-md lg:max-w-[450px] ${entrances ? 'max-h-[55vh]' : 'max-h-[82vh]'} sm:max-h-none bg-neutral-950/98 backdrop-blur-2xl border-t sm:border border-neutral-800 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-neutral-100 select-text pointer-events-auto animate-in slide-in-from-bottom duration-300 sm:animate-slide-in-right`}
         aria-label="İstasyon Detay Paneli"
       >
         {/* Mobile Swipe Handle */}
@@ -306,6 +310,27 @@ export const StationDetailsPanel: React.FC<StationDetailsPanelProps> = ({
 
       {/* Scrollable Content Body */}
       <div className="flex-1 overflow-y-auto px-5 py-5 space-y-6 text-xs">
+        {entrances && (
+          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-neutral-200" role="status">
+            <div className="font-bold text-emerald-300">İstasyon Girişleri</div>
+            <div className="mt-1">
+              {entrances.status === 'loading' && 'Girişler yükleniyor…'}
+              {entrances.status === 'error' && 'Girişler şu an alınamadı. İstasyonu kapatıp tekrar açmayı deneyin.'}
+              {entrances.status === 'ready' &&
+                (entrances.items.length
+                  ? `${entrances.items.length} giriş haritada gösteriliyor (istasyonun 300 m çevresi).`
+                  : 'Bu istasyon için OpenStreetMap’te kayıtlı giriş bulunamadı.')}
+            </div>
+            <div className="mt-1 text-[10px] text-neutral-400">
+              Kaynak:{' '}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline text-cyan-300">
+                © OpenStreetMap katkıcıları
+              </a>{' '}
+              (topluluk verisi, resmi değil)
+            </div>
+          </div>
+        )}
+
         {/* Quick Information Cards */}
         <div className="grid grid-cols-2 gap-2.5">
           <div className="p-3 rounded-xl bg-neutral-900/80 border border-neutral-800/80 flex flex-col justify-between">

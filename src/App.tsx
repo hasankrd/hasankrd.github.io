@@ -9,6 +9,7 @@ import { VehicleCatalogPage } from './components/VehicleCatalogPage';
 import { FleetPanel } from './components/FleetPanel';
 import { IettGarage, getOpenGarages } from './data/iettGaragesData';
 import { StationDetailsPanel } from './components/StationDetailsPanel';
+import { fetchStationEntrances, EntranceState } from './utils/stationEntrances';
 import { LineDetailsPanel } from './components/LineDetailsPanel';
 import { YearlyStatsModal } from './components/YearlyStatsModal';
 import { ConstructionLinesModal } from './components/ConstructionLinesModal';
@@ -244,6 +245,40 @@ export default function App() {
     setIsIettMode(true);
   };
 
+  // Seçili M2 istasyonunun girişleri (şimdilik yalnız M2)
+  const entranceStation = useMemo<[number, number] | null>(() => {
+    if (selectedFeature?.geometry?.type !== 'Point') return null;
+    const name: string = selectedFeature.properties?.name || '';
+    const isM2 =
+      selectedFeature.properties?.lineCode === 'M2' ||
+      selectedLayer?.category?.includes('M2') ||
+      selectedLayer?.name?.includes('M2') ||
+      name.includes('(M2)');
+    if (!isM2) return null;
+    const [lng, lat] = selectedFeature.geometry.coordinates;
+    return [lng, lat];
+  }, [selectedFeature, selectedLayer]);
+
+  const [entranceResult, setEntranceResult] = useState<{ station: [number, number]; state: EntranceState } | null>(null);
+  useEffect(() => {
+    if (!entranceStation) return;
+    const controller = new AbortController();
+    const set = (state: EntranceState) => setEntranceResult({ station: entranceStation, state });
+    set({ status: 'loading' });
+    fetchStationEntrances(entranceStation[0], entranceStation[1], controller.signal)
+      .then((items) => set({ status: 'ready', items }))
+      .catch(() => {
+        if (!controller.signal.aborted) set({ status: 'error' });
+      });
+    return () => controller.abort();
+  }, [entranceStation]);
+  // Başka istasyona geçildiği anda eski istasyonun girişleri görünmesin
+  const entrances: EntranceState | null = !entranceStation
+    ? null
+    : entranceResult?.station === entranceStation
+    ? entranceResult.state
+    : { status: 'loading' };
+
   const handleSelectStationFromLine = (stationName: string) => {
     const cleanTarget = stationName.trim().toLowerCase();
     // Aynı ya da benzer adlı istasyonlarda (ör. M5/M12 Çarşı) önce seçili hattın katmanlarına bakılır
@@ -331,6 +366,8 @@ export default function App() {
               setSelectedLine(null);
             }}
             activePlacemark={selectedFeature}
+            entranceStation={entranceStation}
+            entrances={entrances?.status === 'ready' ? entrances.items : null}
             flyToCoords={flyToCoords}
             selectedConstructionLine={selectedConstructionLine}
             onUnselectConstructionLine={() => {
@@ -394,6 +431,7 @@ export default function App() {
           <StationDetailsPanel
             feature={selectedFeature}
             layer={selectedLayer}
+            entrances={entrances}
             onClose={() => {
               setSelectedFeature(null);
               setSelectedLayer(null);

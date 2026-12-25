@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
+import type { StationEntrance } from '../utils/stationEntrances';
 import { IettGarage, garageArea } from '../data/iettGaragesData';
 import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import { isLayerActiveAtDate, formatDateLong } from '../utils/dateUtils';
@@ -27,6 +28,9 @@ interface EarthMapProps {
   onSelectPlacemark?: (feature: any, layer: KmlLayerItem) => void;
   onUnselect?: () => void;
   activePlacemark?: any;
+  /** Girişleri gösterilen istasyonun konumu [lng, lat] ve girişleri */
+  entranceStation?: [number, number] | null;
+  entrances?: StationEntrance[] | null;
   flyToCoords?: [number, number] | null; // [lng, lat]
   selectedConstructionLine?: FutureProjectLine | null;
   onUnselectConstructionLine?: () => void;
@@ -185,6 +189,8 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   onSelectPlacemark,
   onUnselect,
   activePlacemark,
+  entranceStation = null,
+  entrances = null,
   flyToCoords,
   selectedConstructionLine,
   onUnselectConstructionLine,
@@ -209,6 +215,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   const geoJsonGroupRef = useRef<L.FeatureGroup | null>(null);
   const constructionGroupRef = useRef<L.FeatureGroup | null>(null);
   const depotGroupRef = useRef<L.FeatureGroup | null>(null);
+  const entranceGroupRef = useRef<L.FeatureGroup | null>(null);
   const stationMarkersRef = useRef<Map<string, L.Marker>>(new Map());
 
   const onUnselectRef = useRef(onUnselect);
@@ -349,6 +356,10 @@ export const EarthMap: React.FC<EarthMapProps> = ({
     depotPane.style.zIndex = '460';
     const depotFg = L.featureGroup().addTo(map);
     depotGroupRef.current = depotFg;
+    // İstasyon girişleri istasyon işaretlerinin üstünde çizilir
+    const entrancePane = map.createPane('entrancePane');
+    entrancePane.style.zIndex = '620';
+    entranceGroupRef.current = L.featureGroup().addTo(map);
 
     mapInstanceRef.current = map;
 
@@ -1028,6 +1039,52 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   }, [depotLineCode]);
 
   // İlçeler: hatların altında, nüfusa göre renkli. Sınır verisi ilk açılışta yüklenir.
+  // Seçili istasyonun giriş/çıkışları
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const group = entranceGroupRef.current;
+    if (!map || !group) return;
+    group.clearLayers();
+    if (!entranceStation || !entrances || entrances.length === 0) return;
+    const escapeHtml = (t: string) =>
+      t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const bounds = L.latLngBounds([[entranceStation[1], entranceStation[0]]]);
+    entrances.forEach((e) => {
+      bounds.extend([e.lat, e.lng]);
+      const label = e.ref ? escapeHtml(e.ref.slice(0, 3)) : '↓';
+      const icon = L.divIcon({
+        className: 'entrance-divicon',
+        html: `<div style="width:22px;height:22px;border-radius:6px;background:#059669;border:2px solid #fff;
+                 box-shadow:0 1px 6px rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;
+                 color:#fff;font:800 10px 'Inter',sans-serif;cursor:pointer;">${label}</div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+      });
+      L.marker([e.lat, e.lng], { icon, pane: 'entrancePane', riseOnHover: true })
+        .bindPopup(`
+          <div style="font-family:'Inter',sans-serif;min-width:150px;color:#f8fafc;">
+            <div style="font-size:12px;font-weight:700;">${escapeHtml(e.name || (e.ref ? `Giriş ${e.ref}` : 'İstasyon girişi'))}</div>
+            ${e.wheelchair ? '<div style="font-size:11px;color:#94a3b8;">Tekerlekli sandalyeye uygun</div>' : ''}
+            <a href="https://www.openstreetmap.org/node/${Number(e.id)}" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#7dd3fc;">Kaynak: OpenStreetMap</a>
+          </div>`)
+        .addTo(group);
+    });
+
+    // Girişleri istasyon panelinin örtmediği alana sığdır
+    const size = map.getSize();
+    const isMobile = window.innerWidth < 640;
+    const margin = isMobile ? 24 : 64;
+    const panelWidth = window.innerWidth >= 1024 ? 450 : 448;
+    map.fitBounds(bounds, {
+      paddingTopLeft: [margin, isMobile ? 64 : 80],
+      paddingBottomRight: isMobile
+        ? [margin, Math.min(size.y * 0.55, Math.max(size.y - 224, 0)) + margin]
+        : [Math.min(panelWidth + 16 + margin, Math.max(size.x - 320, margin)), margin],
+      maxZoom: 17,
+    });
+  }, [entranceStation, entrances]);
+
   const districtPolygonsRef = useRef<L.Polygon[]>([]);
   const [districtsFailed, setDistrictsFailed] = useState<boolean>(false);
   useEffect(() => {
