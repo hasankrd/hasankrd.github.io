@@ -395,7 +395,7 @@ export const IettYearNotes: React.FC<{ year: number; onOpenVehicle: (vehicle: st
             <div>
               <div className="text-3xl font-bold text-white">{fmt(shown)}</div>
               <div className="text-[11.5px] text-neutral-400">
-                toplam araç
+                {sections.some((s) => s.title.startsWith('ÖHO')) ? 'İETT toplam araç (ÖHO ayrı)' : 'toplam araç'}
                 {diff !== null && (diff === 0 ? ' · önceki yılla aynı' : <span className={diff > 0 ? 'text-emerald-300' : 'text-rose-300'}> · {diff > 0 ? '▲' : '▼'} {fmt(Math.abs(diff))}</span>)}
               </div>
             </div>

@@ -624,6 +624,7 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 Alınacak Otobüs Adedi, 60, 0 ,0
 Bu proje Avcılar-Beylikdüzü Metrobüs Hattının henüz işletmeye açılmaması nedeniyle 2011 yılı içerisinde tamamlanamayıp 2012 yılına ertelenmiştir.
 ##### ÖHO Filosu
+"1.966’i Özel Halk Otobüsü ve Bölgesel Otobüs 144’ü Çift Katlı olmak üzere toplam 2.110 adet otobüs ile özel halk otobüsleri hizmet vermektedir. Bunların yanı sıra 14 araç ile 3 turistik hat ve 30 araç ile 5 Deniz-Hava entegre hattı bulunmaktadır. İstanbul Büyükşehir Belediyesi iştiraki olan Otobüs A.Ş bünyesinde ise 316 araç 63 hatta İETT denetiminde hizmet vermektedir" 2011FR s.57
 ![[Pasted image 20261229205430.png]]
 
 #### 2008
@@ -669,6 +670,12 @@ Bu proje Avcılar-Beylikdüzü Metrobüs Hattının henüz işletmeye açılmama
 ###### 2008 Faaliyet Raporu
 100 adet Mercedes Capacity, s.62
 50 adet APTS Phielas, 15 adedi 2008'de, s.63
+##### ÖHO
+"1375'i Özel Halk Otobüsü, 682'si Bölgesel Otobüs olmak üzere toplam 2057 adet otobüs hizmet vermektedir." 2008FR s.90
+![[Pasted image 20261229231431.png]]
+#### 2007
+##### Araç Alımları
+50 adet Mercedes Capacity, 2008FR s.62
 
 #### 2006
 ##### İETT Web Archive
