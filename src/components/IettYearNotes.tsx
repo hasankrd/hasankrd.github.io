@@ -20,6 +20,12 @@ function parse(md: string): Map<number, Section[]> {
   };
   for (const line of md.split(/\r?\n/)) {
     const h = /^(#{3,6})\s+(.*)$/.exec(line);
+    // Üçüncü düzey başlık (ör. Kaynaklar) yıl bölümlerini kapatır
+    if (h && h[1].length === 3) {
+      sections = null;
+      cur = null;
+      continue;
+    }
     if (h) {
       const [, level, text] = h;
       if (level.length === 4) {
@@ -49,6 +55,11 @@ function parse(md: string): Map<number, Section[]> {
 }
 
 const DATA = parse(raw);
+/** iett.md sonundaki “### Kaynaklar” listesi; her yılın altında gösterilir */
+const SOURCES = (raw.split(/^### Kaynaklar\s*$/m)[1] ?? '')
+  .split(/\r?\n/)
+  .map((l) => l.replace(/^-\s*/, '').trim())
+  .filter(Boolean);
 const FIRST = Math.min(...DATA.keys());
 export const NOTE_YEARS = Array.from({ length: Math.max(...DATA.keys()) - FIRST + 1 }, (_, i) => FIRST + i);
 
@@ -361,6 +372,17 @@ export const IettYearNotes: React.FC<{ year: number }> = ({ year }) => {
           </section>
         );
       })}
+
+      {SOURCES.length > 0 && (
+        <footer className="border-t border-neutral-800 pt-3 text-[11.5px] text-neutral-500">
+          <h2 className="font-semibold uppercase tracking-wider text-[11px]">Kaynaklar</h2>
+          <ul className="mt-1.5 space-y-1">
+            {SOURCES.map((t) => (
+              <li key={t}>{t.split('*').map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part))}</li>
+            ))}
+          </ul>
+        </footer>
+      )}
     </div>
   );
 };

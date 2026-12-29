@@ -1429,3 +1429,7 @@ Not (1997 ve öncesi): Tablolar iett-no.xlsx'teki kapı numarası listesinden he
 | **Toplam** | | **--** | **4** |
 ###### Gelen
 4 adet Renault Scémia
+
+### Kaynaklar
+- Akın Kurtoğlu (haz.), *Omnibüsten Metrobüse Sergi Kataloğu*, İETT Yayınları Dizisi 8, İstanbul, 2012, ISBN 978-9944-100-60-1.
+- İlgili yılların faaliyet raporları.
