@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Bus } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Bus, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   CAPACITY_CLASSES, CLASS_SOURCE, CapacityClass, FLEET_MODELS, FLEET_SOURCES, FLEET_SUMMARY, FLEET_YEARS, MAN_IKARUS_NOTE, NEW_ACQUISITIONS, YEARLY_TOTALS,
 } from '../data/iettFleetData';
@@ -165,6 +165,46 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  // Yıl değiştirme: kenar okları, klavye okları ve dokunmatik kaydırma
+  const at = years.indexOf(year);
+  const popupOpen = !!openModel || !!openTender;
+  const step = (d: -1 | 1) => {
+    const next = years[at + d];
+    if (next !== undefined) setYear(next);
+  };
+
+  useEffect(() => {
+    const onArrow = (e: KeyboardEvent) => {
+      if (popupOpen || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      step(e.key === 'ArrowLeft' ? -1 : 1);
+    };
+    window.addEventListener('keydown', onArrow);
+    return () => window.removeEventListener('keydown', onArrow);
+  });
+
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    // Yana kayan bir tablonun içinden başlayan hareket tabloyu kaydırır, yılı değiştirmez
+    let el = e.target as HTMLElement | null;
+    while (el && el !== e.currentTarget) {
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) break;
+      el = el.parentElement;
+    }
+    const inScroller = !!el && el !== e.currentTarget;
+    touch.current = e.touches.length === 1 && !inScroller ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const from = touch.current;
+    touch.current = null;
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.x;
+    const dy = e.changedTouches[0].clientY - from.y;
+    // Sola kaydırma sonraki yıl, sağa kaydırma önceki yıl
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  };
+
   const yearBrands = brands.filter((b) => b.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
   const yearModels = models.filter((x) => x.counts[i] > 0).sort((a, b) => b.counts[i] - a.counts[i]);
   const source = FLEET_SOURCES[i];
@@ -199,6 +239,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
         </div>
       </header>
 
+      <div className="min-h-[70vh]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; }}>
       {tab === 'notes' && (
         <main className="mx-auto max-w-5xl px-3 py-4 pb-10">
           <IettYearNotes year={year} />
@@ -425,6 +466,14 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
         </footer>
       </main>
       )}
+      </div>
+
+      {!popupOpen && ([[-1, 'Önceki yıl', ChevronLeft, 'left-1 sm:left-3'], [1, 'Sonraki yıl', ChevronRight, 'right-1 sm:right-3']] as const).map(([d, label, Icon, side]) => (
+        <button key={d} type="button" onClick={() => step(d)} disabled={years[at + d] === undefined} aria-label={label} title={label}
+          className={`fixed top-1/2 -translate-y-1/2 z-20 ${side} grid h-12 w-8 sm:h-14 sm:w-11 place-items-center rounded-full border border-neutral-700 bg-neutral-900/70 backdrop-blur text-white hover:bg-neutral-800 cursor-pointer disabled:opacity-20 disabled:cursor-default`}>
+          <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+        </button>
+      ))}
 
       {openModel && <VehiclePopup model={openModel} onClose={() => setOpenModel(null)} />}
       {openTender && <TenderPopup tender={openTender} onClose={() => setOpenTender(null)} />}
