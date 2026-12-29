@@ -22,7 +22,7 @@ for (const year of NOTE_YEARS) {
   if (rows.length) {
     last = {
       total: official?.total ?? sum(rows.map((r) => r.count)), rows,
-      source: year <= 1997 ? 'iett-no.xlsx kapı numarası listesi' : year <= 2006 ? 'İETT web arşivi' : 'İETT faaliyet raporları',
+      source: year <= 1997 ? 'iett-no.xlsx kapı numarası listesi' : year === 1998 ? '“Toplu Taşımda Kullanılan Araçlar” tablosu' : year <= 2006 ? 'İETT web arşivi' : 'İETT faaliyet raporları',
     };
     DATA.set(year, last);
   } else if (year <= 1997) DATA.set(year, last); // değişiklik olmayan yıl
@@ -94,7 +94,7 @@ export const LongRangeCharts: React.FC<{ year: number; onPick: (y: number) => vo
         <Columns values={totals} max={Math.max(MAX_TOTAL, ...Object.values(latest))} year={year} onPick={onPick} label="Toplam" className="h-44" />
         <Axis />
         <p className="mt-2 text-[10.5px] text-neutral-500">
-          1927–1997: iett-no.xlsx kapı numarası listesi. 1998–2002: veri yok. 2003–2006: İETT web arşivi. 2007–2016: faaliyet raporu toplamları. 2017 sonrası: faaliyet raporları; 2026 geçici.
+          1927–1997: iett-no.xlsx kapı numarası listesi. 1998: “Toplu Taşımda Kullanılan Araçlar” tablosu. 1999–2002: veri yok. 2003–2006: İETT web arşivi. 2007–2016: faaliyet raporu toplamları. 2017 sonrası: faaliyet raporları; 2026 geçici.
         </p>
       </Card>
       <Card title={`Marka değişimi · ${NOTE_YEARS[0]}–${NOTE_YEARS[NOTE_YEARS.length - 1]}`} hint="Her kutuda aynı ölçek; en çok 25 araca ulaşmış markalar.">
@@ -110,7 +110,7 @@ export const LongRangeCharts: React.FC<{ year: number; onPick: (y: number) => vo
           ))}
         </div>
         <Axis />
-        <p className="mt-2 text-[10.5px] text-neutral-500">Boş yıllar: 1998–2002, 2007, 2009–2010 ve 2013–2014 için marka dökümü yok.</p>
+        <p className="mt-2 text-[10.5px] text-neutral-500">Boş yıllar: 1999–2002, 2007, 2009–2010 ve 2013–2014 için marka dökümü yok.</p>
       </Card>
     </>
   );

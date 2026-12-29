@@ -777,6 +777,37 @@ Kaynak: İETT 2008 Faaliyet Raporu, s.91
 46 adet Man Solo
 
 #### 1998
+##### Toplu Taşımda Kullanılan Araçlar
+| Marka | Model | Model Yılı | 1998 |
+|---|---|---|---:|
+| Ikarus | 280.67 | 1991 | 130 |
+| Ikarus | IK.161 | 1992 | 25 |
+| Ikarus | 260.70 | 1990 | 5 |
+| Ikarus | 260.25 | 1991 | 20 |
+| Ikarus | 260.25 | 1992 | 676 |
+| Ikarus | 260.25 | 1993 | 400 |
+| Ikarus | 260.25 D. Gaz | 1993 | 100 |
+| Ikarus | 260.25 | 1994 | 48 |
+| MAN | SL-200 | 1983 | 246 |
+| MAN | SL-200 | 1984 | 100 |
+| MAN | SL-200 | 1985 | 148 |
+| MAN | SL-200 | 1986 | 97 |
+| MAN | SL-232 | 1997 | 4 |
+| MAN | SG-220 | 1986 | 98 |
+| MAN | SG-220 | 1987 | 72 |
+| MAN | SG-220 | 1994 | 2 |
+| Mercedes | -- | 1997 | 136 |
+| Mercedes | -- | 1998 | 60 |
+| Mercedes | -- | 1999 | 144 |
+| Mercedes | Körüklü | 1998 | 3 |
+| Mercedes | Körüklü | 1999 | 11 |
+| DAF / Optare | -- | 1993 | 14 |
+| DAF / Optare | -- | 1994 | 12 |
+| Otoyol | -- | 1993 | 13 |
+| Berkhof | -- | 1995 | 1 |
+| Berkhof | -- | 1996 | 6 |
+| **Toplam** | | | **2571** |
+Kaynak: “Toplu Taşımda Kullanılan Araçlar” tablosu (ekran görüntüsü)
 ##### 1997 Yılında Tamamlanan Araç Yatırımları
 40 Adet Solo Tipi Ikarus Marka Otobüs
 136 Adet Mercedes 0345 Otobüs
