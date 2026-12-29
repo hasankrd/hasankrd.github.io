@@ -99,6 +99,27 @@ const totalOf = (year: number): number | null => {
   }
   return null;
 };
+/** Grafikler için: yılın kendi sütunu olan ilk filo tablosunun satırları */
+export const fleetRowsOf = (year: number) => {
+  for (const b of (DATA.get(year) ?? []).flatMap((s) => s.blocks)) {
+    if (b.kind !== 'table' || b.head[0] !== 'Marka') continue;
+    const col = b.head.indexOf(String(year)), emission = b.head.indexOf('Emisyon');
+    if (col < 0) continue;
+    const rows = b.rows
+      .filter((r) => r[0] !== 'Toplam' && (num(r[col]) ?? 0) > 0)
+      .map((r) => ({ brand: r[0], model: r[1], emission: emission >= 0 ? r[emission] : '', count: num(r[col])! }));
+    // 2008 tablosu model yılına göre bölünmüş; aynı modeller birleştirilir
+    const merged = new Map<string, (typeof rows)[number]>();
+    for (const r of rows) {
+      const key = `${r.brand}|${r.model}|${r.emission}`;
+      const old = merged.get(key);
+      if (old) old.count += r.count;
+      else merged.set(key, r);
+    }
+    return [...merged.values()];
+  }
+  return [];
+};
 export const hasNotes = (year: number) => (DATA.get(year) ?? []).some((s) => s.blocks.length > 0);
 
 const URL_RE = /(https?:\/\/[^\s,]+)/g;

@@ -8,6 +8,7 @@ import { TENDERS, Tender } from '../data/iettTenders';
 import { TenderPopup } from './TenderPopup';
 import { acquisitionKey } from '../data/vehicleCatalog';
 import { IettYearNotes, NOTE_YEARS, hasNotes } from './IettYearNotes';
+import { HistoryYear, LongRangeCharts } from './IettHistoryCharts';
 
 // Koyu yüzey için renk körlüğü denetiminden geçen üç renk; sıra sabit
 const CLASS_COLOR: Record<CapacityClass, string> = {
@@ -147,10 +148,10 @@ const Stat: React.FC<{ label: string; value: number | null; prev?: number | null
 export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }> = ({ initialYear, onClose }) => {
   const clamp = Math.min(NOW, Math.max(NOTE_YEARS[0], initialYear));
   const [tab, setTab] = useState<'notes' | 'charts'>('notes');
-  // Yıl dosyası tüm yılları, grafikler yalnız FIRST sonrasını gösterir
-  const [picked, setYear] = useState<number>(clamp);
-  const year = tab === 'charts' ? Math.max(FIRST, picked) : picked;
-  const years = tab === 'charts' ? YEARS : NOTE_YEARS;
+  const [year, setYear] = useState<number>(clamp);
+  const years = NOTE_YEARS;
+  // FIRST ve sonrasında ayrıntılı tablo var; öncesi iett.md’den çizilir
+  const modern = year >= FIRST;
   const [showTable, setShowTable] = useState(true);
   const [openModel, setOpenModel] = useState<string | null>(null); // pop-up’ta gösterilen araç modeli
   const [openTender, setOpenTender] = useState<Tender | null>(null);
@@ -248,6 +249,9 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
 
       {tab === 'charts' && (
       <main className="mx-auto max-w-5xl px-3 py-4 space-y-4">
+        {!modern && <HistoryYear year={year} onOpenVehicle={setOpenModel} />}
+        <LongRangeCharts year={year} onPick={setYear} latest={Object.fromEntries(YEARS.map((y, k) => [y, totals[k]]))} latestBrands={brands} />
+        {modern && (<>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <Stat label={`Toplam filo · ${year}`} value={totals[i]} prev={prev(totals)} />
           <Stat label="Otobüs" value={summary.bus[i]} prev={prev(summary.bus)} />
@@ -382,7 +386,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           </ul>
         </Card>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <Card title={`Markalar · ${year}`} hint="Araç sayısı ve filodaki payı">
             <ul className="space-y-2">
               {yearBrands.map((b) => (
@@ -395,25 +399,6 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
                 </li>
               ))}
             </ul>
-          </Card>
-
-          <Card title={`Marka değişimi ${FIRST}–${NOW}`} hint="Her kutuda aynı ölçek; parlak sütun seçili yıl">
-            <div className="grid grid-cols-3 gap-2">
-              {[...brands].sort((a, b) => b.counts[i] - a.counts[i]).map((b) => (
-                <div key={b.brand} className="rounded-lg border border-neutral-800 p-2">
-                  <div className="flex justify-between gap-1 text-[10.5px]">
-                    <span className="truncate text-neutral-300">{b.brand}</span>
-                    <span className="font-mono text-white">{fmt(b.counts[i])}</span>
-                  </div>
-                  <div className="mt-1 flex items-end gap-[2px] h-10 border-b border-neutral-800">
-                    {b.counts.map((n, k) => (
-                      <span key={k} title={`${b.brand} ${YEARS[k]}: ${fmt(n)}`} className="flex-1 rounded-t-sm"
-                        style={{ height: n ? `${Math.max(4, (n / MAX_BRAND) * 100)}%` : 0, background: '#338ced', opacity: k === i ? 1 : 0.4 }} />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
           </Card>
         </div>
 
@@ -464,6 +449,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           <p>Kapsam İETT filo tablolarıdır; Otobüs A.Ş. ve Özel Halk Otobüsü araçları dahil değildir.</p>
           {year >= 2024 && year <= LAST && <p>2024 ve 2025 sayıları birebir aynı görünüyor; 2025 raporundan ayrıca kontrol edilmeli.</p>}
         </footer>
+        </>)}
       </main>
       )}
       </div>
