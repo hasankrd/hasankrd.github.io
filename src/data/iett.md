@@ -1,0 +1,756 @@
+### Filo
+#### 2026
+##### 2025-2026 Faaliyet Raporu
+| Marka | Model | Emisyon | 2025 | 2026 |
+|---|---|---|--:|---|
+| Mercedes | Citaro O530 | Euro III | 355 | |
+| Mercedes | Citaro O530G | Euro III | 88 | |
+| Mercedes | Capacity | Euro IV | 50 | |
+| Mercedes | Capacity | Euro V | 199 | |
+| Mercedes | Conecto G | Euro V | 389 | |
+| Mercedes | Conecto | Euro V | 13 | |
+| Mercedes | Citaro O530 elektrikli | Elektrikli | 1 | |
+| Otokar | Kent 290 LF | EEV | 933 | |
+| Otokar | Kent XL | Euro VI | 120 | |
+| Karsan | Avancity CNG | CNG (EEV) | 245 | |
+| Karsan | Avancity / S Plus | EEV | 305 | |
+| Karsan | E-Jest | Elektrikli | 60 | |
+| BMC | Procity | Euro V | 48 | |
+| BMC | Procity TR | Euro VI | 381 | |
+| Temsa | Avenue LF CNG | CNG (EEV) | 107 | |
+| AKIA | LF25 | Euro VI | 132 | |
+| AKIA | Ultra LF12 | Euro VI | 150 | |
+| Green Car | Shuttle14 / S14 | Elektrikli | 40 | |
+| Green Car | LSV4 | Elektrikli | 20 | |
+| SGMS | Mastiff M4 | Elektrikli | 60 | |
+| Cleanvac | Emicro | Elektrikli | 60 | |
+| Pilotcar | Premium PC-4 SL | Elektrikli | 10 | |
+| **Toplam** | | | **3766** | |
+
+##### Araç Alımları
+###### İhaleler
+20 Nisan'da 250 adet solo otobüs için ihale yapıldı, 2026/470419, AKIA
+İhale detayı
+	1. parti 20 adet 180 takvim gününe kadar, 2. parti 30 adet 210 takvim gününe kadar, 3. parti 40 adet 240 takvim gününe kadar, 4. parti 40 adet 270 takvim gününe kadar, 5. parti 40 adet 300 takvim gününe kadar, 6. parti 40 adet 330 takvim gününe kadar, 7. parti 40 adet 360 takvim gününe kadar
+	1.parti -> 21 Aralık'ta teslim edildi. 20 adet Ultra LF12
+	2.parti -> https://www.youtube.com/watch?v=-u7yNXq0p8g, İrfan Demet: bu ay sonu gelecek
+
+23 Haziran'da 50 Adet Elektrikli Solo Tip Otobüs Alımı (12 metre) ihalesi, 2026/970432, AKIA
+İhale Detayı
+	Sözleşme tarihi : 26.08.2026
+	1. parti 20 adet 300 takvim gününe kadar, 2. parti 30 adet 330 takvim gününe kadar
+
+8 Temmuz'da 100 Adet Yüksek Kapasiteli Çift Körüklü Dizel Yakıtlı Otobüs Alımı (25 metre) ihalesi, 2026/1022304, AKIA
+İhale detayı
+	Sözleşme tarihi : 29.07.2026, 395 gün
+	1. parti 10 adet 180 takvim gününe kadar, 2. parti 5 adet 195 takvim gününe kadar, 3. parti 5 adet 210 takvim gününe kadar, 4. parti 5 adet 225 takvim gününe kadar, 5. parti 5 adet 240 takvim gününe kadar, 6. parti 10 adet 255 takvim gününe kadar, 7. parti 5 adet 270 takvim gününe kadar, 8. parti 5 adet 285 takvim gününe kadar, 9. parti 5 adet 300 takvim gününe kadar, 10. parti 5 adet 315 takvim gününe kadar, 11. parti 10 adet 330 takvim gününe kadar, 12. parti 5 adet 345 takvim gününe kadar, 13. parti 5 adet 360 takvim gününe kadar, 14. parti 10 adet 375 takvim gününe kadar, 15. parti 10 adet 395 takvim gününe kadar
+
+21 Temmuz 150 Adet Dizel Yakıtlı Otobüs Alımı (8-9 metre), 2026/596966, KARSAN
+İhale detayı
+	Sözleşme tarihi : 13.07.2026, 300 gün
+	1. parti 20 adet 180 takvim gününe kadar, 2. parti 40 adet 210 takvim gününe kadar, 3. parti 30 adet 240 takvim gününe kadar, 4. parti 30 adet 270 takvim gününe kadar, 5. parti 30 adet 300 takvim gününe kadar
+
+17 Kasım 100 Adet Dizel Yakıtlı Körüklü Tip Otobüs (18 Metre) Alımı, 2026/2037531, AKIA
+İhale detayı
+	Sözleşme tarihi : 16.12.2026, 300 gün
+	1. parti 20 adet 210 takvim gününe kadar, 2. parti 20 adet 240 takvim gününe kadar, 3. parti 30 adet 270 takvim gününe kadar, 4. parti 30 adet 300 takvim gününe kadar
+
+#### 2025
+##### Özet
+İETT'nin araç alımı yok, ÖHO aldı.
+##### 2024-2025 Faaliyet Raporu
+| Marka | Model | Emisyon | 2024 | 2025 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 355 | 355 |
+| Mercedes | Citaro O530G | Euro III | 88 | 88 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 389 | 389 |
+| Mercedes | Conecto | Euro V | 13 | 13 |
+| Mercedes | Citaro O530 elektrikli | Elektrikli | 1 | 1 |
+| Otokar | Kent 290 LF | EEV | 933 | 933 |
+| Otokar | Kent XL | Euro VI | 120 | 120 |
+| Karsan | Avancity CNG | CNG (EEV) | 245 | 245 |
+| Karsan | Avancity / S Plus | EEV | 305 | 305 |
+| Karsan | E-Jest | Elektrikli | 60 | 60 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 381 | 381 |
+| Temsa | Avenue LF CNG | CNG (EEV) | 107 | 107 |
+| AKIA | LF25 | Euro VI | 132 | 132 |
+| AKIA | Ultra LF12 | Euro VI | 150 | 150 |
+| Green Car | Shuttle14 / S14 | Elektrikli | 40 | 40 |
+| Green Car | LSV4 | Elektrikli | 20 | 20 |
+| SGMS | Mastiff M4 | Elektrikli | 60 | 60 |
+| Cleanvac | Emicro | Elektrikli | 60 | 60 |
+| Pilotcar | Premium PC-4 SL | Elektrikli | 10 | 10 |
+| **Toplam** | | | **3766** | **3766** |
+
+##### Araç Alımları
+###### İhale
+EKAP'ta ihale yok.
+
+##### Test
+https://x.com/irfan_demet/status/1884850365713002503 -> hidrojenli araç
+
+##### ÖHO - Araç Alımları
+https://x.com/irfan_demet/status/1884595978306510979
+##### Hedefler (2025 FR)
+s.172, YENİ ALINACAK ARAÇ SAYISI, 555, 0, 0
+Tasarruf tedbirleri kapsamında yeni araç alımları 2026 yılı programına alınmıştır.
+#### 2024
+##### Özet
+2023 ve 2024 faaliyet raporları karşılaştırıldığında 110 adet otobüs, 50 adet Adalar'da kullanılan elektrikli araç alındığı görülmüştür.
+##### 2023-2024 Faaliyet Raporu
+| Marka | Model | Emisyon | 2023 | 2024 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 373 | 355 |
+| Mercedes | Citaro O530G | Euro III | 98 | 88 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 389 | 389 |
+| Mercedes | Conecto | Euro V | 13 | 13 |
+| Mercedes | Citaro O530 | Elektrik | -- | 1 |
+| Otokar | Kent 290 LF | EEV | 934 | 933 |
+| Otokar | Kent 290 LF | Euro VI | 8 | -- |
+| Otokar | Kent XL | Euro VI | 120 | 120 |
+| Karsan | Avancity CNG | CNG (EEV) | 245 | 245 |
+| Karsan | Avancity / S Plus | EEV | 309 | 305 |
+| Karsan | E-Jest | Elektrik | -- | 60 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 381 | 381 |
+| Temsa | Avenue LF CNG | CNG (EEV) | 107 | 107 |
+| AKIA | LF25 | Euro VI | 132 | 132 |
+| AKIA | Ultra LF12 | Euro VI | -- | 150 |
+| Green Car | Shuttle14 / S14 | Elektrikli | 40 | 40 |
+| Green Car | LSV4 | Elektrikli | 20 | 20 |
+| SGMS | Mastiff M4 | Elektrikli | 60 | 60 |
+| Cleanvac | Emicro | Elektrikli | 50 | 60 |
+| Pilotcar | Premium PC-4 SL | Elektrikli | -- | 10 |
+| **Toplam** | | | **3576** | **3766** |
+###### Gelen
+1 adet Mercedes Citaro O530 Elektrikli -> İETT'de dizelden elektrikliye çevrildi
+60 adet Karsan E-Jest -> 2024 Faaliyet Raporu
+150 adet AKIA Ultra LF12 -> ihalesi 2023,2024 Faaliyet Raporu
+10 adet Cleanvac Emicro -> 2024 Faaliyet Raporu
+10 adet Pilotcar Premium PC-4 SL -> 2024 Faaliyet Raporu
+###### Giden
+18 adet Mercedes Citaro O530 -> 10 adeti Odessa'ya gitti
+10 adet Mercedes Citaro O530G ->
+1 adet Otokar Kent 290 LF EEV ->
+8 adet Otokar Kent 290 LF Euro VI ->
+4 adet Karsan Avancity / S Plus EEV ->
+
+##### Araç Alımları
+###### Sosyal Medya
+https://x.com/irfan_demet/status/1848351373579919430 -> 252 Metrobüs hizmete alındı
+https://x.com/ietttr/status/1805339761399546301 -> Adalar ile ilgili bilgilendirme
+https://x.com/irfan_demet/status/1802593232511004945 -> 35 Akia Ultra LF12
+https://x.com/irfan_demet/status/1795150866460164337 -> Adalar araç toplantısı
+https://x.com/ibbtvcanli/status/1791045931963469919 -> 13 Akia Ultra LF12, "150 araçtan 55 tanesi hizmete başladı"?
+https://x.com/irfan_demet/status/1786326614315340229 -> Üstteki 13,
+https://x.com/istanbulbld/status/1766740179371315525 -> 150 araç yolda, haber
+https://x.com/irfan_demet/status/1762086246778609723 -> 252 Metrobüs
+https://x.com/irfan_demet/status/1761422038529380403 -> AKIA fabrika
+https://x.com/irfan_demet/status/1754509613351752066 -> 150 aracın 1.partisi
+https://www.youtube.com/watch?v=tLTvHd2td7Q -> 150 araç 1.parti, 20 adet
+https://x.com/irfan_demet/status/1747862882677563583 -> Adalar
+https://x.com/istanbulbld/status/1745782280839143656 -> 252 metrobüs
+##### Hedefler (2024 FR)
+s.162, YENİ ALINACAK ARAÇ SAYISI, 380, 230, 60.53
+İdaremiz bütçe imkanları doğrultusunda 230 aracın alımı gerçekleştirilmiş kalan 150 aracın alımı 2025 yılı için planlanmıştır
+
+s.169, ELEKTRİKLİ DÖNÜŞÜMÜ YAPILAN OTOBÜS SAYISI, 50, 0,0
+İdaremiz bütçe imkanları doğrultusunda proje revize edilerek 2025 yılı dönemine ertelenmiştir.
+
+##### Hizmetten Çıkarılan Araçlar
+https://x.com/ietttr/status/1819398865264824482 -> Odessa'ya 10 otobüs, Mercedes Citaro O530
+
+##### Test
+https://x.com/irfan_demet/status/1784250362372788374 -> Yeni metrobüs aracı testi
+https://x.com/irfan_demet/status/1783470104069521689 -> Aynı araç
+https://x.com/irfan_demet/status/1783470104069521689 -> Aynı araç
+https://x.com/ietttr/status/1775489032631296133 -> A.a
+https://x.com/irfan_demet/status/1775448222103687599 -> a.a
+https://x.com/ietttr/status/1773319208023085467 -> a.a
+https://x.com/ietttr/status/1773319208023085467 -> a.a
+##### ÖHO - Araç Alımları
+https://x.com/irfan_demet/status/1783470104069521689 -> 30 yeni araç
+https://x.com/irfan_demet/status/1773642328521019424 -> 500T'nin yenilenmesi
+https://x.com/irfan_demet/status/1773427084758499516 -> 25 adet 500T
+https://x.com/irfan_demet/status/1771093187324461396 -> 30 yeni araç
+https://x.com/irfan_demet/status/1765805906917232880 -> yenileme
+
+#### 2023
+##### 2022-2023 Faaliyet Raporu
+| Marka | Model | Emisyon | 2022 | 2023 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 387 | 373 |
+| Mercedes | Citaro O530G | Euro III | 98 | 98 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 389 | 389 |
+| Mercedes | Conecto | Euro V | -- | 13 |
+| Otokar | Kent 290 LF | EEV | 934 | 934 |
+| Otokar | Kent 290 LF | Euro VI | -- | 8 |
+| Otokar | Kent XL | Euro VI | 100 | 120 |
+| Karsan | Avancity CNG | CNG (EEV) | 247 | 245 |
+| Karsan | Avancity / S Plus | EEV | 309 | 309 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 381 | 381 |
+| Temsa | Avenue LF CNG | CNG (EEV) | 107 | 107 |
+| AKIA | LF25 | Euro VI | 60 | 132 |
+| Green Car | Shuttle14 / S14 | Elektrikli | 40 | 40 |
+| Green Car | LSV4 | Elektrikli | 20 | 20 |
+| SGMS | Mastiff M4 | Elektrikli | 60 | 60 |
+| Cleanvac | Emicro | Elektrikli | -- | 50 |
+| **Toplam** | | | **3429** | **3576** |
+###### Gelen
+13 adet Mercedes Conecto ->2023/18860 heralde
+8 adet Otokar Kent 290 LF Euro VI->
+20 adet Otokar Kent XL ->
+72 adet AKIA LF25 ->
+50 Cleanvac Emicro ->
+###### Giden
+14 adet Mercedes Citaro 530
+2 adet Karsan Avancity CNG
+##### Araç Alımları
+###### İhale
+5 Haziran'da 125 Adet Dizel Yakıtlı Solo Tip Otobüs ihalesi, 2023/442413, AKIA
+İhale detayı
+	Sözleşme Tarihi : 03.07.2023, 285 gün
+	1. parti 20 adet 195 takvim günü içinde, 2. parti 35 adet 225 takvim günü içinde 3. parti 35 adet 255 takvim günü içinde, 4. parti 35 adet 285 takvim günü içinde
+	Ne zaman teslim edilmeliler: 1.parti -> 14.01.2024, 2.parti -> 13.02.2024, 3.parti->14.03.2024, 4.parti -> 13.04.2024
+	2024'te teslim edilen 150 AKIA'nın ihalesi bu olsa gerek.
+	https://x.com/irfan_demet/status/1728000331605320030
+
+9 Şubat'ta 13 Adet Dizel Yakıtlı Solo Tip Otobüs, 2023/18860, İstanbul Ulaşım AŞ
+İhale detayı
+	Sözleşme Tarihi : 02.03.2023
+	Teslim süresi 30 takvim günüdür.
+	13 adet Mercedes Conecto galiba
+###### Sosyal Medya
+https://www.youtube.com/watch?v=aWkxh5qauN0, 04.12 -> 252 metrobüs
+https://x.com/irfan_demet/status/1722627739805749540, 09.11 -> Karsan, Adalar
+https://x.com/ietttr/status/1717138448379773204, 25.10 -> Elektrikli Mercedes
+https://x.com/ietttr/status/1699704951914610934, 07.09 -> 252 metrobüs
+https://x.com/ulasimistanbul/status/1688823259758829568, 08.08 -> 50 AdaMini
+https://x.com/istanbulbld/status/1681696110560043010, 19.07 -> 125 otobüs
+https://x.com/ietttr/status/1679946801191825408, 14.07 -> 200.metrobüs
+https://x.com/ietttr/status/1667438361953312768, 10.06 -> 50 AdaMini
+https://x.com/ietttr/status/1652321572747632642, 29.04 -> 25 metrobüs
+###### 2023 Faaliyet Raporu
+"2022 Nisan ayı itibari ile alınmaya başlanan ve 2023 Mayıs ayı itibari ile alımı tamamlanan 132 adet Euro VI Akia LF25 model ve 120 adet Euro VI Otokar Kent XL araç yolcularımızın hizmetine sunulmuştur"
+##### Hedefler (2023 FR)
+s.172, YENİ ALINACAK OTOBÜS SAYISI, 182, 142, 78
+Yüklenici firmanın teslimat sürecinin gecikmesinden dolayı kalan adetler 2024 yılına ertelenmiştir.
+
+#### 2022
+##### Özet
+Ağustos 2021'de ihalesi yapılan, 100 Otokar ve 60 AKIA teslim alındı, metrobüste kullanılıyor.
+29 Mercedes ve metrobüste kullanılan 34 adet APTS hizmetten çıkarıldı, çıkarılınca araçlara ne oldu bilmiyorum.
+100 adet %100 elektrikli otobüs alması planlandı, Ikarus, Temsa, 18m Bozankaya, Karsan, Otokar araçları test edildi ama bu araçların alındığına dair bir kaynak yok.
+##### 2021 - 2022 Faaliyet Raporları
+| Marka | Model | Emisyon | 2021 | 2022 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 387 | 387 |
+| Mercedes | Citaro O530G | Euro III | 98 | 98 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 389 | 389 |
+| Mercedes | O345 | Euro III | 29 | -- |
+| Otokar | Kent 290 LF | EEV | 934 | 934 |
+| Otokar | Kent XL | Euro VI | -- | 100 |
+| Karsan | Avancity CNG | CNG (EEV) | 247 | 247 |
+| Karsan | Avancity / S Plus | EEV | 309 | 309 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 381 | 381 |
+| Temsa | Avenue LF CNG | CNG (EEV) | 107 | 107 |
+| AKIA | LF25 | Euro VI | -- | 60 |
+| Green Car | Shuttle14 / S14 | Elektrikli | 40 | 40 |
+| Green Car | LSV4 | Elektrikli | 20 | 20 |
+| SGMS | Mastiff M4 | Elektrikli | 60 | 60 |
+| APTS | Phielas | Euro IV | 34 | -- |
+| **Toplam** | | | **3332** | **3429** |
+###### Gelen
+100 adet Otokar Kent XL Euro VI -> İhale 05.08.2021,
+60 adet AKIA LF25 -> İhale 05.08.2021
+###### Giden
+29 adet Mercedes O345 ->
+34 adet APTS Phielas ->
+##### Araç Alımları
+###### İhale
+20 Aralık'ta 50 adet otobüs (Yüksek Kapasiteli Çift Körüklü Dizel Yakıtlı) ihalesi, 2022/1244895, AKIA
+İhale detayı
+	Sözleşme Tarihi : 14.02.2023, 240 gün
+	1. parti 5 adet 75 takvim günü içinde, 2. parti 5 adet 120 takvim günü içinde 3. parti 5 adet 135 takvim günü içinde, 4. parti 5 adet 150 takvim günü içinde, 5. parti 5 adet 165 takvim günü içinde, 6. parti 5 adet 180 takvim günü içinde, 7. parti 5 adet 195 takvim günü içinde, 8. parti 5 adet 210 takvim günü içinde, 9. parti 5 adet 225 takvim günü içinde, 10. parti 5 adet 240 takvim günü içinde
+	1.parti -> 30.04.2023, 2.parti -> 14.06.2023, 3.parti -> 29.06.2023, 4.parti -> 14.07.2023, 5.parti -> 29.07.2023, 6.parti -> 13.08.2023, 7.parti -> 28.08.2023, 8.parti -> 12.09.2023, 9.parti -> 27.09.2023, 10.parti -> 12.10.2023
+8 Haziran'da 50 adet 4 Kişilik Elektrikli Araç Alımı ihalesi, 2022/454716, Ali Rıza Toprak
+İhale detayı
+	Sözleşme Tarihi : 13.07.2022, 160 gün
+	1.parti 10 adet araç 100 takvim gününe kadar, 2. parti 20 adet araç 130 takvim gününe kadar, 3. parti 20 adet araç 160 takvim gününe kadar
+	1.parti -> 21.10.2022, 2.parti -> 20.11.2022, 3.parti -> 20.12.2022
+###### Sosyal Medya
+https://x.com/ietttr/status/1553335055895904257, 30.07 -> 160 metrobüs
+https://x.com/ietttr/status/1526073756048936960, 16.05 -> 130 metrobüs
+https://x.com/ibbtvcanli/status/1514933892922462215, 15.04 -> 160 metrobüsün 30'u
+https://x.com/ietttr/status/1514231772195741698, 13.04 -> 160 metrobüsün 30'u
+https://x.com/istanbulbld/status/1513931834643652609, 12.04 -> 160 metrobüs'ün 30'u
+https://x.com/ietttr/status/1501533950405193734, 09.03 -> 100 elektrikli otobüs test, Otokar
+https://x.com/ietttr/status/1499305796362022914, 03.03 -> 100 elektrikli otobüs test, Karsan
+https://x.com/ietttr/status/1498366433901912072, 28.02 -> 100 metrobüs üretim, Otokar
+https://x.com/ietttr/status/1496414843527651331, 23.02 -> 100 elektrikli otobüs test, 18m Bozankaya
+https://x.com/ietttr/status/1494732461208707082, 18.02 -> 100 elektrikli otobüs test, Temsa
+https://x.com/ietttr/status/1487361941236498439, 29.01 -> elektrikli otobüs test, Ikarus
+
+###### 2022 Faaliyet Raporu
+"Metrobüs hattında kapasiteyi ve hizmet konforunu artırmak amacıyla 2022 yılında 60 adet Euro VI Akia LF25 model ve 100 adet Euro VI Otokar Kent XL aracı daha yolcularımızın hizmetine sunulmuştur."s.32
+"60 adet AKİA araçlar için 2023 yılı İhale süreci devam etmektedir." s.140
+
+##### Hedefler(2022 FR)
+s.132, YENİ ALINACAK OTOBÜS SAYISI, 360, 160, 44
+Dış kredinin onaylanmamasından dolayı hedeflenen sayıda araç alınamamıştır
+
+s.132, ALINACAK ELEKTRİKLİ SOLO TİPİ ARAÇ SAYISI 14 KİŞİLİK, 60, 0, 0
+ASELSAN ile sözleşme yapılmış olup araçların teslimi Nisan 2024 ‘te olacaktır.
+
+#### 2021
+##### 2020 - 2021 Faaliyet Raporları
+| Marka | Model | Emisyon | 2020 | 2021 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 388 | 387 |
+| Mercedes | Citaro O530G | Euro III | 98 | 98 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 389 | 389 |
+| Mercedes | O345 | Euro III | 34 | 29 |
+| Otokar | Kent 290 LF | EEV | 934 | 934 |
+| Karsan | Avancity CNG | CNG (EEV) | 247 | 247 |
+| Karsan | Avancity / S Plus | EEV | 309 | 309 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 381 | 381 |
+| Temsa | Avenue LF CNG | CNG (EEV) | 107 | 107 |
+| Green Car | Shuttle14 / S14 | Elektrikli | 40 | 40 |
+| Green Car | LSV4 | Elektrikli | 20 | 20 |
+| SGMS | Mastiff M4 | Elektrikli | -- | 60 |
+| APTS | Phielas | Euro IV | 44 | 34 |
+| **Toplam** | | | **3288** | **3332** |
+###### Gelen
+60 adet SGMS Mastiff M4 Elektrikli
+###### Giden
+1 adet Mercedes Citaro O530 Euro III
+10 adet APTS Phielas Euro IV
+5 adet Mercedes O345 Euro III
+
+"Çevre Belediyelere satışı yapılan 50 adet otobüs belediyelere teslim edilmiştir." 2021F.R, s.49
+##### Araç Alımları
+###### İhale
+5 Ağustos'ta 60 Adet Otobüs (Çift Körüklü, Dizel) ihalesi, 2021/389900, AKIA
+İhale detayı
+	Sözleşme Tarihi : 09.09.2021, 240 gün
+	1.parti 10 adet 180 takvim günü içinde, 2. parti 20 adet 210 takvim günü içinde, 3. parti 30 adet 240 takvim günü içinde
+	1.parti -> 08.03.2022, 2.parti -> 07.04.2022, 3.parti -> 07.05.2022
+5 Ağustos'ta 100 Adet Otobüs (Tek Körüklü, Dizel), 2021/389857, Otokar
+İhale detayı
+	Sözleşme Tarihi : 08.09.2021, 260 gün
+	1. parti 20 adet 180 takvim günü içinde, 2. parti 40 adet 220 takvim günü içinde, 3. parti 40 adet 260 takvim günü içinde
+	1.parti -> 07.03.2022, 2.parti -> 16.04.2022, 3.parti -> 26.05.2022
+7 Mayıs'ta 60 Adet 4 Kişilik Elektrikli Araç ihalesi, 2021/190904, S.G.M.S.
+İhale detayı
+	Sözleşme Tarihi : 26.05.2021,
+	1.parti 20 adet araç 30.06.2021 tarihine kadar, 2. parti 20 adet araç 15.07.2021 tarihine kadar, 3. parti 20 adet araç 30.07.2021 tarihine kadar,
+
+##### Hedefler(2021 FR)
+s.61, METROBÜS HATTI İÇİN TEMİN EDİLECEK YÜKSEK KAPASİTELİ OTOBÜS SAYISI (ADT), 300, 0, 0
+2021 yılında 160 adet araç için ihale yapılmış araçlar 2022 yılında filomuza katılacaktır.
+
+s.61, ALINACAK SOLO TİPİ ARAÇ SAYISI, 150, 0, 0
+Maliyetlerdeki ani yükselmelerden dolayı araç alımı gerçekleştirilememiştir.
+
+#### 2020
+##### 2019 - 2020 Faaliyet Raporları
+| Marka | Model | Emisyon | 2019 | 2020 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 389 | 388 |
+| Mercedes | Citaro O530G | Euro III | 98 | 98 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 390 | 389 |
+| Mercedes | O345 | Euro III | -- | 34 |
+| Otokar | Kent 290 LF | EEV | 911 | 934 |
+| Karsan | Avancity CNG | CNG (EEV) | 247 | 247 |
+| Karsan | Avancity / S Plus | EEV | 309 | 309 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 375 | 381 |
+| Temsa | Avenue LF CNG | CNG (EEV) | -- | 107 |
+| Green Car | Shuttle14 / S14 | Elektrikli | -- | 40 |
+| Green Car | LSV4 | Elektrikli | -- | 20 |
+| APTS | Phielas | Euro IV | 49 | 44 |
+| **Toplam** | | | **3065** | **3288** |
+###### Gelen
+34 adet Mercedes O345 Euro III
+23 adet Otokar Kent 290 LF EEV, 2020 Faaliyet Raporu
+6 adet BMC Procity TR Euro VI
+107 adet Temsa Avenue LF CNG, 2020 Faaliyet Raporu
+40 adet Green Car Shuttle 14 / S14 Elektrikli
+20 adet Green Car LSV4 Elektrikli
+###### Giden
+1 adet Mercedes Citaro O530 Euro III
+1 adet Mercedes Conecto G Euro V
+5 adet APTS Phielas Euro IV
+
+"2020 yılı içerisinde 75 adet Mercedes O345 aracın tahsislerde kullanılmak üzere tekrardan filomuza eklenmesi ve 7 aracın ise filomuzdan ayrılmasından dolayı TÜV muayenesine giren araç sayısında toplam 68 adet araç artış meydana gelmiştir." 2020 F.R, s.136
+
+"2020 yılı içerisinde filomuza yeni katılan 130 adet (107 adet Temsa ve 23 adet Otokar) araca ve filomuza katılan Mercedes O 345 marka 75 araca trafik işlemleri (egzos pulu, hasar işlemleri, ogs,hgs) yapılmıştır. Filomuzdan 7 araç ayrılmıştır. Bu sebeple trafik muayenesi yapılan araç sayısında 198 araç artış meydana gelmiştir." 2020 F.R, s.137
+##### Araç Alımları
+###### İhale
+YOK
+###### Sosyal Medya
+YOK
+##### Test
+https://x.com/ibbtvcanli/status/1213178825967845399 -> Mercedes metrobüs testi
+##### Hedefler(2020 FR)
+s.136, YENİ ALINACAK SOLO TİP OTOBÜS SAYISI, 130, 130, %100
+107 Temsa, 23 Otokar
+
+s.137, YENİ ALINACAK KÖRÜKLÜ ARAÇ SAYISI 50, 0, 0
+2021 yılı için 300 adet olarak revize edilmiştir
+
+s.140, HİBE EDİLEN ARAÇ SAYISI 80, 24, 30
+Mercedes O345 araçların tahsis planlamasından dolayı hibe edilen araç sayılarında hedeflenen sayı gerçekleştirilememiştir.
+#### 2019
+##### 2018 - 2019 Faaliyet Raporları
+| Marka | Model | Emisyon | 2018 | 2019 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 392 | 389 |
+| Mercedes | Citaro O530G | Euro III | 99 | 98 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 390 | 390 |
+| Otokar | Kent 290 LF | EEV | 912 | 911 |
+| Karsan | Avancity CNG | CNG (EEV) | 247 | 247 |
+| Karsan | Avancity / S Plus | EEV | 309 | 309 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 375 | 375 |
+| APTS | Phielas | Euro IV | 49 | 49 |
+| **Toplam** | | | **3070** | **3065** |
+###### Gelen
+yok
+###### Giden
+3 adet Mercedes Citaro O530 Euro III
+1 adet Mercedes Citaro O530G Euro III
+1 adet Otokar Kent 290 LF EEV
+##### Araç Alımları
+###### İhale
+15 Ocak 2020'de 23 adet Dizel Yakıtlı, Solo Tip ve 107 adet Doğalgaz Yakıtlı (CNG) Solo Tip Otobüs, 2019/657354, İSTANBUL ULAŞIM AŞ
+İhale detayları
+	Sözleşme Tarihi : 12.02.2020, 60 gün
+	Bu ihale konusu malın tamamı için teslim süresi işe başlama tarihinden itibaren 60 ( Altmış) takvim günüdür.
+###### Sosyal Medya
+https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
+##### Hizmetten Çıkarılan Araçlar
+"Nijer’e 20 adet O345 Mercedes marka araç gönderilmiştir" s.86
+#### 2018
+##### 2017 - 2018 Faaliyet Raporları
+| Marka | Model | Emisyon | 2017 | 2018 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 392 | 392 |
+| Mercedes | Citaro O530G | Euro III | 99 | 99 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 199 | 199 |
+| Mercedes | Conecto G | Euro V | 391 | 390 |
+| Otokar | Kent 290 LF | EEV | 897 | 912 |
+| Karsan | Avancity CNG | CNG (EEV) | 239 | 247 |
+| Karsan | Avancity / S Plus | EEV | 299 | 309 |
+| BMC | Procity | Euro V | 48 | 48 |
+| BMC | Procity TR | Euro VI | 375 | 375 |
+| APTS | Phielas | Euro IV | 49 | 49 |
+| Temsa | Avenue LF CNG | CNG | 92 | -- |
+| **Toplam** | | | **3130** | **3070** |
+###### Gelen
+15 adet Otokar Kent 290 LF
+8 adet Karsan Avancity CNG
+10 adet Karsan Avancity / S Plus
+###### Giden
+1 adet Mercedes Conecto G Euro V
+92 adet Temsa Avenue LF CNG
+
+#### 2017
+##### 2016 - 2017 Faaliyet Raporları
+| Marka | Model | Emisyon | 2016 | 2017 |
+|---|---|---|--:|--:|
+| Mercedes | Citaro O530 | Euro III | 392 | 392 |
+| Mercedes | Citaro O530G | Euro III | 99 | 99 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 200 | 199 |
+| Mercedes | Conecto G | Euro V | 391 | 391 |
+| Otokar | Kent 290 LF | EEV | 898 | 897 |
+| Karsan | Avancity CNG | CNG (EEV) | 240 | 239 |
+| Karsan | Avancity / S Plus | EEV | 299 | 299 |
+| BMC | Procity | Euro V | 4 | 48 |
+| BMC | Procity TR | Euro VI | -- | 375 |
+| APTS | Phielas | Euro IV | 49 | 49 |
+| Temsa | Avenue LF CNG | CNG | 92 | 92 |
+| **Toplam** | | | **2713** | **3130** |
+###### Gelen
+44 adet BMC Procity Euro V
+375 adet BMC Procity TR Euro VI
+###### Giden
+1 adet Mercedes Capacity Euro V
+1 adet Otokar Kent 290 LF EEV
+1 adet Karsan Avancity CNG
+#### 2016
+##### 2015 - 2016 Faaliyet Raporları
+| Marka | Model | Emisyon | 2015 | 2016 |
+|---|---|---|--:|--:|
+| Mercedes | O345 | Euro II | 20 | -- |
+| Mercedes | O345 K | Euro II | 5 | -- |
+| Mercedes | O345 CNG | Euro IV | 120 | -- |
+| Mercedes | Citaro O530 | Euro III | 392 | 392 |
+| Mercedes | Citaro O530G | Euro III | 100 | 99 |
+| Mercedes | Capacity | Euro IV | 50 | 50 |
+| Mercedes | Capacity | Euro V | 200 | 200 |
+| Mercedes | Conecto G | Euro V | 391 | 391 |
+| Otokar | Kent 290 LF | EEV | 898 | 898 |
+| Karsan | Avancity CNG | CNG (EEV) | 240 | 240 |
+| Karsan | Avancity / S Plus | EEV | 300 | 299 |
+| APTS | Phielas | Euro IV | 50 | 49 |
+| **Toplam** | | | **2766** | **2713** |
+###### Giden
+20 adet Mercedes O345
+5 adet Mercedes O345K
+120 adet Mercedes O345 CNG
+1 adet Mercedes Citaro O530G
+1 adet Karsan Avancity / S Plus
+1 adet APTS Phielas
+##### Araç Alımları
+20 Temmuz'da 375 Adet Dizel Yakıtlı Solo Tip Otobüs Alımı ihales, 2019/221384, BMC
+İhale detayı
+	Sözleşme Tarihi : 19.08.2016, 300 gün
+	1. parti 50 adet 150 takvim günü içinde, 2. parti 50 adet 180 takvim günü içinde 3. parti 50 adet 210 takvim günü içinde 4. parti 75 adet 240 takvim günü içinde, 5. parti 75 adet 270 takvim günü içinde 6. parti 75 adet 300 takvim günü içinde
+
+##### Metrobüs Filosu
+| Marka | Model | Emisyon | Model Yılı | 2015 |
+|---|---|---|---|--:|
+| Mercedes | Capacity | Euro IV | 2007 | 50 |
+| Mercedes | Capacity | Euro V | 2008 | 100 |
+| Mercedes | Capacity | Euro V | 2009 | 99 |
+| Mercedes | Conecto G | Euro V | 2012 | 169 |
+| Mercedes | Conecto G | Euro V | 2015 | 126 |
+| APTS | Phielas | Euro IV | 2008 | 15 |
+| APTS | Phielas | Euro IV | 2009 | 34 |
+| **Toplam** | | | | **593** |
+#### 2015
+##### 2014 - 2015 Faaliyet Raporları
+| Marka | Model | Emisyon | 2014 | 2015 |
+|---|---|---|--:|--:|
+| Mercedes | O345 | Euro II | | 20 |
+| Mercedes | O345 K | Euro II | | 5 |
+| Mercedes | O345 CNG | Euro IV | | 120 |
+| Mercedes | Citaro O530 | Euro III | | 392 |
+| Mercedes | Citaro O530G | Euro III | | 100 |
+| Mercedes | Capacity | Euro IV | | 50 |
+| Mercedes | Capacity | Euro V | | 200 |
+| Mercedes | Conecto G | Euro V | | 391 |
+| Otokar | Kent 290 LF | EEV | | 898 |
+| Karsan | Avancity CNG | CNG (EEV) | | 240 |
+| Karsan | Avancity / S Plus | EEV | | 300 |
+| APTS | Phielas | Euro IV | | 50 |
+| **Toplam** | | | | **2766** |
+##### Metrobüs Filosu
+| Marka | Model | Emisyon | Model Yılı | 2015 |
+|---|---|---|---|--:|
+| Mercedes | Citaro O530G | Euro III | 2006 | 29 |
+| Mercedes | Capacity | Euro IV | 2007 | 50 |
+| Mercedes | Capacity | Euro V | 2008 | 100 |
+| Mercedes | Capacity | Euro V | 2009 | 100 |
+| Mercedes | Conecto G | Euro V | 2012 | 85 |
+| Mercedes | Conecto G | Euro V | 2015 | 126 |
+| Karsan | Avancity CNG | CNG (EEV) | 2013 | 70 |
+| APTS | Phielas | Euro IV | 2008 | 15 |
+| APTS | Phielas | Euro IV | 2009 | 35 |
+| **Toplam** | | | | 610 |
+
+#### 2012
+##### 2011 - 2012 Faaliyet Raporları
+| Marka | Model | Emisyon | 2011 | 2012 |
+|---|---|---|--:|--:|
+| Mercedes | O345 | Euro II | 477 | 477 |
+| Mercedes | O345 K | Euro II | 84 | 84 |
+| Mercedes | Citaro O530 | Euro III | 393 | 393 |
+| Mercedes | Citaro O530G | Euro III | 100 | 100 |
+| Mercedes | Capacity | Euro IV | 250 | 250 |
+| Mercedes | Conecto G | Euro V | -- | 265 |
+| APTS | Phielas | Euro IV | 50 | 50 |
+| Man | SL | ECE R-49 | 156 | 156 |
+| Man | SG | ECE R-49 | 169 | 68 |
+| Ikarus | 260,25 | ECE R-49 | 804 | 674 |
+| Ikarus | 280,67 | ECE R-49 | 126 | 126 |
+| MJT/DAF | | Euro III | --* | 52 |
+| **Toplam** | | | **2609** | **2695** |
+*2011 yılında hale yoluyla özel teşebbüslere kiralanmıştır.*
+###### Gelen
+265 adet Mercedes Conecto G
+52 adet MJT/DAF kiralamadan geri döndü.
+###### Giden
+101 adet Man SG
+130 adet Ikarus 260,25
+
+##### Model Yılına Göre Araçlar
+![[Pasted image 20261229212406.png]]
+
+##### Araç Alımları
+###### 2012 FR
+![[Pasted image 20261229212721.png]]
+##### Hedefler
+![[Pasted image 20261229212909.png]]
+
+#### 2011
+##### 2010 - 2011 Faaliyet Raporları
+| Marka | Model | Emisyon | 2010 | 2011 |
+|---|---|---|--:|--:|
+| Mercedes | O345 | Euro II | | 477 |
+| Mercedes | O345 K | Euro II | | 84 |
+| Mercedes | Citaro O530 | Euro III | | 393 |
+| Mercedes | Citaro O530G | Euro III | | 100 |
+| Mercedes | Capacity | Euro IV | | 250 |
+| APTS | Phielas | Euro IV | | 50 |
+| Man | SL | ECE R-49 | | 156 |
+| Man | SAG | ECE R-49 | | 169 |
+| Ikarus | 260,25 | ECE R-49 | | 804 |
+| Ikarus | 280,67 | ECE R-49 | | 126 |
+| **Toplam** | | | | **2609** |
+51 adet MCT DAF marka otobüs ihale yoluyla özel teşebbüslere kiralanmıştır. 2011FR s.24
+
+##### Araç Alımları
+"2609 araçlık filomuzda 325 adet MAN marka, 930 adet İKARUS marka olmak üzere toplam 1255 adet otobüs ekonomik ömrünü tamamlamış durumdadır. 2011 yılında 221 adet körüklü tip, 279 adet de solo tip olmak üzere toplam 500 adet dizel yakıtlı otobüs İETT tarafından ihale edilmiştir. Solo tip otobüsler için BMC firması ile körüklü tip otobüsler için Mercedes Benz firması ile Sözleşme yapılmıştır." 2011 FR s.69
+##### Faaliyet Raporu Hedefler
+Alınacak Otobüs Adedi, 60, 0 ,0
+Bu proje Avcılar-Beylikdüzü Metrobüs Hattının henüz işletmeye açılmaması nedeniyle 2011 yılı içerisinde tamamlanamayıp 2012 yılına ertelenmiştir.
+##### ÖHO Filosu
+![[Pasted image 20261229205430.png]]
+
+#### 2008
+##### 2007 - 2008 Faaliyet Raporları
+| Marka | Model | Model Yılı | Emisyon | 2007 | 2008 |
+|---|---|---|---|--:|--:|
+| Ikarus | 280,67 | 1991 | ECE R-49 | | 126 |
+| Ikarus | IK,161 | 1992 | Euro I | | 6 |
+| Ikarus | 260,70 | 1990 | | | 4 |
+| Ikarus | 260,25 | 1991 | | | 17 |
+| Ikarus | 260,25 | 1992 | ECE R-49 | | 515 |
+| Ikarus | 260,25 | 1993 | ECE R-49 | | 306 |
+| Ikarus | 260,25 D.Gaz | 1993 | | | 99 |
+| Ikarus | 260,25 | 1994 | ECE R-49 | | 48 |
+| MAN | SL-200 | 1984 | ECE R-49 | | 5 |
+| MAN | SL-200 | 1985 | ECE R-49 | | 107 |
+| MAN | SL-200 | 1986 | ECE R-49 | | 74 |
+| MAN | SG-220 | 1986 | ECE R-49 | | 95 |
+| MAN | SG-220 | 1987 | ECE R-49 | | 72 |
+| MAN | SG-220 | 1994 | ECE R-49 | | 2 |
+| MAN | SG-272 | 2000 | ECE R-49 | | 1 |
+| Mercedes | O345 | 1997 | Euro II | | 134 |
+| Mercedes | O345 | 1998 | Euro II | | 60 |
+| Mercedes | O345 | 1999 | Euro II | | 153 |
+| Mercedes | O345 | 2000 | Euro II | | 132 |
+| Mercedes | O345K | 1997 | Euro II | | 2 |
+| Mercedes | O345K | 1998 | Euro II | | 3 |
+| Mercedes | O345K | 1999 | Euro II | | 53 |
+| Mercedes | O345K | 2000 | Euro II | | 27 |
+| Mercedes | Citaro O530 | 2006 | Euro III | | 350 |
+| Mercedes | Citaro O530 | 2007 | Euro III | | 44 |
+| Mercedes | Citaro O530G | 2006 | Euro III | | 100 |
+| Mercedes | Capacity | 2007 | Euro IV | | 50 |
+| Mercedes | Capacity | 2008 | Euro V | | 100 |
+| APTS | Phileas | 2008 | Euro IV | | 15 |
+| DAF / Optare | | 1993 | Euro I | | 14 |
+| DAF / Optare | | 1994 | Euro I | | 12 |
+| MJT / DAF | | 2007 | Euro III | | 50 |
+| MJT / DAF | | 2008 | Euro III | | 2 |
+| Berkhof | | 1996 | Euro II | | 3 |
+| **Toplam** | | | | **2827** | **2781** |
+##### Araç Alımları
+###### 2008 Faaliyet Raporu
+100 adet Mercedes Capacity, s.62
+50 adet APTS Phielas, 15 adedi 2008'de, s.63
+
+#### 2006
+##### İETT Web Archive
+| Marka | Model | 2005 | 2006 |
+|---|---|--:|--:|
+| MAN | Solo | 306 | 249 |
+| MAN | Körüklü | 172 | 173 |
+| Ikarus | Solo | 1245 | 1244 |
+| Ikarus | Körüklü | 147 | 139 |
+| Mercedes | Solo | 479 | 829 |
+| Mercedes | Körüklü | 82 | 185 |
+| DAF / Optare | | 26 | 26 |
+| Berkhof | | 6 | 4 |
+| **Toplam** | | **2463** | **2849** |
+###### Gelen
+1 adet Man Körüklü
+350 adet Mercedes Solo
+103 adet Mercedes Körüklü
+###### Giden
+57 adet Man Solo
+1 adet Ikarus Solo
+8 adet Ikarus Körüklü
+#### 2005
+##### İETT Web Archive
+| Marka | Model | 2004 | 2005 |
+|---|---|--:|--:|
+| MAN | Solo | 343 | 306 |
+| MAN | Körüklü | 172 | 172 |
+| Ikarus | Solo | 1248 | 1245 |
+| Ikarus | Körüklü | 155 | 147 |
+| Mercedes | Solo | 479 | 479 |
+| Mercedes | Körüklü | 82 | 82 |
+| DAF / Optare | -- | 26 | 26 |
+| Berkhof | | 6 | 6 |
+| **Toplam** | | **2511** | **2463** |
+###### Giden
+37 adet Man Solo
+3 adet Ikarus Solo
+8 adet Ikarus Körüklü
+#### 2004
+##### İETT Web Archive
+| Marka | Model | 2003 | 2004 |
+|---|---|--:|--:|
+| MAN | Solo | 526 | 343 |
+| MAN | Körüklü | -- | 172 |
+| Ikarus | Solo | 1404 | 1248 |
+| Ikarus | Körüklü | -- | 155 |
+| Mercedes | Solo | 561 | 479 |
+| Mercedes | Körüklü | -- | 82 |
+| DAF / Optare | -- | 26 | 26 |
+| Berkhof | | 7 | 6 |
+| **Toplam** | | **2524** | **2511** |
+###### Gelen
+172 adet Man Körüklü
+155 adet Ikarus Körüklü
+82 adet Mercedes Körüklü
+###### Giden
+183 adet Man Solo
+156 adet Ikarus Solo
+82 adet Mercedes Solo
+1 adet Berkhof
+#### 2003
+##### İETT Web Archive
+| Marka | Model | 2002 | 2003 |
+|---|---|--:|--:|
+| MAN | Solo | 480 | 526 |
+| Ikarus | Solo | 1404 | 1404 |
+| Mercedes | Solo | 561 | 561 |
+| DAF / Optare | -- | 26 | 26 |
+| Berkhof | | 7 | 7 |
+| **Toplam** | | **2478** | **2524** |
+###### Gelen
+46 adet Man Solo
+
+#### 1998
+##### 1997 Yılında Tamamlanan Araç Yatırımları
+40 Adet Solo Tipi Ikarus Marka Otobüs
+136 Adet Mercedes 0345 Otobüs
+1 Adet Mercedes Benz Konferans Otobüsü
+##### 1997 Yılında Devam Eden Araç Yatırımları
+20 Adet 2 Katlı Otobüs (DAF-BUS)
+6 Adet 2 Katlı Otobüs (DAF-BUS)

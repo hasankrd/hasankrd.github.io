@@ -7,6 +7,7 @@ import { VehiclePopup } from './VehiclePopup';
 import { TENDERS, Tender } from '../data/iettTenders';
 import { TenderPopup } from './TenderPopup';
 import { acquisitionKey } from '../data/vehicleCatalog';
+import { IettYearNotes, NOTE_YEARS, hasNotes } from './IettYearNotes';
 
 // Koyu yüzey için renk körlüğü denetiminden geçen üç renk; sıra sabit
 const CLASS_COLOR: Record<CapacityClass, string> = {
@@ -144,8 +145,12 @@ const Stat: React.FC<{ label: string; value: number | null; prev?: number | null
 };
 
 export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }> = ({ initialYear, onClose }) => {
-  const clamp = Math.min(NOW, Math.max(FIRST, initialYear));
-  const [year, setYear] = useState<number>(clamp);
+  const clamp = Math.min(NOW, Math.max(NOTE_YEARS[0], initialYear));
+  const [tab, setTab] = useState<'notes' | 'charts'>('notes');
+  // Yıl dosyası tüm yılları, grafikler yalnız FIRST sonrasını gösterir
+  const [picked, setYear] = useState<number>(clamp);
+  const year = tab === 'charts' ? Math.max(FIRST, picked) : picked;
+  const years = tab === 'charts' ? YEARS : NOTE_YEARS;
   const [showTable, setShowTable] = useState(true);
   const [openModel, setOpenModel] = useState<string | null>(null); // pop-up’ta gösterilen araç modeli
   const [openTender, setOpenTender] = useState<Tender | null>(null);
@@ -172,12 +177,21 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
             <ArrowLeft className="w-3.5 h-3.5" /> Haritaya dön
           </button>
           <h1 className="flex items-center gap-2 text-base font-bold text-white">
-            <Bus className="w-4 h-4 text-emerald-300" /> İETT araçları
+            <Bus className="w-4 h-4 text-emerald-300" /> İETT filo raporu
           </h1>
-          <div role="group" aria-label="Yıl" className="flex w-full justify-between gap-0.5 sm:w-auto sm:ml-auto sm:gap-1">
-            {YEARS.map((y) => (
+          <div role="group" aria-label="Görünüm" className="ml-auto flex gap-1 rounded-xl border border-neutral-800 p-0.5">
+            {([['notes', 'Yıl dosyası'], ['charts', 'Grafikler']] as const).map(([key, label]) => (
+              <button key={key} type="button" onClick={() => setTab(key)} aria-pressed={tab === key}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${tab === key ? 'bg-emerald-400 text-neutral-950' : 'text-neutral-400 hover:bg-neutral-800'}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label="Yıl" className="flex w-full gap-1 overflow-x-auto pb-0.5">
+            {years.map((y) => (
               <button key={y} type="button" onClick={() => setYear(y)} aria-pressed={y === year}
-                className={`px-1 sm:px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono cursor-pointer ${y === year ? 'bg-white text-neutral-900 font-bold' : 'text-neutral-400 hover:bg-neutral-800'}`}>
+                ref={y === year ? (el) => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
+                className={`flex-1 shrink-0 px-2 py-1 rounded-lg text-xs font-mono cursor-pointer ${y === year ? 'bg-white text-neutral-900 font-bold' : tab === 'notes' && !hasNotes(y) ? 'text-neutral-600 hover:bg-neutral-800' : 'text-neutral-300 hover:bg-neutral-800'}`}>
                 {y}
               </button>
             ))}
@@ -185,6 +199,13 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
         </div>
       </header>
 
+      {tab === 'notes' && (
+        <main className="mx-auto max-w-5xl px-3 py-4 pb-10">
+          <IettYearNotes year={year} />
+        </main>
+      )}
+
+      {tab === 'charts' && (
       <main className="mx-auto max-w-5xl px-3 py-4 space-y-4">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <Stat label={`Toplam filo · ${year}`} value={totals[i]} prev={prev(totals)} />
@@ -403,6 +424,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
           {year >= 2024 && year <= LAST && <p>2024 ve 2025 sayıları birebir aynı görünüyor; 2025 raporundan ayrıca kontrol edilmeli.</p>}
         </footer>
       </main>
+      )}
 
       {openModel && <VehiclePopup model={openModel} onClose={() => setOpenModel(null)} />}
       {openTender && <TenderPopup tender={openTender} onClose={() => setOpenTender(null)} />}
