@@ -625,7 +625,19 @@ Alınacak Otobüs Adedi, 60, 0 ,0
 Bu proje Avcılar-Beylikdüzü Metrobüs Hattının henüz işletmeye açılmaması nedeniyle 2011 yılı içerisinde tamamlanamayıp 2012 yılına ertelenmiştir.
 ##### ÖHO Filosu
 "1.966’i Özel Halk Otobüsü ve Bölgesel Otobüs 144’ü Çift Katlı olmak üzere toplam 2.110 adet otobüs ile özel halk otobüsleri hizmet vermektedir. Bunların yanı sıra 14 araç ile 3 turistik hat ve 30 araç ile 5 Deniz-Hava entegre hattı bulunmaktadır. İstanbul Büyükşehir Belediyesi iştiraki olan Otobüs A.Ş bünyesinde ise 316 araç 63 hatta İETT denetiminde hizmet vermektedir" 2011FR s.57
-![[Pasted image 20261229205430.png]]
+| Özel taşımacılık şirketi | Toplam araç |
+|---|---|
+| İstanbul Halk Ulaşım A.Ş. | 455 |
+| Özulaş A.Ş. | 453 |
+| Yeni İstanbul Halk Otb. Tic. A.Ş. | 423 |
+| Mavi Marmara Ulaşım A.Ş. | 422 |
+| Öztaş A.Ş. | 357 |
+| İstanbul Otobüs A.Ş. | 316 |
+| Deniz ve Hava Entegre (Günaydın-Çimen) | 30 |
+| Gök Global Turistik | 10 |
+| Plantur Turistik | 4 |
+| **Toplam** | **2470** |
+Kaynak: İETT 2011 Faaliyet Raporu, s.57
 
 #### 2008
 ##### 2007 - 2008 Faaliyet Raporları
@@ -672,7 +684,21 @@ Bu proje Avcılar-Beylikdüzü Metrobüs Hattının henüz işletmeye açılmama
 50 adet APTS Phielas, 15 adedi 2008'de, s.63
 ##### ÖHO
 "1375'i Özel Halk Otobüsü, 682'si Bölgesel Otobüs olmak üzere toplam 2057 adet otobüs hizmet vermektedir." 2008FR s.90
-![[Pasted image 20261229231431.png]]
+| ÖHO markası | Araç sayısı |
+|---|---|
+| BMC | 863 |
+| Iveco | 293 |
+| MAN | 232 |
+| Güleryüz | 230 |
+| Hyundai | 118 |
+| Mercedes | 93 |
+| Otokar | 60 |
+| Isuzu | 57 |
+| Temsa | 25 |
+| Busclub | 20 |
+| Diğer | 66 |
+| **Toplam** | **2057** |
+Kaynak: İETT 2008 Faaliyet Raporu, s.91
 #### 2007
 ##### Araç Alımları
 50 adet Mercedes Capacity, 2008FR s.62
