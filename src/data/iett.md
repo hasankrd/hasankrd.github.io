@@ -282,12 +282,10 @@ Ağustos 2021'de ihalesi yapılan, 100 Otokar ve 60 AKIA teslim alındı, metrob
 İhale detayı
 	Sözleşme Tarihi : 14.02.2023, 240 gün
 	1. parti 5 adet 75 takvim günü içinde, 2. parti 5 adet 120 takvim günü içinde 3. parti 5 adet 135 takvim günü içinde, 4. parti 5 adet 150 takvim günü içinde, 5. parti 5 adet 165 takvim günü içinde, 6. parti 5 adet 180 takvim günü içinde, 7. parti 5 adet 195 takvim günü içinde, 8. parti 5 adet 210 takvim günü içinde, 9. parti 5 adet 225 takvim günü içinde, 10. parti 5 adet 240 takvim günü içinde
-	1.parti -> 30.04.2023, 2.parti -> 14.06.2023, 3.parti -> 29.06.2023, 4.parti -> 14.07.2023, 5.parti -> 29.07.2023, 6.parti -> 13.08.2023, 7.parti -> 28.08.2023, 8.parti -> 12.09.2023, 9.parti -> 27.09.2023, 10.parti -> 12.10.2023
 8 Haziran'da 50 adet 4 Kişilik Elektrikli Araç Alımı ihalesi, 2022/454716, Ali Rıza Toprak
 İhale detayı
 	Sözleşme Tarihi : 13.07.2022, 160 gün
 	1.parti 10 adet araç 100 takvim gününe kadar, 2. parti 20 adet araç 130 takvim gününe kadar, 3. parti 20 adet araç 160 takvim gününe kadar
-	1.parti -> 21.10.2022, 2.parti -> 20.11.2022, 3.parti -> 20.12.2022
 ###### Sosyal Medya
 https://x.com/ietttr/status/1553335055895904257, 30.07 -> 160 metrobüs
 https://x.com/ietttr/status/1526073756048936960, 16.05 -> 130 metrobüs
