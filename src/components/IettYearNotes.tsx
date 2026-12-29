@@ -1,4 +1,5 @@
 import React, { createContext, useContext } from 'react';
+import { deliveryDates } from '../data/tenderDates';
 import { findVehicle, rowVehicle } from '../data/vehicleLookup';
 import { ArrowUpRight, CalendarClock, FileText, Gavel, ImageOff, Info, Link2, LogIn, LogOut, Play, Target } from 'lucide-react';
 import raw from '../data/iett.md?raw';
@@ -213,6 +214,7 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
         const lots = [...d.matchAll(LOT_RE)];
         if (lots.length < 2) return <p key={i} className="mt-1.5 text-[12px] text-neutral-300"><Rich text={d} /></p>;
         const total = lots.reduce((s, l) => s + Number(l[2]), 0);
+        const dates = deliveryDates(ikn, lots.filter((l) => l[4] === 'takvim').map((l) => Number(l[3])), details);
         return (
           <div key={i} className="mt-2.5">
             <div className="text-[10.5px] text-neutral-500">Teslimat takvimi · {lots.length} parti · {fmt(total)} araç</div>
@@ -222,9 +224,11 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
                   <div className="text-[10px] text-neutral-500">{l[1]}. parti</div>
                   <div className="text-sm font-bold text-emerald-300">{l[2]} <span className="text-[10px] font-normal text-neutral-500">adet</span></div>
                   <div className="text-[10px] font-mono text-neutral-400">{l[4] === 'takvim' ? `${l[3]}. güne kadar` : l[3]}</div>
+                  {l[4] === 'takvim' && dates && <div className="text-[10px] font-mono text-sky-300">≈ {dates.of(Number(l[3]))}</div>}
                 </li>
               ))}
             </ol>
+            {dates && lots.some((l) => l[4] === 'takvim') && <p className="mt-1 text-[10px] text-neutral-500">≈ tahmini son tarih: {dates.basis}.</p>}
           </div>
         );
       })}

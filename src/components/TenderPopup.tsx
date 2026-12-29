@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { Tender } from '../data/iettTenders';
+import { deliveryDates } from '../data/tenderDates';
 
 const H3 = 'mt-4 mb-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300';
 const Rows: React.FC<{ rows: [string, string][] }> = ({ rows }) => (
@@ -25,6 +26,8 @@ export const TenderPopup: React.FC<{ tender: Tender; onClose: () => void }> = ({
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
+
+  const dates = deliveryDates(tender.ikn, (tender.deliveries ?? []).map(([, day]) => day));
 
   return (
     <div className="fixed inset-0 z-[2100] flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
@@ -52,8 +55,9 @@ export const TenderPopup: React.FC<{ tender: Tender; onClose: () => void }> = ({
           {tender.deliveries && (
             <>
               <h3 className={H3}>Teslimat partileri</h3>
-              <Rows rows={tender.deliveries.map(([n, day], i) => [`${i + 1}. parti · ${n} adet`, `${day}. takvim gününe kadar${i < (tender.delivered?.lots ?? 0) ? ' · ✓ teslim edildi' : ''}`])} />
+              <Rows rows={tender.deliveries.map(([n, day], i) => [`${i + 1}. parti · ${n} adet`, `${day}. takvim gününe kadar${dates ? ` (≈ ${dates.of(day)})` : ''}${i < (tender.delivered?.lots ?? 0) ? ' · ✓ teslim edildi' : ''}`])} />
               {tender.delivered && <p className="mt-1 text-[11px] text-emerald-300">{tender.delivered.lots === 1 ? '1. parti' : `İlk ${tender.delivered.lots} parti`} teslim edildi. Kaynak: {tender.delivered.source}.</p>}
+              {dates && <p className="mt-1 text-[11px] text-neutral-500">≈ tahmini son tarih: {dates.basis}.</p>}
               <p className="mt-1 text-[11px] text-neutral-500">
                 Toplam {tender.deliveries.reduce((t, [n]) => t + n, 0)} adet.
                 {tender.deliveriesSource && (
