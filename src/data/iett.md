@@ -142,19 +142,19 @@ Tasarruf tedbirleri kapsamında yeni araç alımları 2026 yılı programına al
 
 ##### Araç Alımları
 ###### Sosyal Medya
-https://x.com/irfan_demet/status/1848351373579919430 -> 252 Metrobüs hizmete alındı
+https://x.com/irfan_demet/status/1848351373579919430 -> 252 Metrobüs hizmete alındı (2022 ve 2023'te teslim edildiler)
 https://x.com/ietttr/status/1805339761399546301 -> Adalar ile ilgili bilgilendirme
 https://x.com/irfan_demet/status/1802593232511004945 -> 35 Akia Ultra LF12
 https://x.com/irfan_demet/status/1795150866460164337 -> Adalar araç toplantısı
 https://x.com/ibbtvcanli/status/1791045931963469919 -> 13 Akia Ultra LF12, "150 araçtan 55 tanesi hizmete başladı"?
 https://x.com/irfan_demet/status/1786326614315340229 -> Üstteki 13,
 https://x.com/istanbulbld/status/1766740179371315525 -> 150 araç yolda, haber
-https://x.com/irfan_demet/status/1762086246778609723 -> 252 Metrobüs
+https://x.com/irfan_demet/status/1762086246778609723 -> 252 Metrobüs (2022 ve 2023'te teslim edildiler)
 https://x.com/irfan_demet/status/1761422038529380403 -> AKIA fabrika
 https://x.com/irfan_demet/status/1754509613351752066 -> 150 aracın 1.partisi
 https://www.youtube.com/watch?v=tLTvHd2td7Q -> 150 araç 1.parti, 20 adet
 https://x.com/irfan_demet/status/1747862882677563583 -> Adalar
-https://x.com/istanbulbld/status/1745782280839143656 -> 252 metrobüs
+https://x.com/istanbulbld/status/1745782280839143656 -> 252 metrobüs (2022 ve 2023'te teslim edildiler)
 ##### Hedefler (2024 FR)
 s.162, YENİ ALINACAK ARAÇ SAYISI, 380, 230, 60.53
 İdaremiz bütçe imkanları doğrultusunda 230 aracın alımı gerçekleştirilmiş kalan 150 aracın alımı 2025 yılı için planlanmıştır
