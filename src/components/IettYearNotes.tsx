@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { createContext, useContext } from 'react';
+import { findVehicle, rowVehicle } from '../data/vehicleLookup';
 import { ArrowUpRight, CalendarClock, FileText, Gavel, ImageOff, Info, Link2, LogIn, LogOut, Play, Target } from 'lucide-react';
 import raw from '../data/iett.md?raw';
 
@@ -63,6 +64,21 @@ const SOURCES = (raw.split(/^### Kaynaklar\s*$/m)[1] ?? '')
 const FIRST = Math.min(...DATA.keys());
 export const NOTE_YEARS = Array.from({ length: Math.max(...DATA.keys()) - FIRST + 1 }, (_, i) => FIRST + i);
 
+/** Tablolarda geçen adlar; Gelen/Giden satırları da aynı kartı açsın diye */
+const TABLE_NAMES = new Map<string, string>();
+for (const sections of DATA.values()) {
+  for (const b of sections.flatMap((s) => s.blocks)) {
+    if (b.kind !== 'table' || b.head[0] !== 'Marka') continue;
+    for (const r of b.rows) {
+      const key = r[0] !== 'Toplam' && rowVehicle(r[0], r[1], r[b.head.indexOf('Emisyon')] ?? '');
+      if (key) TABLE_NAMES.set(`${r[0]} ${r[1]}`.toLowerCase(), key);
+    }
+  }
+}
+const lineVehicle = (name: string) => findVehicle(name) ?? TABLE_NAMES.get(name.toLowerCase()) ?? null;
+const OpenVehicle = createContext<(vehicle: string) => void>(() => {});
+const NAME_LINK = 'text-left underline decoration-neutral-600 underline-offset-2 cursor-pointer hover:text-emerald-300';
+
 const num = (s: string) => (/^\d+$/.test(s) ? Number(s) : null);
 const fmt = (n: number) => n.toLocaleString('tr-TR');
 
@@ -98,6 +114,8 @@ const Rich: React.FC<{ text: string }> = ({ text }) => (
 );
 
 const FleetTable: React.FC<{ head: string[]; rows: string[][]; year: number }> = ({ head, rows, year }) => {
+  const open = useContext(OpenVehicle);
+  const brandCol = head.indexOf('Marka'), modelCol = head.indexOf('Model'), fuelCol = head.indexOf('Emisyon');
   let cur = yearCol(head, year);
   // Yılın sütunu henüz boşsa (rapor yayımlanmadı) bir önceki yıl vurgulanır
   if (rows.every((r) => num(r[cur]) === null) && rows.some((r) => num(r[cur - 1]) !== null)) cur -= 1;
@@ -120,12 +138,18 @@ const FleetTable: React.FC<{ head: string[]; rows: string[][]; year: number }> =
         <tbody>
           {body.map((r, i) => {
             const diff = hasDiff ? (num(r[cur]) ?? 0) - (num(r[prev]) ?? 0) : 0;
+            const vehicle = brandCol >= 0 && modelCol >= 0 ? rowVehicle(r[brandCol], r[modelCol], fuelCol >= 0 ? r[fuelCol] : '') : null;
+            // Model hücresi boşsa bağlantı marka adında durur
+            const linkCol = r[modelCol] && r[modelCol] !== '--' ? modelCol : brandCol;
             return (
-              <tr key={i} className="border-b border-neutral-800/60 hover:bg-neutral-800/50">
+              <tr key={i} onClick={vehicle ? () => open(vehicle) : undefined}
+                className={`border-b border-neutral-800/60 hover:bg-neutral-800/50 ${vehicle ? 'cursor-pointer' : ''}`}>
                 {r.map((c, k) => (
                   <td key={k} className={`py-1.5 pr-3 ${k === cur ? 'text-right font-mono font-semibold text-white min-w-16' : k === prev ? 'text-right font-mono text-neutral-500' : k === 0 ? 'text-neutral-300 whitespace-nowrap' : 'text-neutral-400'}`}
                     style={k === cur && num(c) !== null ? { background: `linear-gradient(to left, rgba(16,185,129,.22) ${(Number(c) / max) * 100}%, transparent 0)` } : undefined}>
-                    {c || '—'}
+                    {vehicle && k === linkCol
+                      ? <button type="button" aria-haspopup="dialog" className={NAME_LINK}>{c}</button>
+                      : c || '—'}
                   </td>
                 ))}
                 {hasDiff && (
@@ -249,6 +273,7 @@ function items(blocks: Block[]): Item[] {
 }
 
 const Body: React.FC<{ section: Section; year: number }> = ({ section, year }) => {
+  const open = useContext(OpenVehicle);
   const move = section.sub === 'Gelen' || section.sub === 'Giden';
   const out: React.ReactNode[] = [];
   const list = items(section.blocks);
@@ -271,6 +296,7 @@ const Body: React.FC<{ section: Section; year: number }> = ({ section, year }) =
       );
     } else {
       const m = move ? /^(\d+)(?:\s+adet)?\s+(.*?)\s*(?:->\s*(.*))?$/.exec(b.text) : null;
+      const vehicle = m ? lineVehicle(m[2]) : null;
       out.push(
         m ? (
           <div key={i} className="flex items-baseline gap-3 rounded-lg border border-neutral-800 bg-neutral-950/60 px-3 py-2">
@@ -278,7 +304,9 @@ const Body: React.FC<{ section: Section; year: number }> = ({ section, year }) =
               {section.sub === 'Gelen' ? '+' : '−'}{m[1]}
             </span>
             <span className="min-w-0 text-[12px] text-neutral-100">
-              {m[2]}
+              {vehicle
+                ? <button type="button" aria-haspopup="dialog" onClick={() => open(vehicle)} className={NAME_LINK}>{m[2]}</button>
+                : m[2]}
               {m[3] && <span className="block text-[11px] text-neutral-500"><Rich text={m[3]} /></span>}
             </span>
           </div>
@@ -301,7 +329,7 @@ const iconOf = (title: string) =>
     : title.includes('ÖHO') ? Link2
     : FileText;
 
-export const IettYearNotes: React.FC<{ year: number }> = ({ year }) => {
+export const IettYearNotes: React.FC<{ year: number; onOpenVehicle: (vehicle: string) => void }> = ({ year, onOpenVehicle }) => {
   const sections = (DATA.get(year) ?? []).filter((s) => s.blocks.length > 0);
   const total = totalOf(year);
   const before = totalOf(year - 1) ?? (() => {
@@ -332,6 +360,7 @@ export const IettYearNotes: React.FC<{ year: number }> = ({ year }) => {
   }
 
   return (
+    <OpenVehicle.Provider value={onOpenVehicle}>
     <div className="space-y-4">
       <div className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950/70 via-neutral-900 to-neutral-950 p-5 sm:p-7">
         <div className="text-[11px] uppercase tracking-[0.2em] text-emerald-300/80">İETT yıl dosyası</div>
@@ -384,5 +413,6 @@ export const IettYearNotes: React.FC<{ year: number }> = ({ year }) => {
         </footer>
       )}
     </div>
+    </OpenVehicle.Provider>
   );
 };

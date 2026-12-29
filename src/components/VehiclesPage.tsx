@@ -242,7 +242,7 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
       <div className="min-h-[70vh]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; }}>
       {tab === 'notes' && (
         <main className="mx-auto max-w-5xl px-3 py-4 pb-10">
-          <IettYearNotes year={year} />
+          <IettYearNotes year={year} onOpenVehicle={setOpenModel} />
         </main>
       )}
 
