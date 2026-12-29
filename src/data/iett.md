@@ -754,3 +754,678 @@ Bu proje Avcılar-Beylikdüzü Metrobüs Hattının henüz işletmeye açılmama
 ##### 1997 Yılında Devam Eden Araç Yatırımları
 20 Adet 2 Katlı Otobüs (DAF-BUS)
 6 Adet 2 Katlı Otobüs (DAF-BUS)
+
+#### 1997
+Not (1997 ve öncesi): Tablolar iett-no.xlsx'teki kapı numarası listesinden hesaplanmıştır. Bir araç, hizmet yılı aralığının ilk ve son yılı dahil filoda sayılmıştır; "Giden", son hizmet yılını izleyen yılda gösterilmiştir. Değişiklik olmayan yıllar yazılmamıştır. Excel'de emisyon bilgisi yoktur.
+##### iett-no Excel (1996 - 1997)
+| Marka | Model | 1996 | 1997 |
+| --- | --- | ---: | ---: |
+| Ikarus | 260.25 | 1249 | 1249 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| Ikarus | 280.67 (Körüklü, 4 Kapılı) | 130 | 130 |
+| Ikarbus | IK.161 (Körüklü) | 25 | 25 |
+| Otoyol Iveco | M.24 | 25 | 25 |
+| DAF Optare | SB-250 (Çift Katlı) | 26 | 26 |
+| Berkhof | Premier | 7 | 7 |
+| Mercedes-Benz | O345 | -- | 136 |
+| MAN | SL-232 | -- | 4 |
+| Mercedes-Benz | O345-K (Körüklü) | -- | 2 |
+| **Toplam** | | **2296** | **2438** |
+###### Gelen
+136 adet Mercedes-Benz O345
+4 adet MAN SL-232
+2 adet Mercedes-Benz O345-K (Körüklü)
+#### 1996
+##### iett-no Excel (1995 - 1996)
+| Marka | Model | 1995 | 1996 |
+| --- | --- | ---: | ---: |
+| Ikarus | 260.25 | 1249 | 1249 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| Ikarus | 280.67 (Körüklü, 4 Kapılı) | 130 | 130 |
+| Ikarbus | IK.161 (Körüklü) | 25 | 25 |
+| Otoyol Iveco | M.24 | 25 | 25 |
+| DAF Optare | SB-250 (Çift Katlı) | 26 | 26 |
+| Berkhof | Premier | 1 | 7 |
+| **Toplam** | | **2290** | **2296** |
+###### Gelen
+6 adet Berkhof Premier
+#### 1995
+##### iett-no Excel (1994 - 1995)
+| Marka | Model | 1994 | 1995 |
+| --- | --- | ---: | ---: |
+| Ikarus | 260.25 | 1249 | 1249 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| Ikarus | 280.67 (Körüklü, 4 Kapılı) | 130 | 130 |
+| Ikarbus | IK.161 (Körüklü) | 25 | 25 |
+| Otoyol Iveco | M.24 | 25 | 25 |
+| DAF Optare | SB-250 (Çift Katlı) | 26 | 26 |
+| Berkhof | Premier | -- | 1 |
+| **Toplam** | | **2289** | **2290** |
+###### Gelen
+1 adet Berkhof Premier
+#### 1994
+##### iett-no Excel (1993 - 1994)
+| Marka | Model | 1993 | 1994 |
+| --- | --- | ---: | ---: |
+| Leyland | MCW Levend | 300 | -- |
+| Mercedes-Benz | O302 | 128 | -- |
+| Ikarus | 260.25 | 1554 | 1249 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| Ikarus | 280.67 (Körüklü, 4 Kapılı) | 130 | 130 |
+| Ikarbus | IK.161 (Körüklü) | 25 | 25 |
+| Otoyol Iveco | M.24 | 25 | 25 |
+| DAF Optare | SB-250 (Çift Katlı) | 14 | 26 |
+| **Toplam** | | **3010** | **2289** |
+###### Gelen
+12 adet DAF Optare SB-250 (Çift Katlı)
+###### Giden
+300 adet Leyland MCW Levend
+128 adet Mercedes-Benz O302
+305 adet Ikarus 260.25
+#### 1993
+##### iett-no Excel (1992 - 1993)
+| Marka | Model | 1992 | 1993 |
+| --- | --- | ---: | ---: |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | -- |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | -- |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | -- |
+| Ikarus | 260.25 | 1454 | 1554 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| Ikarus | 280.67 (Körüklü, 4 Kapılı) | 130 | 130 |
+| Ikarbus | IK.161 (Körüklü) | 25 | 25 |
+| Otoyol Iveco | M.24 | -- | 25 |
+| DAF Optare | SB-250 (Çift Katlı) | -- | 14 |
+| **Toplam** | | **3239** | **3010** |
+###### Gelen
+100 adet Ikarus 260.25
+25 adet Otoyol Iveco M.24
+14 adet DAF Optare SB-250 (Çift Katlı)
+###### Giden
+178 adet Büssing U.47-D Consul
+110 adet Ikarus 280.25 (Körüklü, 3 Kapılı)
+80 adet Ikarus 280.25 (Körüklü, 4 Kapılı)
+#### 1992
+##### iett-no Excel (1991 - 1992)
+| Marka | Model | 1991 | 1992 |
+| --- | --- | ---: | ---: |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 1454 | 1454 |
+| Magirus Deutz | E-113 | 34 | -- |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| Ikarus | 280.67 (Körüklü, 4 Kapılı) | 130 | 130 |
+| Ikarbus | IK.161 (Körüklü) | -- | 25 |
+| **Toplam** | | **3248** | **3239** |
+###### Gelen
+25 adet Ikarbus IK.161 (Körüklü)
+###### Giden
+34 adet Magirus Deutz E-113
+#### 1991
+##### iett-no Excel (1990 - 1991)
+| Marka | Model | 1990 | 1991 |
+| --- | --- | ---: | ---: |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 1454 | 1454 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| Ikarus | 280.67 (Körüklü, 4 Kapılı) | -- | 130 |
+| **Toplam** | | **3118** | **3248** |
+###### Gelen
+130 adet Ikarus 280.67 (Körüklü, 4 Kapılı)
+#### 1990
+##### iett-no Excel (1989 - 1990)
+| Marka | Model | 1989 | 1990 |
+| --- | --- | ---: | ---: |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 305 | 1454 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| **Toplam** | | **1969** | **3118** |
+###### Gelen
+1149 adet Ikarus 260.25
+#### 1988
+##### iett-no Excel (1987 - 1988)
+| Marka | Model | 1987 | 1988 |
+| --- | --- | ---: | ---: |
+| Çevre Belediye | Otobüsleri | 142 | -- |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 305 | 305 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | 184 | 184 |
+| **Toplam** | | **2111** | **1969** |
+###### Giden
+142 adet Çevre Belediye Otobüsleri
+#### 1986
+##### iett-no Excel (1985 - 1986)
+| Marka | Model | 1985 | 1986 |
+| --- | --- | ---: | ---: |
+| Çevre Belediye | Otobüsleri | 142 | 142 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 305 | 305 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| MAN | SL-200 | 650 | 650 |
+| MAN | SG-220 | -- | 184 |
+| **Toplam** | | **1927** | **2111** |
+###### Gelen
+184 adet MAN SG-220
+#### 1985
+##### iett-no Excel (1984 - 1985)
+| Marka | Model | 1984 | 1985 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | -- |
+| Çevre Belediye | Otobüsleri | 142 | 142 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 305 | 305 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| MAN | SL-200 | 650 | 650 |
+| **Toplam** | | **2027** | **1927** |
+###### Giden
+100 adet Ansaldo San Giorgio 911-AF (Troleybüs)
+#### 1983
+##### iett-no Excel (1982 - 1983)
+| Marka | Model | 1982 | 1983 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Çevre Belediye | Otobüsleri | 142 | 142 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 305 | 305 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| MAN | SL-200 | -- | 650 |
+| **Toplam** | | **1377** | **2027** |
+###### Gelen
+650 adet MAN SL-200
+#### 1982
+##### iett-no Excel (1981 - 1982)
+| Marka | Model | 1981 | 1982 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | -- |
+| Çevre Belediye | Otobüsleri | 142 | 142 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 305 | 305 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| **Toplam** | | **1378** | **1377** |
+###### Giden
+1 adet Tosun (Latille Floirat)(Troleybüs)
+#### 1981
+##### iett-no Excel (1980 - 1981)
+| Marka | Model | 1980 | 1981 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | -- |
+| Mercedes-Benz | O321-H | 11 | -- |
+| Magirus Deutz | Saturn-II | 30 | -- |
+| Magirus Deutz | -- | 5 | -- |
+| Büssing | 5500 TU.10 | 100 | -- |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | 1 |
+| Büssing | 6000 TU.10 | 50 | -- |
+| Çevre Belediye | Otobüsleri | -- | 142 |
+| Mercedes-Benz | O321 HL | 75 | -- |
+| Büssing | 6500-TU.10 | 30 | -- |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | 80 | 80 |
+| Ikarus | 260.25 | 305 | 305 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| **Toplam** | | **1539** | **1378** |
+###### Gelen
+142 adet Çevre Belediye Otobüsleri
+###### Giden
+2 adet Mercedes-Benz O317
+11 adet Mercedes-Benz O321-H
+30 adet Magirus Deutz Saturn-II
+5 adet Magirus Deutz
+100 adet Büssing 5500 TU.10
+50 adet Büssing 6000 TU.10
+75 adet Mercedes-Benz O321 HL
+30 adet Büssing 6500-TU.10
+#### 1980
+##### iett-no Excel (1979 - 1980)
+| Marka | Model | 1979 | 1980 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Magirus Deutz | -- | 5 | 5 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | 1 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | 128 | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | 110 | 110 |
+| Ikarus | 280.25 (Körüklü, 4 Kapılı) | -- | 80 |
+| Ikarus | 260.25 | 305 | 305 |
+| Magirus Deutz | E-113 | 34 | 34 |
+| **Toplam** | | **1459** | **1539** |
+###### Gelen
+80 adet Ikarus 280.25 (Körüklü, 4 Kapılı)
+#### 1979
+##### iett-no Excel (1978 - 1979)
+| Marka | Model | 1978 | 1979 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Magirus Deutz | -- | 5 | 5 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | 1 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| Mercedes-Benz | O302 | -- | 128 |
+| Ikarus | 280.25 (Körüklü, 3 Kapılı) | -- | 110 |
+| Ikarus | 260.25 | -- | 305 |
+| Magirus Deutz | E-113 | -- | 34 |
+| **Toplam** | | **882** | **1459** |
+###### Gelen
+128 adet Mercedes-Benz O302
+110 adet Ikarus 280.25 (Körüklü, 3 Kapılı)
+305 adet Ikarus 260.25
+34 adet Magirus Deutz E-113
+#### 1978
+##### iett-no Excel (1977 - 1978)
+| Marka | Model | 1977 | 1978 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Magirus Deutz | -- | 5 | 5 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | 1 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Skoda | RO-706.II | 300 | -- |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| **Toplam** | | **1182** | **882** |
+###### Giden
+300 adet Skoda RO-706.II
+#### 1974
+##### iett-no Excel (1973 - 1974)
+| Marka | Model | 1973 | 1974 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Magirus Deutz | -- | -- | 5 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | 1 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| **Toplam** | | **1177** | **1182** |
+###### Gelen
+5 adet Magirus Deutz
+#### 1971
+##### iett-no Excel (1970 - 1971)
+| Marka | Model | 1970 | 1971 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | 1 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Mercedes-Benz | O319-D | 2 | -- |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | 178 | 178 |
+| **Toplam** | | **1179** | **1177** |
+###### Giden
+2 adet Mercedes-Benz O319-D
+#### 1970
+##### iett-no Excel (1969 - 1970)
+| Marka | Model | 1969 | 1970 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | 1 | 1 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Mercedes-Benz | O319-D | 2 | 2 |
+| Leyland | MCW Levend | 300 | 300 |
+| Büssing | U.47-D Consul | -- | 178 |
+| **Toplam** | | **1001** | **1179** |
+###### Gelen
+178 adet Büssing U.47-D Consul
+#### 1968
+##### iett-no Excel (1967 - 1968)
+| Marka | Model | 1967 | 1968 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Tosun | (Latille Floirat)(Troleybüs) | -- | 1 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Mercedes-Benz | O319-D | 2 | 2 |
+| Leyland | MCW Levend | -- | 300 |
+| **Toplam** | | **700** | **1001** |
+###### Gelen
+1 adet Tosun (Latille Floirat)(Troleybüs)
+300 adet Leyland MCW Levend
+#### 1965
+##### iett-no Excel (1964 - 1965)
+| Marka | Model | 1964 | 1965 |
+| --- | --- | ---: | ---: |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Chausson | D.615-H | 1 | -- |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | -- |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Mercedes-Benz | O319-D | 2 | 2 |
+| **Toplam** | | **751** | **700** |
+###### Giden
+1 adet Chausson D.615-H
+50 adet Büssing 4500 TU.5
+#### 1963
+##### iett-no Excel (1962 - 1963)
+| Marka | Model | 1962 | 1963 |
+| --- | --- | ---: | ---: |
+| Latille Floirat | -- | 4 | -- |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | 100 | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Chausson | D.615-H | 1 | 1 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Mercedes-Benz | O319-D | 2 | 2 |
+| **Toplam** | | **755** | **751** |
+###### Giden
+4 adet Latille Floirat
+#### 1961
+##### iett-no Excel (1960 - 1961)
+| Marka | Model | 1960 | 1961 |
+| --- | --- | ---: | ---: |
+| Latille Floirat | -- | 4 | 4 |
+| Ansaldo San Giorgio | 911-AF (Troleybüs) | -- | 100 |
+| Mercedes-Benz | O317 | 2 | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | 30 | 30 |
+| Chausson | D.615-H | 1 | 1 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Mercedes-Benz | O319-D | 2 | 2 |
+| **Toplam** | | **655** | **755** |
+###### Gelen
+100 adet Ansaldo San Giorgio 911-AF (Troleybüs)
+#### 1959
+##### iett-no Excel (1958 - 1959)
+| Marka | Model | 1958 | 1959 |
+| --- | --- | ---: | ---: |
+| Latille Floirat | -- | 4 | 4 |
+| Mercedes-Benz | O317 | -- | 2 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Magirus Deutz | Saturn-II | -- | 30 |
+| Chausson | D.615-H | 1 | 1 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | 75 | 75 |
+| Büssing | 6500-TU.10 | 30 | 30 |
+| Mercedes-Benz | O319-D | -- | 2 |
+| **Toplam** | | **621** | **655** |
+###### Gelen
+2 adet Mercedes-Benz O317
+30 adet Magirus Deutz Saturn-II
+2 adet Mercedes-Benz O319-D
+#### 1958
+##### iett-no Excel (1957 - 1958)
+| Marka | Model | 1957 | 1958 |
+| --- | --- | ---: | ---: |
+| Latille Floirat | -- | 4 | 4 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Chausson | D.615-H | 1 | 1 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| Mercedes-Benz | O321 HL | -- | 75 |
+| Büssing | 6500-TU.10 | -- | 30 |
+| **Toplam** | | **516** | **621** |
+###### Gelen
+75 adet Mercedes-Benz O321 HL
+30 adet Büssing 6500-TU.10
+#### 1957
+##### iett-no Excel (1956 - 1957)
+| Marka | Model | 1956 | 1957 |
+| --- | --- | ---: | ---: |
+| Latille Floirat | -- | 4 | 4 |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Scania Vabis | B-41 | 8 | -- |
+| Chausson | D.615-H | 1 | 1 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | 50 |
+| Skoda | RO-706.II | 300 | 300 |
+| **Toplam** | | **524** | **516** |
+###### Giden
+8 adet Scania Vabis B-41
+#### 1956
+##### iett-no Excel (1955 - 1956)
+| Marka | Model | 1955 | 1956 |
+| --- | --- | ---: | ---: |
+| Latille Floirat | -- | 4 | 4 |
+| Twin-Coach Fageol | -- | 8 | -- |
+| Mercedes-Benz | O321-H | 11 | 11 |
+| Scania Vabis | B-41 | 8 | 8 |
+| Chausson | D.615-H | 1 | 1 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | 50 |
+| Skoda | RO-706.II | -- | 300 |
+| **Toplam** | | **232** | **524** |
+###### Gelen
+300 adet Skoda RO-706.II
+###### Giden
+8 adet Twin-Coach Fageol
+#### 1955
+##### iett-no Excel (1954 - 1955)
+| Marka | Model | 1954 | 1955 |
+| --- | --- | ---: | ---: |
+| Latille Floirat | -- | -- | 4 |
+| Twin-Coach Fageol | -- | 8 | 8 |
+| Mercedes-Benz | O321-H | -- | 11 |
+| Scania Vabis | B-41 | 8 | 8 |
+| Chausson | D.615-H | -- | 1 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | 50 | 50 |
+| **Toplam** | | **216** | **232** |
+###### Gelen
+4 adet Latille Floirat
+11 adet Mercedes-Benz O321-H
+1 adet Chausson D.615-H
+#### 1954
+##### iett-no Excel (1953 - 1954)
+| Marka | Model | 1953 | 1954 |
+| --- | --- | ---: | ---: |
+| Twin-Coach Fageol | -- | 8 | 8 |
+| Scania Vabis | B-41 | 8 | 8 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | 50 | 50 |
+| Büssing | 4500 TU.5 | -- | 50 |
+| **Toplam** | | **166** | **216** |
+###### Gelen
+50 adet Büssing 4500 TU.5
+#### 1952
+##### iett-no Excel (1951 - 1952)
+| Marka | Model | 1951 | 1952 |
+| --- | --- | ---: | ---: |
+| Twin-Coach Fageol | -- | 8 | 8 |
+| Gasoille White | -- | 9 | -- |
+| Scania Vabis | B-41 | 8 | 8 |
+| Büssing | 5500 TU.10 | 100 | 100 |
+| Büssing | 6000 TU.10 | -- | 50 |
+| **Toplam** | | **125** | **166** |
+###### Gelen
+50 adet Büssing 6000 TU.10
+###### Giden
+9 adet Gasoille White
+#### 1951
+##### iett-no Excel (1950 - 1951)
+| Marka | Model | 1950 | 1951 |
+| --- | --- | ---: | ---: |
+| Twin-Coach Fageol | -- | 8 | 8 |
+| Gasoille White | -- | 9 | 9 |
+| Scania Vabis | B-41 | 13 | 8 |
+| Büssing | 5500 TU.10 | -- | 100 |
+| Scania Vabis | B-42 | 2 | -- |
+| **Toplam** | | **32** | **125** |
+###### Gelen
+100 adet Büssing 5500 TU.10
+###### Giden
+5 adet Scania Vabis B-41
+2 adet Scania Vabis B-42
+#### 1950
+##### iett-no Excel (1949 - 1950)
+| Marka | Model | 1949 | 1950 |
+| --- | --- | ---: | ---: |
+| Twin-Coach Fageol | -- | 8 | 8 |
+| Scania Vabis | (Modifiye) | 15 | -- |
+| Gasoille White | -- | 9 | 9 |
+| Scania Vabis | B-41 | 13 | 13 |
+| Scania Vabis | B-42 | 2 | 2 |
+| **Toplam** | | **47** | **32** |
+###### Giden
+15 adet Scania Vabis (Modifiye)
+#### 1949
+##### iett-no Excel (1948 - 1949)
+| Marka | Model | 1948 | 1949 |
+| --- | --- | ---: | ---: |
+| Twin-Coach Fageol | -- | 8 | 8 |
+| Scania Vabis | (Modifiye) | 15 | 15 |
+| Gasoille White | -- | 9 | 9 |
+| Scania Vabis | B-41 | 13 | 13 |
+| Scania Vabis | B-42 | -- | 2 |
+| **Toplam** | | **45** | **47** |
+###### Gelen
+2 adet Scania Vabis B-42
+#### 1947
+##### iett-no Excel (1946 - 1947)
+| Marka | Model | 1946 | 1947 |
+| --- | --- | ---: | ---: |
+| Twin-Coach Fageol | -- | -- | 8 |
+| Scania Vabis | (Modifiye) | 15 | 15 |
+| Gasoille White | -- | 9 | 9 |
+| Scania Vabis | B-41 | 5 | 13 |
+| **Toplam** | | **29** | **45** |
+###### Gelen
+8 adet Twin-Coach Fageol
+8 adet Scania Vabis B-41
+#### 1945
+##### iett-no Excel (1944 - 1945)
+| Marka | Model | 1944 | 1945 |
+| --- | --- | ---: | ---: |
+| Scania Vabis | (Modifiye) | 15 | 15 |
+| Gasoille White | -- | 9 | 9 |
+| Scania Vabis | B-41 | -- | 5 |
+| **Toplam** | | **24** | **29** |
+###### Gelen
+5 adet Scania Vabis B-41
+#### 1943
+##### iett-no Excel (1942 - 1943)
+| Marka | Model | 1942 | 1943 |
+| --- | --- | ---: | ---: |
+| Renault | Scémia | 4 | -- |
+| Scania Vabis | (Modifiye) | -- | 15 |
+| Gasoille White | -- | -- | 9 |
+| **Toplam** | | **4** | **24** |
+###### Gelen
+15 adet Scania Vabis (Modifiye)
+9 adet Gasoille White
+###### Giden
+4 adet Renault Scémia
+#### 1927
+##### iett-no Excel (1926 - 1927)
+| Marka | Model | 1926 | 1927 |
+| --- | --- | ---: | ---: |
+| Renault | Scémia | -- | 4 |
+| **Toplam** | | **--** | **4** |
+###### Gelen
+4 adet Renault Scémia

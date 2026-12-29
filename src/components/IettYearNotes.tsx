@@ -307,6 +307,10 @@ export const IettYearNotes: React.FC<{ year: number }> = ({ year }) => {
   })();
   const diff = total !== null && before !== null ? total - before : null;
 
+  // 1997 ve öncesinde yalnız değişiklik olan yıllar yazılı: aradaki yıllarda filo son yazılan yılınkidir
+  const since = !DATA.has(year) && year < 1997 ? Math.max(...[...DATA.keys()].filter((y) => y < year)) : null;
+  const shown = since !== null ? totalOf(since) : total;
+
   // Aynı ana başlığın alt bölümleri tek kartta toplanır; Gelen ve Giden yan yana durur
   const cards: { title: string; parts: Section[] }[] = [];
   for (const s of sections) {
@@ -322,9 +326,9 @@ export const IettYearNotes: React.FC<{ year: number }> = ({ year }) => {
         <div className="text-[11px] uppercase tracking-[0.2em] text-emerald-300/80">İETT yıl dosyası</div>
         <div className="mt-1 flex flex-wrap items-end gap-x-8 gap-y-2">
           <div className="text-6xl sm:text-7xl font-black text-white leading-none">{year}</div>
-          {total !== null && (
+          {shown !== null && (
             <div>
-              <div className="text-3xl font-bold text-white">{fmt(total)}</div>
+              <div className="text-3xl font-bold text-white">{fmt(shown)}</div>
               <div className="text-[11.5px] text-neutral-400">
                 toplam araç
                 {diff !== null && (diff === 0 ? ' · önceki yılla aynı' : <span className={diff > 0 ? 'text-emerald-300' : 'text-rose-300'}> · {diff > 0 ? '▲' : '▼'} {fmt(Math.abs(diff))}</span>)}
@@ -335,7 +339,7 @@ export const IettYearNotes: React.FC<{ year: number }> = ({ year }) => {
       </div>
 
       {cards.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-neutral-700 p-8 text-center text-sm text-neutral-500">{year} için henüz not yok.</p>
+        <p className="rounded-2xl border border-dashed border-neutral-700 p-8 text-center text-sm text-neutral-500">{since !== null ? `${year} yılında filoda değişiklik yok; sayı ${since} yılındaki gibi.` : `${year} için henüz not yok.`}</p>
       )}
 
       {cards.map((c) => {
