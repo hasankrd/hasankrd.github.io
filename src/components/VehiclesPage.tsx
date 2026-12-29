@@ -4,14 +4,13 @@ import { FLEET_MODELS, FLEET_YEARS, NEW_ACQUISITIONS } from '../data/iettFleetDa
 import { VehiclePopup } from './VehiclePopup';
 import { acquisitionKey } from '../data/vehicleCatalog';
 import { IettYearNotes, NOTE_YEARS, hasNotes } from './IettYearNotes';
-import { HistoryYear, LongRangeCharts } from './IettHistoryCharts';
+import { HistoryYear, LongRangeCharts, YearTotal } from './IettHistoryCharts';
 
 const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
 
 // Son faaliyet raporu 2025; sonraki yıl = 2025 sayıları + kaynağı girilmiş alımlar (geçici)
 const NOW = 2026;
 const YEARS: number[] = [...FLEET_YEARS, NOW];
-const FIRST = YEARS[0];
 const added = NEW_ACQUISITIONS.filter((a) => a.year === NOW);
 const addedOf = (cond: (a: (typeof added)[number]) => boolean) => sum(added.filter(cond).map((a) => a.count));
 
@@ -38,6 +37,19 @@ const brands = [...new Set(models.map((x) => x.brand))].map((brand) => ({
   brand,
   counts: YEARS.map((_, i) => sum(models.filter((x) => x.brand === brand).map((x) => x.counts[i]))),
 }));
+// 2017 ve sonrası için yıl dökümü
+const modernYear = (year: number) => {
+  const i = YEARS.indexOf(year);
+  if (i < 0) return undefined; // önceki yıllar iett.md’den
+  return {
+    total: totals[i],
+    rows: models.filter((x) => x.counts[i] > 0).map((x) => ({
+      brand: x.brand, model: x.model, emission: x.fuel === '—' ? '' : x.fuel, count: x.counts[i], vehicle: x.popup,
+    })),
+    source: year === NOW ? '2025 faaliyet raporu ve 2026 alımları (geçici)' : 'İETT faaliyet raporları',
+  };
+};
+
 export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }> = ({ initialYear, onClose }) => {
   const clamp = Math.min(NOW, Math.max(NOTE_YEARS[0], initialYear));
   const [tab, setTab] = useState<'notes' | 'charts'>('notes');
@@ -131,8 +143,9 @@ export const VehiclesPage: React.FC<{ initialYear: number; onClose: () => void }
 
       {tab === 'charts' && (
       <main className="mx-auto max-w-5xl px-3 py-4 space-y-4">
-        {year < FIRST && <HistoryYear year={year} onOpenVehicle={setOpenModel} />}
+        <YearTotal year={year} data={modernYear(year)} />
         <LongRangeCharts year={year} onPick={setYear} latest={Object.fromEntries(YEARS.map((y, k) => [y, totals[k]]))} latestBrands={brands} />
+        <HistoryYear year={year} data={modernYear(year)} onOpenVehicle={setOpenModel} />
       </main>
       )}
       </div>

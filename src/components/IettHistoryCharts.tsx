@@ -11,7 +11,8 @@ const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
 const brandName = (b: string) =>
   /^mercedes/i.test(b) ? 'Mercedes' : /^man$/i.test(b) ? 'MAN' : /(daf|mjt)/i.test(b) ? 'DAF' : /^apts$/i.test(b) ? 'APTS' : b === 'Scania Vabis' ? 'Scania' : b;
 
-interface Year { total: number | null; rows: ReturnType<typeof fleetRowsOf>; source: string }
+type Row = ReturnType<typeof fleetRowsOf>[number] & { vehicle?: string };
+export interface Year { total: number | null; rows: Row[]; source: string }
 
 const DATA: Map<number, Year> = new Map();
 let last: Year = { total: null, rows: [], source: '' };
@@ -61,12 +62,15 @@ const Card: React.FC<{ title: string; hint?: string; children: React.ReactNode }
 
 /** Yıl başına bir sütun. Verisi olmayan yıl boş kalır */
 const Columns: React.FC<{ values: (number | null)[]; max: number; year: number; onPick: (y: number) => void; label: string; className: string }> = ({ values, max, year, onPick, label, className }) => (
-  <div className={`flex items-end gap-px border-b border-neutral-800 ${className}`}>
+  <div className={`relative mt-4 flex items-end gap-px border-b border-neutral-800 ${className}`}>
+    <span aria-hidden className="absolute bottom-full mb-0.5 -translate-x-1/2 rounded bg-white px-1 text-[9.5px] font-mono font-bold leading-[13px] text-neutral-900 pointer-events-none"
+      style={{ left: `clamp(16px, ${((year - NOTE_YEARS[0] + 0.5) / NOTE_YEARS.length) * 100}%, calc(100% - 16px))` }}>{year}</span>
     {NOTE_YEARS.map((y, k) => (
       <button key={y} type="button" tabIndex={-1} onClick={() => onPick(y)} title={`${label} ${y}: ${values[k] === null ? 'veri yok' : fmt(values[k] as number)}`}
         aria-label={`${label} ${y}: ${values[k] === null ? 'veri yok' : values[k]}`}
-        className={`flex-1 min-w-0 h-full flex items-end cursor-pointer hover:bg-neutral-800 ${y === year ? 'bg-neutral-700/60' : ''}`}>
-        <span className="block w-full rounded-t-[2px]"
+        className="relative flex-1 min-w-0 h-full flex items-end cursor-pointer hover:bg-neutral-800">
+        {y === year && <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/70" />}
+        <span className="relative block w-full rounded-t-[2px]"
           style={{ height: values[k] ? `${Math.max(2, ((values[k] as number) / max) * 100)}%` : 0, background: y === year ? '#ffffff' : BLUE }} />
       </button>
     ))}
@@ -101,7 +105,7 @@ export const LongRangeCharts: React.FC<{ year: number; onPick: (y: number) => vo
                 <span className="truncate text-neutral-300">{s.brand}</span>
                 <span className="font-mono text-white">{s.counts[at] === null ? '—' : fmt(s.counts[at] as number)}</span>
               </div>
-              <Columns values={s.counts} max={maxBrand} year={year} onPick={onPick} label={s.brand} className="mt-1 h-12" />
+              <Columns values={s.counts} max={maxBrand} year={year} onPick={onPick} label={s.brand} className="h-12" />
             </div>
           ))}
         </div>
@@ -112,23 +116,29 @@ export const LongRangeCharts: React.FC<{ year: number; onPick: (y: number) => vo
   );
 };
 
-/** 2017 öncesinde seçili yılın dökümü */
-export const HistoryYear: React.FC<{ year: number; onOpenVehicle: (v: string) => void }> = ({ year, onOpenVehicle }) => {
-  const data = DATA.get(year)!;
+/** Seçili yılın toplamı */
+export const YearTotal: React.FC<{ year: number; data?: Year }> = ({ year, data = DATA.get(year)! }) => {
+  const listed = sum(data.rows.map((r) => r.count));
+  return (
+    <div className="rounded-2xl bg-neutral-900 border border-neutral-800 px-3.5 py-3">
+      <div className="text-[11px] text-neutral-400">Toplam filo · {year}</div>
+      <div className="mt-0.5 text-2xl font-bold text-white">{data.total === null ? '—' : fmt(data.total)}</div>
+      <div className="text-[11px] text-neutral-500">
+        {data.source ? `Kaynak: ${data.source}` : 'Bu yıl için veri yok.'}
+        {data.rows.length > 0 && listed !== data.total && `. Model tablosunun toplamı ${fmt(listed)}.`}
+      </div>
+    </div>
+  );
+};
+
+/** Seçili yılın marka ve model dökümü. 2016 ve öncesinde veri iett.md’den gelir */
+export const HistoryYear: React.FC<{ year: number; data?: Year; onOpenVehicle: (v: string) => void }> = ({ year, data = DATA.get(year)!, onOpenVehicle }) => {
   const brands = [...new Set(data.rows.map((r) => brandName(r.brand)))]
-    .map((brand) => ({ brand, count: brandCount(year, brand)! })).sort((a, b) => b.count - a.count);
+    .map((brand) => ({ brand, count: sum(data.rows.filter((r) => brandName(r.brand) === brand).map((r) => r.count)) })).sort((a, b) => b.count - a.count);
   const models = [...data.rows].sort((a, b) => b.count - a.count);
   const listed = sum(data.rows.map((r) => r.count));
   return (
     <>
-      <div className="rounded-2xl bg-neutral-900 border border-neutral-800 px-3.5 py-3">
-        <div className="text-[11px] text-neutral-400">Toplam filo · {year}</div>
-        <div className="mt-0.5 text-2xl font-bold text-white">{data.total === null ? '—' : fmt(data.total)}</div>
-        <div className="text-[11px] text-neutral-500">
-          {data.source ? `Kaynak: ${data.source}` : 'Bu yıl için veri yok.'}
-          {data.rows.length > 0 && listed !== data.total && `. Model tablosunun toplamı ${fmt(listed)}.`}
-        </div>
-      </div>
       {brands.length > 0 && (
         <div className="grid md:grid-cols-2 gap-4 items-start">
           <Card title={`Markalar · ${year}`} hint="Araç sayısı ve filodaki payı">
@@ -147,7 +157,7 @@ export const HistoryYear: React.FC<{ year: number; onOpenVehicle: (v: string) =>
           <Card title={`Modeller · ${year}`} hint="Ayrıntı için modele dokun.">
             <ul className="space-y-2">
               {models.map((m, i) => {
-                const vehicle = rowVehicle(m.brand, m.model, m.emission);
+                const vehicle = m.vehicle ?? rowVehicle(m.brand, m.model, m.emission);
                 const name = `${m.brand} ${m.model === '--' ? '' : m.model} ${m.emission}`.trim();
                 return (
                   <li key={i} className="text-[11.5px]">
