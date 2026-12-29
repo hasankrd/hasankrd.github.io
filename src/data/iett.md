@@ -219,7 +219,6 @@ https://x.com/irfan_demet/status/1765805906917232880 -> yenileme
 İhale detayı
 	Sözleşme Tarihi : 03.07.2023, 285 gün
 	1. parti 20 adet 195 takvim günü içinde, 2. parti 35 adet 225 takvim günü içinde 3. parti 35 adet 255 takvim günü içinde, 4. parti 35 adet 285 takvim günü içinde
-	Ne zaman teslim edilmeliler: 1.parti -> 14.01.2024, 2.parti -> 13.02.2024, 3.parti->14.03.2024, 4.parti -> 13.04.2024
 	2024'te teslim edilen 150 AKIA'nın ihalesi bu olsa gerek.
 	https://x.com/irfan_demet/status/1728000331605320030
 
