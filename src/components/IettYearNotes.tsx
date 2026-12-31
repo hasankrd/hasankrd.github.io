@@ -31,6 +31,8 @@ function parse(md: string): Map<number, Section[]> {
     if (h) {
       const [, level, text] = h;
       if (level.length === 4) {
+        // Şablon bloğundaki “#### YIL” gibi yıl olmayan başlıklar siteye girmez
+        if (!/^\d{4}$/.test(text.trim())) { sections = null; cur = null; continue; }
         sections = [];
         years.set(Number(text), sections);
         title = '';
@@ -279,7 +281,37 @@ const TargetCard: React.FC<{ text: string; note: string[] }> = ({ text, note }) 
 const isTarget = (t: string) => /\d+\s*,\s*\d+\s*,\s*%?[\d.]+\s*$/.test(t);
 const isTender = (t: string) => /\d{4}\/\d{4,}/.test(t) && !t.startsWith('http') && !t.includes('->');
 
-type Item = { type: 'table' | 'link' | 'tender' | 'target' | 'image' | 'text'; block: Block; note: string[] };
+/** “2021 -> 3084” veya “2025 İBB FR -> 702 adet” biçimindeki yıl–sayı satırı */
+const COUNT_RE = /^(\d{4})\s*([^->]*?)\s*->\s*(\d*)\s*(?:adet)?$/;
+/** “**ÖHO**” gibi, altındaki sayıların adı olan satır */
+const LABEL_RE = /^\*\*(.+)\*\*$/;
+
+const CountCard: React.FC<{ label: string; lines: string[]; year: number }> = ({ label, lines, year }) => {
+  const rows = lines.map((l) => COUNT_RE.exec(l)!).map(([, y, src, n]) => ({ y: Number(y), src, n: num(n) }));
+  const max = Math.max(1, ...rows.map((r) => r.n ?? 0));
+  const sorted = [...rows].sort((a, b) => a.y - b.y);
+  const [a, b] = [sorted[0], sorted[sorted.length - 1]];
+  const diff = sorted.length > 1 && a.n !== null && b.n !== null ? b.n - a.n : null;
+  return (
+    <div className="rounded-xl border border-neutral-800 bg-neutral-950/60 p-3">
+      <div className="flex items-center gap-2">
+        {label && <h4 className="text-[12px] font-semibold text-neutral-100">{label}</h4>}
+        {!!diff && <span className={`ml-auto rounded px-1.5 py-0.5 font-mono text-[11px] ${diff > 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}`}>{diff > 0 ? '+' : '−'}{fmt(Math.abs(diff))}</span>}
+      </div>
+      {sorted.map((r) => (
+        <div key={r.y} className="mt-1.5 flex items-center gap-2 text-[11.5px]">
+          <span className={`shrink-0 font-mono ${r.y === year ? 'text-white font-bold' : 'text-neutral-500'}`}>{r.y}{r.src && ` · ${r.src}`}</span>
+          <span className="h-1.5 min-w-0 flex-1 rounded-full bg-neutral-800">
+            <span className={`block h-full rounded-full ${r.y === year ? 'bg-emerald-400' : 'bg-neutral-600'}`} style={{ width: `${((r.n ?? 0) / max) * 100}%` }} />
+          </span>
+          <span className="w-12 shrink-0 text-right font-mono font-semibold text-white">{r.n === null ? '—' : fmt(r.n)}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+type Item = { type: 'table' | 'link' | 'tender' | 'target' | 'image' | 'count' | 'label' | 'warn' | 'text'; block: Block; note: string[] };
 
 /** Satır türüne göre grupla; hedef satırından sonraki açıklama hedef kartına girer */
 function items(blocks: Block[]): Item[] {
@@ -289,6 +321,9 @@ function items(blocks: Block[]): Item[] {
     if (block.kind === 'table') out.push({ type: 'table', block, note: [] });
     else if (block.text.startsWith('http')) out.push({ type: 'link', block, note: [] });
     else if (block.text.startsWith('![[')) out.push({ type: 'image', block, note: [] });
+    else if (COUNT_RE.test(block.text)) out.push({ type: 'count', block, note: [] });
+    else if (LABEL_RE.test(block.text)) out.push({ type: 'label', block, note: [] });
+    else if (block.text.startsWith('! ')) out.push({ type: 'warn', block, note: [] });
     else if (isTarget(block.text)) out.push({ type: 'target', block, note: [] });
     else if (isTender(block.text)) out.push({ type: 'tender', block, note: [] });
     else if (last?.type === 'target') last.note.push(block.text);
@@ -307,6 +342,23 @@ const Body: React.FC<{ section: Section; year: number }> = ({ section, year }) =
     const b = it.block;
     if (b.kind === 'table') {
       out.push(<FleetTable key={i} head={b.head} rows={b.rows} year={year} />);
+    } else if (it.type === 'count' || it.type === 'label') {
+      // Ardışık sayı grupları (ÖHO, Otobüs AŞ) yan yana kartlar olur
+      const groups: { label: string; lines: string[] }[] = [];
+      let j = i;
+      for (; j < list.length && (list[j].type === 'count' || list[j].type === 'label'); j++) {
+        const text = (list[j].block as { text: string }).text;
+        const name = LABEL_RE.exec(text)?.[1];
+        if (name) groups.push({ label: name, lines: [] });
+        else {
+          if (!groups.length) groups.push({ label: '', lines: [] });
+          groups[groups.length - 1].lines.push(text);
+        }
+      }
+      out.push(<div key={i} className="grid sm:grid-cols-2 gap-2">{groups.map((g, k) => <CountCard key={k} label={g.label} lines={g.lines} year={year} />)}</div>);
+      i = j - 1;
+    } else if (it.type === 'warn') {
+      out.push(<p key={i} className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-[12px] text-amber-200"><Rich text={b.text.slice(2)} /></p>);
     } else if (it.type === 'link') {
       const group = [b.text];
       while (list[i + 1]?.type === 'link') group.push((list[++i].block as { text: string }).text);
