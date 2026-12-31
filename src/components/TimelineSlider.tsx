@@ -778,17 +778,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span className="short:hidden sm:max-[1420px]:hidden">Yıllık İstatistik</span>
                 )}
               </button>
-              {isIettMode && (
-                <button
-                  type="button"
-                  onClick={() => { setIsPlaying(false); onOpenCatalog?.(); }}
-                  title="İETT araç kataloğu"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 hover:text-white border border-neutral-800 hover:border-emerald-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
-                >
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span>Araç Kataloğu</span>
-                </button>
-              )}
+              <div className="flex items-center justify-end gap-1">
               {isIettMode && (
                 <button
                   type="button"
@@ -800,6 +790,18 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span>Otobüs Üreticileri</span>
                 </button>
               )}
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenCatalog?.(); }}
+                  title="İETT araç kataloğu"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 hover:text-white border border-neutral-800 hover:border-emerald-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span>Araç Kataloğu</span>
+                </button>
+              )}
+              </div>
               </div>
 
               {/* Filter Mode Selector with Km Display under each tab */}
@@ -1308,23 +1310,23 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
               {isIettMode && (
                 <button
                   type="button"
-                  onClick={() => { setIsPlaying(false); onOpenCatalog?.(); }}
-                  title="İETT araç kataloğu"
-                  className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 border border-neutral-800 cursor-pointer whitespace-nowrap min-h-[36px]"
-                >
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">Araç Kataloğu</span>
-                </button>
-              )}
-              {isIettMode && (
-                <button
-                  type="button"
                   onClick={() => { setIsPlaying(false); onOpenMakers?.(); }}
                   title="Otobüs üreticileri"
                   className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-amber-300 border border-neutral-800 cursor-pointer whitespace-nowrap min-h-[36px]"
                 >
                   <Factory className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">Üreticiler</span>
+                </button>
+              )}
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenCatalog?.(); }}
+                  title="İETT araç kataloğu"
+                  className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 border border-neutral-800 cursor-pointer whitespace-nowrap min-h-[36px]"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Araç Kataloğu</span>
                 </button>
               )}
             </div>
