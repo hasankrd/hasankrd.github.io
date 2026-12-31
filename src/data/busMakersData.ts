@@ -2,7 +2,7 @@
 
 export const SOURCES: Record<string, { label: string; url?: string }> = {
   not: { label: 'Hasan’ın derlemesi (bağlantılı kaynağı henüz yok)' },
-  gazete: { label: 'Ticaret Sicil Gazetesi (tarihler Hasan’ın derlemesinden)' },
+  gazete: { label: 'Ticaret Sicil Gazetesi' },
   ekap: { label: 'EKAP ihale kayıtları (Hasan’ın derlemesi)' },
   haber125: { label: 'Ulaşım A.Ş., İETT 125 otobüs imza töreni (1 Haziran 2023)', url: 'https://www.ulasim-as.com/tr/iett-125-adet-12-metre-solo-otobus-sozlesme-imza-toreni-yapildi-46' },
   konkordato: { label: 'Ogün Haber, geçici konkordato (2025)', url: 'https://ogunhaber.com/ekonomi/akia-ve-bagli-5-sirket-konkordato-ilan-etti-2974026h.html' },
