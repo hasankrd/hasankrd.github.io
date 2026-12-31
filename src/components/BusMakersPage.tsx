@@ -20,7 +20,12 @@ const ModelDialog: React.FC<{ maker: BusMaker; model: BusModel; onClose: () => v
     <div role="dialog" aria-modal="true" aria-label={model.name} onClick={(e) => e.stopPropagation()}
       className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-neutral-700 bg-neutral-950 shadow-2xl">
       <button type="button" onClick={onClose} aria-label="Kapat" className="absolute right-3 top-3 z-10 rounded-full bg-black/70 p-2 text-white hover:bg-black cursor-pointer"><X className="w-4 h-4" /></button>
-      {model.image && <img src={img(maker.id, model.image)} alt={`${maker.name} ${model.name}`} className="w-full" />}
+      {model.image && (
+        <figure>
+          <img src={img(maker.id, model.image)} alt={`${maker.name} ${model.name}`} className="w-full" />
+          <figcaption className="px-4 pt-1 text-right text-[10.5px] text-neutral-500">Fotoğraf: üretici kataloğu (Ulaşım A.Ş.)</figcaption>
+        </figure>
+      )}
       <div className="space-y-5 p-4 sm:p-6">
         <div>
           <h2 className="text-2xl font-bold text-white">{maker.name} {model.name}</h2>
@@ -42,12 +47,6 @@ const ModelDialog: React.FC<{ maker: BusMaker; model: BusModel; onClose: () => v
             ))}
           </dl>
           <Source id={model.source} />
-          {model.image && (
-            <figure className="mt-3">
-              <img src={img(maker.id, `${model.image}-olcu`)} alt={`${model.name} teknik çizimi ve ölçüleri`} loading="lazy" className="w-full rounded-2xl" />
-              <figcaption className="mt-1 text-[10.5px] text-neutral-500">Fotoğraf ve ölçü çizimi: üretici kataloğu (Ulaşım A.Ş.)</figcaption>
-            </figure>
-          )}
         </section>
         {model.timeline.length > 0 && (
           <section>
@@ -63,7 +62,7 @@ const ModelDialog: React.FC<{ maker: BusMaker; model: BusModel; onClose: () => v
         )}
         {model.deliveries.length > 0 && (
           <section>
-            <h3 className="mb-2 text-sm font-bold text-white">Kullanan şehirler</h3>
+            <h3 className="mb-2 text-sm font-bold text-white">Haberler</h3>
             <ul className="grid gap-2 sm:grid-cols-2">
               {model.deliveries.map((x) => (
                 <li key={x.url}>

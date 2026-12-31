@@ -28,7 +28,7 @@ export interface BusModel {
   name: string;
   type: string;
   group: 'Solo' | 'Körüklü' | 'Çift katlı' | 'Elektrikli' | 'Servis';
-  /** public/brands/<marka>/<image>.webp ve <image>-olcu.webp */
+  /** public/brands/<marka>/<image>.webp */
   image?: string;
   /** specs ve ölçülerin kaynağı */
   source: string;
@@ -75,7 +75,7 @@ const AKIA: BusMaker = {
       id: 'lf12', name: 'Ultra LF12', type: '12 m solo · dizel', group: 'Solo', image: 'lf12', source: 'lf12',
       highlights: [['Uzunluk', '12,00 m'], ['Yolcu', '26 + 72'], ['Güç', '220 kW']],
       specs: [['Boyutlar (U × G × Y)', '12.000 × 2.540 × 3.100 mm'], ['Motor', 'Mercedes-Benz OM 936 LA, Euro 6'], ['Şanzıman', 'Allison T3375RxFE otomatik (ops. ZF EcoLife)'], ['Yerleşim', '26 oturan + 72 ayakta + sürücü (ops. 33 + 65)'], ['Yakıt / AdBlue', '250 L / 25 L'], ['Kapılar', '3 adet, çift kanatlı, içe açılır'], ['Giriş yüksekliği', '340 mm'], ['Akslar', 'Ön ZF rijit, arka ZF portal'], ['Fren', 'Knorr-Bremse, şanzımana entegre retarder'], ['Sürücü destek', ADAS + ', PAEBS']],
-      timeline: gen('2014', '2016'),
+      timeline: gen('2014', '2016', '2026'),
       deliveries: [
         d('İstanbul (İETT)', '125', 'iett-125-adet-12-metre-solo-otobus-sozlesme-imza-toreni-yapildi-46', 'Sözleşme töreni, Haziran 2023'),
         d('Belgrad, Sırbistan', 'İlk parti', 'sirbistan\'a-akia-ultra-lf12-sevkiyatlarimiz-basladi-37', 'Şubat 2024'),
