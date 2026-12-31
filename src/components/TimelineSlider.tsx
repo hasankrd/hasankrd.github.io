@@ -760,7 +760,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             {/* Right Controls: Yıllık İstatistik, Filter Mode Tabs, and Km Stats Breakdown */}
             <div className="flex items-center justify-between sm:justify-end sm:max-xl:flex-wrap gap-1.5 sm:gap-2 shrink-0">
               {/* Yıllık İstatistik Button (Desktop) */}
-              <div className="hidden sm:flex flex-col gap-1">
+              <div className="hidden sm:flex flex-col justify-center gap-0.5 h-[46px]">
               <button
                 type="button"
                 onClick={() => {
@@ -769,11 +769,11 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   onOpenVehicles?.();
                 }}
                 title={isIettMode ? 'İETT filo raporu' : 'Yıl yıl raylı sistem açılış ve kilometre istatistikleri tablosunu görüntüle'}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                className={`hidden sm:flex items-center gap-1.5 px-2.5 ${isIettMode ? 'h-[22px] rounded-lg text-[11px]' : 'py-1.5 rounded-xl text-xs'} font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap`}
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 {isIettMode ? (
-                  <span>Filo Raporu</span>
+                  <span className="short:hidden">Filo Raporu</span>
                 ) : (
                   <span className="short:hidden sm:max-[1420px]:hidden">Yıllık İstatistik</span>
                 )}
@@ -784,10 +784,10 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   type="button"
                   onClick={() => { setIsPlaying(false); onOpenMakers?.(); }}
                   title="Otobüs üreticileri"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-amber-300 hover:text-white border border-neutral-800 hover:border-amber-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-2.5 h-[22px] rounded-lg text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-amber-300 hover:text-white border border-neutral-800 hover:border-amber-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
                 >
                   <Factory className="w-3.5 h-3.5 shrink-0" />
-                  <span>Otobüs Üreticileri</span>
+                  <span className="short:hidden">Otobüs Üreticileri</span>
                 </button>
               )}
               {isIettMode && (
@@ -795,10 +795,10 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   type="button"
                   onClick={() => { setIsPlaying(false); onOpenCatalog?.(); }}
                   title="İETT araç kataloğu"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 hover:text-white border border-neutral-800 hover:border-emerald-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-2.5 h-[22px] rounded-lg text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-emerald-300 hover:text-white border border-neutral-800 hover:border-emerald-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span>Araç Kataloğu</span>
+                  <span className="short:hidden">Araç Kataloğu</span>
                 </button>
               )}
               </div>
@@ -889,7 +889,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
           {/* Middle/Bottom row: The Interactive Slider Rail + Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-4 pt-0.5">
             {/* Mobile: line selector + mayors button */}
-            <div className={`sm:hidden flex items-center gap-1.5 ${isIettMode ? 'flex-wrap' : ''}`}>
+            <div className={`sm:hidden flex items-center ${isIettMode ? 'gap-1 [&>button]:px-1.5 max-[439px]:[&>button:not(:first-child)>svg]:hidden' : 'gap-1.5'}`}>
               <button
                 type="button"
                 onClick={isIettMode ? onExitIettMode : onEnterIettMode}
