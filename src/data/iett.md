@@ -44,8 +44,7 @@
 ###### İhaleler
 20 Nisan'da 250 adet solo otobüs için ihale yapıldı, 2026/470419, AKIA
 İhale detayı
-	1. parti 20 adet 180 takvim gününe kadar, 2. parti 30 adet 210 takvim gününe kadar, 3. parti 40 adet 240 takvim gününe kadar, 4. parti 40 adet 270 takvim gününe kadar, 5. parti 40 adet 300 takvim gününe kadar, 6. parti 40 adet 330 takvim gününe kadar, 7. parti 40 adet 360 takvim gününe kadar
-	1.parti -> 21 Aralık'ta teslim edildi. 20 adet Ultra LF12
+	1. parti 20 adet 180 takvim gününe kadar (21 Aralık'ta teslim edildi), 2. parti 30 adet 210 takvim gününe kadar, 3. parti 40 adet 240 takvim gününe kadar, 4. parti 40 adet 270 takvim gününe kadar, 5. parti 40 adet 300 takvim gününe kadar, 6. parti 40 adet 330 takvim gününe kadar, 7. parti 40 adet 360 takvim gününe kadar
 	2.parti -> https://www.youtube.com/watch?v=-u7yNXq0p8g, İrfan Demet: bu ay sonu gelecek
 
 23 Haziran'da 50 Adet Elektrikli Solo Tip Otobüs Alımı (12 metre) ihalesi, 2026/970432, AKIA

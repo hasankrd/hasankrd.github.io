@@ -219,7 +219,7 @@ const LinkRow: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-const LOT_RE = /(\d+)\.\s*parti\s+(\d+)\s+adet(?:\s+araç)?\s+([\d.]+)\s+(takvim|tarihine)/g;
+const LOT_RE = /(\d+)\.\s*parti\s+(\d+)\s+adet(?:\s+araç)?\s+([\d.]+)\s+(takvim|tarihine)(?:\s+(?:gününe|günü)?\s*(?:kadar|içinde))?(?:\s*\(([^)]*teslim edildi)\))?/g;
 
 const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, details }) => {
   const ikn = /\d{4}\/\d+/.exec(text)?.[0];
@@ -243,11 +243,12 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
             <div className="text-[10.5px] text-neutral-500">Teslimat takvimi · {lots.length} parti · {fmt(total)} araç</div>
             <ol className="mt-1 grid grid-cols-3 sm:grid-cols-5 gap-1">
               {lots.map((l) => (
-                <li key={l[1]} className="rounded-lg border border-neutral-800 bg-neutral-900 px-2 py-1.5">
+                <li key={l[1]} className={`rounded-lg border px-2 py-1.5 ${l[5] ? 'border-emerald-400 bg-emerald-500/25' : 'border-neutral-800 bg-neutral-900'}`}>
                   <div className="text-[10px] text-neutral-500">{l[1]}. parti</div>
                   <div className="text-sm font-bold text-emerald-300">{l[2]} <span className="text-[10px] font-normal text-neutral-500">adet</span></div>
                   <div className="text-[10px] font-mono text-neutral-400">{l[4] === 'takvim' ? `${l[3]}. güne kadar` : l[3]}</div>
-                  {l[4] === 'takvim' && dates && <div className="text-[10px] font-mono text-sky-300">≈ {dates.of(Number(l[3]))}</div>}
+                  {l[5] && <div className="mt-0.5 text-[10px] font-bold leading-tight text-emerald-200">{l[5]}</div>}
+                  {!l[5] && l[4] === 'takvim' && dates && <div className="text-[10px] font-mono text-sky-300">≈ {dates.of(Number(l[3]))}</div>}
                 </li>
               ))}
             </ol>
