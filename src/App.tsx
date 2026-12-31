@@ -6,6 +6,7 @@ import { TimelineSlider } from './components/TimelineSlider';
 import { GaragePanel } from './components/GaragePanel';
 import { VehiclesPage } from './components/VehiclesPage';
 import { VehicleCatalogPage } from './components/VehicleCatalogPage';
+import { BusMakersPage } from './components/BusMakersPage';
 import { FleetPanel } from './components/FleetPanel';
 import { IettGarage, getOpenGarages } from './data/iettGaragesData';
 import { StationDetailsPanel } from './components/StationDetailsPanel';
@@ -54,6 +55,7 @@ export default function App() {
   const fleetVisible = isIettMode && showFleet;
   const [showVehicles, setShowVehicles] = useState<boolean>(false);
   const [showCatalog, setShowCatalog] = useState<boolean>(false);
+  const [showMakers, setShowMakers] = useState<boolean>(false);
 
   // Filter mode: 'cumulative' (Active Railway Network at Selected Date)
   const [filterMode, setFilterMode] = useState<TimeFilterMode>('cumulative');
@@ -509,6 +511,7 @@ export default function App() {
         onEnterIettMode={enterIettMode}
         isIettMode={isIettMode}
         onOpenCatalog={() => setShowCatalog(true)}
+        onOpenMakers={() => setShowMakers(true)}
         onOpenVehicles={() => {
           setShowVehicles(true);
         }}
@@ -562,6 +565,7 @@ export default function App() {
       />
       )}
       {isIettMode && showCatalog && <VehicleCatalogPage onClose={() => setShowCatalog(false)} />}
+      {isIettMode && showMakers && <BusMakersPage onClose={() => setShowMakers(false)} />}
 
       {isIettMode && showVehicles && (
         <VehiclesPage initialYear={currentDate.year} onClose={() => setShowVehicles(false)} />

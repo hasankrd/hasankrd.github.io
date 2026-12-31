@@ -10,7 +10,7 @@ import {
 } from '../utils/dateUtils';
 import {
   BarChart3,
-  BookOpen,
+  BookOpen, Factory,
   Bus,
   Calendar,
   ChevronDown,
@@ -59,6 +59,7 @@ interface TimelineSliderProps {
   onToggleGarages?: () => void;
   onOpenVehicles?: () => void; // Filo raporu sayfası (İstatistik düğmesi)
   onOpenCatalog?: () => void; // Araç Kataloğu (yalnız İETT modu)
+  onOpenMakers?: () => void; // Otobüs Üreticileri (yalnız İETT modu)
   showFleet?: boolean; // Zaman çizgisine bağlı filo paneli açık mı
   onToggleFleet?: () => void;
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
@@ -89,6 +90,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onToggleGarages,
   onOpenVehicles,
   onOpenCatalog,
+  onOpenMakers,
   showFleet = false,
   onToggleFleet,
   showDistricts = false,
@@ -787,6 +789,17 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span>Araç Kataloğu</span>
                 </button>
               )}
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenMakers?.(); }}
+                  title="Otobüs üreticileri"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-amber-300 hover:text-white border border-neutral-800 hover:border-amber-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                >
+                  <Factory className="w-3.5 h-3.5 shrink-0" />
+                  <span>Otobüs Üreticileri</span>
+                </button>
+              )}
               </div>
 
               {/* Filter Mode Selector with Km Display under each tab */}
@@ -1301,6 +1314,17 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">Araç Kataloğu</span>
+                </button>
+              )}
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenMakers?.(); }}
+                  title="Otobüs üreticileri"
+                  className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-amber-300 border border-neutral-800 cursor-pointer whitespace-nowrap min-h-[36px]"
+                >
+                  <Factory className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Üreticiler</span>
                 </button>
               )}
             </div>
