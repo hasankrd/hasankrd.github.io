@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, Gavel } from 'lucide-react';
-import { tendersByYear } from './IettYearNotes';
+import { TenderCard, tendersByYear } from './IettYearNotes';
 
 // Bütün bilgiler yalnız iett.md’den gelir; kaynak EKAP.
 const MONTHS = 'Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık';
@@ -15,6 +15,8 @@ const read = (year: number, { text, details }: { text: string; details: string[]
   const signed = /Sözleşme [Tt]arihi\s*:\s*(\d{2}\.\d{2}\.\d{4})/.exec(all)?.[1];
   const value = /Sözleşme [Bb]edeli\s*:\s*([\d.]+),\d{2}\s*(TRY|EUR)/.exec(all);
   return {
+    text,
+    details,
     ikn,
     title,
     count: [...head.matchAll(/(\d+)\s*(?:adet|DİZEL)/gi)].reduce((t, m) => t + Number(m[1]), 0),
@@ -69,7 +71,7 @@ export const TenderTrackingPage: React.FC<{ onClose: () => void }> = ({ onClose 
                     <span className="font-mono text-neutral-500">İKN {t.ikn}</span>
                   </div>
                   <h3 className="mt-2 text-[13px] font-semibold text-white">{t.title}</h3>
-                  <dl className="mt-2 flex-1 text-[12px]">
+                  <dl className="mt-2 text-[12px]">
                     {[['Kazanan / yüklenici', t.firm], ['Sözleşme tarihi', t.signed], ['Sözleşme bedeli', t.value]].map(([k, v]) => (
                       <div key={k} className="flex justify-between gap-3 border-t border-neutral-800 py-1.5">
                         <dt className="shrink-0 text-neutral-400">{k}</dt>
@@ -77,6 +79,7 @@ export const TenderTrackingPage: React.FC<{ onClose: () => void }> = ({ onClose 
                       </div>
                     ))}
                   </dl>
+                  <div className="flex-1 pb-2"><TenderCard bare text={t.text} details={t.details} /></div>
                   <p className="text-[10.5px] text-neutral-500">Kaynak: EKAP</p>
                 </article>
               ))}

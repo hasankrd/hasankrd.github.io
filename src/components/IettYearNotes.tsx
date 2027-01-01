@@ -239,7 +239,8 @@ const steps = (d: string, total: number, duration: number) => {
   return lots;
 };
 
-const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, details }) => {
+/** bare: yalnız teslimat takvimi (İhale Takip sayfası); tahmini tarihler de yalnız nottaki sözleşme tarihinden hesaplanır */
+export const TenderCard: React.FC<{ text: string; details: string[]; bare?: boolean }> = ({ text, details, bare }) => {
   const ikn = /\d{4}\/\d+/.exec(text)?.[0];
   const parts = text.split(',').map((p) => p.trim());
   const firm = ikn ? parts[parts.length - 1] : null;
@@ -249,23 +250,16 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
     const m = /^(\d+)\.\s*parti\s*->\s*([^.]*teslim edildi)/.exec(d);
     return m ? [[m[1], m[2]] as const] : [];
   }));
-  return (
-    <article className="rounded-xl border border-neutral-800 bg-neutral-950/60 p-3">
-      <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
-        {firm && <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 font-bold text-amber-300">{firm}</span>}
-        {ikn && <span className="font-mono text-neutral-500">İKN {ikn}</span>}
-      </div>
-      <h4 className="mt-1.5 text-[13px] font-semibold text-white">{title}</h4>
-      {details.map((d, i) => {
+  const plan = details.map((d, i) => {
         let lots: (string | undefined)[][] = [...d.matchAll(LOT_RE)].map((l) => { l[5] ??= done.get(l[1])!; return l; });
         const quantity = Number(/(\d+)\s*(?:adet|DİZEL)/i.exec(title)?.[1] ?? 0);
         const duration = Number(/Sözleşme.*?[\s,](\d+) gün(?!\S)/.exec(details.join('\n'))?.[1] ?? Infinity);
         // “parti” yazmayan eski ihaleler: takvim “en az … adet” cümlesinden çıkarılır
         const stepped = lots.length < 2 && quantity > 0 ? steps(d, quantity, duration) : [];
         if (stepped.length > 1) lots = stepped.map((l, k) => ['', String(k + 1), String(l.n), String(l.day), 'takvim', undefined]);
-        if (lots.length < 2) return <p key={i} className="mt-1.5 text-[12px] text-neutral-300"><Rich text={d} /></p>;
+        if (lots.length < 2) return bare && !/parti|teslim/i.test(d) ? null : <p key={i} className="mt-1.5 text-[12px] text-neutral-300"><Rich text={d} /></p>;
         const total = lots.reduce((s, l) => s + Number(l[2]), 0);
-        const dates = deliveryDates(ikn, lots.filter((l) => l[4] === 'takvim').map((l) => Number(l[3])), details);
+        const dates = deliveryDates(bare ? undefined : ikn, lots.filter((l) => l[4] === 'takvim').map((l) => Number(l[3])), details);
         return (
           <div key={i} className="mt-2.5">
             {stepped.length > 1 && <p className="mb-2 text-[12px] text-neutral-300"><Rich text={d} /></p>}
@@ -284,7 +278,16 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
             {dates && lots.some((l) => l[4] === 'takvim') && <p className="mt-1 text-[10px] text-neutral-500">≈ tahmini son tarih: {dates.basis}.</p>}
           </div>
         );
-      })}
+      });
+  if (bare) return <>{plan}</>;
+  return (
+    <article className="rounded-xl border border-neutral-800 bg-neutral-950/60 p-3">
+      <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+        {firm && <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 font-bold text-amber-300">{firm}</span>}
+        {ikn && <span className="font-mono text-neutral-500">İKN {ikn}</span>}
+      </div>
+      <h4 className="mt-1.5 text-[13px] font-semibold text-white">{title}</h4>
+      {plan}
     </article>
   );
 };
