@@ -1,18 +1,16 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, Gavel } from 'lucide-react';
 import { tendersByYear } from './IettYearNotes';
-import { TENDERS } from '../data/iettTenders';
 
-// İhaleler iett.md’den gelir; iettTenders.ts’te kaydı olan ihalede tarih, bedel ve kaynak bağlantıları oradan alınır.
+// Bütün bilgiler yalnız iett.md’den gelir; kaynak EKAP.
 const MONTHS = 'Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık';
 const DATE_RE = new RegExp(`^(\\d{1,2})\\s+(${MONTHS})(?:\\s+(\\d{4}))?(?:['’]\\p{L}+)?\\s+`, 'u');
 
 const read = (year: number, { text, details }: { text: string; details: string[] }) => {
   const ikn = /\d{4}\/\d+/.exec(text)![0];
-  const known = TENDERS.find((t) => t.ikn === ikn);
   const head = text.slice(0, text.indexOf(ikn)).replace(/[,\s]+$/, '');
   const date = DATE_RE.exec(head);
-  const title = known?.title ?? head.slice(date?.[0].length ?? 0).replace(/\s*(için ihale yapıldı|[Ii̇İ]halesi)$/u, '');
+  const title = head.slice(date?.[0].length ?? 0).replace(/\s*(için ihale yapıldı|[Ii̇İ]halesi)$/u, '');
   const all = details.join('\n');
   const signed = /Sözleşme [Tt]arihi\s*:\s*(\d{2}\.\d{2}\.\d{4})/.exec(all)?.[1];
   const value = /Sözleşme [Bb]edeli\s*:\s*([\d.]+),\d{2}\s*(TRY|EUR)/.exec(all);
@@ -20,11 +18,10 @@ const read = (year: number, { text, details }: { text: string; details: string[]
     ikn,
     title,
     count: [...head.matchAll(/(\d+)\s*(?:adet|DİZEL)/gi)].reduce((t, m) => t + Number(m[1]), 0),
-    firm: known?.winner ?? text.slice(text.indexOf(ikn) + ikn.length).replace(/^[,\s]+/, ''),
-    date: known?.schedule.find(([k]) => k === 'İhale' || k === 'Tekliflerin alınması')?.[1] ?? (date ? `${date[1]} ${date[2]} ${date[3] ?? year}` : '—'),
-    signed: known?.schedule.find(([k]) => k === 'Sözleşme')?.[1] ?? signed ?? '—',
-    value: known?.rows.find(([k]) => k === 'Sözleşme bedeli')?.[1] ?? (value ? `${value[1]} ${value[2] === 'TRY' ? 'TL' : 'EUR'}` : '—'),
-    sources: known?.sources ?? [],
+    firm: text.slice(text.indexOf(ikn) + ikn.length).replace(/^[,\s]+/, ''),
+    date: (date ? `${date[1]} ${date[2]} ${date[3] ?? year}` : '—'),
+    signed: signed ?? '—',
+    value: (value ? `${value[1]} ${value[2] === 'TRY' ? 'TL' : 'EUR'}` : '—'),
   };
 };
 
@@ -80,16 +77,7 @@ export const TenderTrackingPage: React.FC<{ onClose: () => void }> = ({ onClose 
                       </div>
                     ))}
                   </dl>
-                  <p className="text-[10.5px] text-neutral-500">
-                    Kaynak:{' '}
-                    EKAP
-                    {t.sources.map((s) => (
-                      <React.Fragment key={s.url}>
-                        {'; '}
-                        <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{s.label}</a>
-                      </React.Fragment>
-                    ))}
-                  </p>
+                  <p className="text-[10.5px] text-neutral-500">Kaynak: EKAP</p>
                 </article>
               ))}
             </div>
