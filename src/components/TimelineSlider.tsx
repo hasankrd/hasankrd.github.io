@@ -10,7 +10,7 @@ import {
 } from '../utils/dateUtils';
 import {
   BarChart3,
-  BookOpen, Factory,
+  BookOpen, Factory, Gavel,
   Bus,
   Calendar,
   ChevronDown,
@@ -60,6 +60,7 @@ interface TimelineSliderProps {
   onOpenVehicles?: () => void; // Filo raporu sayfası (İstatistik düğmesi)
   onOpenCatalog?: () => void; // Araç Kataloğu (yalnız İETT modu)
   onOpenMakers?: () => void; // Otobüs Üreticileri (yalnız İETT modu)
+  onOpenTenders?: () => void; // İhale Takip (yalnız İETT modu)
   showFleet?: boolean; // Zaman çizgisine bağlı filo paneli açık mı
   onToggleFleet?: () => void;
   showDistricts?: boolean; // Haritada ilçeler (nüfusa göre) gösteriliyor mu
@@ -91,6 +92,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
   onOpenVehicles,
   onOpenCatalog,
   onOpenMakers,
+  onOpenTenders,
   showFleet = false,
   onToggleFleet,
   showDistricts = false,
@@ -760,7 +762,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
             {/* Right Controls: Yıllık İstatistik, Filter Mode Tabs, and Km Stats Breakdown */}
             <div className="flex items-center justify-between sm:justify-end sm:max-xl:flex-wrap gap-1.5 sm:gap-2 shrink-0">
               {/* Yıllık İstatistik Button (Desktop) */}
-              <div className="hidden sm:flex flex-col justify-center gap-0.5 h-[46px]">
+              <div className={`hidden h-[46px] ${isIettMode ? 'sm:grid grid-cols-2 content-center gap-x-1 gap-y-0.5' : 'sm:flex flex-col justify-center gap-0.5'}`}>
               <button
                 type="button"
                 onClick={() => {
@@ -769,7 +771,7 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   onOpenVehicles?.();
                 }}
                 title={isIettMode ? 'İETT filo raporu' : 'Yıl yıl raylı sistem açılış ve kilometre istatistikleri tablosunu görüntüle'}
-                className={`hidden sm:flex items-center gap-1.5 px-2.5 ${isIettMode ? 'h-[22px] rounded-lg text-[11px]' : 'py-1.5 rounded-xl text-xs'} font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap`}
+                className={`hidden sm:flex items-center ${isIettMode ? 'justify-center' : ''} gap-1.5 px-2.5 ${isIettMode ? 'h-[22px] rounded-lg text-[11px]' : 'py-1.5 rounded-xl text-xs'} font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-cyan-300 hover:text-white border border-neutral-800 hover:border-cyan-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap`}
               >
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 {isIettMode ? (
@@ -778,7 +780,17 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span className="short:hidden sm:max-[1420px]:hidden">Yıllık İstatistik</span>
                 )}
               </button>
-              <div className="flex items-center justify-end gap-1">
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenTenders?.(); }}
+                  title="İETT ihale takibi"
+                  className="flex items-center justify-center gap-1.5 px-2.5 h-[22px] rounded-lg text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-violet-300 hover:text-white border border-neutral-800 hover:border-violet-500/50 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                >
+                  <Gavel className="w-3.5 h-3.5 shrink-0" />
+                  <span className="short:hidden">İhale Takip</span>
+                </button>
+              )}
               {isIettMode && (
                 <button
                   type="button"
@@ -801,7 +813,6 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                   <span className="short:hidden">Araç Kataloğu</span>
                 </button>
               )}
-              </div>
               </div>
 
               {/* Filter Mode Selector with Km Display under each tab */}
@@ -1307,6 +1318,17 @@ export const TimelineSlider: React.FC<TimelineSliderProps> = ({
                 <BarChart3 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span className="truncate">{isIettMode ? 'Filo Raporu' : 'İstatistik'}</span>
               </button>
+              {isIettMode && (
+                <button
+                  type="button"
+                  onClick={() => { setIsPlaying(false); onOpenTenders?.(); }}
+                  title="İETT ihale takibi"
+                  className="sm:hidden flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-neutral-950/90 hover:bg-neutral-800 text-violet-300 border border-neutral-800 cursor-pointer whitespace-nowrap min-h-[36px]"
+                >
+                  <Gavel className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">İhale Takip</span>
+                </button>
+              )}
               {isIettMode && (
                 <button
                   type="button"

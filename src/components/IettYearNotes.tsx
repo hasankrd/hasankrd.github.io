@@ -311,6 +311,18 @@ const TargetCard: React.FC<{ text: string; note: string[] }> = ({ text, note }) 
 const isTarget = (t: string) => /\d+\s*,\s*\d+\s*,\s*%?[\d.]+\s*$/.test(t);
 const isTender = (t: string) => /\d{4}\/\d{4,}/.test(t) && !t.startsWith('http') && !t.includes('->');
 
+/** İhale Takip sayfası için: notlardaki bütün ihale satırları, yılın bölümüne göre (yeniden eskiye) */
+export const tendersByYear = () =>
+  [...DATA]
+    .map(([year, sections]) => ({
+      year,
+      tenders: sections
+        .flatMap((s) => s.blocks)
+        .flatMap((b) => (b.kind === 'line' && isTender(b.text) ? [{ text: b.text, details: b.details }] : [])),
+    }))
+    .filter((y) => y.tenders.length > 0)
+    .sort((a, b) => b.year - a.year);
+
 /** “2021 -> 3084” veya “2025 İBB FR -> 702 adet” biçimindeki yıl–sayı satırı */
 const COUNT_RE = /^(\d{4})\s*([^->]*?)\s*->\s*(\d*)\s*(?:adet)?$/;
 /** “**ÖHO**” gibi, altındaki sayıların adı olan satır */
