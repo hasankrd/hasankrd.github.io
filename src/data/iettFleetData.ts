@@ -114,7 +114,7 @@ const mid = (year: number, total: number, bus: number, metrobus: number, nostalg
 
 export const YEARLY_TOTALS: YearTotal[] = [
   old(2007, 2824), old(2008, 2841), old(2009, 2824), old(2010, 2768), old(2011, 2609),
-  mid(2012, 2695, 2285, 410, 0), mid(2013, 3059, 2524, 535, 0), mid(2014, 3007, 2472, 535, 0),
+  { ...mid(2012, 2695, 2285, 410, 0), source: 'İBB 2012 Faaliyet Raporu' }, { ...mid(2013, 3059, 2524, 535, 0), source: 'İBB 2013 Faaliyet Raporu' }, mid(2014, 3007, 2472, 535, 0),
   mid(2015, 2772, 2156, 610, 6), mid(2016, 2719, 2120, 593, 6),
   ...FLEET_YEARS.map((year, i): YearTotal => {
     const bus = FLEET_SUMMARY.bus[i], metrobus = FLEET_SUMMARY.metrobus[i], electric = FLEET_SUMMARY.islandElectric[i];

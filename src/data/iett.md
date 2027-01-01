@@ -745,7 +745,8 @@ https://www.facebook.com/media/set/?type=1 -> Martta 50 adet Otokar teslim alın
 | Karsan     | Avancity CNG      | CNG (EEV) |      |      |
 | Karsan     | Avancity / S Plus | EEV       |      |      |
 | APTS       | Phielas           | Euro IV   |      |      |
-| **Toplam** |                   |           |      |      |
+| **Toplam** |                   |           | **2695** | **3059** |
+Toplam araç sayısı kaynağı: İBB 2012 ve 2013 Faaliyet Raporları
 ##### Araç Alımları
 ###### İhale
 Yok
