@@ -257,7 +257,7 @@ export const TenderCard: React.FC<{ text: string; details: string[]; bare?: bool
         // “parti” yazmayan eski ihaleler: takvim “en az … adet” cümlesinden çıkarılır
         const stepped = lots.length < 2 && quantity > 0 ? steps(d, quantity, duration) : [];
         if (stepped.length > 1) lots = stepped.map((l, k) => ['', String(k + 1), String(l.n), String(l.day), 'takvim', undefined]);
-        if (lots.length < 2) return bare && !/parti|teslim/i.test(d) ? null : <p key={i} className="mt-1.5 text-[12px] text-neutral-300"><Rich text={d} /></p>;
+        if (lots.length < 2) return bare && !/parti|teslim|^Not:/i.test(d) ? null : <p key={i} className="mt-1.5 text-[12px] text-neutral-300"><Rich text={d} /></p>;
         const total = lots.reduce((s, l) => s + Number(l[2]), 0);
         const dates = deliveryDates(bare ? undefined : ikn, lots.filter((l) => l[4] === 'takvim').map((l) => Number(l[3])), details);
         return (

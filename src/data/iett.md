@@ -711,12 +711,16 @@ Yok
 | Karsan     | Avancity / S Plus | EEV       |      |      |
 | APTS       | Phielas           | Euro IV   |      |      |
 | **Toplam** |                   |           |      |      |
+İBB faaliyet raporlarına göre toplam araç sayısı 2012’de 2.695, 2013’te 3.059’dur (364 araç artış).
+
 ##### Araç Alımları
 ###### İhale
 4 Eylül'de 105 adet Dizel Yakıtlı Körüklü Tip Otobüs Alımı, 2014/92378, MERCEDES-BENZ TÜRK ANONİM ŞİRKETİ
 İhale detayı
 	Sözleşme tarihi : 08.10.2014, Sözleşme bedeli : 26.190.360,00 EUR (Avro), 150 gün
 		120 takvim günü içinde en az 50 adet, Takip eden 30 (Otuz) takvim günü içinde en az 55 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+###### Sosyal Medya
+https://www.facebook.com/media/set/?type=1 -> Martta 50 adet Otokar teslim alındı; şubatta 437 adet, geçen yıl 100 adet
 	
 ##### ÖHO ve Ulaşım AŞ(Otobüs AŞ)
 **ÖHO**
@@ -790,29 +794,36 @@ Yok
 İhale detayları
 	Sözleşme Tarihi : 07.01.2013 , Sözleşme Bedeli : 41.295.600,00 EUR (Avro), 240 gün
 	120 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+	Not: 250’şer araçlık üç Otokar ihalesinde keşif artışı yapılarak toplam 900 araç teslim alınacağı, teslimatların Eylül 2013’te tamamlanacağı belirtilmiştir. Kaynak: İBB 2012 Faaliyet Raporu.
 
 16 Ağustos'ta 250 DİZEL YAKITLI SOLO TİP OTOBÜS VE 73 KALEM YEDEK PARÇA ALIMI ihalesi, 2012/89755, Otokar
 İhale detayları
 	Sözleşme Tarihi : 12.10.2012 , Sözleşme Bedeli : 41.595.600,00 EUR (Avro), 270 gün
 	150 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+	Not: 250’şer araçlık üç Otokar ihalesinde keşif artışı yapılarak toplam 900 araç teslim alınacağı, teslimatların Eylül 2013’te tamamlanacağı belirtilmiştir. Kaynak: İBB 2012 Faaliyet Raporu.
 
 21 Haziran'da 250 ADET DİZEL YAKITLI KÖRÜKLÜ TİP OTOBÜS VE 73 KALEM YEDEK PARÇA ALIMI İhalesi, 2012/62858, Karsan
 İhale detayları
 	Sözleşme Tarihi : 22.08.2012, Sözleşme Bedeli : 69.863.600,00 EUR (Avro), 270 gün
 	150 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+	Not: Keşif artışı yapılarak toplam 300 körüklü araç alınmıştır. Kaynak: İBB 2012 Faaliyet Raporu.
 
 14 Haziran'da  250 Adet Dizel Yakıtlı Solo Tip Otobüs ve 73 Kalem Yedek Parça ihalesi, 2012/56946, Otokar
 İhale detayları
 	Sözleşme Tarihi : 03.08.2012, Sözleşme Bedeli : 41.945.600,00 EUR (Avro), 270 gün
 	150 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+	Not: 250’şer araçlık üç Otokar ihalesinde keşif artışı yapılarak toplam 900 araç teslim alınacağı, teslimatların Eylül 2013’te tamamlanacağı belirtilmiştir. Kaynak: İBB 2012 Faaliyet Raporu.
 
 24 Mayıs'ta 200 Adet Doğalgaz Yakıtlı Solo Tip Otobüs ve 75 Kalem Yedek Parça ihalesi, 2012/46894, Karsan
 İhale detayları
 	Sözleşme Tarihi : 15.08.2012, Sözleşme Bedeli : 48.957.615,00 EUR (Avro), 270 gün
 	180 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+	Not: Solo CNG otobüs alımında keşif artışı yapılarak toplam 240 otobüs alınacağı belirtilmiştir. Kaynak: İBB 2012 Faaliyet Raporu.
 
 ###### 2012 FR
 ![[Pasted image 20261229212721.png]]
+
+"2011 yılında ihalesi gerçekleştirilen ve alımı 2012 yılı bütçesinde gösterilen 221 adet dizel yakıtlı körüklü araç alımı yapılmıştır. Bu ihalede %20 keşif artışı yapılarak 265 adet körüklü araç teslim alınmıştır. Bunun dışında 200 adet sıkıştırılmış doğalgaz yakıtlı (CNG) solo otobüs alım ve 250 adet dizel yakıtlı otobüs alım ihaleleri 2012 yılı içinde gerçekleştirilmiştir. 200 araçlık Solo CNG otobüs alımında keşif artışı yapılarak toplam 240 otobüs alımı yapılacaktır. Yapılan diğer ihalelerden ayrı olarak 2012 yılında 250’şer araçtan oluşan üç parti halinde toplam 750 dizel yakıtlı solo otobüs alım ihaleleri gerçekleştirilmiştir. Aynı şekilde bu ihalelerde de keşif artışı yapılarak toplam olarak 900 araç teslim alınacaktır. Bu ihalelerde araç teslimatları 2013 yılı Eylül ayında tamamlanacaktır." İBB 2012 FR
 ##### Hedefler
 ![[Pasted image 20261229212909.png]]
 
@@ -823,6 +834,8 @@ Yok
 **Otobüs AŞ**
 2012 -> 544
 2011 -> 328
+
+"Ayrıca İOAŞ tarafından 2012 yılı içerisinde 24 adet 18 metre solo Otokar marka otobüs alınmıştır." İBB 2012 FR
 #### 2011
 ##### 2010 - 2011 Faaliyet Raporları
 | Marka      | Model        | Emisyon  | 2010 | 2011     |
