@@ -848,6 +848,7 @@ Yok
 İhale detayları
 	Sözleşme Tarihi : 09.01.2012, Sözleşme Bedeli : 60.277.750,00 EUR (Avro), 240 gün
 	120 takvim günü içinde en az 50 adet, Takip eden 30 (Otuz) takvim günü içinde en az 50 adet Takip eden her 30 (Otuz) takvim günü içinde en az 40 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır.
+	Not: İhale, 2012 yılı bütçesinde gösterilmiştir. Körüklü otobüs alımına ilişkin bu ihalede %20 keşif artışı yapılarak toplam 265 körüklü araç teslim alınmıştır. Kaynak: İBB 2012 Faaliyet Raporu.
 
 17 Ağustos'ta 279 adet dizel yakıtlı solo tip otobüs ihalesi, 2011/105399, BMC
 İhale detayları
