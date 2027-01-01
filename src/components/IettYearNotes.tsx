@@ -222,6 +222,23 @@ const LinkRow: React.FC<{ text: string }> = ({ text }) => {
 
 const LOT_RE = /(\d+)\.\s*parti\s+(\d+)\s+adet(?:\s+araç)?\s+([\d.]+)\s+(takvim|tarihine)(?:\s+(?:gününe|günü)?\s*(?:kadar|içinde))?(?:\s*\(([^)]*teslim edildi)\))?/g;
 
+const STEP_RE = /(her\s+)?(\d+)(?:\s*\([^)]*\))?\s+takvim günü(?:\s+içinde)?\s+en az\s+(\d+)\s+adet/gi;
+/** “120 takvim günü içinde en az 50 adet, takip eden her 30 gün…” cümlesini parti listesine çevirir */
+const steps = (d: string, total: number, duration: number) => {
+  const lots: { n: number; day: number }[] = [];
+  let day = 0, sum = 0;
+  for (const [, every, gap, count] of d.matchAll(STEP_RE)) {
+    do {
+      day += Number(gap);
+      lots.push({ n: Number(count), day });
+      sum += Number(count);
+    } while (every && Number(count) > 0 && sum < total && day < duration);
+  }
+  // Son parti ihale adedine tamamlanır; artan araç sözleşme süresini aşan yeni parti açmaz (en az adetler toplamı tutmayabilir)
+  if (lots.length) lots[lots.length - 1].n += total - sum;
+  return lots;
+};
+
 const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, details }) => {
   const ikn = /\d{4}\/\d+/.exec(text)?.[0];
   const parts = text.split(',').map((p) => p.trim());
@@ -240,12 +257,18 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
       </div>
       <h4 className="mt-1.5 text-[13px] font-semibold text-white">{title}</h4>
       {details.map((d, i) => {
-        const lots = [...d.matchAll(LOT_RE)].map((l) => { l[5] ??= done.get(l[1])!; return l; });
+        let lots: (string | undefined)[][] = [...d.matchAll(LOT_RE)].map((l) => { l[5] ??= done.get(l[1])!; return l; });
+        const quantity = Number(/(\d+)\s*(?:adet|DİZEL)/i.exec(title)?.[1] ?? 0);
+        const duration = Number(/Sözleşme.*?[\s,](\d+) gün(?!\S)/.exec(details.join('\n'))?.[1] ?? Infinity);
+        // “parti” yazmayan eski ihaleler: takvim “en az … adet” cümlesinden çıkarılır
+        const stepped = lots.length < 2 && quantity > 0 ? steps(d, quantity, duration) : [];
+        if (stepped.length > 1) lots = stepped.map((l, k) => ['', String(k + 1), String(l.n), String(l.day), 'takvim', undefined]);
         if (lots.length < 2) return <p key={i} className="mt-1.5 text-[12px] text-neutral-300"><Rich text={d} /></p>;
         const total = lots.reduce((s, l) => s + Number(l[2]), 0);
         const dates = deliveryDates(ikn, lots.filter((l) => l[4] === 'takvim').map((l) => Number(l[3])), details);
         return (
           <div key={i} className="mt-2.5">
+            {stepped.length > 1 && <p className="mb-2 text-[12px] text-neutral-300"><Rich text={d} /></p>}
             <div className="text-[10.5px] text-neutral-500">Teslimat takvimi · {lots.length} parti · {fmt(total)} araç</div>
             <ol className="mt-1 grid grid-cols-3 sm:grid-cols-5 gap-1">
               {lots.map((l) => (
