@@ -44,17 +44,19 @@
 ###### İhaleler
 20 Nisan'da 250 adet solo otobüs için ihale yapıldı, 2026/470419, AKIA
 İhale detayı
-	1. parti 20 adet 180 takvim gününe kadar (21 Aralık'ta teslim edildi), 2. parti 30 adet 210 takvim gününe kadar, 3. parti 40 adet 240 takvim gününe kadar, 4. parti 40 adet 270 takvim gününe kadar, 5. parti 40 adet 300 takvim gününe kadar, 6. parti 40 adet 330 takvim gününe kadar, 7. parti 40 adet 360 takvim gününe kadar
+	Sözleşme tarihi : 22.05.2026, Sözleşme Bedeli : 4.249.975.000,00 TRY
+	1. parti 20 adet 180 takvim gününe kadar, 2. parti 30 adet 210 takvim gününe kadar, 3. parti 40 adet 240 takvim gününe kadar, 4. parti 40 adet 270 takvim gününe kadar, 5. parti 40 adet 300 takvim gününe kadar, 6. parti 40 adet 330 takvim gününe kadar, 7. parti 40 adet 360 takvim gününe kadar
+	1.parti -> 21 Aralık'ta teslim edildi. 20 adet Ultra LF12
 	2.parti -> https://www.youtube.com/watch?v=-u7yNXq0p8g, İrfan Demet: bu ay sonu gelecek
 
 23 Haziran'da 50 Adet Elektrikli Solo Tip Otobüs Alımı (12 metre) ihalesi, 2026/970432, AKIA
 İhale Detayı
-	Sözleşme tarihi : 26.08.2026
+	Sözleşme tarihi : 26.08.2026, Sözleşme bedeli : 1.625.600.000,00 TRY
 	1. parti 20 adet 300 takvim gününe kadar, 2. parti 30 adet 330 takvim gününe kadar
 
 8 Temmuz'da 100 Adet Yüksek Kapasiteli Çift Körüklü Dizel Yakıtlı Otobüs Alımı (25 metre) ihalesi, 2026/1022304, AKIA
 İhale detayı
-	Sözleşme tarihi : 29.07.2026, 395 gün
+	Sözleşme tarihi : 29.07.2026, 395 gün, Sözleşme bedeli : 7.570.000.000,00 TRY
 	1. parti 10 adet 180 takvim gününe kadar, 2. parti 5 adet 195 takvim gününe kadar, 3. parti 5 adet 210 takvim gününe kadar, 4. parti 5 adet 225 takvim gününe kadar, 5. parti 5 adet 240 takvim gününe kadar, 6. parti 10 adet 255 takvim gününe kadar, 7. parti 5 adet 270 takvim gününe kadar, 8. parti 5 adet 285 takvim gününe kadar, 9. parti 5 adet 300 takvim gününe kadar, 10. parti 5 adet 315 takvim gününe kadar, 11. parti 10 adet 330 takvim gününe kadar, 12. parti 5 adet 345 takvim gününe kadar, 13. parti 5 adet 360 takvim gününe kadar, 14. parti 10 adet 375 takvim gününe kadar, 15. parti 10 adet 395 takvim gününe kadar
 
 21 Temmuz 150 Adet Dizel Yakıtlı Otobüs Alımı (8-9 metre), 2026/596966, KARSAN
@@ -64,12 +66,8 @@
 
 17 Kasım 100 Adet Dizel Yakıtlı Körüklü Tip Otobüs (18 Metre) Alımı, 2026/2037531, AKIA
 İhale detayı
-	Sözleşme tarihi : 16.12.2026, 300 gün
+	Sözleşme tarihi : 16.12.2026, 300 gün, Sözleşme bedeli : 3.475.000.000,00 TRY
 	 1. parti 20 adet 210 takvim gününe kadar, 2. parti 20 adet 240 takvim gününe kadar, 3. parti 30 adet 270 takvim gününe kadar, 4. parti 30 adet 300 takvim gününe kadar
-
-
-
-
 #### 2025
 ##### Özet
 İETT'nin araç alımı yok, ÖHO aldı. 
@@ -252,10 +250,11 @@ https://x.com/irfan_demet/status/1765805906917232880 -> yenileme
 ###### İhale
 5 Haziran'da 125 Adet Dizel Yakıtlı Solo Tip Otobüs ihalesi, 2023/442413, AKIA
 İhale detayı
-	Sözleşme Tarihi : 03.07.2023, 285 gün
+	Sözleşme Tarihi : 03.07.2023, 285 gün, Sözleşme bedeli : 850.000.000,00 TRY
 	1. parti 20 adet 195 takvim günü içinde, 2. parti 35 adet 225 takvim günü içinde 3. parti 35 adet 255 takvim günü içinde, 4. parti 35 adet 285 takvim günü içinde
 	2024'te teslim edilen 150 AKIA'nın ihalesi bu olsa gerek.
 	https://x.com/irfan_demet/status/1728000331605320030
+	https://www.ulasim-as.com/tr/iett-125-adet-12-metre-solo-otobus-sozlesme-imza-toreni-yapildi-46 ->Sözleşmenin AKIA'nın sitesindeki haberi
 
 9 Şubat'ta 13 Adet Dizel Yakıtlı Solo Tip Otobüs, 2023/18860, İstanbul Ulaşım AŞ
 İhale detayı
@@ -272,6 +271,8 @@ https://x.com/istanbulbld/status/1681696110560043010, 19.07 -> 125 otobüs
 https://x.com/ietttr/status/1679946801191825408, 14.07 -> 200.metrobüs
 https://x.com/ietttr/status/1667438361953312768, 10.06 -> 50 AdaMini
 https://x.com/ietttr/status/1652321572747632642, 29.04 -> 25 metrobüs
+###### Haberler
+https://www.ulasim-as.com/tr/150-adet-akia-ultra-lf12-otobuslerimizin-ilk-parti-teslimati-iett'ye-gerceklestirildi-38
 ###### 2023 Faaliyet Raporu
 "2022 Nisan ayı itibari ile alınmaya başlanan ve 2023 Mayıs ayı itibari ile alımı tamamlanan 132 adet Euro VI Akia LF25 model ve 120 adet Euro VI Otokar Kent XL araç yolcularımızın hizmetine sunulmuştur"
 ##### Metrobüs Filosu
@@ -324,7 +325,7 @@ Ağustos 2021'de ihalesi yapılan, 100 Otokar ve 60 AKIA teslim alındı, metrob
 ###### İhale
 20 Aralık'ta 50 adet otobüs (Yüksek Kapasiteli Çift Körüklü Dizel Yakıtlı) ihalesi, 2022/1244895, AKIA
 İhale detayı
-	Sözleşme Tarihi : 14.02.2023, 240 gün
+	Sözleşme Tarihi : 14.02.2023, 240 gün, Sözleşme bedeli : 816.200.000,00 TRY
 	1. parti 5 adet 75 takvim günü içinde, 2. parti 5 adet 120 takvim günü içinde 3. parti 5 adet 135 takvim günü içinde, 4. parti 5 adet 150 takvim günü içinde, 5. parti 5 adet 165 takvim günü içinde, 6. parti 5 adet 180 takvim günü içinde, 7. parti 5 adet 195 takvim günü içinde, 8. parti 5 adet 210 takvim günü içinde, 9. parti 5 adet 225 takvim günü içinde, 10. parti 5 adet 240 takvim günü içinde
 8 Haziran'da 50 adet 4 Kişilik Elektrikli Araç Alımı ihalesi, 2022/454716, Ali Rıza Toprak
 İhale detayı
@@ -393,7 +394,7 @@ ASELSAN ile sözleşme yapılmış olup araçların teslimi Nisan 2024 ‘te ola
 ###### İhale
 5 Ağustos'ta 60 Adet Otobüs (Çift Körüklü, Dizel) ihalesi, 2021/389900, AKIA
 İhale detayı
-	Sözleşme Tarihi : 09.09.2021, 240 gün
+	Sözleşme Tarihi : 09.09.2021, 240 gün, Sözleşme bedeli : 558.000.000,00 TRY
 	1.parti 10 adet 180 takvim günü içinde, 2. parti 20 adet 210 takvim günü içinde, 3. parti 30 adet 240 takvim günü içinde
 	1.parti -> 08.03.2022, 2.parti -> 07.04.2022, 3.parti -> 07.05.2022
 5 Ağustos'ta 100 Adet Otobüs (Tek Körüklü, Dizel), 2021/389857, Otokar
@@ -555,7 +556,8 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 2018 -> 593
 2017 -> 593
 ##### Araç Alımları
-
+###### İhale
+Yok
 
 ##### ÖHO ve Ulaşım AŞ(Otobüs AŞ)
 **ÖHO**
@@ -591,6 +593,9 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 ##### Metrobüs Filosu
 2017 -> 593 
 2016 -> 593
+##### Araç Alımları
+###### İhale
+Yok
 ##### ÖHO ve Ulaşım AŞ(Otobüs AŞ)
 **ÖHO**
 2017 -> 2154
@@ -623,7 +628,7 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 1 adet Karsan Avancity / S Plus
 1 adet APTS Phielas
 ##### Araç Alımları
-20 Temmuz'da 375 Adet Dizel Yakıtlı Solo Tip Otobüs Alımı ihales, 2019/221384, BMC
+20 Temmuz'da 375 Adet Dizel Yakıtlı Solo Tip Otobüs Alımı ihalesi, 2016/221384, BMC
 İhale detayı
 	Sözleşme Tarihi : 19.08.2016, 300 gün
 	1. parti 50 adet 150 takvim günü içinde, 2. parti 50 adet 180 takvim günü içinde 3. parti 50 adet 210 takvim günü içinde 4. parti 75 adet 240 takvim günü içinde, 5. parti 75 adet 270 takvim günü içinde 6. parti 75 adet 300 takvim günü içinde
@@ -679,6 +684,9 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 | APTS       | Phielas      | Euro IV   | 2008       | 15   |
 | APTS       | Phielas      | Euro IV   | 2009       | 35   |
 | **Toplam** |              |           |            | 610  |
+##### Araç Alımları
+###### İhale
+Yok
 ##### ÖHO ve Ulaşım AŞ(Otobüs AŞ)
 **ÖHO**
 2015 -> 2154
@@ -703,6 +711,13 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 | Karsan     | Avancity / S Plus | EEV       |      |      |
 | APTS       | Phielas           | Euro IV   |      |      |
 | **Toplam** |                   |           |      |      |
+##### Araç Alımları
+###### İhale
+4 Eylül'de 105 adet Dizel Yakıtlı Körüklü Tip Otobüs Alımı, 2014/92378, MERCEDES-BENZ TÜRK ANONİM ŞİRKETİ
+İhale detayı
+	Sözleşme tarihi : 08.10.2014, Sözleşme bedeli : 26.190.360,00 EUR (Avro), 150 gün
+		120 takvim günü içinde en az 50 adet, Takip eden 30 (Otuz) takvim günü içinde en az 55 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+	
 ##### ÖHO ve Ulaşım AŞ(Otobüs AŞ)
 **ÖHO**
 2014 -> 2153
@@ -727,6 +742,10 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 | Karsan     | Avancity / S Plus | EEV       |      |      |
 | APTS       | Phielas           | Euro IV   |      |      |
 | **Toplam** |                   |           |      |      |
+##### Araç Alımları
+###### İhale
+Yok
+
 ##### ÖHO ve Ulaşım AŞ(Otobüs AŞ)
 **ÖHO**
 2013 -> 2153
@@ -766,6 +785,32 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 ![[Pasted image 20261229212406.png]]
 
 ##### Araç Alımları
+###### İhale
+18 Ekim'de 250 ADET DİZEL YAKITLI SOLO TİP OTOBÜS VE 73 KALEM YEDEK PARÇA ihalesi, 2012/126871, Otokar
+İhale detayları
+	Sözleşme Tarihi : 07.01.2013 , Sözleşme Bedeli : 41.295.600,00 EUR (Avro), 240 gün
+	120 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+
+16 Ağustos'ta 250 DİZEL YAKITLI SOLO TİP OTOBÜS VE 73 KALEM YEDEK PARÇA ALIMI ihalesi, 2012/89755, Otokar
+İhale detayları
+	Sözleşme Tarihi : 12.10.2012 , Sözleşme Bedeli : 41.595.600,00 EUR (Avro), 270 gün
+	150 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+
+21 Haziran'da 250 ADET DİZEL YAKITLI KÖRÜKLÜ TİP OTOBÜS VE 73 KALEM YEDEK PARÇA ALIMI İhalesi, 2012/62858, Karsan
+İhale detayları
+	Sözleşme Tarihi : 22.08.2012, Sözleşme Bedeli : 69.863.600,00 EUR (Avro), 270 gün
+	150 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+
+14 Haziran'da  250 Adet Dizel Yakıtlı Solo Tip Otobüs ve 73 Kalem Yedek Parça ihalesi, 2012/56946, Otokar
+İhale detayları
+	Sözleşme Tarihi : 03.08.2012, Sözleşme Bedeli : 41.945.600,00 EUR (Avro), 270 gün
+	150 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+
+24 Mayıs'ta 200 Adet Doğalgaz Yakıtlı Solo Tip Otobüs ve 75 Kalem Yedek Parça ihalesi, 2012/46894, Karsan
+İhale detayları
+	Sözleşme Tarihi : 15.08.2012, Sözleşme Bedeli : 48.957.615,00 EUR (Avro), 270 gün
+	180 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 50 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır. Yedek parçalar garanti süresi içerisinde İdarenin yazılı tebligatına istinaden 30 (Otuz) takvim günü içinde teslim edilecektir.
+
 ###### 2012 FR
 ![[Pasted image 20261229212721.png]]
 ##### Hedefler
@@ -798,6 +843,17 @@ https://x.com/ibbtvcanli/status/1196808280619794432 -> AKIA metrobüs test
 51 adet MCT DAF marka otobüs ihale yoluyla özel teşebbüslere kiralanmıştır. 2011FR s.24
 
 ##### Araç Alımları
+###### İhale
+20 Ekim'de 221 ADET DİZEL YAKITLI KÖRÜKLÜ TİP OTOBÜS ihalesi, 2011/142401, Mercedes
+İhale detayları
+	Sözleşme Tarihi : 09.01.2012, Sözleşme Bedeli : 60.277.750,00 EUR (Avro), 240 gün
+	120 takvim günü içinde en az 50 adet, Takip eden 30 (Otuz) takvim günü içinde en az 50 adet Takip eden her 30 (Otuz) takvim günü içinde en az 40 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır.
+
+17 Ağustos'ta 279 adet dizel yakıtlı solo tip otobüs ihalesi, 2011/105399, BMC
+İhale detayları
+	Sözleşme Tarihi : 11.10.2011, Sözleşme Bedeli : 58.255.200,00 TRY, 420 gün
+	Teslim programı aşağıdaki gibidir. 180 takvim günü içinde en az 50 adet, Takip eden her 30 (Otuz) takvim günü içinde en az 30 adet Olmak üzere partiler halinde kısmi teslim yapılacaktır.
+###### 2011 FR
 "2609 araçlık filomuzda 325 adet MAN marka, 930 adet İKARUS marka olmak üzere toplam 1255 adet otobüs ekonomik ömrünü tamamlamış durumdadır. 2011 yılında 221 adet körüklü tip, 279 adet de solo tip olmak üzere toplam 500 adet dizel yakıtlı otobüs İETT tarafından ihale edilmiştir. Solo tip otobüsler için BMC firması ile körüklü tip otobüsler için Mercedes Benz firması ile Sözleşme yapılmıştır." 2011 FR s.69
 ##### Faaliyet Raporu Hedefler
 Alınacak Otobüs Adedi, 60, 0 ,0

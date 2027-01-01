@@ -203,16 +203,17 @@ const FleetTable: React.FC<{ head: string[]; rows: string[][]; year: number }> =
 const LinkRow: React.FC<{ text: string }> = ({ text }) => {
   const [, url, date, note] = /^(https?:\/\/[^\s,]+)(?:,\s*([\d.]+))?\s*(?:->|,)?\s*(.*)$/.exec(text)!;
   const video = /youtu/.test(url);
-  const account = /x\.com\/([^/]+)/.exec(url)?.[1];
+  const account = /\/\/(?:www\.)?x\.com\/([^/]+)/.exec(url)?.[1];
+  const host = new URL(url).hostname.replace(/^www\./, '');
   return (
     <a href={url} target="_blank" rel="noopener noreferrer"
       className="group flex items-start gap-2.5 rounded-xl border border-neutral-800 bg-neutral-950/60 p-2.5 hover:border-sky-500/50 hover:bg-neutral-800/60 transition-colors">
       <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[11px] font-bold ${video ? 'bg-rose-500/15 text-rose-300' : 'bg-neutral-800 text-neutral-200'}`}>
-        {video ? <Play className="w-3.5 h-3.5" /> : '𝕏'}
+        {video ? <Play className="w-3.5 h-3.5" /> : account ? '𝕏' : <Link2 className="w-3.5 h-3.5" />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[12px] text-neutral-100">{note || 'Açıklama yok'}</span>
-        <span className="block text-[10.5px] text-neutral-500">{video ? 'YouTube' : `@${account}`}{date ? ` · ${date}` : ''}</span>
+        <span className="block text-[10.5px] text-neutral-500">{video ? 'YouTube' : account ? `@${account}` : host}{date ? ` · ${date}` : ''}</span>
       </span>
       <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-neutral-600 group-hover:text-sky-300" />
     </a>
@@ -226,6 +227,11 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
   const parts = text.split(',').map((p) => p.trim());
   const firm = ikn ? parts[parts.length - 1] : null;
   const title = ikn ? text.slice(0, text.indexOf(ikn)).replace(/,\s*$/, '') : text;
+  // “1.parti -> 21 Aralık'ta teslim edildi…” satırı o partiyi takvimde işaretler
+  const done = new Map(details.flatMap((d) => {
+    const m = /^(\d+)\.\s*parti\s*->\s*([^.]*teslim edildi)/.exec(d);
+    return m ? [[m[1], m[2]] as const] : [];
+  }));
   return (
     <article className="rounded-xl border border-neutral-800 bg-neutral-950/60 p-3">
       <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
@@ -234,7 +240,7 @@ const TenderCard: React.FC<{ text: string; details: string[] }> = ({ text, detai
       </div>
       <h4 className="mt-1.5 text-[13px] font-semibold text-white">{title}</h4>
       {details.map((d, i) => {
-        const lots = [...d.matchAll(LOT_RE)];
+        const lots = [...d.matchAll(LOT_RE)].map((l) => { l[5] ??= done.get(l[1])!; return l; });
         if (lots.length < 2) return <p key={i} className="mt-1.5 text-[12px] text-neutral-300"><Rich text={d} /></p>;
         const total = lots.reduce((s, l) => s + Number(l[2]), 0);
         const dates = deliveryDates(ikn, lots.filter((l) => l[4] === 'takvim').map((l) => Number(l[3])), details);
