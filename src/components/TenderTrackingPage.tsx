@@ -61,7 +61,7 @@ export const TenderTrackingPage: React.FC<{ onClose: () => void }> = ({ onClose 
           <section key={year} id={`ihale-${year}`} className="scroll-mt-28">
             <div className="flex items-baseline gap-3 border-b border-neutral-800 pb-1.5">
               <h2 className="text-2xl font-black text-white">{year}</h2>
-              <span className="text-xs text-neutral-400">{tenders.length} ihale · {fmt(tenders.reduce((t, x) => t + x.count, 0))} araç</span>
+              <span className="text-xs text-neutral-400">{tenders.length} ihale · {fmt(tenders.reduce((t, x) => t + x.count, 0))} araç{year === 2012 && ' (keşif artışı ile 1.705 adet teslim alındı; 2011 ihalesinin 265 aracı dahil)'}</span>
             </div>
             <div className="mt-2.5 grid gap-2.5 md:grid-cols-2">
               {tenders.map((t) => (
