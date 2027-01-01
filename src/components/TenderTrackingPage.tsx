@@ -82,10 +82,10 @@ export const TenderTrackingPage: React.FC<{ onClose: () => void }> = ({ onClose 
                   </dl>
                   <p className="text-[10.5px] text-neutral-500">
                     Kaynak:{' '}
-                    {t.sources.length === 0 && 'İETT notları (faaliyet raporları, EKAP ihale kayıtları)'}
-                    {t.sources.map((s, i) => (
+                    EKAP
+                    {t.sources.map((s) => (
                       <React.Fragment key={s.url}>
-                        {i > 0 && '; '}
+                        {'; '}
                         <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:underline">{s.label}</a>
                       </React.Fragment>
                     ))}
