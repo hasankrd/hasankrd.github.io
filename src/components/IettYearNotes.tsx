@@ -84,6 +84,7 @@ const NAME_LINK = 'text-left underline decoration-neutral-600 underline-offset-2
 
 const num = (s: string) => (/^\d+$/.test(s) ? Number(s) : null);
 const fmt = (n: number) => n.toLocaleString('tr-TR');
+const GROUP_RE = /^Toplam\b.*?(\d+)$/;
 
 /** Yıl sütunu: başlığı seçili yıl olan sütun, yoksa son sütun */
 const yearCol = (head: string[], year: number) => {
@@ -107,9 +108,20 @@ export const fleetRowsOf = (year: number) => {
     if (b.kind !== 'table' || b.head[0] !== 'Marka') continue;
     const col = b.head.indexOf(String(year)), emission = b.head.indexOf('Emisyon');
     if (col < 0) continue;
+    // “Toplam 925” gibi hücreler grubun tamamıdır; grup bir kez, ilk satırında sayılır
+    const groups = new Set<string>();
+    const count = (r: string[]) => {
+      const g = GROUP_RE.exec(r[col]);
+      if (!g) return num(r[col]) ?? 0;
+      const key = `${r[0]}|${r[col]}`;
+      if (groups.has(key)) return 0;
+      groups.add(key);
+      return Number(g[1]);
+    };
     const rows = b.rows
-      .filter((r) => r[0] !== 'Toplam' && (num(r[col]) ?? 0) > 0)
-      .map((r) => ({ brand: r[0], model: r[1], emission: emission >= 0 ? r[emission] : '', count: num(r[col])! }));
+      .filter((r) => r[0] !== 'Toplam')
+      .map((r) => ({ brand: r[0], model: r[1], emission: emission >= 0 ? r[emission] : '', count: count(r) }))
+      .filter((r) => r.count > 0);
     // 2008 tablosu model yılına göre bölünmüş; aynı modeller birleştirilir
     const merged = new Map<string, (typeof rows)[number]>();
     for (const r of rows) {
@@ -161,7 +173,7 @@ const FleetTable: React.FC<{ head: string[]; rows: string[][]; year: number }> =
         </thead>
         <tbody>
           {body.map((r, i) => {
-            const diff = hasDiff ? (num(r[cur]) ?? 0) - (num(r[prev]) ?? 0) : 0;
+            const diff = hasDiff && !GROUP_RE.test(r[cur]) && !GROUP_RE.test(r[prev]) ? (num(r[cur]) ?? 0) - (num(r[prev]) ?? 0) : 0;
             const vehicle = brandCol >= 0 && modelCol >= 0 ? rowVehicle(r[brandCol], r[modelCol], fuelCol >= 0 ? r[fuelCol] : '') : null;
             // Model hücresi boşsa bağlantı marka adında durur
             const linkCol = r[modelCol] && r[modelCol] !== '--' ? modelCol : brandCol;

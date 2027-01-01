@@ -655,22 +655,28 @@ Yok
 2015 -> 987
 #### 2015
 ##### 2014 - 2015 Faaliyet Raporları
-| Marka      | Model             | Emisyon   | 2014 | 2015     |
-| ---------- | ----------------- | --------- | ---- | -------- |
-| Mercedes   | O345              | Euro II   |      | 20       |
-| Mercedes   | O345 K            | Euro II   |      | 5        |
-| Mercedes   | O345 CNG          | Euro IV   |      | 120      |
-| Mercedes   | Citaro O530       | Euro III  |      | 392      |
-| Mercedes   | Citaro O530G      | Euro III  |      | 100      |
-| Mercedes   | Capacity          | Euro IV   |      | 50       |
-| Mercedes   | Capacity          | Euro V    |      | 200      |
-| Mercedes   | Conecto G         | Euro V    |      | 391      |
-| Otokar     | Kent 290 LF       | EEV       |      | 898      |
-| Karsan     | Avancity CNG      | CNG (EEV) |      | 240      |
-| Karsan     | Avancity / S Plus | EEV       |      | 300      |
-| APTS       | Phielas           | Euro IV   |      | 50       |
-| **Toplam** |                   |           |      | **2766** |
+| Marka      | Model             | Emisyon   | 2014     | 2015     |
+| ---------- | ----------------- | --------- | -------- | -------- |
+| Mercedes   | O345              | Euro II   | 311      | 20       |
+| Mercedes   | O345 K            | Euro II   | 79       | 5        |
+| Mercedes   | O345 CNG          | Euro IV   | 120      | 120      |
+| Mercedes   | Citaro O530       | Euro III  | 392      | 392      |
+| Mercedes   | Citaro O530G      | Euro III  | 100      | 100      |
+| Mercedes   | Capacity          | Euro IV   | 50       | 50       |
+| Mercedes   | Capacity          | Euro V    | 200      | 200      |
+| Mercedes   | Conecto G         | Euro V    | 265      | 391      |
+| Otokar     | Kent 290 LF       | EEV       | 900      | 898      |
+| Karsan     | Avancity CNG      | CNG (EEV) | 240      | 240      |
+| Karsan     | Avancity / S Plus | EEV       | 300      | 300      |
+| APTS       | Phielas           | Euro IV   | 50       | 50       |
+| **Toplam** |                   |           | **3007** | **2766** |
 ! İBB 2015 faaliyet raporunda 2772 adet araç gözüküyor.
+###### Gelen
+126 adet Mercedes Conecto G
+###### Giden
+291 adet Mercedes O345
+74 adet Mercedes O345K
+2 adet Otokar Kent 290 LF 
 ##### Metrobüs Filosu
 | Marka      | Model        | Emisyon   | Model Yılı | 2015 |
 | ---------- | ------------ | --------- | ---------- | ---- |
@@ -696,23 +702,37 @@ Yok
 2014 -> 1084
 #### 2014
 ##### 2013 - 2014 Faaliyet Raporları
-| Marka      | Model             | Emisyon   | 2013 | 2014 |
-| ---------- | ----------------- | --------- | ---- | ---- |
-| Mercedes   | O345              | Euro II   |      |      |
-| Mercedes   | O345 K            | Euro II   |      |      |
-| Mercedes   | O345 CNG          | Euro IV   |      |      |
-| Mercedes   | Citaro O530       | Euro III  |      |      |
-| Mercedes   | Citaro O530G      | Euro III  |      |      |
-| Mercedes   | Capacity          | Euro IV   |      |      |
-| Mercedes   | Capacity          | Euro V    |      |      |
-| Mercedes   | Conecto G         | Euro V    |      |      |
-| Otokar     | Kent 290 LF       | EEV       |      |      |
-| Karsan     | Avancity CNG      | CNG (EEV) |      |      |
-| Karsan     | Avancity / S Plus | EEV       |      |      |
-| APTS       | Phielas           | Euro IV   |      |      |
-| **Toplam** |                   |           |      |      |
-İBB faaliyet raporlarına göre toplam araç sayısı 2012’de 2.695, 2013’te 3.059’dur (364 araç artış).
-
+| Marka      | Model        | Emisyon  | 2013     | 2014     | Detay                                                               |
+| ---------- | ------------ | -------- | -------- | -------- | ------------------------------------------------------------------- |
+| Mercedes   | O345         | Euro II  | 477      | 431      | 1997->89, 1998->60, 1999,CNG->19, 1999->131, 2000->31,2000,CNG->101 |
+| Mercedes   | O345 K       | Euro II  | 84       | 79       | 1997->2,1998->3,1999->47,2000->27                                   |
+| Mercedes   | Citaro O530  | Euro III | 393      | 392      | 2006->348, 2007->44                                                 |
+| Mercedes   | Citaro O530G | Euro III | 100      | 100      | 2006->100                                                           |
+| Mercedes   | Capacity     | Euro IV  | 250      | 250      | 2007,EuroIV->50, 2008,EuroV->100, 2009,EuroV->100                   |
+| Mercedes   | Conecto G    | Euro V   | 265      | 265      | 2012->265                                                           |
+| APTS       | Phielas      | Euro IV  | 50       | 50       | 2008->15, 2009->35                                                  |
+| Otokar     | Kent 290 LF  | EEV      | 900      | 900      | 2013->900                                                           |
+| Karsan     | Avancity+CNG | EEV      | 240      | 240      | 2013->240                                                           |
+| Karsan     | Avanc        | EEV      | 300      | 300      | 2013->300                                                           |
+| **Toplam** |              |          | **3059** | **3007** |                                                                     |
+###### Gelen
+Yok
+###### Giden
+46 adet Mercedes O345
+5 adet Mercedes O345K
+1 adet Mercedes Citaro O530
+##### Metrobüs Filosu
+| Marka      | Model        | Emisyon   | Model Yılı | 2014    |
+| ---------- | ------------ | --------- | ---------- | ------- |
+| Mercedes   | Citaro O530G | Euro III  | 2006       | 100     |
+| Mercedes   | Capacity     | Euro IV   | 2007       | 50      |
+| Mercedes   | Capacity     | Euro V    | 2008       | 100     |
+| Mercedes   | Capacity     | Euro V    | 2009       | 100     |
+| Mercedes   | Conecto G    | Euro V    | 2012       | 85      |
+| Karsan     | Avancity CNG | CNG (EEV) | 2013       | 70      |
+| APTS       | Phielas      | Euro IV   | 2008       | 15      |
+| APTS       | Phielas      | Euro IV   | 2009       | 35      |
+| **Toplam** |              |           |            | **535** |
 ##### Araç Alımları
 ###### İhale
 4 Eylül'de 105 adet Dizel Yakıtlı Körüklü Tip Otobüs Alımı, 2014/92378, MERCEDES-BENZ TÜRK ANONİM ŞİRKETİ
@@ -729,28 +749,44 @@ https://www.facebook.com/media/set/?type=1 -> Martta 50 adet Otokar teslim alın
 **Otobüs AŞ**
 2014 -> 1084
 2013 -> 953
+##### Hedefler (2014 FR)
+CNG Dönüşümü Yapılan Araç Sayısı, 120, 120, 100
 #### 2013
 ##### 2012 - 2013 Faaliyet Raporları
-| Marka      | Model             | Emisyon   | 2012 | 2013 |
-| ---------- | ----------------- | --------- | ---- | ---- |
-| Mercedes   | O345              | Euro II   |      |      |
-| Mercedes   | O345 K            | Euro II   |      |      |
-| Mercedes   | O345 CNG          | Euro IV   |      |      |
-| Mercedes   | Citaro O530       | Euro III  |      |      |
-| Mercedes   | Citaro O530G      | Euro III  |      |      |
-| Mercedes   | Capacity          | Euro IV   |      |      |
-| Mercedes   | Capacity          | Euro V    |      |      |
-| Mercedes   | Conecto G         | Euro V    |      |      |
-| Otokar     | Kent 290 LF       | EEV       |      |      |
-| Karsan     | Avancity CNG      | CNG (EEV) |      |      |
-| Karsan     | Avancity / S Plus | EEV       |      |      |
-| APTS       | Phielas           | Euro IV   |      |      |
-| **Toplam** |                   |           | **2695** | **3059** |
-Toplam araç sayısı kaynağı: İBB 2012 ve 2013 Faaliyet Raporları
+| Marka      | Model        | Emisyon  | 2012     | 2013     |
+| ---------- | ------------ | -------- | -------- | -------- |
+| Mercedes   | O345         | Euro II  | 477      | 477      |
+| Mercedes   | O345 K       | Euro II  | 84       | 84       |
+| Mercedes   | Citaro O530  | Euro III | 393      | 393      |
+| Mercedes   | Citaro O530G | Euro III | 100      | 100      |
+| Mercedes   | Capacity     | Euro IV  | 250      | 250      |
+| Mercedes   | Conecto G    | Euro V   | 265      | 265      |
+| APTS       | Phielas      | Euro IV  | 50       | 50       |
+| Man        | SL           | ECE R-49 | 156      | --       |
+| Man        | SG           | ECE R-49 | 68       | --       |
+| Ikarus     | 260,25       | ECE R-49 | 674      | --       |
+| Ikarus     | 280,67       | ECE R-49 | 126      | --       |
+| MJT/DAF    |              | Euro III | 52       | --       |
+| Otokar     | Kent 290 LF  | EEV      | --       | 900      |
+| Karsan     | Avancity+CNG | EEV      | --       | 240      |
+| Karsan     | Avanc        | EEV      | --       | 300      |
+| **Toplam** |              |          | **2695** | **3059** |
+İBB FR -> 2012 -> 2695, 2013 -> 3059 --> 364
+###### Gelen
+900 adet Otokar Kent 290 LF
+240 adet Karsan Avancity+CNG
+300 adet Karsan Avanc
+###### Giden
+156 adet Man SL
+68 adet Man SG
+674 adet Ikarus 260,25
+126 adet Ikarus 280,67
+52 adet MJT/DAF
 ##### Araç Alımları
 ###### İhale
 Yok
-
+###### Sosyal Medya
+https://www.facebook.com/media/set/?type=1 -> Martta 50 adet Otokar teslim alındı, şubatta 437 adet, geçen yıl 100 adet 
 ##### ÖHO ve Ulaşım AŞ(Otobüs AŞ)
 **ÖHO**
 2013 -> 2153
@@ -839,22 +875,29 @@ Yok
 "Ayrıca İOAŞ tarafından 2012 yılı içerisinde 24 adet 18 metre solo Otokar marka otobüs alınmıştır." İBB 2012 FR
 #### 2011
 ##### 2010 - 2011 Faaliyet Raporları
-| Marka      | Model        | Emisyon  | 2010 | 2011     |
-| ---------- | ------------ | -------- | ---- | -------- |
-| Mercedes   | O345         | Euro II  |      | 477      |
-| Mercedes   | O345 K       | Euro II  |      | 84       |
-| Mercedes   | Citaro O530  | Euro III |      | 393      |
-| Mercedes   | Citaro O530G | Euro III |      | 100      |
-| Mercedes   | Capacity     | Euro IV  |      | 250      |
-| APTS       | Phielas      | Euro IV  |      | 50       |
-| Man        | SL           | ECE R-49 |      | 156      |
-| Man        | SAG          | ECE R-49 |      | 169      |
-| Ikarus     | 260,25       | ECE R-49 |      | 804      |
-| Ikarus     | 280,67       | ECE R-49 |      | 126      |
-| **Toplam** |              |          |      | **2609** |
+| Marka        | Model        | Emisyon  | 2010     | 2011     | Not                  |
+| ------------ | ------------ | -------- | -------- | -------- | -------------------- |
+| Mercedes     | O345         | Euro II  | 478      | 477      |                      |
+| Mercedes     | O345 K       | Euro II  | 85       | 84       |                      |
+| Mercedes     | Citaro O530  | Euro III | 393      | 393      |                      |
+| Mercedes     | Citaro O530G | Euro III | 100      | 100      |                      |
+| Mercedes     | Capacity     | Euro IV  | 50       | 250      | 250 = 50 eu4+200 eu5 |
+| APTS         | Phielas      | Euro IV  | 50       | 50       |                      |
+| Man          | SL           | ECE R-49 | 156      | 156      |                      |
+| Man          | SAG          | ECE R-49 | 170      | 169      |                      |
+| Ikarus       | 260,25       | ECE R-49 | 879      | 804      |                      |
+| Ikarus       | 280,67       | ECE R-49 | 126      | 126      |                      |
+| DAF / Optare |              | Euro I   | 20       | --       |                      |
+| **Toplam**   |              |          | **2759** | **2609** |                      |
 ###### Gelen
 ###### Giden
-51 adet MCT DAF marka otobüs ihale yoluyla özel teşebbüslere kiralanmıştır. 2011FR s.24
+1 adet Mercedes O345
+1 adet Mercedes O345 K
+1 adet Man SG
+75 adet Ikarus 260-25
+20 adet DAF / Optare
+51 adet MJT DAF marka otobüs ihale yoluyla özel teşebbüslere kiralanmıştır. 2011FR s.24
+1 adet MJT DAF
 
 ##### Araç Alımları
 ###### İhale
@@ -899,23 +942,90 @@ Bu proje Avcılar-Beylikdüzü Metrobüs Hattının henüz işletmeye açılmama
 Kaynak: İETT 2011 Faaliyet Raporu, s.57
 #### 2010
 ##### 2009 - 2010 Faaliyet Raporları
-| Marka      | Model             | Emisyon   | 2009 | 2010 |
-| ---------- | ----------------- | --------- | ---- | ---- |
-| Mercedes   | O345              | Euro II   |      |      |
-| Mercedes   | O345 K            | Euro II   |      |      |
-| Mercedes   | O345 CNG          | Euro IV   |      |      |
-| Mercedes   | Citaro O530       | Euro III  |      |      |
-| Mercedes   | Citaro O530G      | Euro III  |      |      |
-| Mercedes   | Capacity          | Euro IV   |      |      |
-| Mercedes   | Capacity          | Euro V    |      |      |
-| Mercedes   | Conecto G         | Euro V    |      |      |
-| Otokar     | Kent 290 LF       | EEV       |      |      |
-| Karsan     | Avancity CNG      | CNG (EEV) |      |      |
-| Karsan     | Avancity / S Plus | EEV       |      |      |
-| APTS       | Phielas           | Euro IV   |      |      |
-| **Toplam** |                   |           |      |      |
+| Marka        | Model    | Emisyon  | 2009     | 2010     | Model Yılı         |
+| ------------ | -------- | -------- | -------- | -------- | ------------------ |
+| MAN          | SL       | ECE R-49 | 168      | 156      | Faaliyet raporunda |
+| MAN          | SG       | ECE R-49 | 170      | 170      |                    |
+| Ikarus       | 260-25   | ECE R-49 | 925      | 879      |                    |
+| Ikarus       | 280-67   | ECE R-49 | 126      | 126      |                    |
+| Mercedes     | O345     | Euro II  | 479      | 478      |                    |
+| Mercedes     | O345K    | Euro II  | 85       | 85       |                    |
+| Mercedes     | O530     | Euro III | 394      | 393      |                    |
+| Mercedes     | O530G    | Euro III | 100      | 100      |                    |
+| Mercedes     | Capacity | Euro IV  | 50       | 50       |                    |
+| Mercedes     | Capacity | Euro V   | 200      | 200      |                    |
+| APTS         | Phielas  | Euro IV  | 50       | 50       |                    |
+| DAF / OPTARE |          | Euro I   | 25       | 20       |                    |
+| MJT / DAF    |          | Euro III | 52       | 52       |                    |
+| **Toplam**   |          |          | **2824** | **2759** |                    |
+###### Gelen
+Yok
+###### Giden
+12 adet MAN SL
+46 adet Ikarus 260-25
+1 adet Mercedes O345
+1 adet Mercedes O530
+5 adet DAF/OPTARE
+##### Araç Alımları
+###### 2010 FR
+"DPT’ye yapılan başvuru ile 200 adet Doğal Gaz yakıtlı otobüs alımı projesi 100 adet arttırılarak 300 adet FAALİYET RAPORU 2010 Doğal Gaz yakıtlı otobüs alımı projesi olarak revize edilmiş, ayrıca özürlüler ile ilgili yasanın 2012 yılı temmuz ayından itibaren uygulanacağı göz önüne alınarak ihtiyaç duyulacak olan 500 adet yeni otobüs alımının (250 ad. Normal, 200 ad. Körüklü ve 50 ad. Yüksek yolcu kapasiteli) 2011 yılı dış kredili yatırım programına alınması sağlanmıştır." s.89
+##### Hedefler
+Doğalgazlı Hale Dönüşümü Yapılacak Araç Sayısı, 275, 16, 5
+##### ÖHO
+2010 -> 2055, 1376 ÖHO, 679 Bölgesel Otobüs
 #### 2009
 ##### 2008 - 2009 Faaliyet Raporları
+| Marka        | Model        | Model Yılı | Emisyon  | 2008     | 2009          |
+| ------------ | ------------ | ---------- | -------- | -------- | ------------- |
+| Ikarus       | 280,67       | 1991       | ECE R-49 | 126      | 126           |
+| Ikarus       | IK,161       | 1992       | Euro I   | 6        | --            |
+| Ikarus       | 260,70       | 1990       |          | 4        | --            |
+| Ikarus       | 260,25       | 1991       |          | 17       | Toplam 925    |
+| Ikarus       | 260,25       | 1992       | ECE R-49 | 515      | Toplam 925    |
+| Ikarus       | 260,25       | 1993       | ECE R-49 | 306      | Toplam 925    |
+| Ikarus       | 260,25 D.Gaz | 1993       |          | 99       | Toplam 925    |
+| Ikarus       | 260,25       | 1994       | ECE R-49 | 48       | Toplam 925    |
+| MAN          | SL-200       | 1984       | ECE R-49 | 5        | Toplam SL 168 |
+| MAN          | SL-200       | 1985       | ECE R-49 | 107      | Toplam SL 168 |
+| MAN          | SL-200       | 1986       | ECE R-49 | 74       | Toplam SL 168 |
+| MAN          | SG-220       | 1986       | ECE R-49 | 95       | Toplam SG 170 |
+| MAN          | SG-220       | 1987       | ECE R-49 | 72       | Toplam SG 170 |
+| MAN          | SG-220       | 1994       | ECE R-49 | 2        | Toplam SG 170 |
+| MAN          | SG-272       | 2000       | ECE R-49 | 1        | Toplam SG 170 |
+| Mercedes     | O345         | 1997       | Euro II  | 134      | Toplam 479    |
+| Mercedes     | O345         | 1998       | Euro II  | 60       | Toplam 479    |
+| Mercedes     | O345         | 1999       | Euro II  | 153      | Toplam 479    |
+| Mercedes     | O345         | 2000       | Euro II  | 132      | Toplam 479    |
+| Mercedes     | O345K        | 1997       | Euro II  | 2        | Toplam 85     |
+| Mercedes     | O345K        | 1998       | Euro II  | 3        | Toplam 85     |
+| Mercedes     | O345K        | 1999       | Euro II  | 53       | Toplam 85     |
+| Mercedes     | O345K        | 2000       | Euro II  | 27       | Toplam 85     |
+| Mercedes     | Citaro O530  | 2006       | Euro III | 350      | Toplam 394    |
+| Mercedes     | Citaro O530  | 2007       | Euro III | 44       | Toplam 394    |
+| Mercedes     | Citaro O530G | 2006       | Euro III | 100      | 100           |
+| Mercedes     | Capacity     | 2007       | Euro IV  | 50       | 50            |
+| Mercedes     | Capacity     | 2008       | Euro V   | 100      | 200           |
+| APTS         | Phileas      | 2008       | Euro IV  | 15       | 50            |
+| DAF / Optare |              | 1993       | Euro I   | 14       | Toplam 25     |
+| DAF / Optare |              | 1994       | Euro I   | 12       | Toplam 25     |
+| MJT / DAF    |              | 2007       | Euro III | 50       | Toplam 52     |
+| MJT / DAF    |              | 2008       | Euro III | 2        | Toplam 52     |
+| Berkhof      |              | 1996       | Euro II  | 3        | --            |
+| **Toplam**   |              |            |          | **2781** | **2824**      |
+###### Gelen
+100 adet Mercedes Capacity Euro V
+35 adet APTS Phielas
+###### Giden
+6 adet Ikarus IK,161
+4 adet Ikarus 260,70
+60 adet Ikarus 260,25
+18 adet Man SL-200
+1 adet DAF/Optare
+3 adet Berkhof
+##### Araç Alımları
+###### 2009 FR
+"DPT’ne yapılan başvuru ile 200 adet Doğal Gaz yakıtlı otobüs alımına ilave olarak 300 adet otobüs alımının (100 ad. Normal, 100 ad. Körüklü ve 100 ad. Yüksek yolcu kapasiteli) 2010 yılı dış kredili yatırım programına alınması sağlanmıştır." s.61
+"Yüksek yolcu taşıma kapasiteli Mercedes CapaCity otobüslerden 2007 yı AÇIKLAMA STRATEJİK AMAÇ 6 STRATEJİK HEDEF 6.1 PERFORMANS HEDEFİ 6.1.2 lında 50 adet, 2008 yılında 100 adet 2009 yılında da 100 adet alınmıştır. İlave olarak 2008 yılında 15 adet 2009 yılında 35 adet olmak üzere toplam 50 adet Phileas alınmıştır" s.105
 #### 2008
 ##### 2007 - 2008 Faaliyet Raporları
 
@@ -956,6 +1066,7 @@ Kaynak: İETT 2011 Faaliyet Raporu, s.57
 | MJT / DAF    |              | 2008       | Euro III |          | 2        |
 | Berkhof      |              | 1996       | Euro II  |          | 3        |
 | **Toplam**   |              |            |          | **2827** | **2781** |
+
 ##### Araç Alımları
 ###### 2008 Faaliyet Raporu
 100 adet Mercedes Capacity, s.62
